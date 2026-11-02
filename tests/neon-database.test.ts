@@ -9,10 +9,10 @@ async function fixture() {
   return database;
 }
 
-test("Neon migration creates the unified ten-table business schema", async () => {
+test("Neon migration creates the unified eleven-table business schema", async () => {
   const database = await fixture();
   const result = await database.query<{ name: string }>("select table_name as name from information_schema.tables where table_schema='faceontrend' order by table_name");
-  assert.deepEqual(result.rows.map((row) => row.name), ["credit_transactions","deletion_requests","generation_jobs","one_time_orders","one_time_upload_limits","payment_events","payment_orders","user_sessions","users","wallets"]);
+  assert.deepEqual(result.rows.map((row) => row.name), ["app_settings","credit_transactions","deletion_requests","generation_jobs","one_time_orders","one_time_upload_limits","payment_events","payment_orders","user_sessions","users","wallets"]);
   await database.close();
 });
 
