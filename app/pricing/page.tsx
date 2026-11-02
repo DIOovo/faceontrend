@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { seoMetadata } from "@/lib/seo";
+import { PageShell } from "@/components/layout/PageShell";
+import { BuyButton } from "@/components/generator/BuyButton";
+import { CheckoutReturnNotice } from "@/components/payments/CheckoutReturnNotice";
+import { FAQAccordion } from "@/components/content/FAQAccordion";
+import { CHECKOUT_CURRENCY, getConfiguredPlans, getTemplateResolutionPricing, getTemplateResolutionPricingByDuration } from "@/lib/config/pricing";
+import { creditPurchasesEnabled } from "@/lib/config/features";
+import { oneTimeCheckoutReady, oneTimeProduct } from "@/lib/config/oneTime";
+import { generationTemplates } from "@/lib/config/generationTemplates";
+
+export const metadata: Metadata = seoMetadata("/pricing");
+
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: CHECKOUT_CURRENCY });
+const moneyPerCredit = new Intl.NumberFormat("en-US", { style: "currency", currency: CHECKOUT_CURRENCY, maximumFractionDigits: 4 });
+
+const PROVIDER_MODEL_LABELS: Record<string, string> = { nanoapi: "Genjutsu 1.0" };
+
+export default function PricingPage() {
+  const oneTime = oneTimeProduct();
+  const oneTimeReady = oneTimeCheckoutReady();
+  const plans = getConfiguredPlans();
+  const tieredTemplates = generationTemplates
+    .map((template) => ({ template, pricing: getTemplateResolutionPricing(template.id, template.durationSeconds[0]), pricingByDuration: getTemplateResolutionPricingByDuration(template.id) }))
+    .filter((item): item is { template: typeof item.template; pricing: NonNullable<typeof item.pricing>; pricingByDuration: typeof item.pricingByDuration } => Boolean(item.pricing));
+  return (
+    <PageShell lang="en">
+      <div className="mx-auto max-w-4xl px-4 py-12">
+        <Suspense fallback={null}><CheckoutReturnNotice lang="en"/></Suspense>
+        <h1 className="text-3xl font-black">Pricing and credits</h1>
+        <p className="mt-3 text-sm text-zinc-400">Credits are reserved when a generation starts and returned automatically when it fails. Current prices and generation costs are shown below.</p>
+        <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+          <h2 className="text-xl font-bold">Generate Once</h2>
+          <p className="mt-2 text-sm text-zinc-400">No account required. Choose a template and pay first. Once payment is confirmed, upload your authorized photos, generate, then preview and download in this browser. No delivery email is required.</p>
+          {oneTime && <p className="mt-3 text-2xl font-black text-lime-400">{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)}</p>}
+          {oneTime && <p className="mt-2 text-sm text-zinc-400">The One-Time Pass is available for each template&apos;s 720P tier only.</p>}
+          {oneTimeReady ? <div className="mt-4 flex flex-wrap gap-4"><Link href="/" className="inline-block rounded-xl bg-lime-400 px-5 py-3 text-sm font-bold text-zinc-950">Prepare a one-time generation</Link><Link href="/one-time/orders" className="inline-block rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold text-zinc-200">View guest orders</Link></div> : <p className="mt-3 text-sm text-amber-300">One-time checkout is temporarily unavailable.</p>}
+        </section>
+        <h2 className="mt-12 text-xl font-bold">Credit Packs</h2>
+        <p className="mt-2 text-sm text-zinc-400">Sign in to buy credits, use your existing balance and access completed videos from account history.</p>
+        {plans.length > 0 ? <><div className="mt-4 grid gap-4 sm:grid-cols-2">{plans.map((plan) => <article key={plan.id} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6"><h2 className="font-bold">{plan.credits.toLocaleString()} credits</h2><p className="mt-2 text-3xl font-black text-lime-400">{money.format(plan.priceUsd)}</p><div className="mt-5"><BuyButton productKey={plan.id} label={`Buy ${plan.credits.toLocaleString()} credits`} purchasesEnabled={creditPurchasesEnabled} lang="en"/></div></article>)}</div><p className="mt-3 text-sm text-zinc-400">Per-credit value: {plans.map((plan, index) => <span key={plan.id}>{index > 0 && " · "}{plan.id.charAt(0).toUpperCase() + plan.id.slice(1)} {moneyPerCredit.format(plan.priceUsd / plan.credits)}</span>)}</p></> : <div className="mt-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 text-sm text-zinc-400">Credit packs will appear here after the FaceOnTrend Waffo products and prices are configured.</div>}
+        <h2 className="mt-12 text-xl font-bold">Generation costs</h2>
+        <p className="mt-2 text-sm text-zinc-400">Every format uses resolution-based pricing across 480P, 720P, and 1080P, scaled to the output duration. The exact credit cost is shown in the generator before you generate. Credits are returned to your balance when a generation definitively fails.</p>
+        {tieredTemplates.map(({ template, pricing, pricingByDuration }) => <section key={template.id} className="mt-8"><h3 className="font-bold">{template.title.en}{template.provider ? <> — {PROVIDER_MODEL_LABELS[template.provider] ?? template.provider}</> : null}</h3><p className="mt-1 text-sm text-zinc-400">{template.durationSeconds.join(", ")}-second output, resolution-based pricing</p>{pricingByDuration ? Object.entries(pricingByDuration).filter((entry): entry is [string, NonNullable<(typeof entry)[1]>] => Boolean(entry[1])).map(([duration, tiers]) => <div key={duration} className="mt-3"><p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{duration}-second output</p><div className="mt-2 overflow-hidden rounded-xl border border-zinc-800"><table className="w-full text-left text-sm"><thead className="bg-zinc-900"><tr><th className="p-3">Resolution</th><th className="p-3">Credits</th></tr></thead><tbody>{tiers.map((tier) => <tr key={tier.id} className="border-t border-zinc-800"><td className="p-3">{tier.label}</td><td className="p-3">{tier.credits}</td></tr>)}</tbody></table></div></div>) : <div className="mt-3 overflow-hidden rounded-xl border border-zinc-800"><table className="w-full text-left text-sm"><thead className="bg-zinc-900"><tr><th className="p-3">Resolution</th><th className="p-3">Credits</th></tr></thead><tbody>{pricing.map((tier) => <tr key={tier.id} className="border-t border-zinc-800"><td className="p-3">{tier.label}</td><td className="p-3">{tier.credits}</td></tr>)}</tbody></table></div>}</section>)}
+        <section className="mt-12"><h2 className="text-xl font-bold">Purchase FAQ</h2><div className="mt-4"><FAQAccordion items={[
+          { q: "Can I buy one generation without creating an account?", a: "Yes, when Generate Once is configured and enabled. The paid order creates one separate generation entitlement and does not add credits to an account." },
+          { q: "Do I need to provide an email?", a: "No. The site waits for the verified payment webhook, then the secure browser session starts generation without an account or delivery email." },
+          { q: "How is a one-time video delivered?", a: "After generation succeeds, preview and download it from the order page or Guest orders in the same browser. Save a copy: clearing browser data may remove access to guest records." },
+        ]}/></div></section>
+      </div>
+    </PageShell>
+  );
+}

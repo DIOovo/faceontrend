@@ -1,0 +1,13 @@
+import type { ReactNode } from "react";
+import type { Lang } from "@/lib/i18n/dictionaries";
+import { Footer, Header } from "./chrome";
+
+export function PageShell({ lang, children }: { lang: Lang; children: ReactNode }) {
+  return (
+    <div lang={lang} className="flex min-h-screen flex-col">
+      <Header lang={lang} />
+      <main className="flex-1">{children}</main>
+      <Footer lang={lang} />
+    </div>
+  );
+}

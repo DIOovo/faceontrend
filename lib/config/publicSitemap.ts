@@ -1,0 +1,89 @@
+import {
+  aiVideoGuideContentUpdatedAt,
+  homepageContentUpdatedAt,
+  pricingContentUpdatedAt,
+  privacyContentUpdatedAt,
+  staticPagesContentUpdatedAt,
+  templatesContentUpdatedAt,
+} from "./publicContentDates.ts";
+import { templateCatalog } from "./templateCatalog.ts";
+
+const origin = "https://faceontrend.com";
+
+export type PublicSitemapEntry = {
+  url: string;
+  lastModified: string;
+  changeFrequency: "daily" | "weekly" | "monthly";
+  priority: number;
+};
+
+export function publicSitemapEntries(): PublicSitemapEntry[] {
+  return [
+    {
+      url: origin,
+      lastModified: homepageContentUpdatedAt,
+      changeFrequency: "daily",
+      priority: 1,
+    },
+    {
+      url: `${origin}/ai-video-guide`,
+      lastModified: aiVideoGuideContentUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${origin}/templates`,
+      lastModified: templatesContentUpdatedAt,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    ...templateCatalog.map((template) => ({
+      url: `${origin}/templates/${template.slug}`,
+      lastModified: template.updatedAt,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${origin}/pricing`,
+      lastModified: pricingContentUpdatedAt,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${origin}/ai-models`,
+      lastModified: staticPagesContentUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${origin}/about`,
+      lastModified: staticPagesContentUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${origin}/privacy`,
+      lastModified: privacyContentUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${origin}/terms`,
+      lastModified: staticPagesContentUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${origin}/acceptable-use-policy`,
+      lastModified: staticPagesContentUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${origin}/refund`,
+      lastModified: staticPagesContentUpdatedAt,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+  ];
+}

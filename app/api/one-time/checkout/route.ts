@@ -1,0 +1,68 @@
+import crypto from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { oneTimeCheckoutReady, oneTimeProduct } from "@/lib/config/oneTime";
+import { normalizeAspectRatio, normalizeDuration, normalizeResolution } from "@/lib/config/credits";
+import { createWaffoCheckout, waffoCheckoutIdempotencyKey } from "@/lib/payments/providers/waffo";
+import { site } from "@/lib/config/site";
+import { consumeAnonymousUploadLimit, insertOneTimeOrder, linkOneTimeGateway } from "@/lib/one-time/store";
+import { getOrCreateOneTimeSession, setOneTimeSessionCookie } from "@/lib/one-time/session";
+import { requireWaffoCheckoutCatalogReady } from "@/lib/payments/waffoProductionReadiness";
+
+import { requirePurchasableTemplate } from "@/lib/one-time/readiness";
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+
+export async function POST(req: NextRequest) {
+  if (!oneTimeCheckoutReady()) return fail("ONE_TIME_NOT_AVAILABLE", 503);
+  const product = oneTimeProduct();
+  const session = getOrCreateOneTimeSession(req);
+  if (!product || !session) return fail("ONE_TIME_NOT_CONFIGURED", 503);
+  try {
+    await requireWaffoCheckoutCatalogReady();
+  } catch {
+    return fail("GENERATION_TEMPORARILY_UNAVAILABLE", 503);
+  }
+  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown").split(",")[0].trim();
+  const rateKey = crypto.createHash("sha256").update(`one-time-checkout:${ip}`).digest("hex");
+  try {
+    if (!(await consumeAnonymousUploadLimit(rateKey))) return fail("RATE_LIMITED", 429);
+  } catch {
+    return fail("RATE_LIMIT_UNAVAILABLE", 503);
+  }
+
+  const body = await req.json().catch(() => null);
+  const templateId = typeof body?.templateId === "string" ? body.templateId : "";
+  const duration = normalizeDuration(body?.duration);
+  const resolution = normalizeResolution(body?.resolution);
+  const aspectRatio = normalizeAspectRatio(body?.aspectRatio);
+  if (!duration || !resolution || !aspectRatio) return fail("SPEC_NOT_AVAILABLE", 400);
+  try { await requirePurchasableTemplate(templateId, duration, resolution, aspectRatio); }
+  catch (error) {
+    const code = error instanceof Error ? error.message : "TEMPLATE_NOT_READY";
+    return fail(code, ["VIDEO_PROVIDER_NOT_CONFIGURED", "GENERATION_TEMPORARILY_UNAVAILABLE"].includes(code) ? 503 : 409);
+  }
+  const orderId = crypto.randomUUID();
+  const buyerIdentity = `one-time-${crypto.randomUUID()}`;
+  try {
+    await insertOneTimeOrder({ id: orderId, sessionHash: session.sessionHash, buyerIdentity, productKey: product.productKey, productId: product.productId, amountCents: product.amountCents, currency: product.currency, validDays: product.validDays, templateId, durationSeconds: duration, resolution, aspectRatio, photoStorageRef: null });
+  } catch (error) {
+    console.error("one-time order create failed", error instanceof Error ? error.message.slice(0, 120) : "UNKNOWN");
+    return fail("ORDER_CREATE_FAILED", 500);
+  }
+  try {
+    const checkout = await createWaffoCheckout({
+      productId: product.productId, currency: product.currency, buyerIdentity,
+      successUrl: `${site.url}/one-time/claim?order=${orderId}`,
+      metadata: { purchase_mode: "one_time", product_key: product.productKey, waffo_product_id: product.productId, order_id: orderId, site_id: site.id, waffo_store_id: process.env.WAFFO_STORE_ID?.trim() || "" },
+      orderMerchantExternalId: orderId, language: "en", idempotencyKey: waffoCheckoutIdempotencyKey(orderId),
+    });
+    await linkOneTimeGateway(orderId, checkout.sessionId).catch(() => {});
+    const response = NextResponse.json({ url: checkout.checkoutUrl, orderId });
+    if (session.cookieValue) setOneTimeSessionCookie(response, session.cookieValue);
+    return response;
+  } catch (error) {
+    console.error("one-time checkout failed", error instanceof Error ? error.message.slice(0, 120) : "UNKNOWN");
+    const response = fail("WAFFO_ERROR", 502);
+    if (session.cookieValue) setOneTimeSessionCookie(response, session.cookieValue);
+    return response;
+  }
+}

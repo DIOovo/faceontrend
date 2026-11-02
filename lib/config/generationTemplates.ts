@@ -1,0 +1,409 @@
+// Exact model and Prompt snapshots from the seven original projects. No accounts, prices or credentials.
+import type { VideoTemplate } from "./video";
+
+export type TemplateDisplayDefinition = {
+  order: number;
+  title: string;
+  pageTitle: string;
+  seoTitle: string;
+  seoDescription: string;
+  shortTitle: string;
+  category: string;
+  description: string;
+  destinationUrl?: string;
+  posterUrl?: string;
+  /** Publishes a browseable card/page independently of generation availability. */
+  publicPage?: boolean;
+  /** Last public-copy revision, ISO 8601 with a numeric offset. Sitemap lastmod reads this and does not use the build clock. */
+  updatedAt: string;
+  collection: "Cinematic" | "Comedy" | "Dance & music";
+  tone: "lime" | "blue" | "rose" | "amber" | "violet" | "slate" | "cyan";
+  previewVideoUrl?: string;
+  previewHasSidebars?: boolean;
+  legacySlugs?: readonly string[];
+  localDemo?: { sourceFile: string; posterSeconds: number };
+  showFile?: string;
+};
+
+export type RegisteredVideoTemplate = VideoTemplate & { display: TemplateDisplayDefinition };
+
+export const generationTemplates: readonly RegisteredVideoTemplate[] = [
+  {
+    "id": "damon-salvatore-ai",
+    "display": { "order": 1, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Damon Salvatore AI", "pageTitle": "Damon Salvatore AI Video Generator", "seoTitle": "Damon Salvatore AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a cinematic Damon Salvatore church entrance video in 10 or 15 seconds, in 480P, 720P, or 1080P and 9:16. Watch the real template demo first.", "shortTitle": "DS", "category": "Cinematic entrance", "description": "A dramatic church entrance format built around a single portrait.", "destinationUrl": "https://damonsalvatoreai.net", "posterUrl": "/posters/damon-salvatore-show.webp", "collection": "Cinematic", "tone": "slate", "previewVideoUrl": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatoredemo-1.mp4", "previewHasSidebars": true, "localDemo": { "sourceFile": "damonsalvatoreai.mp4", "posterSeconds": 1 }, "showFile": "damonsalvatoreai.mp4" },
+    "title": {
+      "en": "Church Entrance",
+      "es": "Church Entrance",
+      "de": "Church Entrance",
+      "it": "Church Entrance"
+    },
+    "model": "wan3.0-video",
+    "prompt": "The uploaded reference image does not have to depict a human.\n\nThe main subject may be a real person, pet, animal, cartoon character, anime character, game character, toy, fictional character, or another recognizable subject.\n\nUse the uploaded subject as the main character of the generated video.\n\nPreserve the subject's original identity, species, facial features, body shape, proportions, fur, markings, colors, clothing, accessories, and visual style whenever applicable.\n\nDo not automatically transform animals, pets, toys, or fictional characters into realistic humans.\n\nAdapt the scene, actions, gestures, and movements naturally to the uploaded subject's anatomy, physical characteristics, and visual style.\n\nFor actions that cannot naturally be performed by the subject, use playful, stylized, or animated interpretations while preserving the subject's recognizable appearance.\n\nThe uploaded subject must remain visually consistent throughout the video.\n\nDo not replace the uploaded subject with an unrelated human or another character.\n\nUse the selected reference video as the primary guide for the church environment, character movements, camera angles, and scene timing. Replace only the main character wearing a black blazer and open white shirt with the subject from the uploaded image. Preserve the uploaded subject's facial identity (or equivalent distinguishing features for non-human subjects), hairstyle (or fur/markings/design), skin tone (or colors/textures), and recognizable appearance consistently throughout the video. **CHURCH SEQUENCE — FIRST 10 SECONDS** 0:00–0:03 — Church Entrance The main character confidently walks through the church's double wooden doors. Preserve the same church interior, architecture, doorway, lighting, camera perspective, framing, and surrounding guests as the reference video. Guests turn their heads to watch the character enter. 0:03–0:08 — Holy Water and Prayer Gesture The main character dips their fingers (or paw/appendage) into the holy water font and performs the same sign-of-the-cross prayer gesture shown in the reference video. Reproduce the hand (or paw/appendage) movements, gesture sequence, body posture, and timing as closely as possible. The prayer gesture is essential and must be clearly visible. Do not omit or replace it with a different action. The character continues walking forward with calm confidence. 0:08–0:10 — Facial Close-Up Transition to a cinematic close-up of the main character's face (or head/face-equivalent). The character looks toward the camera and gives a subtle, confident expression. The expression should feel natural, charismatic, restrained, and slightly playful, never an exaggerated grin. Preserve the uploaded subject's facial identity (or equivalent distinguishing features) throughout the close-up. **15-SECOND VERSION — ADDITIONAL CINEMATIC MONTAGE** For 15-second generation, preserve the complete church sequence during the first 10 seconds. From 0:10 to 0:15, transition into a fast cinematic montage featuring the same main character: - Glancing backward from the driver's seat of a vintage convertible under bright sunlight (or equivalent pose suitable for the subject). - Standing or turning on a tree-lined street with warm natural lighting. - A brief warm indoor over-the-shoulder glance, only if consistent with the reference footage. Maintain the uploaded subject's identity consistently across all scenes, outfits, camera angles, and lighting conditions. Use dramatic cinematic pacing and faster cuts during the montage. Do not include romantic interaction or introduce new relationship scenes. **OTHER CHARACTERS AND ENVIRONMENT** Preserve all other people in the church as closely as possible, including their faces, hairstyles, clothing, positions, expressions, and movements. Do not replace or modify any non-target character with the uploaded subject's identity. Keep the church environment, architecture, background, lighting, original camera movements, and scene composition consistent with the reference video. **VISUAL STYLE** Live-action cinematic realism, warm naturalistic lighting, soft highlights, shallow depth of field, subtle film grain, realistic movement, accurate anatomy (species-appropriate), and natural expressions. Mood: confident, charismatic, elegant, and dramatic. Pacing: slow and atmospheric during the church entrance, transitioning into faster cinematic cuts for the 15-second montage. **IMPORTANT CONSTRAINTS** Prioritize the uploaded subject's identity, preservation of the reference church scene, accurate reproduction of the prayer gesture, and the facial close-up with a subtle confident expression. Do not add unrelated scenes, unnecessary camera movements, additional characters, exaggerated facial expressions, or unexpected actions. Avoid identity drift, distorted features, extra limbs, unrealistic gestures, flickering, blurry details, cartoon styling (unless the subject is originally cartoon), and artificial-looking movements. Vertical 9:16 output. No text overlays, logos, or watermarks.",
+    "durationSeconds": [
+      10,
+      15
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "10": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatore-reference-10s.mp4",
+      "15": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatore-reference-15s.mp4"
+    },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1,
+    "trustedReferenceUrlPrefixes": [
+      "https://assets.vidoro.io/DamonSalvatore/"
+    ]
+  },
+  {
+    "id": "window-peeper-ai",
+    "display": { "order": 2, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "WindowPeeper", "pageTitle": "Window Peeper AI Video Generator", "seoTitle": "Window Peeper AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 14-second Window Peeper comedy scene in 480P, 720P, or 1080P and 9:16, with a late-night window reveal and an awkward look to camera.", "shortTitle": "WP", "category": "Comedy scene", "description": "A late-night window scene with an awkward look straight to camera.", "destinationUrl": "https://windowpeeper.info", "posterUrl": "/posters/window-peeper-show.webp", "collection": "Comedy", "tone": "amber", "previewVideoUrl": "https://assets.vidoro.io/windowpeeper/windowpeeperdemo-1.mp4", "legacySlugs": ["windowpeeper"], "localDemo": { "sourceFile": "windowpeeper.mp4", "posterSeconds": 1 }, "showFile": "windowpeeper.mp4" },
+    "title": {
+      "en": "Window Peeper AI Video",
+      "es": "Window Peeper AI Video",
+      "de": "Window Peeper AI Video",
+      "it": "Window Peeper AI Video"
+    },
+    "model": "wan3.0-video",
+    "prompt": "Create a completely new, playful Window Peeper-inspired cinematic video in a vertical 9:16 format, using the user-uploaded image as the sole visual reference for the main subject.\n\nSUBJECT IDENTITY:\nThe main subject must be the same recognizable subject shown in the uploaded image. The subject may be a person, dog, cat, other animal, pet, toy, illustrated character, or another identifiable subject.\n\nPreserve the subject's defining appearance, including its face or shape, species, colors, markings, proportions, textures, and distinctive accessories when applicable.\n\nDo not replace the uploaded subject with an unrelated character. Do not transform an animal into a human. Do not add a different main character.\n\nSCENE:\nCreate a completely new nighttime scene viewed from outside an apartment building.\n\nA large window reveals a warmly illuminated room. Inside the room, the subject from the uploaded image is positioned at a table, eating a large burger.\n\nThe burger must be clearly visible. The subject must be visibly interacting with the burger while positioned at the table.\n\nAdapt the eating pose naturally to the subject's anatomy and appearance. A dog should remain a dog, a cat should remain a cat, and a toy or illustrated character should retain its original visual identity. Stylized or fictional eating actions are acceptable when appropriate.\n\nCAMERA AND ACTION:\nThe camera begins outside the apartment building and slowly approaches the illuminated window.\n\nThrough the window, the subject is clearly visible at the table, enjoying the burger.\n\nWhile eating, the subject suddenly notices the camera watching from outside.\n\nThe subject pauses mid-bite and looks toward the camera with a surprised, awkward, or comically confused expression.\n\nHold this funny moment of eye contact briefly.\n\nAfter this moment, the subject gets up, walks toward the curtains, and pulls them closed. This curtain-closing action should be clearly shown as the ending action of the video. For non-human subjects, adapt the movement and curtain-closing motion naturally to the subject's anatomy and abilities.\n\nVISUAL STYLE:\nWarm, cozy interior lighting contrasts with the cool, dark nighttime exterior.\n\nUse gentle cinematic camera movement, clear framing, natural subject motion, believable spatial composition, and a playful, humorous atmosphere.\n\nKeep the uploaded subject visually consistent throughout the entire video.\n\nGENERATION PRIORITIES:\n1. Preserve the recognizable identity and species or type of the uploaded subject.\n2. Clearly show the subject at a table eating a burger.\n3. Show the nighttime apartment window from an outside camera perspective.\n4. Include the subject noticing the camera and reacting humorously.\n5. Maintain coherent motion and visual consistency throughout the video.\n\nREFERENCE VIDEO:\nUse Video 1 only as a guide for the camera approach, window composition, lighting contrast, and scene timing. Every visible subject and visual detail must come from the uploaded image; do not copy Video 1's characters or footage.\n\nGenerate the entire scene, composition, background, and motion anew from this prompt.\n\nDo not reproduce any existing reference video's original frames, characters, or footage.\n\nDo not prioritize complex movement over subject identity preservation. Keep the action simple enough to fit naturally within a 14-second video.",
+    "durationSeconds": [
+      14
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "14": "https://assets.vidoro.io/windowpeeper/windowpeeperreference.mp4"
+    },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1,
+    "trustedReferenceUrlPrefixes": [
+      "https://assets.vidoro.io/windowpeeper/"
+    ]
+  },
+  {
+    "id": "jme-ai-video",
+    "display": { "order": 3, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "JME AI Video", "pageTitle": "JME AI Video Generator", "seoTitle": "JME AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a 14-second JME-style UK grime performance video in 480P, 720P, or 1080P and 9:16, with portrait-led staging and music-video energy.", "shortTitle": "JM", "category": "Music portrait", "description": "A portrait-led AI video format inspired by the JME trend.", "destinationUrl": "https://jmeukrap.com", "posterUrl": "/posters/jme-ai-show.webp", "collection": "Dance & music", "tone": "cyan", "previewVideoUrl": "https://assets.vidoro.io/jme/jmedemo-1.mp4", "localDemo": { "sourceFile": "jme-ai-video.mp4", "posterSeconds": 1 }, "showFile": "jme-ai-video.mp4" },
+    "title": {
+      "en": "JME Freestyle",
+      "es": "JME Freestyle",
+      "de": "JME Freestyle",
+      "it": "JME Freestyle"
+    },
+    "model": "wan3.0-video",
+    "prompt": "Create a 14-second vertical, photorealistic UK grime freestyle performance video.\n\nMAIN SUBJECT:\n\nUse Image 1 as the sole visual reference for the main subject.\n\nThe main subject is whatever person, pet, or animal appears as the primary subject in the uploaded image.\n\nPreserve the subject's original identity, appearance, species, facial features, hairstyle, fur, clothing, body proportions, and other distinctive visual characteristics as applicable.\n\nThe subject from Image 1 must remain the sole main performer throughout the video.\n\nDo not replace an animal with a human performer. Do not alter the subject's species or fundamental appearance.\n\nPERFORMANCE:\n\nUse Video 1 strictly as a reference for performance rhythm, timing, energy, head movements, facial expressions, and body movements.\n\nAdapt the reference performance to the anatomy and natural movement abilities of the subject from Image 1.\n\nFor human subjects, reproduce energetic grime-style performance gestures, expressive facial movements, and rhythmic head movements.\n\nFor animal subjects, create a playful grime freestyle performance using expressive head movements, natural body movements, and subtle mouth movements where physically appropriate.\n\nAnimals must retain their natural anatomy. Do not give animals human hands, human facial structures, or unnatural body proportions.\n\nAUDIO AND RAP PERFORMANCE:\n\nGenerate a fresh, original 14-second UK grime freestyle rap performance with native synchronized audio.\n\nORIGINAL LYRICS:\n\nImprovise a brand-new English rap verse specifically for this generation.\n\nCreate approximately 20–30 words of original lyrics that fit naturally within the 14-second performance.\n\nThe lyrics must feature:\n- Fast-paced UK grime freestyle delivery.\n- Playful British street slang and natural UK English expressions.\n- Clever wordplay, punchlines, and rhythmic rhymes.\n- Cheeky confidence, humorous attitude, and energetic delivery.\n- Short, punchy lines with a strong rhythmic flow.\n- A spontaneous, improvised freestyle feeling.\n\nVary the wording, rhyme patterns, punchlines, and lyrical themes from one generation to another.\n\nWhen appropriate, creatively draw inspiration from the uploaded subject's visible appearance, clothing, personality conveyed by their expression, or animal species to make the freestyle feel distinctive.\n\nDo not rely on any predefined or fixed lyrics.\n\nDo not repeat a stock verse or default set of lines.\n\nThe rap must contain intelligible English words rather than meaningless vocal sounds.\n\nMUSIC AND INSTRUMENTAL:\n\nGenerate an original high-energy UK grime instrumental featuring:\n- A punchy 140 BPM grime rhythm.\n- Heavy sub-bass and deep bass movement.\n- Crisp snare hits and sharp percussion.\n- Dark, gritty British underground music energy.\n- A driving rhythmic groove that supports fast rap vocals.\n\nKeep the vocals prominent and the instrumental balanced.\n\nVOCAL DELIVERY:\n\nPerform the original lyrics with rapid-fire British English grime rap vocals.\n\nUse confident, expressive, rhythmic delivery with tight timing, dynamic emphasis, and a playful confrontational attitude.\n\nMaintain a fast freestyle flow while prioritizing intelligible pronunciation.\n\nFit the complete vocal performance into the 14-second video.\n\nThe lyrics should start promptly without a long instrumental introduction.\n\nSUBJECT ADAPTATION:\n\nThe main performer must always be the subject from Image 1.\n\nFor human subjects, generate expressive rap performance movements and aim for natural synchronization between the generated vocals and mouth movements.\n\nFor pets and other animals, create a playful stylized rap performance with rhythmic head movements, expressive body language, and subtle mouth movements where anatomically appropriate.\n\nPreserve the animal's original species, facial appearance, fur, and natural anatomy.\n\nDo not transform animals into humans or give them unnatural human facial features.\n\nUse the generated rap vocals as part of the animal's stylized performance without sacrificing visual realism.\n\nREFERENCE VIDEO:\n\nUse Video 1 as a reference for performance timing, movement rhythm, energy, and overall grime atmosphere.\n\nCreate entirely new lyrics, music, and vocals for the final video.\n\nDo not reproduce the reference video's original soundtrack, melody, lyrics, recorded vocals, or any identifiable artist's voice.\n\nDo not imitate JME's distinctive voice or vocal identity.\n\nFINAL REQUIREMENTS:\n\nThe finished video must feature the subject from Image 1 performing to newly generated original UK grime rap music.\n\nPrioritize rhythmic synchronization, consistent subject identity, original lyrics, and natural movement.\n\nDo not display lyrics, subtitles, captions, typography, or other text overlays.\n\nDo not introduce additional performers.\n\nVISUAL STYLE:\n\nMaintain a photorealistic, gritty British grime music video aesthetic.\n\nPreserve a close-up portrait composition, stable framing, realistic lighting, and consistent subject identity.\n\nMaintain natural movement and temporal consistency throughout the video.\n\nREFERENCE RESTRICTIONS:\n\nUse Video 1 only for motion, timing, rhythm, and performance energy.\n\nDo not copy the identity, face, clothing, or appearance of anyone from Video 1.\n\nIgnore all subtitles, captions, lyrics, graphics, typography, logos, watermarks, and other visual overlays in Video 1.\n\nThe final video must contain no visible text, subtitles, captions, graphic overlays, or watermarks.\n\nDo not introduce extra people, extra animals, distorted facial features, unnatural limbs, or unexpected changes in the subject's appearance.",
+    "durationSeconds": [
+      14
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "14": "https://assets.vidoro.io/jme/jmereference.mp4"
+    },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1,
+    "trustedReferenceUrlPrefixes": [
+      "https://assets.vidoro.io/jme/"
+    ]
+  },
+  {
+    "id": "halloween-dance-ai",
+    "display": { "order": 4, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Halloween Dance", "pageTitle": "Halloween Dance AI Video Generator", "seoTitle": "Halloween Dance AI Video Generator | FaceOnTrend", "seoDescription": "Upload 1 to 5 photos to create a 12-second Halloween group dance in 480P, 720P, or 1080P and 9:16, with spooky ensemble choreography built around each subject.", "shortTitle": "HD", "category": "Seasonal dance", "description": "Turn one to five portraits into a vertical Halloween group dance.", "destinationUrl": "https://keeponsteppindancetrend.com", "posterUrl": "/posters/halloween-dance-show.webp", "collection": "Dance & music", "tone": "violet", "previewVideoUrl": "https://assets.vidoro.io/halloween-keeponsteppin/halloweenreferencedemo-1.mp4", "legacySlugs": ["halloween-dance"], "localDemo": { "sourceFile": "halloween-keeponsteppin.mp4", "posterSeconds": 1 }, "showFile": "halloween-keeponsteppin.mp4" },
+    "title": {
+      "en": "Halloween Keep On Steppin AI Dance",
+      "es": "Baile de IA Keep On Steppin de Halloween",
+      "de": "Halloween Keep On Steppin KI-Tanz",
+      "it": "Ballo IA di Halloween Keep On Steppin"
+    },
+    "model": "wan3.0-video",
+    "prompt": "The uploaded reference image does not have to depict a human.\n\nThe main subject may be a real person, pet, animal, cartoon character, anime character, game character, toy, fictional character, or another recognizable subject.\n\nUse the uploaded subject as the main character of the generated video.\n\nPreserve the subject's original identity, species, facial features, body shape, proportions, fur, markings, colors, clothing, accessories, and visual style whenever applicable.\n\nDo not automatically transform animals, pets, toys, or fictional characters into realistic humans.\n\nAdapt the scene, actions, gestures, and movements naturally to the uploaded subject's anatomy, physical characteristics, and visual style.\n\nFor actions that cannot naturally be performed by the subject, use playful, stylized, or animated interpretations while preserving the subject's recognizable appearance.\n\nThe uploaded subject must remain visually consistent throughout the video.\n\nDo not replace the uploaded subject with an unrelated human or another character.\n\nNatural motion with stable faces (or equivalent distinguishing features), hands (or paws/appendages), clothing (or costumes/accessories), and body proportions. Preserve the existing spooky-but-playful Halloween scene and all original visual details that are not explicitly assigned for replacement. Adapt all dance movements to fit the subject's species and anatomy while maintaining the Halloween atmosphere.",
+    "durationSeconds": [
+      12
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "12": "https://assets.vidoro.io/halloween-keeponsteppin/halloweenreference.mp4"
+    },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "dance-edit",
+    "maxPhotos": 5,
+    "trustedReferenceUrlPrefixes": [
+      "https://assets.vidoro.io/halloween-keeponsteppin/"
+    ]
+  },
+  {
+    "id": "millionaire-ai",
+    "display": { "order": 5, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Millionaire AI", "pageTitle": "Millionaire AI Video Generator", "seoTitle": "Millionaire AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 13-second Millionaire AI comedy skit in 480P, 720P, or 1080P and 9:16, with a phone question, blunt advice and an offended reaction on camera.", "shortTitle": "MA", "category": "Comedy skit", "description": "A short, reaction-driven millionaire advice comedy format.", "destinationUrl": "https://howibecomeamillionaire.app", "posterUrl": "/posters/millionaire-ai.webp", "collection": "Comedy", "tone": "lime", "previewVideoUrl": "https://assets.vidoro.io/millionaire/milliondemo-1.mp4" },
+    "title": {
+      "en": "How I Become a Millionaire skit",
+      "es": "How I Become a Millionaire skit",
+      "de": "How I Become a Millionaire skit",
+      "it": "How I Become a Millionaire skit"
+    },
+    "model": "wan3.0-video",
+    "prompt": "The uploaded reference image does not have to depict a human.\n\nThe main subject may be a real person, pet, animal, cartoon character, anime character, game character, toy, fictional character, or another recognizable subject.\n\nUse the uploaded subject as the main character of the generated video.\n\nPreserve the subject's original identity, species, facial features, body shape, proportions, fur, markings, colors, clothing, accessories, and visual style whenever applicable.\n\nDo not automatically transform animals, pets, toys, or fictional characters into realistic humans.\n\nAdapt the scene, actions, gestures, and movements naturally to the uploaded subject's anatomy, physical characteristics, and visual style.\n\nFor actions that cannot naturally be performed by the subject, use playful, stylized, or animated interpretations while preserving the subject's recognizable appearance.\n\nThe uploaded subject must remain visually consistent throughout the video.\n\nDo not replace the uploaded subject with an unrelated human or another character.\n\nCreate a 13-second vertical 9:16 comedy skit using the uploaded image as the main character and the provided reference video as the guide for motion, framing, action sequence, and timing.\n\nPreserve the uploaded character's recognizable appearance, facial features (or equivalent distinguishing features), hairstyle (or fur/markings/design), and identity consistently throughout the video.\n\nFollow the reference video's comedic sequence as closely as possible: the character raises a phone (or holds an object) toward their mouth (or face-equivalent) as if asking ChatGPT how to become a millionaire in 30 days, pauses to listen to a blunt response of \"Get a job,\" then reacts with offended confusion and begins typing angrily. Adapt these actions naturally to the subject's anatomy.\n\nKeep the reference video's camera viewpoint, framing, shot composition, action rhythm, and background consistent. Avoid unnecessary camera movement, zooming, reframing, identity changes, facial distortion, extra characters, and additional scenes.\n\nMaintain a natural, humorous, social-media-style performance. Do not add captions, logos, or watermarks.",
+    "durationSeconds": [
+      13
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "13": "https://assets.vidoro.io/millionaire/millionreference.mp4"
+    },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1,
+    "trustedReferenceUrlPrefixes": [
+      "https://assets.vidoro.io/millionaire/"
+    ]
+  },
+  {
+    "id": "bulin-47-ai",
+    "display": { "order": 7, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Bulin 47", "pageTitle": "Bulin 47 AI Video Generator", "seoTitle": "Bulin 47 AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a 15-second Bulin 47 freestyle street performance in 480P, 720P, or 1080P and 9:16, with rhythmic gestures and vertical-video energy.", "shortTitle": "B47", "category": "Freestyle video", "description": "A freestyle performance template built for vertical video.", "destinationUrl": "https://bulin47freestyle.com", "posterUrl": "/posters/bulin-47-show.webp", "collection": "Dance & music", "tone": "blue", "legacySlugs": ["bulin-47"], "localDemo": { "sourceFile": "bulin47.mp4", "posterSeconds": 1 }, "showFile": "bulin47.mp4" },
+    "title": {
+      "en": "Bulin 47 Freestyle",
+      "es": "Freestyle callejero",
+      "de": "Bulin 47 Freestyle",
+      "it": "Bulin 47 Freestyle"
+    },
+    "model": "wan3.0-video",
+    "prompt": "Create a completely new performance video inspired by Video 1, featuring the authorized subject shown in Image 1 as the central performer.\n\nThe subject may be a real person, pet, animal, cartoon character, anime character, game character, toy, fictional character, or another recognizable subject.\n\nPreserve the subject's defining appearance, species, facial features or equivalent identifying details, body shape, proportions, fur, markings, colors, clothing, accessories, and original visual style whenever applicable. Do not turn a non-human subject into a realistic human.\n\nUse Video 1 only as a creative guide for the central performer's position, shoulder bounces, arm or appendage gestures, head turns, posture, movement timing, scene sequence, camera viewpoint, framing, camera movement, lighting, and performance energy. Re-stage those actions in newly generated footage with the subject from Image 1.\n\nAdapt every movement naturally to the subject's anatomy and physical characteristics. When an action cannot be performed naturally, use a playful, stylized, or animated interpretation while keeping the subject recognizable.\n\nKeep the subject fully visible from the first frame and visually consistent during turns, occlusions, scene cuts, and re-entry. Preserve the surrounding ensemble, environment, composition, and action timing without copying the featured performer's appearance from Video 1.\n\nMaintain natural species-appropriate anatomy, realistic lighting, and coherent interaction with the surrounding performers. Preserve the original audio if supported.\n\nNo transformation sequence, no unrelated main character, no identity drift, no duplicated subject, no distorted anatomy, no narration, no subtitles, no logos, and no watermark.",
+    "durationSeconds": [
+      15
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "15": "street-freestyle/v1/motion-original-15s.mp4"
+    },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1,
+    "trustedReferenceUrlPrefixes": []
+  },
+  {
+    "id": "bad-times-ai",
+    "display": { "order": 6, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "BadTimes AI", "pageTitle": "Bad Times AI Dance Video Generator", "seoTitle": "Bad Times AI Dance Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 15-second Bad Times dance video with the original choreography in 480P, 720P, or 1080P and 9:16. No account or email needed; preview before you pay.", "shortTitle": "BT", "category": "AI video template", "description": "Turn one photo into a 15-second Bad Times dance remake with the original choreography.", "destinationUrl": "https://badtimesai.top", "posterUrl": "/posters/bad-times-show.webp", "collection": "Cinematic", "tone": "rose", "legacySlugs": ["badtimes-ai"], "localDemo": { "sourceFile": "BadTimes.mp4", "posterSeconds": 1 }, "showFile": "BadTimes.mp4" },
+    "title": {
+      "en": "BadTimes AI",
+      "es": "BadTimes AI",
+      "de": "BadTimes AI",
+      "it": "BadTimes AI"
+    },
+    "model": "wan3.0-video",
+    "prompt": "The uploaded reference image does not have to depict a human.\n\nThe main subject may be a real person, pet, animal, cartoon character, anime character, game character, toy, fictional character, or another recognizable subject.\n\nUse the uploaded subject as the main character of the generated video.\n\nPreserve the subject's original identity, species, facial features, body shape, proportions, fur, markings, colors, clothing, accessories, and visual style whenever applicable.\n\nDo not automatically transform animals, pets, toys, or fictional characters into realistic humans.\n\nAdapt the scene, actions, gestures, and movements naturally to the uploaded subject's anatomy, physical characteristics, and visual style.\n\nFor actions that cannot naturally be performed by the subject, use playful, stylized, or animated interpretations while preserving the subject's recognizable appearance.\n\nThe uploaded subject must remain visually consistent throughout the video.\n\nDo not replace the uploaded subject with an unrelated human or another character.\n\nCreate a new, continuous vertical dance performance featuring the subject in the reference image.\n\nUse the reference video only as choreography, timing, body motion, framing, and camera guidance.\n\nRecreate the dance movement sequence and rhythm as closely as possible while preserving the uploaded subject's recognizable facial features (or equivalent distinguishing features), hairstyle (or fur/markings/design), body proportions, clothing (or costume), and overall appearance.\n\nKeep one consistent performer throughout the complete video. Maintain natural anatomy (species-appropriate), stable hands (or paws/appendages), coherent clothing, realistic lighting, and smooth motion.\n\nDo not paste a face onto the reference performer, do not show a transformation, and do not reuse the reference performer's identity.\n\nKeep the result as one uninterrupted dance performance. Do not add text, subtitles, logos, watermarks, narration, or unrelated people.",
+    "durationSeconds": [
+      15
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "15": "badtimes/original-15s.mp4"
+    },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1,
+    "trustedReferenceUrlPrefixes": []
+  },
+  {
+    "id": "ai-arrest-ai",
+    "display": {
+      "order": 8,
+      "updatedAt": "2026-11-02T12:50:00+08:00",
+      "title": "AI Arrest",
+      "pageTitle": "AI Arrest Prank Video Generator",
+      "seoTitle": "AI Arrest Prank Video Generator | FaceOnTrend",
+      "seoDescription": "Turn one photo into an 8-second AI arrest prank video in 480P, 720P, or 1080P and 9:16. Star in a cinematic dusk-lit police arrest scene. Preview first.",
+      "shortTitle": "AA",
+      "category": "Arrest prank",
+      "description": "A photo-to-video arrest prank remake with the subject walked toward the camera at dusk.",
+      "posterUrl": "/posters/ai-arrest-ai.webp",
+      "collection": "Comedy",
+      "tone": "amber",
+      "publicPage": true,
+      "showFile": "AIArrest.mp4"
+    },
+    "title": { "en": "AI Arrest", "es": "AI Arrest", "de": "AI Arrest", "it": "AI Arrest" },
+    "model": "wan3.0-video",
+    "prompt": "Create a new cinematic, fictional police arrest scene inspired by Video 1.\n\nThe main subject is the recognizable character or creature shown in Image 1. The subject may be a human, pet, animal, cartoon character, game character, animated figure, toy, or other fictional character.\n\nMake the subject from Image 1 the clear central character throughout the entire video.\n\nUse Video 1 as the creative reference for the overall arrest scenario, staging, pacing, dramatic atmosphere, body movements, reactions, camera angles, and cinematic style.\n\nPreserve the subject's original appearance, species, anatomy, proportions, facial features, fur, markings, colors, clothing, accessories, and visual style whenever applicable.\n\nDo not transform pets, animals, or fictional characters into realistic humans. Adapt the actions naturally to the uploaded subject's anatomy and movement style.\n\nThis is a fictional, staged, non-violent police scene with authorized adult-style performance only. The video must show a complete arrest-to-police-car sequence.\n\nMANDATORY 8-SECOND ACTION FLOW:\n\n0:00–0:02 — The Arrest\nTwo police officers approach and detain the main subject in a clearly staged fictional arrest scene at dusk. The police car should already be visible nearby. Keep the uploaded subject clearly recognizable.\n\n0:02–0:05 — Escort to the Police Car\nThe officers guide the main subject toward the rear passenger door of the police car. Show clear forward movement toward the car, matching the dramatic energy and visual rhythm inspired by Video 1.\n\n0:05–0:06 — Entering the Police Car\nOne officer opens or holds the rear passenger door. The main subject visibly steps, climbs, hops, or moves into the rear seat of the police car in a way that fits the subject's body type and anatomy.\n\n0:06–0:08 — Inside the Police Car\nThe final moments must clearly show the subject inside the rear passenger area of the police vehicle, with the arrest sequence visibly completed.\n\nPRIORITIES:\n1. The uploaded subject must remain the central and recognizable main character.\n2. The police car must be clearly visible.\n3. The full sequence must include arrest, escort, and entering the police car.\n4. The subject must visibly end up inside the police car before the video finished.\n5. Preserve cinematic continuity, dusk lighting, and dramatic camera style.\n\nFor pets and animals, create a gentle, playful, harmless fictional arrest scene with no distress. For animated or fictional characters, preserve their original character design and visual style.\n\nNo physical harm, no blood, no weapons, no sexual content, no humiliation, no unnecessary background characters, no identity drift, no distorted anatomy, no text, no subtitles, and no watermark.",
+    "durationSeconds": [8],
+    "resolutions": ["480P", "720P", "1080P"],
+    "aspectRatios": ["9:16"],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": { "8": "AIArrest/AIArrest-8s.mp4" },
+    "trustedReferenceUrlPrefixes": [],
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1
+  },
+  {
+    "id": "dime-dime-baby-ai",
+    "display": {
+      "order": 9,
+      "updatedAt": "2026-11-02T12:50:00+08:00",
+      "title": "Dime Dime Baby",
+      "pageTitle": "Dime Dime Baby AI Video Generator",
+      "seoTitle": "Dime Dime Baby AI Video Generator | FaceOnTrend",
+      "seoDescription": "Upload one front-facing photo for a 9-second Dime Dime Baby dance video in 480P, 720P, or 1080P and 9:16, with a walking performance inspired by the real template demo.",
+      "shortTitle": "DDB",
+      "category": "Photo-to-dance",
+      "description": "A vertical remake of the Dime Dime Baby walk from one front-facing adult photo.",
+      "posterUrl": "/posters/dime-dime-baby-ai-v2.webp",
+      "collection": "Dance & music",
+      "tone": "amber",
+      "publicPage": true,
+      "showFile": "dime.mp4"
+    },
+    "title": { "en": "Dime Dime Baby", "es": "Dime Dime Baby", "de": "Dime Dime Baby", "it": "Dime Dime Baby" },
+    "model": "wan3.0-video",
+    "prompt": "Create a new energetic dance performance inspired by Video 1.\n\nThe main dancer is the recognizable subject shown in Image 1. The subject may be a human, pet, animal, cartoon character, game character, animated figure, toy, or other fictional character.\n\nMake the subject from Image 1 the central dancing performer throughout the generated video.\n\nUse Video 1 as the creative reference for the dance choreography, rhythm, gestures, movement timing, camera angles, pacing, and performance atmosphere.\n\nRecreate the recognizable dance style and energy while adapting the choreography naturally to the uploaded subject's anatomy and physical abilities.\n\nIf the subject is a dog, cat, or another animal, create playful, expressive movements suitable for that animal. If the subject is an animated character or toy, preserve its original character design and allow natural animated movement.\n\nPreserve the subject's defining appearance, species, facial features, fur patterns, colors, body proportions, outfit, and distinctive accessories when applicable.\n\nKeep the same recognizable subject throughout the entire dance performance.\n\nSmooth rhythmic movement, expressive performance, dynamic camera work, and consistent visual style.\n\nNo additional dancers, no unrelated characters, no unwanted species transformation, no distorted anatomy, no text, no subtitles, and no watermark.",
+    "durationSeconds": [9],
+    "resolutions": ["480P", "720P", "1080P"],
+    "aspectRatios": ["9:16"],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": { "9": "dime-dime-baby/reference-9s.mp4" },
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "maxPhotos": 1,
+    "trustedReferenceUrlPrefixes": []
+  },
+  {
+    "id": "gemini-rain-couple-ai",
+    "display": {
+      "order": 10,
+      "updatedAt": "2026-11-02T12:50:00+08:00",
+      "title": "Gemini Rain Couple",
+      "pageTitle": "Gemini Rain Couple AI Video Generator",
+      "seoTitle": "Gemini Rain Couple AI Video Generator | FaceOnTrend",
+      "seoDescription": "Upload two authorized photos for a 5-second cinematic rain-night interaction in 480P, 720P, or 1080P and 9:16. Non-human subjects receive a friendly companionship scene.",
+      "shortTitle": "GRC",
+      "category": "Romantic rain",
+      "description": "Two consented adult photos become a vertical night-rain run and embrace remake.",
+      "posterUrl": "/posters/gemini-rain-couple-ai.webp",
+      "collection": "Cinematic",
+      "tone": "cyan",
+      "publicPage": true,
+      "showFile": "couple.mp4"
+    },
+    "title": { "en": "Gemini Rain Couple", "es": "Gemini Rain Couple", "de": "Gemini Rain Couple", "it": "Gemini Rain Couple" },
+    "model": "wan3.0-video",
+    "prompt": "Create a beautiful cinematic rainy-night scene featuring the two authorized subjects shown in Image 1 and Image 2.\n\nUse Video 1 exclusively as a guide for the scene layout, camera movement, lighting, pacing, and the 5-second sequence timing. The visual appearance of both subjects must come only from Image 1 and Image 2; do not copy Video 1's characters or footage.\n\nEach uploaded subject may be a human, pet, animal, cartoon character, game character, animated figure, or fictional character. The subjects from Image 1 and Image 2 must remain the two central characters throughout the generated video.\n\nIf both subjects are consenting adult humans, portray them as a romantic couple sharing a gentle embrace, affectionate glances, and a natural emotional moment.\n\nIf either subject is not human, create a warm, friendly, family-safe companionship scene instead. Show the two subjects walking together, sitting side by side, enjoying the rainfall, or sheltering together, with actions adapted naturally to their anatomy and visual style.\n\nSet the scene on a beautiful city street at night under realistic falling rain. Use deep blue and cyan lighting, warm golden streetlights, reflective wet surfaces, realistic raindrops, and soft cinematic background bokeh.\n\nPreserve each subject's recognizable appearance, species, facial features or equivalent identifying details, fur patterns, body proportions, colors, clothing, and distinctive features when applicable. Do not transform a non-human subject into a realistic human.\n\nMaintain exactly two central subjects with consistent appearances throughout the video. Use smooth cinematic camera movement, natural interactions, expressive emotion, and coherent visual continuity.\n\nNo additional characters, no unsafe or inappropriate interaction, no unwanted species transformation, no identity mixing, no distorted anatomy, no text, no subtitles, and no watermark.",
+    "durationSeconds": [5],
+    "resolutions": ["480P", "720P", "1080P"],
+    "aspectRatios": ["9:16"],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": { "5": "GeminiRainCouple/couple.mp4" },
+    "trustedReferenceUrlPrefixes": [],
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "minPhotos": 2,
+    "maxPhotos": 2
+  },
+  {
+    "id": "coffee-making-ai",
+    "display": {
+      "order": 11,
+      "updatedAt": "2026-11-01T22:31:07+08:00",
+      "title": "Coffee Making AI",
+      "pageTitle": "Coffee Making AI Video Generator",
+      "seoTitle": "Coffee Making AI Video Generator | FaceOnTrend",
+      "seoDescription": "Create a 15-second Coffee Making AI video from two photos. Recreate the kitchen meme with your characters in 480P, 720P, or 1080P. No signup for One-Time Pass.",
+      "shortTitle": "CM",
+      "category": "Coffee-making meme",
+      "description": "Two photos become Character A and Character B in a vertical kitchen coffee-making meme.",
+      "collection": "Comedy",
+      "tone": "amber",
+      "publicPage": true,
+      "posterUrl": "/posters/coffee-making-ai.webp",
+      "showFile": "CoffeeMakingAI.mp4"
+    },
+    "title": { "en": "Coffee Making AI", "es": "Coffee Making AI", "de": "Coffee Making AI", "it": "Coffee Making AI" },
+    "model": "wan3.0-video",
+    "prompt": "Create a brand-new vertical 9:16 coffee-making meme video featuring exactly two characters from the uploaded reference images.\n\nCHARACTER ASSIGNMENTS\n\nImage 1 defines Character A, positioned on the LEFT.\n\nImage 2 defines Character B, positioned on the RIGHT.\n\nThe final video must feature exactly these two characters throughout the entire sequence.\n\nAll character appearances must be derived exclusively from Image 1 and Image 2.\n\nPreserve each character's recognizable facial features, hairstyle, skin tone, body proportions, clothing, colors, and distinctive visual details.\n\nMaintain consistent appearances from beginning to end.\n\nCharacter A and Character B must remain distinct, recognizable, and correctly assigned to their respective positions.\n\nREFERENCE VIDEO — ACTION AND SCENE GUIDANCE\n\nUse Video 1 exclusively as a guide for:\n\n- Kitchen layout and atmosphere\n- Camera position and framing\n- Character positions and movements\n- Coffee-making choreography\n- Action sequence and timing\n- Coffee tools and their placement\n- Natural comedic rhythm\n\nCreate a fresh performance featuring the two uploaded characters.\n\nThe visual appearances of all characters must come exclusively from the uploaded images, not from Video 1.\n\nVideo 1 provides environmental and movement guidance only.\n\nEvery visible character in the completed video must correspond to Character A or Character B.\n\nSCENE AND ACTIONS\n\nThe scene takes place in a warm residential kitchen with wooden cabinets, natural indoor lighting, and a light stone countertop.\n\nBoth characters stand side by side behind the counter.\n\nA bright red rounded coffee mug is prominently positioned on the countertop.\n\nCharacter A — LEFT\n\nCharacter A holds a stainless-steel electric kettle and carefully pours water into the red mug.\n\nThe movement is deliberate, slightly awkward, and naturally humorous.\n\nCharacter B — RIGHT\n\nCharacter B holds a small glass coffee container and a metal spoon.\n\nCharacter B scoops dark coffee powder and carefully adds it toward the mug while Character A handles the kettle.\n\nBoth characters remain focused on preparing coffee, creating the serious-but-funny atmosphere of the original meme format.\n\nFollow the action order and timing demonstrated in Video 1 as closely as possible.\n\nSUPPORT FOR DIFFERENT SUBJECTS\n\nThe uploaded characters may be consenting adults, pets, animals, illustrated characters, animated figures, toys, or fictional characters that the user is authorized to use.\n\nPreserve each subject's original species, anatomy, markings, clothing, proportions, and visual style.\n\nAdapt the coffee-making gestures naturally to each subject's physical characteristics.\n\nA dog remains a dog. A cat remains a cat. An animated character retains its original visual style.\n\nCAMERA AND VISUAL STYLE\n\nVertical 9:16 composition.\n\nMostly stationary camera with subtle natural handheld movement.\n\nMedium framing showing both characters and the countertop.\n\nRealistic kitchen lighting and materials.\n\nNatural, recognizable character appearances.\n\nConsistent character placement throughout the scene.\n\nSimple, continuous action with minimal camera movement.\n\nLighthearted, slightly awkward comedic timing.\n\nVISUAL CONSISTENCY\n\nMaintain exactly two main characters from beginning to end.\n\nKeep Character A on the left and Character B on the right.\n\nMaintain stable appearances, body proportions, clothing, and distinguishing features.\n\nKeep the red mug, kettle, glass container, and spoon consistent.\n\nEnsure natural movement, coherent interactions, and smooth visual continuity.\n\nAll visible participants must correspond to the two uploaded reference images.\n\nNo additional characters, background participants, or unrelated figures.\n\nNo unexpected changes in character appearance or environment.\n\nNo duplicated characters or disappearing objects.\n\nNo text, subtitles, logos, or watermarks.\n\nUse natural kitchen ambience without background music.",
+    "durationSeconds": [15],
+    "resolutions": ["480P", "720P", "1080P"],
+    "aspectRatios": ["9:16"],
+    "audio": false,
+    "promptExtend": false,
+    "referenceByDuration": { "15": "CoffeeMakingAI/CoffeeMakingAIreference.mp4" },
+    "trustedReferenceUrlPrefixes": [],
+    "isActive": true,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "minPhotos": 2,
+    "maxPhotos": 2
+  }
+];
+

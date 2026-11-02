@@ -1,0 +1,135 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { content as en } from "@/content/en";
+import { MAX_GUEST_UPLOAD_BYTES } from "@/lib/one-time/uploadLimits";
+
+type Status = {
+  paymentStatus?: string;
+  entitlementStatus?: string;
+  workflowStatus?: string;
+  deliveryMode?: "browser" | "email";
+  deliveryStatus?: string;
+  hasEmail?: boolean;
+  uploadAfterPayment?: boolean;
+  minPhotos?: number;
+  maxPhotos?: number;
+  jobStatus?: string | null;
+  result?: { videoUrl: string; downloadUrl: string } | null;
+  error?: string;
+};
+
+export function OneTimeClaim({ orderId }: { orderId: string }) {
+  const [status, setStatus] = useState<Status>({});
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [pollRevision, setPollRevision] = useState(0);
+  const autoStarted = useRef(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const [consent, setConsent] = useState<boolean[]>(en.toolConsentItems.map(() => false));
+
+  const startGeneration = useCallback(async (legacyEmail?: string, upload?: FormData) => {
+    setBusy(true);
+    setMessage("");
+    const response = await fetch(`/api/one-time/orders/${encodeURIComponent(orderId)}`, {
+      method: "POST",
+      headers: upload ? undefined : { "Content-Type": "application/json" },
+      body: upload ?? JSON.stringify(legacyEmail === undefined ? {} : { email: legacyEmail }),
+    }).catch(() => null);
+    const body = await response?.json().catch(() => ({})) as { error?: string } | undefined;
+    if (!response?.ok) {
+      setMessage(
+        body?.error === "INVALID_EMAIL"
+          ? "Enter a valid email address."
+          : body?.error === "FILE_TOO_LARGE"
+            ? "Choose smaller photos. The combined upload must be 4 MiB or less."
+          : body?.error === "NOT_ENOUGH_PHOTOS"
+            ? "Choose the required number of photos in subject order."
+          : body?.error === "IMAGE_NOT_ALLOWED" || body?.error === "PROMPT_NOT_ALLOWED"
+            ? "These inputs did not pass the safety checks. Choose an authorized image and try again; your pass remains available."
+          : body?.error === "GENERATION_TEMPORARILY_UNAVAILABLE"
+            ? "Video generation is temporarily unavailable. Please try again later."
+          : body?.error === "VIDEO_PROVIDER_NOT_CONFIGURED"
+            ? "The selected video provider is not configured. Your paid entitlement remains available."
+          : body?.error === "PROMPT_REVIEW_REQUIRED"
+            ? "The content-safety service marked this request for review. No generation was started, this site does not automatically re-review it, and your one-time entitlement remains available."
+          : body?.error === "GENERATION_STATE_UNCERTAIN"
+            ? "The provider accepted the request, but its tracking state could not be saved. To prevent a duplicate paid run, this order is paused for support review."
+          : body?.error?.startsWith("SEEAPI_")
+            ? "This template specification is not supported by the selected video provider. Your paid entitlement remains available."
+            : "We could not start this generation. Your paid entitlement has not been consumed."
+      );
+    } else {
+      setStatus((current) => ({ ...current, entitlementStatus: "reserved", workflowStatus: "queued", jobStatus: "queued", hasEmail: legacyEmail ? true : current.hasEmail }));
+      setPollRevision((current) => current + 1);
+    }
+    setBusy(false);
+  }, [orderId]);
+
+  useEffect(() => {
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const poll = async () => {
+      const response = await fetch(`/api/one-time/orders/${encodeURIComponent(orderId)}`, { cache: "no-store" }).catch(() => null);
+      if (!active || !response) return;
+      const next = await response.json().catch(() => ({})) as Status;
+      setStatus(next);
+      if (!["completed", "delivered", "generation_failed", "action_required", "expired"].includes(next.workflowStatus || "")) {
+        timer = setTimeout(poll, 2500);
+      }
+    };
+    void poll();
+    return () => { active = false; if (timer) clearTimeout(timer); };
+  }, [orderId, pollRevision]);
+
+  useEffect(() => {
+    if (!status.uploadAfterPayment && status.deliveryMode === "browser" && status.workflowStatus === "awaiting_submission" && !autoStarted.current) {
+      autoStarted.current = true;
+      void startGeneration();
+    }
+  }, [startGeneration, status.deliveryMode, status.workflowStatus, status.uploadAfterPayment]);
+
+  async function submitPhotos() {
+    if (busy) return;
+    if (files.length < (status.minPhotos ?? 1) || files.length > (status.maxPhotos ?? 1)) return setMessage("Choose the supported number of photos.");
+    if (files.reduce((sum, file) => sum + file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
+    if (!consent.every(Boolean)) return setMessage("Confirm all authorization statements before generating.");
+    const form = new FormData();
+    form.set("photo", files[0]);
+    files.slice(1).forEach((file) => form.append("additionalPhotos", file));
+    form.set("consent", "true");
+    await startGeneration(undefined, form);
+  }
+
+  if (status.error === "NOT_FOUND") return <p className="text-sm text-zinc-400">This order cannot be accessed in this browser. The order ID alone is not an access credential. If the browser session was cleared, contact support with your payment receipt.</p>;
+  if (status.paymentStatus !== "paid") return <p className="text-sm text-zinc-400">Confirming your payment through the verified Waffo webhook. You can safely leave this page and return from <Link href="/one-time/orders" className="text-lime-400 underline">Guest orders</Link> in this browser.</p>;
+
+  // Compatibility path for orders created before browser delivery was introduced.
+  if (status.deliveryMode === "email" && status.workflowStatus === "awaiting_email") {
+    return <div className="space-y-4"><p className="text-sm text-zinc-300">This earlier order uses the original email-delivery flow. Enter the delivery email to continue.</p><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm" placeholder="you@example.com"/><button type="button" disabled={busy} onClick={() => void startGeneration(email)} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Starting…" : "Start video generation"}</button>{message&&<p role="alert" className="text-sm text-red-300">{message}</p>}</div>;
+  }
+
+  if (status.result) return <div className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
+  if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div className="space-y-4">
+    <p className="text-sm font-semibold text-lime-400">Payment confirmed. Upload your photos to use this pass.</p>
+    <label className="block text-sm text-zinc-300">Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple={(status.maxPhotos ?? 1) > 1} disabled={busy} onChange={(event) => { setFiles(Array.from(event.target.files ?? [])); setMessage(""); }} className="mt-2 block w-full text-sm"/>
+    </label>
+    <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
+    {en.toolConsentItems.map((item, index) => <label key={item} className="flex items-start gap-2 text-xs leading-5 text-zinc-400"><input type="checkbox" checked={consent[index]} disabled={busy} onChange={(event) => setConsent((current) => current.map((value, i) => i === index ? event.target.checked : value))} className="mt-1 accent-lime-400"/><span>{item}</span></label>)}
+    <button type="button" disabled={busy || !files.length || !consent.every(Boolean)} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
+    {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}
+    <Link href="/one-time/orders" className="text-sm text-zinc-400 underline">Guest orders</Link>
+  </div>;
+  if (status.workflowStatus === "delivered") return <p className="text-sm text-lime-400">This earlier email-delivery order was completed. Use the private link sent to its delivery email.</p>;
+  if (status.workflowStatus === "awaiting_delivery") return <p className="text-sm text-zinc-300">This earlier order is using the original email delivery process. Its saved video will not be lost while delivery retries.</p>;
+  if (message && status.deliveryMode === "browser") return <div className="space-y-3"><p role="alert" className="text-sm text-amber-300">{message}</p><button type="button" disabled={busy} onClick={() => void startGeneration()} className="rounded-xl border border-amber-300 px-4 py-2 text-sm font-bold text-amber-200 disabled:opacity-60">{busy ? "Trying again…" : "Try again"}</button></div>;
+  if (status.workflowStatus === "generation_failed") return <div className="space-y-3"><p className="text-sm text-amber-300">Generation did not complete. Your one-time entitlement remains available; no payment refund has been recorded automatically.</p><button type="button" disabled={busy} onClick={() => void startGeneration(status.deliveryMode === "email" ? email : undefined)} className="rounded-xl border border-amber-300 px-4 py-2 text-sm font-bold text-amber-200 disabled:opacity-60">{busy ? "Retrying…" : "Try generation again"}</button>{message&&<p role="alert" className="text-sm text-red-300">{message}</p>}</div>;
+  if (status.workflowStatus === "action_required" && status.deliveryMode === "email" && status.deliveryStatus === "failed") return <p className="text-sm text-amber-300">Your generated video remains safely stored, but the original email delivery could not be completed after limited retries. Contact support to recover the private result.</p>;
+  if (status.workflowStatus === "action_required") return <p className="text-sm text-amber-300">We could not safely confirm whether the provider accepted the generation request. To prevent a duplicate paid run, this order is paused for support review. Your entitlement has not been marked as consumed.</p>;
+  if (status.workflowStatus === "expired") return <p className="text-sm text-amber-300">This unused one-time entitlement has expired.</p>;
+  if (status.workflowStatus === "awaiting_submission" || busy) return <p className="text-sm text-zinc-300">Payment confirmed. Starting your video generation now—no account or delivery email is required.</p>;
+  return <p className="text-sm text-zinc-300">Your video is being generated. You can leave this page and return from <Link href="/one-time/orders" className="text-lime-400 underline">Guest orders</Link> in this browser.</p>;
+}

@@ -1,0 +1,819 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { getDict, type Lang } from "@/lib/i18n/dictionaries";
+import { notifyAccountState } from "@/lib/client/accountEvents";
+import {
+  CHECKOUT_CURRENCY,
+  getGenerationCredits,
+  type AspectRatio,
+  type DurationSeconds,
+  type ResolutionId,
+} from "@/lib/config/credits";
+
+type Phase = "idle" | "submitting" | "running" | "done" | "error";
+
+interface ResultPayload {
+  audioUrl: string;
+  silentUrl?: string | null;
+  posterUrl?: string | null;
+}
+
+export function GeneratorTool({
+  lang,
+  generationEnabled,
+  oneTimePurchaseAvailable,
+  templateId,
+  duration,
+  resolution,
+  aspectRatio,
+  supportedDurations,
+  supportedResolutions,
+  minPhotos = 1,
+  maxPhotos = 1,
+  modelLabel = "Wan 3.0 Video",
+  photoLabels,
+  durationVerified = true,
+  resolutionPricing,
+  resolutionPricingByDuration,
+  oneTimeLockResolution,
+  oneTimePrice,
+  creditPackReference,
+}: {
+  lang: Lang;
+  generationEnabled: boolean;
+  oneTimePurchaseAvailable: boolean;
+  templateId: string;
+  duration: DurationSeconds;
+  resolution: ResolutionId;
+  aspectRatio: AspectRatio;
+  supportedDurations?: readonly number[];
+  supportedResolutions?: readonly ResolutionId[];
+  minPhotos?: number;
+  maxPhotos?: number;
+  modelLabel?: string;
+  /** Overrides the two-photo labels. Other templates keep Image 1 / Image 2. */
+  photoLabels?: { first: string; second: string };
+  /** Hides a credit quote when the output length is not a measured duration. */
+  durationVerified?: boolean;
+  /** Server-quoted per-resolution prices for tiered templates. Keeps one pricing source. */
+  resolutionPricing?: readonly { id: ResolutionId; label: string; credits: number }[];
+  /** Duration-specific tier prices for multi-duration templates; overrides resolutionPricing per selection. */
+  resolutionPricingByDuration?: Partial<Record<DurationSeconds, readonly { id: ResolutionId; label: string; credits: number }[]>>;
+  /** When set, the One-Time Pass only covers this resolution; other tiers are Credits-only. */
+  oneTimeLockResolution?: ResolutionId;
+  /** Server-owned display price; the checkout route revalidates remote parity. */
+  oneTimePrice?: { amountCents: number; currency: string };
+  /** Server-computed credit-pack reference for the USD equivalence estimate. */
+  creditPackReference?: { packLabel: string; priceUsd: number; packCredits: number };
+}) {
+  const t = getDict(lang);
+  const supportedAspects: { id: AspectRatio; enabled: boolean }[] = [
+    { id: "9:16", enabled: aspectRatio === "9:16" },
+    { id: "16:9", enabled: aspectRatio === "16:9" },
+  ];
+  const [file, setFile] = useState<File | null>(null);
+  const [additionalFiles, setAdditionalFiles] = useState<File[]>([]);
+  const [fileUrl, setFileUrl] = useState<string | null>(null);
+  const [file2, setFile2] = useState<File | null>(null);
+  const [fileUrl2, setFileUrl2] = useState<string | null>(null);
+  const [consent, setConsent] = useState<boolean[]>([false, false, false, false]);
+  const [aspect, setAspect] = useState<AspectRatio>(aspectRatio);
+  const [selectedDuration, setSelectedDuration] = useState<DurationSeconds>(duration);
+  const [selectedResolution, setSelectedResolution] = useState<ResolutionId>(resolution);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [progress, setProgress] = useState(0);
+  const [result, setResult] = useState<ResultPayload | null>(null);
+  const [balance, setBalance] = useState<number | null>(null);
+  const [devUnlimited, setDevUnlimited] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef2 = useRef<HTMLInputElement>(null);
+  const pollTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const animTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pollFailureCount = useRef(0);
+
+  const durationOptions = supportedDurations?.length ? supportedDurations : [duration];
+  const resolutionOptions = supportedResolutions?.length ? supportedResolutions : [resolution];
+  const activePricing = resolutionPricingByDuration?.[selectedDuration] ?? resolutionPricing;
+  const tierCost = activePricing?.find((item) => item.id === selectedResolution)?.credits;
+  const cost = tierCost ?? getGenerationCredits(selectedDuration);
+  const oneTimeLocked = Boolean(oneTimeLockResolution && selectedResolution !== oneTimeLockResolution);
+  const oneTimePriceLabel = oneTimePrice
+    ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTimePrice.currency }).format(oneTimePrice.amountCents / 100)
+    : null;
+  const creditPackEstimate = creditPackReference
+    ? new Intl.NumberFormat("en-US", { style: "currency", currency: CHECKOUT_CURRENCY }).format(
+        (creditPackReference.priceUsd / creditPackReference.packCredits) * cost
+      )
+    : null;
+  const storagePrefix = `faceontrend:${templateId}`;
+
+  function pickFile(f: File | null) {
+    if (!f) return;
+    if (fileUrl) URL.revokeObjectURL(fileUrl);
+    setFile(f);
+    setFileUrl(URL.createObjectURL(f));
+    setPhase("idle");
+    setErrorMsg(null);
+  }
+
+  function pickFile2(f: File | null) {
+    if (!f) return;
+    if (fileUrl2) URL.revokeObjectURL(fileUrl2);
+    setFile2(f);
+    setFileUrl2(URL.createObjectURL(f));
+    setPhase("idle");
+    setErrorMsg(null);
+  }
+
+  function pickFiles(list: FileList | null) {
+    const selected = Array.from(list ?? []).slice(0, maxPhotos);
+    if (!selected.length) return;
+    pickFile(selected[0]);
+    if (selected.length > 1) {
+      pickFile2(selected[1]);
+    }
+    setAdditionalFiles(selected.slice(2));
+  }
+
+  function reset() {
+    if (fileUrl) URL.revokeObjectURL(fileUrl);
+    if (fileUrl2) URL.revokeObjectURL(fileUrl2);
+    setFile(null);
+    setFile2(null);
+    setAdditionalFiles([]);
+    setFileUrl(null);
+    setFileUrl2(null);
+    setConsent([false, false, false, false]);
+    setPhase("idle");
+    setProgress(0);
+    setResult(null);
+    setErrorMsg(null);
+  }
+
+  function mapError(code: string): string {
+    if (code === "TEMPLATE_NOT_READY" || code === "REFERENCE_UNAVAILABLE") return "This template is not available for purchase right now. Please choose another template.";
+    if (code === "NO_FILE") return t.toolErrorNoFile;
+    if (code === "NOT_ENOUGH_PHOTOS") return `Please upload ${minPhotos} photos in subject order.`;
+    if (code === "NO_CONSENT") return t.toolErrorNoConsent;
+    if (code === "INSUFFICIENT_CREDITS") return t.toolErrorInsufficient;
+    if (code === "AUTH_REQUIRED") return t.toolErrorAuth;
+    if (code === "GENERATION_TEMPORARILY_UNAVAILABLE") return "Video generation is temporarily unavailable. Please try again later.";
+    if (code === "VIDEO_PROVIDER_NOT_CONFIGURED") return "The selected video provider is not configured. Please contact support.";
+    if (code === "PROVIDER_CREATE_FAILED") return "The video provider could not accept this request. No generation task was started, and your credits were refunded.";
+    if (code === "GENERATION_STATE_UNCERTAIN" || code === "PROVIDER_CREATE_OUTCOME_UNKNOWN") return "The provider may have accepted the request, but its tracking state could not be confirmed. Do not submit again. Your credits remain reserved while support checks the task.";
+    if (code === "NETWORK_ERROR") return "The network request did not reach the site reliably. Please check your connection and try again.";
+    if (code === "INVALID_SERVER_RESPONSE") return "The server returned an invalid response. No new request should be submitted until you check your Account page.";
+    if (code.startsWith("SEEAPI_") || code === "PROVIDER_SPEC_NOT_SUPPORTED") return "This template specification is not supported by the selected video provider.";
+    if (code === "GENERATION_NOT_AVAILABLE") return t.toolComingSoonNote;
+    if (code === "SPEC_NOT_AVAILABLE") return t.toolSpecUnavailable;
+    if (code === "ONE_TIME_720P_ONLY") return "One-Time Pass is available for 720P only. Select 720P or use Credits.";
+    if (code === "IMAGE_NOT_ALLOWED") return t.toolErrorNsfw;
+    if (code === "IMAGE_MODERATION_UNAVAILABLE") return t.toolErrorModeration;
+    if (code === "MODERATION_UNAVAILABLE") return t.toolErrorPromptModeration;
+    if (code === "PROMPT_NOT_ALLOWED") return t.toolErrorPrompt;
+    if (code === "PROMPT_REVIEW_REQUIRED") return t.toolErrorPromptReview;
+    return t.toolErrorGeneric;
+  }
+
+  function startProgressAnimation() {
+    setProgress(8);
+    animTimer.current = setInterval(() => {
+      setProgress((p) => (p < 90 ? p + 1 : p));
+    }, 500);
+  }
+
+  function stopTimers() {
+    if (pollTimer.current) clearInterval(pollTimer.current);
+    if (animTimer.current) clearInterval(animTimer.current);
+    pollTimer.current = null;
+    animTimer.current = null;
+  }
+
+  function handlePollError(code: "AUTH_REQUIRED" | "NETWORK_ERROR") {
+    pollFailureCount.current += 1;
+    // A single auth or network failure can be transient. Keep polling the
+    // existing task and only surface an actionable message after repeats.
+    if (pollFailureCount.current < 3) return;
+    stopTimers();
+    setPhase("error");
+    setErrorMsg(mapError(code));
+  }
+
+  function clearJobKeys() {
+    globalThis.sessionStorage?.removeItem(`${storagePrefix}:idem`);
+    globalThis.sessionStorage?.removeItem(`${storagePrefix}:job`);
+  }
+
+  function updateBalance(next: unknown) {
+    if (typeof next !== "number") return;
+    setBalance(next);
+    notifyAccountState({ type: "CREDITS_CHANGED", source: "generator" });
+  }
+
+  function startPolling(jobId: string) {
+    pollFailureCount.current = 0;
+    pollTimer.current = setInterval(async () => {
+      try {
+        const r = await fetch(`/api/jobs/${jobId}`, { cache: "no-store" });
+        if (r.status === 401) return handlePollError("AUTH_REQUIRED");
+        // 503 (AUTH_TEMPORARY_FAILURE) is a transient Neon Auth service error,
+        // not a real session expiry. Treat it as a network error so polling continues.
+        if (r.status === 503) return handlePollError("NETWORK_ERROR");
+        if (!r.ok) return handlePollError("NETWORK_ERROR");
+        pollFailureCount.current = 0;
+        const s = await r.json();
+        if (typeof s.progress === "number") setProgress((p) => Math.max(p, s.progress));
+        updateBalance(s.balance);
+        if (generationEnabled && s.mock) {
+          stopTimers();
+          clearJobKeys();
+          setPhase("error");
+          setErrorMsg(t.toolErrorGeneric);
+          return;
+        }
+        if (s.errorCode === "PROVIDER_CREATE_OUTCOME_UNKNOWN") {
+          stopTimers();
+          setPhase("error");
+          setErrorMsg(mapError(s.errorCode));
+          return;
+        }
+        if (s.status === "succeeded") {
+          stopTimers();
+          clearJobKeys();
+          setProgress(100);
+          setResult(s.result);
+          setPhase("done");
+        } else if (s.status === "failed") {
+          stopTimers();
+          clearJobKeys();
+          setPhase("error");
+          setErrorMsg(s.refunded ? t.toolErrorFailed : t.toolErrorGeneric);
+        }
+      } catch {
+        handlePollError("NETWORK_ERROR");
+      }
+    }, 1500);
+  }
+
+  async function resumeJob(jobId: string, fallbackToLatest = true) {
+    try {
+      const r = await fetch(`/api/jobs/${jobId}`, { cache: "no-store" });
+      if (r.status === 404) {
+        clearJobKeys();
+        if (fallbackToLatest) void resumeLatestRealJob();
+        return;
+      }
+      if (!r.ok) return;
+      const s = await r.json();
+      if (s.templateId && s.templateId !== templateId) {
+        clearJobKeys();
+        return;
+      }
+      if (durationOptions.includes(s.durationSeconds)) setSelectedDuration(s.durationSeconds);
+      if (resolutionOptions.includes(s.resolution)) setSelectedResolution(s.resolution);
+      updateBalance(s.balance);
+      if (generationEnabled && s.mock) {
+        clearJobKeys();
+        return;
+      }
+      if (s.errorCode === "PROVIDER_CREATE_OUTCOME_UNKNOWN") {
+        setPhase("error");
+        setErrorMsg(mapError(s.errorCode));
+        return;
+      }
+      if (s.status === "succeeded") {
+        clearJobKeys();
+        setProgress(100);
+        setResult(s.result);
+        setPhase("done");
+      } else if (s.status === "failed") {
+        clearJobKeys();
+        setPhase("error");
+        setErrorMsg(s.refunded ? t.toolErrorFailed : t.toolErrorGeneric);
+      } else if (s.status === "queued" || s.status === "processing") {
+        setPhase("running");
+        startProgressAnimation();
+        startPolling(jobId);
+      }
+    } catch {
+      /* 网络异常:等待下次刷新再试 */
+    }
+  }
+
+  async function resumeLatestRealJob() {
+    try {
+      const response = await fetch("/api/jobs/latest", { cache: "no-store" });
+      if (!response.ok) return;
+      const latest = await response.json();
+      if (!latest?.jobId) return;
+      if (latest.templateId && latest.templateId !== templateId) return;
+      globalThis.sessionStorage?.setItem(`${storagePrefix}:job`, latest.jobId);
+      await resumeJob(latest.jobId, false);
+    } catch {
+      /* 登录恢复失败不阻塞页面；用户可刷新重试。 */
+    }
+  }
+
+  useEffect(() => {
+    // 本地开发测试身份(仅 DEV_UNLIMITED_CREDITS=1 且 development 时服务端放行)
+    fetch("/api/dev/session", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.unlimited) setDevUnlimited(true);
+      })
+      .catch(() => {});
+    fetch("/api/account/credits", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (typeof data?.credits === "number") setBalance(data.credits);
+      })
+      .catch(() => {});
+    // 刷新恢复:sessionStorage 中有进行中的任务则续接轮询,避免刷新丢任务
+    const jobId = globalThis.sessionStorage?.getItem(`${storagePrefix}:job`);
+    // resumeJob 首次状态更新发生在 await fetch 之后，不是 effect 内同步 setState。
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (jobId) void resumeJob(jobId);
+    else void resumeLatestRealJob();
+    return () => {
+      if (pollTimer.current) clearInterval(pollTimer.current);
+      if (animTimer.current) clearInterval(animTimer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function generate() {
+    if (!generationEnabled) {
+      setErrorMsg(t.toolComingSoonNote);
+      return;
+    }
+    if (phase === "submitting" || phase === "running") {
+      setErrorMsg(t.toolBusy);
+      return;
+    }
+    if (!file) return setErrorMsg(t.toolErrorNoFile);
+    if (maxPhotos === 2 && !file2) return setErrorMsg(`Please upload ${photoLabels?.second ?? "Image 2"}.`);
+    const uploadedCount = 1 + (file2 ? 1 : 0) + additionalFiles.length;
+    if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
+    if (!consent.every(Boolean)) return setErrorMsg(t.toolErrorNoConsent);
+
+    setErrorMsg(null);
+    setPhase("submitting");
+    const idem =
+      (globalThis.sessionStorage?.getItem(`${storagePrefix}:idem`) as string) || crypto.randomUUID();
+    globalThis.sessionStorage?.setItem(`${storagePrefix}:idem`, idem);
+
+    try {
+      const fd = new FormData();
+      fd.set("photo", file);
+      if (file2) fd.append("additionalPhotos", file2);
+      additionalFiles.forEach((item) => fd.append("additionalPhotos", item));
+      fd.set("templateId", templateId);
+      fd.set("duration", String(selectedDuration));
+      fd.set("resolution", selectedResolution);
+      fd.set("aspectRatio", aspect);
+      fd.set("consent", "true");
+
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        body: fd,
+        headers: { "Idempotency-Key": idem },
+      });
+      const responseText = await res.text();
+      let data: Record<string, unknown> = {};
+      if (responseText) {
+        try {
+          data = JSON.parse(responseText) as Record<string, unknown>;
+        } catch {
+          data = {};
+        }
+      }
+      if (!res.ok) {
+        const code = typeof data.error === "string"
+          ? data.error
+          : "INVALID_SERVER_RESPONSE";
+        // An uncertain response can follow an accepted paid provider task.
+        // Retain the idempotency key and direct the user away from resubmission.
+        if (code !== "GENERATION_STATE_UNCERTAIN") {
+          globalThis.sessionStorage?.removeItem(`${storagePrefix}:idem`);
+        }
+        setPhase("error");
+        setErrorMsg(mapError(code));
+        return;
+      }
+      if (typeof data.jobId !== "string" || !data.jobId) {
+        setPhase("error");
+        setErrorMsg(mapError("INVALID_SERVER_RESPONSE"));
+        return;
+      }
+      if (data.unlimited === true) setDevUnlimited(true);
+      updateBalance(data.balance);
+      globalThis.sessionStorage?.setItem(`${storagePrefix}:job`, data.jobId);
+      setPhase("running");
+      startProgressAnimation();
+      startPolling(data.jobId);
+    } catch {
+      setPhase("error");
+      setErrorMsg(mapError("NETWORK_ERROR"));
+    }
+  }
+
+  async function checkoutOneTime() {
+    if (!oneTimePurchaseAvailable) return setErrorMsg("One-time purchase is not configured.");
+    if (oneTimeLocked) return setErrorMsg(mapError("ONE_TIME_720P_ONLY"));
+    if (busy) return setErrorMsg(t.toolBusy);
+    setErrorMsg(null); setPhase("submitting");
+    try {
+      const response = await fetch("/api/one-time/checkout", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ templateId, duration: selectedDuration, resolution: selectedResolution, aspectRatio: aspect }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (response.ok && typeof body.url === "string") { window.location.href = body.url; return; }
+      setPhase("error"); setErrorMsg(mapError(String(body.error || "UNKNOWN")));
+    } catch { setPhase("error"); setErrorMsg(t.toolErrorGeneric); }
+  }
+
+  const busy = phase === "submitting" || phase === "running";
+
+  return (
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" aria-label={t.toolGenerate}>
+      {phase === "done" && result ? (
+        <div className="flex flex-col items-center gap-4">
+          <h3 className="text-lg font-bold text-lime-400">{t.toolProgressDone}</h3>
+          <video
+            className="w-full max-w-[270px] rounded-xl border border-zinc-800"
+            src={result.audioUrl}
+            poster={result.posterUrl || undefined}
+            controls
+            playsInline
+            loop
+          />
+          <div className="flex w-full max-w-xs flex-col gap-2">
+            <a
+              href={result.audioUrl}
+              download
+              className="rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300"
+            >
+              ⬇ {t.toolDownloadAudio}
+            </a>
+            {result.silentUrl && (
+              <a
+                href={result.silentUrl}
+                download
+                className="rounded-xl border border-zinc-600 px-4 py-3 text-center font-semibold text-zinc-200 hover:border-lime-400 hover:text-lime-400"
+              >
+                ⬇ {t.toolDownloadSilent}
+              </a>
+            )}
+          </div>
+          <p className="text-center text-xs text-zinc-500">{t.toolResultNote}</p>
+          {devUnlimited ? (
+            <p className="text-center text-xs font-semibold text-amber-300">{t.toolDevUnlimited}</p>
+          ) : (
+            balance != null && (
+              <p className="text-center text-xs text-zinc-500">
+                {t.toolBalance}: <span className="font-bold text-lime-400">{balance}</span>{" "}
+                {t.toolCredits}
+              </p>
+            )
+          )}
+          <button onClick={reset} className="text-sm text-zinc-400 underline hover:text-lime-400">
+            {t.toolStartOver}
+          </button>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-5">
+          {maxPhotos === 2 ? (
+            <>
+              <div>
+                <label className="mb-1 block text-sm font-semibold text-zinc-200">{photoLabels?.first ?? "Image 1"}</label>
+                <input
+                  ref={inputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="hidden"
+                  onChange={(e) => pickFile(e.target.files?.[0] ?? null)}
+                />
+                {fileUrl ? (
+                  <div className="flex items-center gap-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={fileUrl} alt={photoLabels?.first ?? "Image 1"} className="h-16 w-16 rounded-lg object-cover" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm text-zinc-300">{file?.name}</p>
+                      <button
+                        onClick={() => inputRef.current?.click()}
+                        className="text-xs text-lime-400 underline"
+                      >
+                        {t.toolUploadReplace}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => inputRef.current?.click()}
+                    className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
+                  >
+                    <span className="text-2xl">＋</span>
+                    <span className="text-sm font-semibold">{photoLabels ? `Upload ${photoLabels.first}` : "Upload Image 1"}</span>
+                    <span className="px-6 text-center text-[11px] leading-snug">{t.toolUploadHint}</span>
+                  </button>
+                )}
+              </div>
+
+              <div>
+                <label className="mb-1 block text-sm font-semibold text-zinc-200">{photoLabels?.second ?? "Image 2"}</label>
+                <input
+                  ref={inputRef2}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="hidden"
+                  onChange={(e) => pickFile2(e.target.files?.[0] ?? null)}
+                />
+                {fileUrl2 ? (
+                  <div className="flex items-center gap-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={fileUrl2} alt={photoLabels?.second ?? "Image 2"} className="h-16 w-16 rounded-lg object-cover" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm text-zinc-300">{file2?.name}</p>
+                      <button
+                        onClick={() => inputRef2.current?.click()}
+                        className="text-xs text-lime-400 underline"
+                      >
+                        {t.toolUploadReplace}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => inputRef2.current?.click()}
+                    className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
+                  >
+                    <span className="text-2xl">＋</span>
+                    <span className="text-sm font-semibold">{photoLabels ? `Upload ${photoLabels.second}` : "Upload Image 2"}</span>
+                    <span className="px-6 text-center text-[11px] leading-snug">{t.toolUploadHint}</span>
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            <div>
+              <label className="mb-1 block text-sm font-semibold text-zinc-200">{t.toolUploadLabel}</label>
+              <input
+                ref={inputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple={maxPhotos > 1}
+                className="hidden"
+                onChange={(e) => pickFiles(e.target.files)}
+              />
+              {fileUrl ? (
+                <div className="flex items-center gap-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={fileUrl} alt="" className="h-16 w-16 rounded-lg object-cover" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm text-zinc-300">{file?.name}</p>
+                    {additionalFiles.length > 0 && (
+                      <p className="mt-1 truncate text-[11px] text-zinc-500">
+                        + {additionalFiles.map((item) => item.name).join(", ")}
+                      </p>
+                    )}
+                    <button
+                      onClick={() => inputRef.current?.click()}
+                      className="text-xs text-lime-400 underline"
+                    >
+                      {t.toolUploadReplace}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  onClick={() => inputRef.current?.click()}
+                  className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
+                >
+                  <span className="text-2xl">＋</span>
+                  <span className="text-sm font-semibold">{t.toolUploadButton}</span>
+                  <span className="px-6 text-center text-[11px] leading-snug">{t.toolUploadHint}</span>
+                  {maxPhotos > 1 && <span className="text-[11px] text-lime-400">Upload {minPhotos === maxPhotos ? minPhotos : `${minPhotos}–${maxPhotos}`} photos in subject order</span>}
+                </button>
+              )}
+            </div>
+          )}
+
+          <div>
+            <p className="mb-2 text-sm font-semibold text-zinc-200">{t.toolConsentTitle}</p>
+            <div className="flex flex-col gap-2">
+              {t.toolConsentItems.map((item, i) => (
+                <label key={i} className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-zinc-400">
+                  <input
+                    type="checkbox"
+                    checked={consent[i]}
+                    onChange={(e) => {
+                      const next = [...consent];
+                      next[i] = e.target.checked;
+                      setConsent(next);
+                    }}
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-lime-400"
+                  />
+                  <span>{item}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-3">
+            <p className="mb-1 text-xs font-semibold text-zinc-300">{t.toolProhibitedTitle}</p>
+            <p className="text-[11px] leading-relaxed text-zinc-500">
+              {t.toolProhibitedNote}{" "}
+              <Link href="/acceptable-use-policy" className="text-lime-400 underline">
+                {t.toolProhibitedAupLink}
+              </Link>
+            </p>
+          </div>
+
+          <div className="grid gap-3 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 sm:grid-cols-2">
+            <label className="text-sm font-semibold text-zinc-200">
+              {t.toolDurationLabel}
+              <select value={selectedDuration} disabled={busy} onChange={(event) => setSelectedDuration(Number(event.target.value))} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
+                {durationOptions.map((item) => <option key={item} value={item}>{durationVerified ? (resolutionPricing ? `${item}s` : `${item}s · ${getGenerationCredits(item)} ${t.toolCredits}`) : "Pending verification"}</option>)}
+              </select>
+            </label>
+            <label className="text-sm font-semibold text-zinc-200">
+              Resolution
+              <select value={selectedResolution} disabled={busy} onChange={(event) => setSelectedResolution(event.target.value as ResolutionId)} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
+                {resolutionOptions.map((item) => {
+                  const priced = activePricing?.find((entry) => entry.id === item);
+                  return <option key={item} value={item}>{priced ? `${priced.label} — ${priced.credits} ${t.toolCredits}` : item}</option>;
+                })}
+              </select>
+            </label>
+            <p className="text-xs text-zinc-400 sm:col-span-2">
+              {durationVerified ? <>{selectedDuration}s · <strong className="text-lime-400">{cost} {t.toolCredits}</strong></> : "Output duration pending verification"}
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-2 text-sm font-semibold text-zinc-200">{t.toolAspectLabel}</p>
+            <div className="grid grid-cols-2 gap-2">
+              {supportedAspects.map((a) => (
+                <button
+                  key={a.id}
+                  onClick={() => a.enabled && setAspect(a.id)}
+                  disabled={busy || !a.enabled}
+                  title={a.enabled ? undefined : t.toolAspectUnsupportedReason}
+                  className={`rounded-xl border px-3 py-3 text-center transition ${
+                    aspect === a.id
+                      ? "border-lime-400 bg-lime-400/10"
+                      : "border-zinc-700 hover:border-zinc-500"
+                  } ${!a.enabled ? "cursor-not-allowed opacity-40" : ""}`}
+                >
+                  <span className="block text-sm font-bold">{a.id}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-[11px] leading-snug text-zinc-500">
+              {t.toolAspectUnsupportedReason}
+            </p>
+          </div>
+
+          {errorMsg && (
+            <p role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+              {errorMsg}
+              {phase === "error" && !busy && file && (
+                <button onClick={() => setPhase("idle")} className="ml-2 underline">
+                  {t.toolRetry}
+                </button>
+              )}
+            </p>
+          )}
+
+          {busy && (
+            <div>
+              <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
+                <div
+                  className="h-full rounded-full bg-lime-400 transition-all duration-500"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <p className="mt-2 text-center text-xs text-zinc-400">
+                {progress < 25
+                  ? t.toolProgressQueued
+                  : progress < 90
+                    ? t.toolProgressProcessing
+                    : t.toolProgressFinishing}
+              </p>
+            </div>
+          )}
+
+          {devUnlimited ? (
+            <p className="text-center text-xs font-semibold text-amber-300">{t.toolDevUnlimited}</p>
+          ) : (
+            <>
+              <p className="text-center text-xs text-zinc-400">
+                {durationVerified ? (
+                  <>
+                    {t.toolCostLabel}: <span className="font-bold text-lime-400">{cost}</span>{" "}
+                    {t.toolCredits}
+                    {creditPackEstimate && creditPackReference && (
+                      <span className="mt-1 block text-zinc-500">
+                        Equivalent credit value based on the {creditPackReference.packLabel} pack: approximately {creditPackEstimate}
+                      </span>
+                    )}
+                    <span className="mt-1 block text-zinc-600">
+                      Credits are returned if generation fails.{" "}
+                      <Link href="/pricing" className="underline hover:text-lime-400">
+                        View credit pack prices
+                      </Link>
+                    </span>
+                  </>
+                ) : (
+                  "Output duration pending verification"
+                )}
+              </p>
+              {balance != null && (
+                <p className="text-center text-xs text-zinc-500">
+                  {t.toolBalance}: <span className="font-bold text-lime-400">{balance}</span>{" "}
+                  {t.toolCredits}
+                </p>
+              )}
+              {balance != null && balance < cost && (
+                <p className="text-center text-xs text-amber-300">
+                  Insufficient credits.{" "}
+                  <Link href="/pricing" className="underline hover:text-amber-200">
+                    Buy credits
+                  </Link>
+                </p>
+              )}
+            </>
+          )}
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
+              <p className="font-bold text-zinc-100">Generate Once</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">No account required · Pay first, then upload your photos and confirm authorization · Preview and download in this browser</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+                Failed generations may be retried. Payment refunds are subject to our{" "}
+                <Link href="/refund" className="text-lime-400 underline">
+                  Refund Policy
+                </Link>
+                .
+              </p>
+              <button type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || oneTimeLocked || busy} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
+              {oneTimePurchaseAvailable && oneTimeLocked && (
+                <p className="mt-2 text-[11px] leading-relaxed text-amber-300">
+                  {mapError("ONE_TIME_720P_ONLY")}
+                </p>
+              )}
+            </div>
+            <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
+              <p className="font-bold text-zinc-100">Use Credits</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">Sign in required · Use your credit balance · Access videos from account history</p>
+              <button type="button" onClick={generate} disabled={!generationEnabled || busy} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : `⚡ ${t.toolGenerate}`}</button>
+            </div>
+          </div>
+
+          {!generationEnabled && (
+            <p className="text-center text-xs text-zinc-400">{t.toolComingSoonNote}</p>
+          )}
+
+          {generationEnabled && (
+            <>
+              {lang === "en" ? (
+                <p className="text-center text-[11px] text-zinc-600">
+                  Need more credits?{" "}
+                  <Link href="/pricing" className="underline hover:text-lime-400">
+                    See pricing
+                  </Link>
+                </p>
+              ) : (
+                <p className="text-center text-[11px] text-zinc-600">
+                  ¿Necesitas más créditos?{" "}
+                  <Link href="/pricing" className="underline hover:text-lime-400">
+                    Ver precios
+                  </Link>
+                </p>
+              )}
+            </>
+          )}
+          {lang === "en" ? (
+            <p className="text-center text-[11px] text-zinc-600">
+              Powered by {modelLabel} ·{" "}
+              <Link href="/ai-models" className="underline hover:text-lime-400">
+                Model info
+              </Link>
+            </p>
+          ) : (
+            <p className="text-center text-[11px] text-zinc-600">
+              Funciona con {modelLabel} ·{" "}
+              <Link href="/ai-models" className="underline hover:text-lime-400">
+                Info del modelo
+              </Link>
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

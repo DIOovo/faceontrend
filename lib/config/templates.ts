@@ -1,0 +1,58 @@
+import {
+  getActiveTemplate as getConfiguredActiveTemplate,
+  getTemplate as getConfiguredTemplate,
+  videoConfig,
+  type VideoTemplate as ConfiguredVideoTemplate,
+  type GenerationMode,
+} from "./video";
+
+export interface VideoTemplate {
+  id: string;
+  titleEn: string;
+  titleEs: string;
+  durationSeconds: number;
+  supportedDurationSeconds: readonly number[];
+  supportedResolutions: readonly string[];
+  generationMode: GenerationMode;
+  minPhotos: number;
+  maxPhotos: number;
+  width: number;
+  height: number;
+  model: "wan3.0-video";
+  audio: boolean;
+  promptExtend: false;
+  wan3Prompt: string;
+  wan3ReferenceByDuration: Partial<Record<number, string>>;
+  wan3TrustedReferenceUrlPrefixes: readonly string[];
+  providerOverride?: "nanoapi";
+  isActive: boolean;
+}
+
+function materialize(template: ConfiguredVideoTemplate | undefined): VideoTemplate | undefined {
+  if (!template) return undefined;
+  const portrait = template.aspectRatios[0] === "9:16";
+  return {
+    id: template.id,
+    titleEn: template.title.en,
+    titleEs: template.title.es,
+    durationSeconds: Math.max(...template.durationSeconds),
+    supportedDurationSeconds: template.durationSeconds,
+    supportedResolutions: template.resolutions,
+    generationMode: template.generationMode ?? "reference-edit",
+    minPhotos: template.minPhotos ?? 1,
+    maxPhotos: template.maxPhotos ?? 1,
+    width: portrait ? 720 : 1280,
+    height: portrait ? 1280 : 720,
+    model: template.model,
+    audio: template.audio,
+    promptExtend: template.promptExtend,
+    wan3Prompt: template.prompt,
+    wan3ReferenceByDuration: template.referenceByDuration,
+    wan3TrustedReferenceUrlPrefixes: template.trustedReferenceUrlPrefixes ?? videoConfig.trustedReferenceUrlPrefixes,
+    providerOverride: template.provider,
+    isActive: template.isActive,
+  };
+}
+
+export function getTemplate(id: string | null | undefined) { return materialize(getConfiguredTemplate(id)); }
+export function getActiveTemplate() { return materialize(getConfiguredActiveTemplate()); }

@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { TemplateGallery } from "@/components/templates/TemplateGallery";
+import { GalleryHeader } from "@/components/templates/GalleryHeader";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { getTemplateResolutionPricing } from "@/lib/config/pricing";
+import { templateCatalog } from "@/lib/config/templateCatalog";
+import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
+import { site } from "@/lib/config/site";
+import { generationTemplates } from "@/lib/config/generationTemplates";
+
+const lowestTierCredits = Math.min(
+  ...generationTemplates.flatMap((template) => (
+    getTemplateResolutionPricing(template.id, template.durationSeconds[0])?.map((tier) => tier.credits) ?? []
+  ))
+);
+
+export const metadata: Metadata = {
+  title: "FaceOnTrend | Trending AI Video Templates",
+  description:
+    "Explore trending AI video templates and open the format you want to create next.",
+  alternates: { canonical: "/" },
+};
+
+export default function HomePage() {
+  return (
+    <main className="home-shell">
+      <GalleryHeader />
+
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <h1 id="hero-title">Find the trend.<br /><span>Make it yours.</span></h1>
+          <p className="hero-intro">The internet’s next favorite video starts with you.<br className="desktop-break" /> Explore a template. Bring your own photo.</p>
+          <a className="hero-browse" href="#templates">Find your template <ArrowDown size={16} /></a>
+        </div>
+        <Link className="hero-credit" href="/pricing">
+          <span className="hero-credit__label">One wallet. Every template.<ArrowUpRight size={16} /></span>
+          <span className="hero-credit__price">From <span>{lowestTierCredits}</span> credits per format</span>
+          <span className="hero-credit__note">Every format uses resolution-based pricing across 480P, 720P, and 1080P. The exact cost is shown before you generate.</span>
+        </Link>
+      </section>
+
+      <section id="templates" className="gallery-section" aria-labelledby="gallery-title">
+        <TemplateGallery catalog={templateCatalog.map(resolveTemplateDisplayMedia)} />
+      </section>
+
+      <footer className="site-footer">
+        <span>Good ideas deserve a first take.</span>
+        <nav aria-label="Footer"><Link href="/templates">All AI video templates</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/acceptable-use-policy">Acceptable use</Link></nav>
+        <span>© FaceOnTrend · Support: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></span>
+      </footer>
+    </main>
+  );
+}

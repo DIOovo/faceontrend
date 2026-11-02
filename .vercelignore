@@ -1,0 +1,7 @@
+.env*
+.vercel
+.mock-storage
+test-assets
+test-artifacts
+test-output
+.idea

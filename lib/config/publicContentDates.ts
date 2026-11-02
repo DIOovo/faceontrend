@@ -1,0 +1,28 @@
+/**
+ * Stable public-content revision times for sitemap lastmod.
+ * Each value is the commit timestamp (+08:00) of the last change that altered
+ * that URL's rendered content. Do not replace these with the build clock.
+ *
+ * Homepage: the SEO/display-accuracy release changed the hero pricing copy
+ * and template-card price quotes (2026-11-01 22:31 +0800); crawlable links to
+ * the all-templates index were added to the collection block and footer
+ * (2026-11-01 22:55 +0800).
+ *
+ * All-templates index: the aggregate /templates page was added in the
+ * SEO/display-accuracy release (2026-11-01 22:31 +0800).
+ *
+ * Guide: content/en.ts `pages.keyword` and the `/ai-video-guide` entry in
+ * lib/config/seo.ts were added in the initial commit (2026-10-27 20:53:55 +0800)
+ * and have not changed. Later ConfiguredLanding edits are inside the non-guide branch.
+ *
+ * Pricing and Privacy: their page content changed in the SEO/content-deepening
+ * release (commit timestamp below). The other public pages (About, AI Models,
+ * Terms, Acceptable Use Policy, Refund) were added in the initial commit
+ * (2026-10-27 20:53:55 +0800) and have not changed.
+ */
+export const homepageContentUpdatedAt = "2026-11-02T12:50:00+08:00";
+export const templatesContentUpdatedAt = "2026-11-02T12:50:00+08:00";
+export const aiVideoGuideContentUpdatedAt = "2026-10-27T20:53:55+08:00";
+export const pricingContentUpdatedAt = "2026-11-02T12:50:00+08:00";
+export const privacyContentUpdatedAt = "2026-11-01T21:49:16+08:00";
+export const staticPagesContentUpdatedAt = "2026-10-27T20:53:55+08:00";

@@ -1,0 +1,270 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { generationTemplates } from "../lib/config/generationTemplates.ts";
+import { getRecommendedTemplates, templateCatalog, templateRecommendationLabel } from "../lib/config/templateCatalog.ts";
+import { templateEditorialContent } from "../lib/config/templateEditorialContent.ts";
+import { calculateCreditsRequired } from "../lib/config/creditPolicy.ts";
+import { decodePhotoStorageRefs, encodePhotoStorageRefs } from "../lib/generation/inputPhotos.ts";
+import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } from "../lib/providers/wan3Request.ts";
+import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
+
+test("active and preview gallery routes match the registry and shared billing rule", () => {
+  assert.equal(generationTemplates.length, 11);
+  assert.equal(generationTemplates.filter((template) => template.isActive).length, 11);
+  assert.equal(generationTemplates.filter((template) => template.display.publicPage).length, 4);
+  assert.equal(templateCatalog.length, 11);
+  for (const config of generationTemplates.filter((template) => template.isActive || template.display.publicPage)) {
+    const gallery = templateCatalog.find((item) => item.slug === config.id);
+    assert.ok(gallery, config.id);
+    assert.deepEqual(gallery.supportedDurationSeconds, config.durationSeconds);
+    for (const duration of config.durationSeconds) {
+      assert.equal(calculateCreditsRequired(duration), duration * 10);
+    }
+  }
+});
+
+test("all public template pages expose distinct SEO copy", () => {
+  const expectedTitles = new Map([
+    ["damon-salvatore-ai", "Damon Salvatore AI Video Generator | FaceOnTrend"],
+    ["window-peeper-ai", "Window Peeper AI Video Generator | FaceOnTrend"],
+    ["jme-ai-video", "JME AI Video Generator | FaceOnTrend"],
+    ["halloween-dance-ai", "Halloween Dance AI Video Generator | FaceOnTrend"],
+    ["millionaire-ai", "Millionaire AI Video Generator | FaceOnTrend"],
+    ["bulin-47-ai", "Bulin 47 AI Video Generator | FaceOnTrend"],
+    ["bad-times-ai", "Bad Times AI Dance Video Generator | FaceOnTrend"],
+    ["ai-arrest-ai", "AI Arrest Prank Video Generator | FaceOnTrend"],
+    ["dime-dime-baby-ai", "Dime Dime Baby AI Video Generator | FaceOnTrend"],
+    ["gemini-rain-couple-ai", "Gemini Rain Couple AI Video Generator | FaceOnTrend"],
+    ["coffee-making-ai", "Coffee Making AI Video Generator | FaceOnTrend"],
+  ]);
+  assert.equal(templateCatalog.length, 11);
+  for (const template of templateCatalog) {
+    assert.match(template.pageTitle, /Video Generator$/);
+    assert.equal((template.pageTitle.match(/AI/g) ?? []).length, 1, template.pageTitle);
+    assert.equal(template.seoTitle, expectedTitles.get(template.slug));
+    assert.ok(template.seoDescription.length >= 100, `${template.slug} description is too short`);
+    assert.ok(template.seoDescription.length <= 180, `${template.slug} description is too long`);
+  }
+
+  const arrest = templateCatalog.find((item) => item.slug === "ai-arrest-ai");
+  assert.equal(arrest?.pageTitle, "AI Arrest Prank Video Generator");
+  assert.equal((arrest?.pageTitle.match(/AI/g) ?? []).length, 1);
+  assert.equal(arrest?.seoTitle, "AI Arrest Prank Video Generator | FaceOnTrend");
+  assert.equal(arrest?.generationActive, true);
+  assert.equal(templateCatalog.find((item) => item.slug === "dime-dime-baby-ai")?.generationActive, true);
+  assert.equal(templateCatalog.find((item) => item.slug === "gemini-rain-couple-ai")?.generationActive, true);
+  assert.equal(templateCatalog.find((item) => item.slug === "coffee-making-ai")?.generationActive, true);
+
+  const expectedDurations = new Map([
+    ["halloween-dance-ai", /\b12(?: s|-second)\b/],
+    ["millionaire-ai", /\b13(?: s|-second)\b/],
+    ["bulin-47-ai", /\b15(?: s|-second)\b/],
+  ]);
+  for (const [slug, durationPattern] of expectedDurations) {
+    const template = templateCatalog.find((item) => item.slug === slug)!;
+    assert.match(template.seoDescription, durationPattern);
+  }
+});
+
+test("each template has unique editorial copy, its FAQ set and a balanced recommendation graph", () => {
+  const incoming = new Map(templateCatalog.map((template) => [template.slug, 0]));
+  const introductions = new Set<string>();
+
+  for (const template of templateCatalog) {
+    const content = templateEditorialContent[template.slug];
+    assert.ok(content, `${template.slug} editorial content is missing`);
+    const introduction = content.paragraphs.join(" ");
+    const wordCount = introduction.trim().split(/\s+/).length;
+    assert.ok(wordCount >= 150 && wordCount <= 250, `${template.slug} introduction has ${wordCount} words`);
+    const deepDiveSlugs = new Set(["halloween-dance-ai", "dime-dime-baby-ai"]);
+    const expandedFaqSlugs = new Set(["bad-times-ai", "ai-arrest-ai", "coffee-making-ai"]);
+    if (deepDiveSlugs.has(template.slug)) {
+      assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
+    } else if (expandedFaqSlugs.has(template.slug)) {
+      assert.ok(
+        content.faqs.length >= 5 && content.faqs.length <= 8,
+        `${template.slug} must keep between 5 and 8 FAQs`,
+      );
+    } else {
+      assert.equal(content.faqs.length, 3, `${template.slug} must keep 3 FAQs`);
+    }
+    assert.equal(introductions.has(introduction), false, `${template.slug} introduction is duplicated`);
+    introductions.add(introduction);
+
+    const recommendations = getRecommendedTemplates(template.slug);
+    assert.equal(recommendations.length, 3, `${template.slug} must have three recommendations`);
+    assert.equal(new Set(recommendations.map((item) => item.slug)).size, 3);
+    assert.equal(recommendations.some((item) => item.slug === template.slug), false);
+    const sameCategory = recommendations.filter((item) => item.collection === template.collection);
+    assert.deepEqual(
+      recommendations.slice(0, sameCategory.length).map((item) => item.slug),
+      sameCategory.map((item) => item.slug),
+      `${template.slug} should list same-category templates first`,
+    );
+    for (const recommendation of recommendations) {
+      assert.equal(["ai-arrest-ai", "gemini-rain-couple-ai"].includes(recommendation.slug), false);
+      const label = templateRecommendationLabel(recommendation.pageTitle);
+      assert.match(label, / AI$/);
+      assert.doesNotMatch(label, /WindowPeeper|BadTimes/);
+      incoming.set(recommendation.slug, (incoming.get(recommendation.slug) ?? 0) + 1);
+    }
+  }
+
+  const excluded = new Set(["ai-arrest-ai", "gemini-rain-couple-ai"]);
+  for (const [slug, count] of incoming) {
+    if (excluded.has(slug)) assert.equal(count, 0, slug);
+    else assert.ok(count >= 3, `${slug} has only ${count} incoming links`);
+  }
+  assert.deepEqual(getRecommendedTemplates("millionaire-ai").map((item) => item.slug), [
+    "coffee-making-ai", "window-peeper-ai", "damon-salvatore-ai",
+  ]);
+  assert.deepEqual(getRecommendedTemplates("coffee-making-ai").map((item) => item.slug), [
+    "millionaire-ai", "window-peeper-ai", "bad-times-ai",
+  ]);
+  assert.deepEqual(getRecommendedTemplates("ai-arrest-ai").map((item) => item.slug), [
+    "coffee-making-ai", "millionaire-ai", "window-peeper-ai",
+  ]);
+  assert.deepEqual(getRecommendedTemplates("window-peeper-ai").map((item) => item.slug), [
+    "coffee-making-ai", "millionaire-ai", "dime-dime-baby-ai",
+  ]);
+  assert.equal(templateRecommendationLabel("Window Peeper AI Video Generator"), "Window Peeper AI");
+  assert.equal(templateRecommendationLabel("Bad Times AI Dance Video Generator"), "Bad Times AI");
+  assert.equal(templateRecommendationLabel("Bulin 47 AI Video Generator"), "Bulin 47 AI");
+  assert.equal(templateRecommendationLabel("Damon Salvatore AI Video Generator"), "Damon Salvatore AI");
+  assert.equal(templateRecommendationLabel("Coffee Making AI Video Generator"), "Coffee Making AI");
+});
+
+test("photo reference bundles round-trip without changing the database schema", () => {
+  const refs = [
+    "r2:pioneertemplate-private:private/pioneertemplate/uploads/user/job-1.webp",
+    "r2:pioneertemplate-private:private/pioneertemplate/uploads/user/job-2.webp",
+  ];
+  assert.deepEqual(decodePhotoStorageRefs(encodePhotoStorageRefs(refs)), refs);
+  assert.equal(encodePhotoStorageRefs([refs[0]]), refs[0]);
+  assert.throws(() => encodePhotoStorageRefs([]), /PHOTO_COUNT_INVALID/);
+  assert.throws(() => decodePhotoStorageRefs('photos:["https://example.com/a.jpg"]'), /PHOTO_STORAGE_REF_INVALID/);
+});
+
+test("Halloween uses ordered images and the exact submitted prompt", () => {
+  const prompt = buildWan3DanceEditPrompt("BASE PROMPT", 3);
+  assert.match(prompt, /exactly 3 subjects/);
+  assert.match(prompt, /Image 3 to the front-right clown dancer/);
+  assert.doesNotMatch(prompt, /Image 4 to the far-left/);
+  assert.match(prompt, /BASE PROMPT/);
+});
+
+test("WindowPeeper is a reference-edit template and edit templates fail closed without a reference", () => {
+  const windowTemplate = generationTemplates.find((item) => item.id === "window-peeper-ai")!;
+  assert.equal(windowTemplate.generationMode, "reference-edit");
+  const windowBody = buildWan3RequestBody({
+    template: windowTemplate,
+    prompt: windowTemplate.prompt,
+    imageUrls: ["https://signed.example/image"],
+    videoUrl: "https://signed.example/reference.mp4",
+    duration: 14,
+    resolution: "720P",
+    aspectRatio: "9:16",
+  });
+  assert.deepEqual(windowBody.input.media.map((item) => item.type), ["reference_image", "reference_video"]);
+  const damon = generationTemplates.find((item) => item.id === "damon-salvatore-ai")!;
+  assert.throws(() => buildWan3RequestBody({
+    template: damon,
+    prompt: damon.prompt,
+    imageUrls: ["https://signed.example/image"],
+    duration: 10,
+    resolution: "720P",
+    aspectRatio: "9:16",
+  }), /WAN3_REFERENCE_MISSING/);
+});
+
+test("AI Arrest, Dime and Gemini include video references with their two identity images", () => {
+  const cases = [
+    { id: "ai-arrest-ai", images: ["https://signed.example/arrest.jpg"], duration: 8, usesVideo: true },
+    { id: "dime-dime-baby-ai", images: ["https://signed.example/dime.jpg"], duration: 9, usesVideo: true },
+    { id: "gemini-rain-couple-ai", images: ["https://signed.example/person-1.jpg", "https://signed.example/person-2.jpg"], duration: 5, usesVideo: true },
+  ] as const;
+  for (const item of cases) {
+    const template = generationTemplates.find((candidate) => candidate.id === item.id)!;
+    const providerTemplate = { ...template, wan3Prompt: template.prompt };
+    const body = buildWan3RequestBody({
+      template: providerTemplate,
+      prompt: getFinalWan3Prompt(providerTemplate, item.images.length),
+      imageUrls: item.images,
+      videoUrl: "https://signed.example/reference.mp4",
+      duration: item.duration,
+      resolution: "720P",
+      aspectRatio: "9:16",
+    });
+    assert.deepEqual(body.input.media.map((media) => media.type), [
+      ...item.images.map(() => "reference_image" as const),
+      ...(item.usesVideo ? ["reference_video" as const] : []),
+    ]);
+    assert.equal(body.input.prompt, template.prompt);
+  }
+});
+
+test("Coffee Making is a two-photo reference-edit kitchen meme at 15 seconds", () => {
+  const coffee = generationTemplates.find((template) => template.id === "coffee-making-ai")!;
+  assert.equal(coffee.isActive, true);
+  assert.deepEqual(coffee.durationSeconds, [15]);
+  assert.equal(calculateCreditsRequired(15), 150);
+  assert.equal(coffee.generationMode, "reference-edit");
+  assert.equal(coffee.minPhotos, 2);
+  assert.equal(coffee.maxPhotos, 2);
+  assert.equal(coffee.audio, false);
+  assert.equal(coffee.promptExtend, false);
+  assert.deepEqual(coffee.resolutions, ["480P", "720P", "1080P"]);
+  assert.deepEqual(coffee.aspectRatios, ["9:16"]);
+  assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
+  assert.equal(coffee.display.posterUrl, "/posters/coffee-making-ai.webp");
+  assert.equal(coffee.display.order, 11);
+  assert.equal(coffee.referenceByDuration[coffee.durationSeconds[0]], "CoffeeMakingAI/CoffeeMakingAIreference.mp4");
+  assert.match(coffee.prompt, /Image 1 defines Character A, positioned on the LEFT/);
+  assert.match(coffee.prompt, /Image 2 defines Character B, positioned on the RIGHT/);
+  assert.match(coffee.prompt, /Use Video 1 exclusively as a guide/);
+  assert.match(coffee.prompt, /bright red rounded coffee mug/i);
+  assert.match(coffee.prompt, /natural kitchen ambience without background music/i);
+  assert.doesNotMatch(coffee.prompt, /TikTok|CapCut/i);
+});
+
+test("AI Arrest is framed as a staged, nonviolent film performance", () => {
+  const prompt = generationTemplates.find((template) => template.id === "ai-arrest-ai")?.prompt ?? "";
+  assert.match(prompt, /cinematic, fictional police arrest scene/);
+  assert.match(prompt, /gentle, playful, harmless fictional arrest scene/);
+  assert.match(prompt, /no distress/);
+  assert.match(prompt, /no physical harm.*no blood.*no weapons/i);
+  assert.doesNotMatch(prompt, /face swap|exclusive identity reference/i);
+});
+
+test("every registered final prompt supports non-human subjects without changing its generation mode", () => {
+  for (const template of generationTemplates) {
+    assert.match(
+      template.prompt,
+      /pet|animal|cartoon character|fictional character/i,
+      `${template.id} must describe at least one supported non-human subject`,
+    );
+    assert.match(
+      template.prompt,
+      /species|anatomy|non-human|animal/i,
+      `${template.id} must preserve or adapt non-human anatomy`,
+    );
+  }
+
+  const bulin = generationTemplates.find((template) => template.id === "bulin-47-ai")!;
+  assert.match(bulin.prompt, /completely new performance video/i);
+  assert.doesNotMatch(bulin.prompt, /face swap|complete character replacement/i);
+
+  const gemini = generationTemplates.find((template) => template.id === "gemini-rain-couple-ai")!;
+  assert.match(gemini.prompt, /both subjects are consenting adult humans/i);
+  assert.match(gemini.prompt, /either subject is not human[\s\S]*family-safe companionship/i);
+  assert.doesNotMatch(gemini.prompt, /human-animal romance/i);
+});
+
+test("Waffo readiness is bound to the configured FaceOnTrend store", () => {
+  const stores = [
+    { id: "other", status: "active", prodEnabled: true, onetimeProducts: [{ id: "p1", status: "active", hasProdVersion: true }] },
+    { id: "pioneer", status: "active", prodEnabled: true, onetimeProducts: [{ id: "p1", status: "active", hasProdVersion: true }] },
+  ];
+  assert.equal(evaluateWaffoProductionReadiness(stores, ["p1"], "pioneer").ready, true);
+  assert.deepEqual(evaluateWaffoProductionReadiness(stores, ["p1"], "missing"), { ready: false, reason: "store_not_found" });
+});

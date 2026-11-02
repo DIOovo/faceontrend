@@ -1,0 +1,50 @@
+import { NextRequest, NextResponse } from "next/server";
+import { GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl, r2Client, r2Configured, R2_PRIVATE_BUCKET } from "@/lib/r2";
+
+const ALLOWED_SHOW_FILES = new Set([
+  "damonsalvatoreai.mp4",
+  "windowpeeper.mp4",
+  "jme-ai-video.mp4",
+  "halloween-keeponsteppin.mp4",
+  "BadTimes.mp4",
+  "bulin47.mp4",
+  "AIArrest.mp4",
+  "dime.mp4",
+  "couple.mp4",
+  "CoffeeMakingAI.mp4",
+]);
+
+const SHOW_PREFIX = "show";
+const SIGNED_URL_EXPIRES_SECONDS = 300;
+
+export async function GET(
+  _req: NextRequest,
+  { params }: { params: Promise<{ filename: string }> }
+) {
+  const { filename } = await params;
+
+  if (!ALLOWED_SHOW_FILES.has(filename)) {
+    return new NextResponse("Not found", { status: 404 });
+  }
+
+  if (!r2Configured) {
+    return new NextResponse("Storage not configured", { status: 503 });
+  }
+
+  const key = `${SHOW_PREFIX}/${filename}`;
+
+  try {
+    const signedUrl = await getSignedUrl(
+      r2Client(),
+      new GetObjectCommand({ Bucket: R2_PRIVATE_BUCKET, Key: key }),
+      { expiresIn: SIGNED_URL_EXPIRES_SECONDS }
+    );
+
+    const response = NextResponse.redirect(signedUrl, 302);
+    response.headers.set("Cache-Control", "private, max-age=60");
+    return response;
+  } catch {
+    return new NextResponse("Sign failed", { status: 500 });
+  }
+}

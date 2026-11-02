@@ -1,0 +1,324 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import {
+  GENJUTSU_MODEL,
+  GENJUTSU_MODE,
+  buildNanoApiRequestBody,
+  getNanoApiTaskId,
+  mapNanoApiTask,
+  toNanoApiResolution,
+} from "../lib/providers/nanoapiRequest.ts";
+import {
+  providerIdFromStored,
+  templateProviderReady,
+} from "../lib/providers/providerSelection.ts";
+import { generationTemplates } from "../lib/config/generationTemplates.ts";
+import { CREDITS_PER_OUTPUT_SECOND, calculateCreditsRequired } from "../lib/config/creditPolicy.ts";
+import { getTemplateGenerationCredits } from "../lib/config/pricing.ts";
+import { fetchNanoApiWithRetry } from "../lib/providers/nanoapiRetry.ts";
+
+const IMAGE_A = "https://example.r2.cloudflarestorage.com/a?X-Amz-Signature=aaa";
+const IMAGE_B = "https://example.r2.cloudflarestorage.com/b?X-Amz-Signature=bbb";
+const REFERENCE = "https://example.r2.cloudflarestorage.com/ref.mp4?X-Amz-Signature=ccc";
+
+const coffee = generationTemplates.find((template) => template.id === "coffee-making-ai")!;
+
+function motionControlBody() {
+  return buildNanoApiRequestBody({
+    imageUrls: [IMAGE_A, IMAGE_B],
+    videoUrl: REFERENCE,
+    resolution: "720P",
+    minImages: coffee.minPhotos,
+    maxImages: coffee.maxPhotos,
+  });
+}
+
+test("Genjutsu motion_control maps two signed photos by position plus the signed reference video", () => {
+  const body = motionControlBody();
+  assert.equal(body.model, GENJUTSU_MODEL);
+  assert.equal(body.mode, GENJUTSU_MODE);
+  assert.deepEqual(body.image_urls, [IMAGE_A, IMAGE_B]);
+  assert.equal(body.video_url, REFERENCE);
+  assert.equal(body.resolution, "720p");
+});
+
+test("Genjutsu request bodies carry no prompt and no Wan-only duration, aspect-ratio or audio fields", () => {
+  const body = motionControlBody();
+  assert.deepEqual(Object.keys(body).sort(), ["image_urls", "mode", "model", "resolution", "video_url"]);
+  assert.equal("prompt" in body, false);
+  assert.equal(JSON.stringify(body).includes("prompt"), false);
+  assert.equal("duration" in body, false);
+  assert.equal("duration_seconds" in body, false);
+  assert.equal("aspect_ratio" in body, false);
+  assert.equal("generate_audio" in body, false);
+});
+
+test("template prompt length never reaches NanoAPI: motion_control sends no prompt at all", () => {
+  // A 6000-character template prompt used to fail the old 5000-char check;
+  // the body builder no longer touches prompt text.
+  const longPrompt = "x".repeat(6000);
+  assert.ok(longPrompt.length > 5000);
+  const body = buildNanoApiRequestBody({
+    imageUrls: [IMAGE_A, IMAGE_B],
+    videoUrl: REFERENCE,
+    resolution: "720P",
+    minImages: 2,
+    maxImages: 2,
+  });
+  assert.equal("prompt" in body, false);
+});
+
+test("resolution conversion maps the three tiers and rejects unsupported values", () => {
+  assert.equal(toNanoApiResolution("720P"), "720p");
+  assert.equal(toNanoApiResolution("1080p"), "1080p");
+  assert.equal(toNanoApiResolution("480p"), "480p");
+  assert.throws(() => toNanoApiResolution("4K"), /NANOAPI_RESOLUTION_UNSUPPORTED/);
+  assert.throws(() => toNanoApiResolution(""), /NANOAPI_RESOLUTION_UNSUPPORTED/);
+});
+
+test("only two images are accepted and only public https media URLs are sent upstream", () => {
+  assert.throws(() => buildNanoApiRequestBody({
+    imageUrls: [IMAGE_A],
+    videoUrl: REFERENCE,
+    resolution: "720P",
+    minImages: 2,
+    maxImages: 2,
+  }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.throws(() => buildNanoApiRequestBody({
+    imageUrls: [IMAGE_A, IMAGE_B, "https://example/c.png"],
+    videoUrl: REFERENCE,
+    resolution: "720P",
+    minImages: 2,
+    maxImages: 2,
+  }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.throws(() => buildNanoApiRequestBody({
+    imageUrls: ["http://insecure/a.png", IMAGE_B],
+    videoUrl: REFERENCE,
+    resolution: "720P",
+  }), /NANOAPI_IMAGE_URL_INVALID/);
+  assert.throws(() => buildNanoApiRequestBody({
+    imageUrls: [IMAGE_A, IMAGE_B],
+    videoUrl: "https://user:pass@example.com/ref.mp4",
+    resolution: "720P",
+  }), /NANOAPI_VIDEO_URL_INVALID/);
+});
+
+test("task creation reads data.id and refuses a payload for a different model", () => {
+  assert.equal(getNanoApiTaskId({
+    code: 200,
+    message: "success",
+    data: { object: "task", id: "tk_01jb8z5q4w3e2r1t0y9u8i7o6p", model: "genjutsu-1.0", status: "queued", error: null },
+  }), "tk_01jb8z5q4w3e2r1t0y9u8i7o6p");
+  assert.throws(() => getNanoApiTaskId({ data: { id: "tk_x", model: "genjutsu-1.0-lite" } }), /NANOAPI_MODEL_MISMATCH/);
+  assert.throws(() => getNanoApiTaskId({ data: { model: "genjutsu-1.0" } }), /NANOAPI_TASK_ID_MISSING/);
+  assert.throws(() => getNanoApiTaskId({}), /NANOAPI_TASK_MISSING/);
+});
+
+test("Genjutsu task states map onto the existing job states", () => {
+  assert.equal(mapNanoApiTask({ data: { status: "queued" } }).state, "queued");
+  assert.equal(mapNanoApiTask({ data: { status: "processing" } }).state, "processing");
+  assert.equal(mapNanoApiTask({ data: { status: "in_progress" } }).state, "processing");
+  assert.equal(mapNanoApiTask({ data: {} }).state, "processing");
+  assert.equal(mapNanoApiTask({ data: { status: "succeeded", outputs: [{ url: "https://cdn.example/out.mp4" }] } }).state, "succeeded");
+  assert.equal(mapNanoApiTask({ data: { status: "failed", error: { type: "video_too_long" } } }).state, "failed");
+  assert.equal(mapNanoApiTask({ data: { status: "failed", error: { type: "invalid_media" } } }).errorCode, "NANOAPI_INVALID_MEDIA");
+  assert.equal(mapNanoApiTask({ data: { status: "failed" } }).errorCode, "NANOAPI_TASK_FAILED");
+});
+
+test("an unusable or unsafe result URL fails the task instead of delivering it", () => {
+  const missing = mapNanoApiTask({ data: { status: "succeeded", outputs: [] } });
+  assert.equal(missing.state, "failed");
+  assert.equal(missing.errorCode, "NANOAPI_RESULT_URL_UNAVAILABLE");
+  for (const url of [
+    "http://cdn.example/out.mp4",
+    "https://127.0.0.1/out.mp4",
+    "https://localhost/out.mp4",
+    "https://user:pass@cdn.example/out.mp4",
+  ]) {
+    const mapped = mapNanoApiTask({ data: { status: "succeeded", outputs: [{ url }] } });
+    assert.equal(mapped.state, "failed", url);
+    assert.equal(mapped.errorCode, "NANOAPI_RESULT_URL_UNAVAILABLE", url);
+  }
+  assert.equal(
+    mapNanoApiTask({ data: { status: "succeeded", outputs: [{ type: "text" }, { url: "https://cdn.example/out.mp4" }] } }).resultUrl,
+    "https://cdn.example/out.mp4",
+  );
+});
+
+test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate credits", () => {
+  const succeeded = mapNanoApiTask({
+    data: {
+      status: "succeeded",
+      outputs: [{ url: "https://cdn.example/out.mp4" }],
+      billing: { frozen: "1.35", charged: "1.35", refunded: "0.00", billed_seconds: 14.87 },
+    },
+  });
+  assert.deepEqual(succeeded.usage, {
+    provider: "nanoapi",
+    frozenUsd: 1.35,
+    chargedUsd: 1.35,
+    refundedUsd: 0,
+    billedSeconds: 14.87,
+  });
+
+  const failed = mapNanoApiTask({
+    data: { status: "failed", error: { type: "invalid_media" }, billing: { frozen: 1.35, charged: 0, refunded: 1.35 } },
+  });
+  assert.deepEqual(failed.usage, {
+    provider: "nanoapi",
+    frozenUsd: 1.35,
+    chargedUsd: 0,
+    refundedUsd: 1.35,
+    billedSeconds: undefined,
+  });
+});
+
+test("all 11 NanoAPI templates build a 720P body regardless of registry prompt length", () => {
+  const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
+  assert.equal(nanoTemplates.length, 11);
+  for (const template of nanoTemplates) {
+    const duration = template.durationSeconds[0];
+    // Mirror of validateInput: the duration must have a registered reference
+    // and the photo count must stay inside the template's declared range.
+    assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
+    const body = buildNanoApiRequestBody({
+      imageUrls: Array.from({ length: template.minPhotos ?? 1 }, (_, index) => `https://input.invalid/image-${index + 1}.png`),
+      videoUrl: "https://input.invalid/reference.mp4",
+      resolution: "720P",
+      minImages: template.minPhotos ?? 1,
+      maxImages: template.maxPhotos ?? 1,
+    });
+    assert.equal("prompt" in body, false, template.id);
+  }
+  // The two templates whose registry prompts exceed the removed 5000-character
+  // cap must now pass — their prompts never reach the NanoAPI request body.
+  const damon = generationTemplates.find((template) => template.id === "damon-salvatore-ai")!;
+  const jme = generationTemplates.find((template) => template.id === "jme-ai-video")!;
+  assert.ok(damon.prompt.length > 5000, `damon prompt length ${damon.prompt.length}`);
+  assert.ok(jme.prompt.length > 5000, `jme prompt length ${jme.prompt.length}`);
+});
+
+test("the NanoAPI registry binding is fail-closed and never falls back to another provider", () => {
+  const previous = process.env.NANOAPI_API_KEY;
+  try {
+    process.env.NANOAPI_API_KEY = "";
+    assert.equal(templateProviderReady("nanoapi"), false);
+    assert.equal(templateProviderReady(undefined), true);
+    assert.equal(templateProviderReady(null), true);
+    process.env.NANOAPI_API_KEY = "test-key";
+    assert.equal(templateProviderReady("nanoapi"), true);
+  } finally {
+    if (previous === undefined) delete process.env.NANOAPI_API_KEY;
+    else process.env.NANOAPI_API_KEY = previous;
+  }
+
+  assert.equal(coffee.provider, "nanoapi");
+  assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai"]);
+  // Production demo playback comes from R2 via showFile; the stale local demo
+  // copy requirement is gone.
+  assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
+  assert.equal(coffee.display.localDemo, undefined);
+});
+
+test("getProvider throws VIDEO_PROVIDER_NOT_CONFIGURED for the NanoAPI-bound template without a key", async () => {
+  const [indexSource, oneTimeSource, pageSource, serviceSource] = await Promise.all([
+    readFile(new URL("../lib/providers/index.ts", import.meta.url), "utf8"),
+    readFile(new URL("../lib/config/oneTime.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/templates/[slug]/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../lib/jobs/service.ts", import.meta.url), "utf8"),
+  ]);
+  // Fail closed: no resolve-to-global fallback anywhere in the provider factory.
+  assert.match(indexSource, /providerOverride === "nanoapi"/);
+  assert.match(indexSource, /throw new VideoProviderConfigurationError\("nanoapi"\)/);
+  assert.doesNotMatch(indexSource, /resolveJobProviderId/);
+  // Both purchase gates consult the same template readiness check.
+  assert.match(oneTimeSource, /templateProviderReady\(template\?\.provider\)/);
+  assert.match(pageSource, /templateProviderReady\(generationTemplate\.providerOverride\)/);
+  // The page shows the Genjutsu label by registry binding alone.
+  assert.match(pageSource, /generationTemplate\?\.providerOverride === "nanoapi"/);
+  assert.match(pageSource, /NANOAPI_MODEL_LABEL/);
+  // Credits generation resolves the provider before any hold or job insert.
+  assert.match(serviceSource, /provider = await getProvider\(template\.providerOverride\)/);
+});
+
+test("persisted provider values always resolve back to the provider that created the job", () => {
+  assert.equal(providerIdFromStored("nanoapi:nanoapi:genjutsu-1.0:motion_control:720p"), "nanoapi");
+  assert.equal(providerIdFromStored("seeapi:seeapi:wan-3-0:reference-to-video:720P:15s"), "seeapi");
+  assert.equal(providerIdFromStored("wan3.0-video:wan3:720P:10s"), "bailian");
+  assert.equal(providerIdFromStored(""), null);
+});
+
+test("every active template is NanoAPI-bound and quotes its own resolution tiers", () => {
+  assert.equal(CREDITS_PER_OUTPUT_SECOND, 10);
+  assert.equal(coffee.durationSeconds.length, 1);
+  const tier = coffee.durationSeconds[0];
+  assert.equal(tier, 15);
+  assert.deepEqual(coffee.resolutions, ["480P", "720P", "1080P"]);
+  assert.equal(calculateCreditsRequired(tier), 150);
+  assert.equal(getTemplateGenerationCredits("coffee-making-ai", 15, "480P"), 100);
+  assert.equal(getTemplateGenerationCredits("coffee-making-ai", 15, "720P"), 250);
+  assert.equal(getTemplateGenerationCredits("coffee-making-ai", 15, "1080P"), 700);
+  assert.equal(getTemplateGenerationCredits("damon-salvatore-ai", 10, "480P"), 67);
+  assert.equal(getTemplateGenerationCredits("damon-salvatore-ai", 15, "720P"), 250);
+  assert.equal(getTemplateGenerationCredits("window-peeper-ai", 14, "720P"), 233);
+  assert.equal(getTemplateGenerationCredits("window-peeper-ai", 10, "720P"), null);
+  assert.equal(getTemplateGenerationCredits("gemini-rain-couple-ai", 5, "1080P"), 233);
+  assert.equal(getTemplateGenerationCredits("ai-arrest-ai", 8, "480P"), 53);
+  assert.equal(calculateCreditsRequired(5), 50);
+  assert.equal(calculateCreditsRequired(10), 100);
+});
+
+test("the adapter reuses one idempotency key per job and treats an unreadable create as uncertain", async () => {
+  const [provider, service] = await Promise.all([
+    readFile(new URL("../lib/providers/nanoapiVideo.provider.ts", import.meta.url), "utf8"),
+    readFile(new URL("../lib/jobs/service.ts", import.meta.url), "utf8"),
+  ]);
+  assert.match(provider, /"Idempotency-Key": `pioneertemplate:\$\{input\.providerIdempotencyKey\}`/);
+  assert.match(provider, /nanoApiRequest\("\/tasks"/);
+  assert.match(provider, /\/tasks\/\$\{encodeURIComponent\(providerTaskId\)\}/);
+  assert.match(provider, /throw new Error\(PROVIDER_CREATE_OUTCOME_UNKNOWN, \{ cause: error \}\)/);
+  assert.match(service, /provider = await getProvider\(template\.providerOverride\)/);
+  assert.match(service, /e\.message === PROVIDER_CREATE_OUTCOME_UNKNOWN/);
+  assert.match(service, /usage\.provider === "nanoapi"/);
+  // motion_control bodies carry no prompt: neither validateInput nor createJob
+  // may forward template prompt text into the NanoAPI request.
+  assert.doesNotMatch(provider, /prompt/i);
+  assert.doesNotMatch(provider, /wan3Prompt/);
+  // The adapter must never send a client-supplied duration to Genjutsu.
+  assert.doesNotMatch(provider, /duration_seconds/);
+  assert.doesNotMatch(provider, /aspect_ratio/);
+});
+
+test("an uncertain create retry reuses the exact body and idempotency key", async () => {
+  const init = {
+    body: JSON.stringify({ model: "genjutsu-1.0", image_urls: [IMAGE_A], video_url: REFERENCE }),
+    headers: { "Idempotency-Key": "pioneertemplate:job-1" },
+  };
+  const seen: Array<typeof init> = [];
+  let attempt = 0;
+  const response = await fetchNanoApiWithRetry(async () => {
+    seen.push(init);
+    attempt += 1;
+    if (attempt === 1) throw new Error("connection dropped");
+    return new Response('{"data":{"id":"tk_1"}}', { status: 200 });
+  }, "create", async () => {});
+  assert.equal(response.status, 200);
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0], seen[1]);
+  assert.equal(seen[0].body, seen[1].body);
+  assert.equal(seen[0].headers["Idempotency-Key"], seen[1].headers["Idempotency-Key"]);
+});
+
+test("NanoAPI create retries honor the full Retry-After value", async () => {
+  const waits: number[] = [];
+  let attempt = 0;
+  const response = await fetchNanoApiWithRetry(async () => {
+    attempt += 1;
+    if (attempt === 1) return new Response("{}", { status: 429, headers: { "Retry-After": "7" } });
+    return new Response("{}", { status: 200 });
+  }, "create", async (milliseconds) => { waits.push(milliseconds); });
+  assert.equal(response.status, 200);
+  assert.deepEqual(waits, [7000]);
+});

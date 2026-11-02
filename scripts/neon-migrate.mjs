@@ -1,0 +1,23 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import pg from "pg";
+
+const connectionString = process.env.DATABASE_URL_UNPOOLED;
+if (!connectionString) throw new Error("DATABASE_URL_UNPOOLED is required for migrations");
+const client = new pg.Client({ connectionString, ssl: connectionString.includes("sslmode=") ? undefined : { rejectUnauthorized: true } });
+await client.connect();
+try {
+  await client.query("select pg_advisory_lock(hashtext('pioneertemplate:neon:migrations'))");
+  await client.query("begin");
+  const sql = await readFile(path.join(process.cwd(), "neon/migrations/0001_pioneertemplate.sql"), "utf8");
+  await client.query(sql);
+  await client.query("commit");
+  const result = await client.query("select count(*)::int as count from information_schema.tables where table_schema='pioneertemplate'");
+  console.log(`Neon migration verified: ${result.rows[0].count} business tables`);
+} catch (error) {
+  await client.query("rollback").catch(() => {});
+  throw error;
+} finally {
+  await client.query("select pg_advisory_unlock(hashtext('pioneertemplate:neon:migrations'))").catch(() => {});
+  await client.end();
+}

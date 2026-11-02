@@ -1,0 +1,233 @@
+export type TemplateFaq = {
+  question: string;
+  answer: string;
+};
+
+export type TemplateEditorialContent = {
+  heading: string;
+  paragraphs: readonly [string, string];
+  sections?: readonly { heading: string; paragraphs: readonly string[] }[];
+  faqs: readonly TemplateFaq[];
+};
+
+const sharedRightsGuidance =
+  "You must own or have permission to use every uploaded photo, the depicted likeness, and any other material involved. Your use must also follow the FaceOnTrend Terms, Acceptable Use Policy, and any applicable third-party service terms. FaceOnTrend does not grant rights to third-party characters, music, trademarks, or other protected material.";
+
+const sharedPrivacyGuidance =
+  "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
+
+export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "damon-salvatore-ai": {
+    heading: "A cinematic entrance built from one photo",
+    paragraphs: [
+      "The Damon Salvatore template places one recognizable subject at the center of a dramatic church-entrance sequence. Its reference-led staging emphasizes a measured arrival, moody architecture, controlled movement, and the polished tension of a supernatural television scene. You can choose a 10- or 15-second vertical result, rendered in 480P, 720P, or 1080P at 9:16 with resolution-based credit pricing. That makes the format especially useful for TikTok, Reels, Shorts, character edits, fan-style transformations, and concise cinematic reveals where the entrance itself is the story.",
+      "Upload one JPG, PNG, or WEBP file up to 5 MB. Choose a clear, well-lit image in which the subject's main features are unobstructed; a photo that also communicates clothing and overall appearance gives the model more useful visual context for a full-scene entrance. The template adapts the action to people, animals, illustrated characters, toys, and other recognizable subjects without promising a perfect recreation of every movement. Unlike the dance templates, this format is driven by atmosphere, pacing, and a single lead character moving through a specific architectural setting.",
+    ],
+    faqs: [
+      { question: "Can I use a Damon Salvatore AI video commercially?", answer: sharedRightsGuidance },
+      { question: "How long does the Damon Salvatore video take to generate?", answer: "The finished video is 10 or 15 seconds, depending on your selection. Processing time is separate from output length and depends on the live queue, model processing, provider availability, and the task's status. FaceOnTrend does not promise a fixed number of minutes." },
+      { question: "Is my church-entrance photo saved?", answer: sharedPrivacyGuidance },
+    ],
+  },
+  "window-peeper-ai": {
+    heading: "Turn a portrait into a late-night comedy beat",
+    paragraphs: [
+      "Window Peeper is a compact visual joke set outside a window after dark. One uploaded subject becomes the focus of a 14-second scene that builds toward an awkward, direct look at the camera. The nocturnal setting, restrained pacing, and deliberately uncomfortable reveal give the result a different rhythm from a dance or action template. Output is available in 480P, 720P, or 1080P at 9:16 with resolution-based credit pricing, ready for TikTok, Reels, Shorts, reaction posts, group-chat jokes, or a quick comedic cut inside a longer edit.",
+      "Provide one JPG, PNG, or WEBP image no larger than 5 MB. A bright, sharply focused subject with visible defining features works best against the template's darker environment; avoid heavy occlusion, extreme blur, or a face hidden by accessories. A portrait or upper-body view is usually more relevant here than a distant full-body shot because the scene depends on recognition and expression rather than elaborate choreography. The model creates a new late-night window scene from the photo and prompt rather than copying a face onto existing footage, and results can vary with the source image and current model behavior.",
+    ],
+    faqs: [
+      { question: "Can I post a Window Peeper video in a sponsored campaign?", answer: sharedRightsGuidance },
+      { question: "When will my 14-second Window Peeper clip be ready?", answer: "The output itself runs for 14 seconds. The wait to generate it varies with the active queue, model processing, provider availability, and task status, so a fixed completion time cannot be guaranteed." },
+      { question: "What happens to the photo I upload for Window Peeper?", answer: sharedPrivacyGuidance },
+    ],
+  },
+  "jme-ai-video": {
+    heading: "A portrait-led UK grime performance format",
+    paragraphs: [
+      "The JME AI Video template turns one subject into the lead of a 14-second, UK grime-inspired music performance. The composition follows a vertical, portrait-led presentation with performance energy, rhythmic body language, and the direct presence associated with short-form music edits. It renders in 480P, 720P, or 1080P at a 9:16 frame with resolution-based credit pricing, making it suited to TikTok, Instagram Reels, YouTube Shorts, music-page posts, artist concepts, and playful character performances. Audio is part of the configured format, although the generated visuals and identity consistency can still vary between runs.",
+      "Upload one clear JPG, PNG, or WEBP image up to 5 MB. Use a well-lit subject with the main facial or identifying features unobstructed. Because the template includes performance movement, a source that shows the subject's appearance beyond a tight face crop can provide more context, but no particular pose guarantees perfect motion. Human portraits, animals, toys, and stylized characters can be interpreted according to their own anatomy and visual design. Compared with the comedy formats, JME focuses less on a punchline and more on attitude, framing, and the feel of a concise grime performance.",
+    ],
+    faqs: [
+      { question: "Does FaceOnTrend give me commercial music rights for JME videos?", answer: sharedRightsGuidance },
+      { question: "How quickly is the 14-second JME performance generated?", answer: "Fourteen seconds describes the resulting video, not its processing time. Completion depends on the queue, model workload, provider availability, and the task's current state. There is no guaranteed fixed-minute turnaround." },
+      { question: "How is my JME source image handled?", answer: sharedPrivacyGuidance },
+    ],
+  },
+  "halloween-dance-ai": {
+    heading: "Build a Halloween group dance from up to five photos",
+    paragraphs: [
+      "Halloween Dance is the collection's ensemble format. Upload between one and five subjects and the template arranges them into a 12-second spooky group performance, preserving the supplied image order as the cast grows. The 9:16 result is available in 480P, 720P, or 1080P and combines seasonal styling with synchronized choreography, working naturally for Halloween posts, costume reveals, friend-group edits, party invitations, TikTok, Reels, and Shorts.",
+      "Each source must be a JPG, PNG, or WEBP file no larger than 5 MB. Choose clear, well-lit images with the subject's important identifying features visible. For a choreography-heavy template, photos that show more of each subject's overall appearance can give the model useful context, but they do not guarantee exact footwork or anatomy in every frame. Keep the intended left-to-right character order in mind when selecting multiple files. This format differs from the single-subject dance pages by coordinating a group, so consistency across lighting, crop, and image quality can help the cast read as one scene.",
+    ],
+    sections: [
+      {
+        heading: "Where the Halloween Dance Trend Comes From",
+        paragraphs: [
+          "Halloween group dances are a seasonal short-form format: a cast in costume performs the same synchronized choreography together in a single vertical frame. The recognizable appeal is the group sync itself. When every performer hits the same steps at the same time inside one spooky-but-playful scene, the result reads instantly in a feed, even before sound is turned on. That is why the format keeps reappearing every October across TikTok, Reels, and Shorts, and why group-sync dance videos continue to be remade with new casts, new costumes, and new AI tools each season.",
+          "The template reproduces that structure with AI. One private reference video guides the choreography, the timing, and the scene, while your uploaded photos supply the cast. The model creates a new performance around your subjects rather than pasting their faces onto the reference performers, so the group, the costumes, and the details come from your uploads instead of from someone else's footage. Because every run is a fresh creation, results vary between generations.",
+          "The format suits costume reveals, friend-group edits, party invitations, character showcases, and any Halloween content where a coordinated group reads better than a solo shot. The vertical 9:16 frame holds a full lineup of dancers, which is exactly the composition short-form feeds favor.",
+        ],
+      },
+      {
+        heading: "Inside the 12-Second Halloween Dance",
+        paragraphs: [
+          "The Halloween Dance template is built around a 12-second, reference-led group performance. The reference video supplies movement timing, camera guidance, and the choreography for a Halloween-themed dance, while your uploaded photos determine who performs it. You can watch the demo to see the source performance; exact cuts, individual gestures, and moment-by-moment timing are not guaranteed in a generated result.",
+          "The goal is a coordinated dance with one to five uploaded subjects. Each subject's movement is adapted to its visible appearance and, where applicable, its species and anatomy. The reference helps guide the performance without fixing the exact sequence of shots or promising identical choreography in every output. Positions, gestures, and scene details can vary between generations.",
+          "The number of photos you upload changes the size of the cast, not the duration or the resolution.",
+        ],
+      },
+      {
+        heading: "How to Choose Photos for a Halloween Group Dance",
+        paragraphs: [
+          "Upload between one and five photos. Every file must be a JPG, PNG, or WEBP image no larger than 5 MB, and each photo becomes one member of the cast. Choose clear, well-lit images where the subject's important identifying features are unobstructed, and avoid heavy occlusion, strong blur, or accessories that hide the face. Because the choreography involves the whole body, photos that show more of each subject's overall appearance, ideally a full-body or three-quarter view, give the model more useful context than a tight face crop.",
+          "Upload order matters. The template preserves the order in which you supply the images as the cast grows, so select your files in the left-to-right cast order you want to see on screen. Keeping lighting, framing, and image quality consistent across all photos helps the group read as one scene rather than a mix of unrelated shots.",
+          "Costumes in the photo are the costumes in the video: the model recreates the scene from what your uploads show. Clear, well-lit costume details survive the generation better than dark or cluttered ones, though no image guarantees that every outfit detail or dance movement is reproduced exactly. The same guidance applies to pets, toys, and illustrated characters, whose movements are adapted to their own anatomy instead of being turned into humans.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "How many people can I include in the Halloween Dance?", answer: "You can upload between one and five photos, and each photo becomes one member of the cast. A single image leads the scene, while several images create a fuller group composition. The configured duration stays 12 seconds regardless of how many subjects you include." },
+      { question: "Can I make a Halloween dance with just one photo?", answer: "Yes. With one upload the subject leads the scene on their own, and the same synchronized choreography, 12-second duration, and vertical format still apply." },
+      { question: "Does photo upload order affect the dancers?", answer: "Yes. The template preserves the order in which you supply the images as the cast grows, so select and upload your files in the left-to-right cast order you want to see on screen." },
+      { question: "What kind of Halloween costumes work best?", answer: "Choose photos where the costume, its colors, and the subject's key features are clearly visible and well lit. The model recreates the scene from what the photo shows, though exact costume details are not guaranteed in every frame." },
+      { question: "Can I use pet or animated character photos?", answer: "Yes. People, pets, toys, and illustrated characters are all supported. Dance movements are adapted to each subject's species and anatomy, so a pet stays a pet instead of being turned into a person." },
+      { question: "How long is the finished Halloween Dance video?", answer: "The finished video is 12 seconds in a 9:16 vertical frame, available in 480P, 720P, or 1080P." },
+      { question: "Will every dancer follow the same choreography?", answer: "The reference video guides one synchronized group choreography for the whole cast, so all subjects follow the same sequence. Because each generation is a new creation around your uploads, individual positions and movements can vary between runs and are not reproduced frame by frame from the reference." },
+      { question: "What happens to my credits if generation fails?", answer: "Charged credits are returned to your balance when a generation definitively fails. On templates that offer the One-Time Pass, failed generations may be retried instead, and payment refunds are subject to the Refund Policy." },
+    ],
+  },
+  "millionaire-ai": {
+    heading: "Stage the Millionaire advice joke with one subject",
+    paragraphs: [
+      "Millionaire AI is a 13-second comedy skit built around a simple escalation: the main subject raises a phone or suitable object, asks how to become a millionaire, hears the blunt answer to get a job, and reacts with offended confusion before typing back. The reference-led sequence keeps the joke compact and recognizable while adapting gestures to the uploaded subject. Its 480P, 720P, or 1080P 9:16 output fits TikTok, Reels, Shorts, meme accounts, reaction posts, and lighthearted money or career content where a complete setup and punchline need to land quickly.",
+      "Supply one JPG, PNG, or WEBP image up to 5 MB. A clear, well-lit subject with unobstructed identifying features gives the model the best available reference. Since the scene includes object handling and expressive reactions, an image that shows the subject's upper body and general appearance may be more informative than an extreme close-up, though it cannot guarantee flawless hands or exact motion. The prompt can adapt the joke for people, pets, animated characters, toys, and other subjects. Unlike Window Peeper's single visual reveal, Millionaire AI follows a short narrative sequence with a question, response, and visible reaction.",
+    ],
+    faqs: [
+      { question: "May I monetize a Millionaire AI comedy clip?", answer: sharedRightsGuidance },
+      { question: "Does a 13-second Millionaire clip generate in 13 seconds?", answer: "No. Thirteen seconds is the output duration. Generation time depends on the active queue, model processing, provider availability, and final task state, and FaceOnTrend cannot guarantee a fixed turnaround." },
+      { question: "Is the photo used for my Millionaire skit kept private?", answer: sharedPrivacyGuidance },
+    ],
+  },
+  "bulin-47-ai": {
+    heading: "Create a vertical freestyle street performance",
+    paragraphs: [
+      "Bulin 47 turns one recognizable subject into the central performer of a 15-second freestyle sequence. The reference guides shoulder bounces, gestures, head turns, timing, camera framing, and street-performance energy while the model creates new footage around the uploaded character. The result is configured for 480P, 720P, or 1080P in a 9:16 frame, making it a natural fit for TikTok, Reels, Shorts, rap-page edits, character showcases, and energetic social posts that need more movement than a static portrait reveal.",
+      "Upload one JPG, PNG, or WEBP image up to 5 MB. Use a well-lit source with the subject's main identifying features, outfit, colors, or markings clearly visible. Because this is a full performance template, a photo that communicates the subject's overall appearance can be more useful than a tightly cropped face, although no image can guarantee perfect anatomy or choreography. The action is adapted for people, animals, toys, and illustrated or game characters without automatically turning non-human subjects into realistic humans. Bulin 47 differs from the timed dance-remake pages through its freestyle emphasis, surrounding performance atmosphere, and rap-oriented stage presence.",
+    ],
+    faqs: [
+      { question: "Can a Bulin 47 freestyle be used in commercial content?", answer: sharedRightsGuidance },
+      { question: "How long should I expect the Bulin 47 render to take?", answer: "The delivered clip is 15 seconds long. Rendering time varies with queue demand, model processing, provider availability, and task status. The service does not guarantee completion within a fixed number of minutes." },
+      { question: "Where does my Bulin 47 upload go after generation?", answer: sharedPrivacyGuidance },
+    ],
+  },
+  "bad-times-ai": {
+    heading: "Follow the Bad Times choreography in one continuous take",
+    paragraphs: [
+      "Bad Times uses its original motion reference to guide a single subject through a continuous 15-second dance performance. The template follows the source choreography, rhythm, framing, and camera guidance while generating new footage around the uploaded character instead of pasting a face onto the reference performer. Output is available in 480P, 720P, or 1080P in a vertical 9:16 frame, with the credit price shown per resolution in the generator. It is designed for TikTok, Reels, Shorts, dance-trend posts, character edits, and social clips where recognizable movement matters more than cinematic scene changes.",
+      "Provide one JPG, PNG, or WEBP file up to 5 MB. Pick a clear, well-lit image with unobstructed facial or identifying features and enough visual information to understand the subject's appearance. Since the template depends on sustained body movement, a source that shows more than an extreme close-up is recommended, but it does not guarantee exact anatomy or flawless dance motion. People, animals, toys, and stylized characters are adapted according to their physical design. The format follows one uninterrupted choreography sequence in a vertical frame, so the result reads as a single continuous performance rather than a montage of scenes.",
+    ],
+    faqs: [
+      { question: "Can I commercially publish a Bad Times dance?", answer: sharedRightsGuidance },
+      { question: "How long does the 15-second Bad Times video take to process?", answer: "Fifteen seconds is the final video's duration, not a delivery estimate. Queue conditions, model processing, provider availability, and task state determine the wait, so no fixed generation time is promised." },
+      { question: "Is my Bad Times dance photo stored permanently?", answer: sharedPrivacyGuidance },
+      { question: "What should my Bad Times photo look like?", answer: "Pick a clear, well-lit JPG, PNG, or WEBP image up to 5 MB with the subject's facial or identifying features unobstructed. Because the dance involves sustained full-body movement, a photo that also shows the subject's body, clothing, and overall appearance gives the model more useful context than an extreme close-up. No source image guarantees exact anatomy or flawless dance motion." },
+      { question: "What are the Bad Times video specifications?", answer: "The configured result is 15 seconds in a vertical 9:16 frame, available in 480P, 720P, or 1080P. The credit price follows the resolution: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P, and the exact charge is shown in the generator before you generate." },
+      { question: "Which subjects can perform the Bad Times dance?", answer: "People, pets, toys, and illustrated characters are all supported. The choreography is adapted to the subject's species and anatomy, so a pet stays a pet instead of being turned into a person." },
+      { question: "How is Bad Times different from the other dance templates?", answer: "Bad Times follows one uninterrupted choreography sequence in a 15-second vertical format. Bulin 47 is a 15-second freestyle street performance, and Dime Dime Baby is a 9-second dance walk. All three use the site's resolution-based credit pricing." },
+      { question: "Does the Bad Times video include audio?", answer: "Yes. Audio is part of the configured format alongside the vertical 9:16 frame, though a particular soundtrack or exact synchronization is not guaranteed." },
+    ],
+  },
+  "ai-arrest-ai": {
+    heading: "A staged cinematic arrest prank, not a real police event",
+    paragraphs: [
+      "AI Arrest creates a fictional, non-bloody police arrest sequence with one uploaded subject as the lead. Across 8 seconds, the staged scene moves from an approach and detention at dusk to an escort toward a visible police car, then finishes with the subject entering the rear passenger area. The 480P, 720P, or 1080P 9:16 result is framed as a harmless screen performance rather than documentary footage or a depiction of a real incident. It can work for TikTok, Reels, Shorts, prank-style fiction, character scenarios, and dramatic social edits when the fictional context remains clear.",
+      "Upload one authorized JPG, PNG, or WEBP image up to 5 MB. Choose a clear, well-lit subject whose key facial, species, costume, or character features are not hidden. A source that shows the subject's broader appearance can give the model more context for walking and entering the vehicle, but it cannot guarantee perfect movement. The prompt adapts the scene gently for pets and non-human characters and prohibits harm, blood, weapons, humiliation, and distress. Unlike the site's dance formats, AI Arrest follows a narrative action sequence with a defined destination and cinematic dusk setting.",
+    ],
+    faqs: [
+      { question: "Can I use an AI Arrest prank video commercially?", answer: sharedRightsGuidance },
+      { question: "How long does the fictional arrest scene take to generate?", answer: "The final scene runs for 8 seconds. The processing wait depends on the live queue, model workload, provider availability, and task status. FaceOnTrend does not guarantee a specific completion time." },
+      { question: "How is my AI Arrest portrait processed and stored?", answer: sharedPrivacyGuidance },
+      { question: "Is the AI Arrest scene real?", answer: "No. The template creates a fictional, staged, non-violent police scene with one uploaded subject as the lead. The result is framed as a harmless screen performance rather than documentary footage or a depiction of a real incident, so keep the fictional context clear when you share it." },
+      { question: "What happens during the 8-second scene?", answer: "The configured prompt asks for a staged sequence: two police officers approach and detain the subject at dusk (0–2 seconds), guide them toward the police car (2–5 seconds), help them enter the rear passenger door (5–6 seconds), and finish with the subject inside the rear passenger area (6–8 seconds). The police car stays visible throughout, though exact moment-by-moment timing can vary between generations." },
+      { question: "Can I use a pet or cartoon character photo?", answer: "Yes. Pets, animals, toys, and illustrated characters are supported. For pets and animals the prompt calls for a gentle, playful, harmless scene with no distress, and non-human subjects keep their own species and visual style instead of being turned into people." },
+      { question: "What are the AI Arrest video specifications?", answer: "The configured result is 8 seconds in a vertical 9:16 frame, available in 480P, 720P, or 1080P." },
+      { question: "How do I avoid misleading use of an AI Arrest video?", answer: "Treat the output as fictional entertainment and keep that framing visible when you publish. Do not present the video as a real police event, documentary, or news footage, and only upload a photo whose likeness you have rights to use." },
+    ],
+  },
+  "dime-dime-baby-ai": {
+    heading: "Recreate the Dime Dime Baby dance walk",
+    paragraphs: [
+      "Dime Dime Baby is a 9-second vertical performance centered on one subject moving through a dance-walk sequence. The reference video guides choreography, timing, gestures, camera angles, and party-hall energy while the model creates a new rendition around the uploaded character. Output is 480P, 720P, or 1080P in 9:16, suitable for TikTok, Reels, Shorts, dance-trend participation, playful character posts, and quick before-and-after edits. The real demo on the page shows the template's established pacing before you choose to buy or generate.",
+      "Upload one front-facing JPG, PNG, or WEBP image up to 5 MB. The subject should be clear, well lit, and recognizable, with important facial or identifying features unobstructed. Because walking and dance movement involve the whole performer, a source that also shows the subject's body, clothing, shape, or distinctive markings can provide useful context, but no source guarantees perfect steps or anatomy. The sequence adapts movement for humans, animals, toys, and animated characters while preserving their visual type. Compared with Bulin 47's freestyle performance, Dime Dime Baby follows a shorter, more specifically timed dance walk.",
+    ],
+    sections: [
+      {
+        heading: "The Dime Dime Baby Dance Trend",
+        paragraphs: [
+          "The Dime Dime Baby format is a compact dance walk: one performer steps through a rhythmic walk with the body moving to the beat, framed in a vertical shot with casual party styling around them. Its recognizable features are the single-dancer setup, the steady stepping rhythm, and the way the whole performance fits inside a few seconds. Unlike group formats that depend on synchronized casts, this one only needs one subject, which is part of why it works so well as a short-form format.",
+          "Nine seconds is enough for a complete hook, a recognizable walk, and a clean finish, which makes the result easy to place on TikTok, Reels, and Shorts. The single-dancer structure also suits playful subjects, because pets, toys, and funny characters can step through the same walk while keeping their own visual type instead of being turned into people.",
+          "With FaceOnTrend, the trend format is recreated around your own authorized photo. The private reference video sets the choreography, timing, gestures, and camera, while the model builds a new rendition around your subject. You are not reusing anyone else's footage, and you must have rights to the photo and likeness you upload.",
+        ],
+      },
+      {
+        heading: "What Happens in the 9-Second Dance",
+        paragraphs: [
+          "The Dime Dime Baby template is a nine-second, single-subject dance walk. Its reference video provides guidance for the walk's timing, gestures, and camera treatment, while your photo supplies the subject. The playable demo shows the source performance, but the generated result is not guaranteed to repeat every motion or camera change at exactly the same moment.",
+          "The intended result emphasizes a recognizable subject performing a short rhythmic dance walk rather than a longer freestyle or group routine. Audio generation is enabled for this template, but neither a particular soundtrack nor exact synchronization with a specific song is guaranteed.",
+          "Your generated video recreates this 9-second structure around the subject you upload, in a vertical 9:16 frame at 480P, 720P, or 1080P. It does not reproduce the reference frame by frame, so the exact gestures, pacing details, and small movements can differ in every run.",
+        ],
+      },
+      {
+        heading: "Which Photo Works Best for Dime Dime Baby?",
+        paragraphs: [
+          "Upload one clear, front-facing JPG, PNG, or WEBP image up to 5 MB. The subject should be well lit and recognizable, with facial or identifying features unobstructed. Because the dance walk involves the whole performer, a photo that also shows the subject's body, clothing, shape, or distinctive markings gives the model more useful context than an extreme close-up of the face.",
+          "Avoid heavy blur, strong occlusion, and busy backgrounds that compete with the subject, since the model recreates the scene from what the photo shows. A pet, toy, or animated character works the same way a person does: the movement is adapted to the subject's species and anatomy, and the subject keeps its own visual type. No source image guarantees perfect steps, exact clothing, or flawless anatomy in the result.",
+          "For comparison, Bulin 47 is a 15-second freestyle street performance with stage energy, while the Halloween Dance coordinates a group of up to five subjects. Dime Dime Baby is the single-subject option: one photo, one dancer, a specifically timed 9-second dance walk.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "What is the Dime Dime Baby AI dance?", answer: "Dime Dime Baby is a 9-second, single-subject dance-walk format. A private reference video guides the choreography, timing, gestures, and camera framing, and the model creates a new vertical rendition around the subject you upload." },
+      { question: "How many photos do I need?", answer: "Exactly one. The template places a single uploaded subject at the center of the performance." },
+      { question: "Should I upload a portrait or a full-body photo?", answer: "A photo that shows the subject's body and clothing tends to work best, because the dance walk involves the whole performer. Keep it front-facing, clear, and well lit, with important features unobstructed. No image can guarantee perfect steps or anatomy." },
+      { question: "Can I create the dance with a pet photo?", answer: "Yes. People, pets, toys, and illustrated characters are all supported. The movement is adapted to the subject's species and anatomy, so a pet stays a pet instead of being turned into a person." },
+      { question: "Does the 9-second video include audio?", answer: "Yes. Audio is part of the configured format, alongside the vertical 9:16 frame." },
+      { question: "How is Dime Dime Baby different from Bulin 47?", answer: "Dime Dime Baby is a shorter, specifically timed 9-second dance walk with one subject, while Bulin 47 is a 15-second freestyle street performance with a different stage atmosphere. Both are vertical formats." },
+      { question: "Can I post the generated video on TikTok or Reels?", answer: "The vertical 9:16 output is designed for short-form platforms including TikTok and Reels. You still need rights to the uploaded photo and likeness, and FaceOnTrend does not grant rights to third-party music or other protected material." },
+      { question: "What happens if my Dime Dime Baby video fails?", answer: "Charged credits are returned to your balance when a generation definitively fails. On templates that offer the One-Time Pass, failed generations may be retried instead, and payment refunds are subject to the Refund Policy." },
+    ],
+  },
+  "gemini-rain-couple-ai": {
+    heading: "Bring two subjects together in a cinematic rain scene",
+    paragraphs: [
+      "Gemini Rain Couple uses exactly two authorized photos to create a 5-second interaction on a city street at night. For two consenting adult humans, the scene may use a gentle embrace and affectionate glances. If either subject is an animal, illustrated figure, toy, or other non-human character, the prompt switches to a warm, family-safe companionship moment rather than assuming romance. Blue and cyan night lighting, golden streetlights, wet reflections, falling rain, and soft background bokeh shape the 480P, 720P, or 1080P 9:16 result for TikTok, Reels, Shorts, paired character edits, friendship posts, or cinematic mood pieces.",
+      "Upload two JPG, PNG, or WEBP files, each no larger than 5 MB. Image 1 and Image 2 identify the two central subjects, so both should be clear, well lit, and free from heavy occlusion. Similar image quality and useful views of each subject's appearance can support continuity, but cannot guarantee flawless interaction or identity preservation. A private reference video guides the scene layout, camera movement, lighting, and pacing, while both characters' appearances come only from the two identity images; the template does not perform a traditional face swap. That two-subject structure makes it distinct from every single-subject and choreography-led format in the collection.",
+    ],
+    faqs: [
+      { question: "Can I use a Gemini Rain Couple scene commercially?", answer: sharedRightsGuidance },
+      { question: "How long does the two-photo rain scene take to generate?", answer: "The resulting rain scene is 5 seconds long. Processing time depends on the queue, two-image moderation and model processing, provider availability, and task status; no fixed turnaround is guaranteed." },
+      { question: "Are both Gemini Rain Couple photos saved?", answer: sharedPrivacyGuidance },
+    ],
+  },
+  "coffee-making-ai": {
+    heading: "Two characters, one kitchen coffee-making meme",
+    paragraphs: [
+      "Coffee Making AI is a comedy meme video generator for a kitchen coffee-making scene. Upload Character A first and Character B second. The private reference video guides the room, the coffee routine, the camera, and the timing, while each photo keeps its own identity. It fits two people, a dog and a cat, or other pets and illustrated characters. The frame is a vertical 15-second 9:16 video available in 480P, 720P, or 1080P, starting at 100 Credits. The exact price for your chosen resolution is shown in the generator before you generate. This is not an official platform partnership.",
+      "Use two JPG, PNG, or WEBP images, each up to 5 MB. Clear, well-lit views help the model keep faces, fur, markings, and clothing consistent while the pair follows the reference video's coffee-making actions. A dog stays a dog and a cat stays a cat; gestures adapt to anatomy instead of turning an animal into a person. The result is a new performance around your uploads, not a paste onto the reference performers. Photos go through safety checks and generation. They are not handled with zero retention: inputs are cleaned up after success or a definitive failure, finished videos stay in private storage for authorized download, and deletion requests follow the Privacy Policy. Publish only when you have rights to every photo and likeness. Window Peeper, Millionaire AI, and AI Arrest are the nearby comedy formats.",
+    ],
+    faqs: [
+      { question: "Can I use a Coffee Making AI video commercially?", answer: sharedRightsGuidance },
+      { question: "How long does the coffee-making video take to generate?", answer: "The finished coffee-making video is 15 seconds long. The 15-second output costs 100 Credits at 480P, 250 Credits at 720P, or 700 Credits at 1080P, and the exact price is shown in the generator before you generate. Processing time is separate from output length and depends on the live queue, model processing, provider availability, and the task's status. FaceOnTrend does not promise a fixed number of minutes." },
+      { question: "Are both coffee-making photos saved?", answer: sharedPrivacyGuidance },
+      { question: "Which photo becomes Character A?", answer: "The first image you upload (Image 1) defines Character A on the left, and the second image (Image 2) defines Character B on the right. The positions stay fixed for the whole video, so upload your files in the left-to-right order you want to see on screen." },
+      { question: "Can I pair a human with a pet?", answer: "Yes. Any two subjects you are authorized to use can share the scene, including two people, a person and a pet, or two illustrated characters. Each subject keeps its own species and appearance: a dog stays a dog and a cat stays a cat." },
+      { question: "How do I choose between 480P, 720P, and 1080P?", answer: "All three resolutions produce the same 15-second, 9:16 kitchen scene. The credit price changes: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact price for your selection is shown in the generator before you generate." },
+      { question: "Why is the One-Time Pass only available at 720P?", answer: "The One-Time Pass entitlement is configured for the 720P tier only. To choose 480P or 1080P, use the Credits path with a signed-in account." },
+      { question: "What is the difference between Credits and the One-Time Pass?", answer: "Credits belong to your signed-in account, are shared across every format, and are returned automatically when a generation definitively fails. The One-Time Pass is a single-use entitlement that needs no account; a failed generation restores the pass for a retry instead of refunding automatically, and payment refunds follow the Refund Policy." },
+    ],
+  },
+};
+
+export function getTemplateEditorialContent(templateId: string): TemplateEditorialContent | undefined {
+  return templateEditorialContent[templateId];
+}

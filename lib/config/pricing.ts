@@ -1,0 +1,224 @@
+import { siteProfile } from "./siteProfile.ts";
+import {
+  calculateCreditsRequired,
+  isBillableOutputDuration,
+} from "./creditPolicy.ts";
+
+export {
+  calculateCreditsRequired,
+  CREDIT_COST_EXAMPLES,
+  CREDITS_PER_OUTPUT_SECOND,
+} from "./creditPolicy.ts";
+
+export const PLANS = [
+  { id: "starter", priceUsd: siteProfile.creditPacks.starter.priceCents / 100, credits: siteProfile.creditPacks.starter.credits, recommended: false, productEnv: "WAFFO_PRODUCT_STARTER" },
+  { id: "creator", priceUsd: siteProfile.creditPacks.creator.priceCents / 100, credits: siteProfile.creditPacks.creator.credits, recommended: true, productEnv: "WAFFO_PRODUCT_CREATOR" },
+  { id: "pro", priceUsd: siteProfile.creditPacks.pro.priceCents / 100, credits: siteProfile.creditPacks.pro.credits, recommended: false, productEnv: "WAFFO_PRODUCT_PRO" },
+] as const;
+
+export type PlanId = (typeof PLANS)[number]["id"];
+export const CHECKOUT_CURRENCY = siteProfile.currency;
+export type DurationSeconds = number;
+export type ResolutionId = "480P" | "720P" | "1080P";
+export type AspectRatio = "9:16" | "16:9";
+
+export const RESOLUTIONS: { id: ResolutionId; label: string }[] = [
+  { id: "480P", label: "480P" },
+  { id: "720P", label: "720P HD" },
+  { id: "1080P", label: "1080P Full HD" },
+];
+
+// Bailian cost constants only cover the resolutions Bailian actually supports.
+// There is deliberately no 1080P entry: NanoAPI jobs record their own USD usage.
+export const PROVIDER_CNY_PER_SECOND: Partial<Record<ResolutionId, number>> = {
+  "480P": 0.3,
+  "720P": 0.6,
+};
+
+export function getPlan(id: string) { return PLANS.find((plan) => plan.id === id); }
+function positiveEnvInt(name: string): number | null {
+  const value = Number(process.env[name]);
+  return Number.isSafeInteger(value) && value > 0 ? value : null;
+}
+export function getConfiguredPlan(id: PlanId) {
+  const plan = getPlan(id);
+  if (!plan) return null;
+  const upper = id.toUpperCase();
+  const priceCents = positiveEnvInt(`CREDIT_PACK_${upper}_PRICE_CENTS`);
+  const credits = positiveEnvInt(`CREDIT_PACK_${upper}_CREDITS`);
+  if (!priceCents || !credits) return null;
+  return { ...plan, priceUsd: priceCents / 100, credits };
+}
+export function getConfiguredPlans() {
+  return PLANS.map((plan) => getConfiguredPlan(plan.id)).filter((plan): plan is NonNullable<typeof plan> => Boolean(plan));
+}
+
+/**
+ * Reference pack for the generator's USD equivalence estimate: the recommended
+ * pack when configured, otherwise the first configured pack. Undefined when no
+ * pack is configured, which hides the estimate entirely.
+ */
+export function getCreditPackReference() {
+  const plans = getConfiguredPlans();
+  const plan = plans.find((item) => item.recommended) ?? plans[0];
+  if (!plan) return undefined;
+  return {
+    packLabel: plan.id.charAt(0).toUpperCase() + plan.id.slice(1),
+    priceUsd: plan.priceUsd,
+    packCredits: plan.credits,
+  } as const;
+}
+/** Legacy fallback for code paths without a registered template quote. */
+export function getGenerationCredits(duration: DurationSeconds, _resolution?: ResolutionId) {
+  void _resolution;
+  return calculateCreditsRequired(duration);
+}
+
+const RESOLUTION_TIER_LABELS: Record<ResolutionId, string> = {
+  "480P": "480P Standard",
+  "720P": "720P HD",
+  "1080P": "1080P Full HD",
+};
+
+/**
+ * Resolution-tiered credit quotes for every active template. Prices scale
+ * proportionally to each template's reference duration, anchored on the
+ * original 15-second Coffee Making tiers (100 / 250 / 700) and rounded to
+ * whole credits. Multi-duration templates list per-duration prices in
+ * creditsByDuration. Keyed by template id, not by registry fields, so the
+ * template registry stays free of pricing metadata.
+ */
+type ResolutionCreditMap = Partial<Record<ResolutionId, number>>;
+const RESOLUTION_CREDIT_TIERS: Record<
+  string,
+  {
+    durationSeconds: readonly number[];
+    creditsByResolution: ResolutionCreditMap;
+    creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
+  }
+> = {
+  "damon-salvatore-ai": {
+    durationSeconds: [10, 15],
+    creditsByResolution: {},
+    creditsByDuration: {
+      10: { "480P": 67, "720P": 167, "1080P": 467 },
+      15: { "480P": 100, "720P": 250, "1080P": 700 },
+    },
+  },
+  "window-peeper-ai": {
+    durationSeconds: [14],
+    creditsByResolution: { "480P": 93, "720P": 233, "1080P": 653 },
+  },
+  "jme-ai-video": {
+    durationSeconds: [14],
+    creditsByResolution: { "480P": 93, "720P": 233, "1080P": 653 },
+  },
+  "halloween-dance-ai": {
+    durationSeconds: [12],
+    creditsByResolution: { "480P": 80, "720P": 200, "1080P": 560 },
+  },
+  "millionaire-ai": {
+    durationSeconds: [13],
+    creditsByResolution: { "480P": 87, "720P": 217, "1080P": 607 },
+  },
+  "bulin-47-ai": {
+    durationSeconds: [15],
+    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+  },
+  "bad-times-ai": {
+    durationSeconds: [15],
+    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+  },
+  "ai-arrest-ai": {
+    durationSeconds: [8],
+    creditsByResolution: { "480P": 53, "720P": 133, "1080P": 373 },
+  },
+  "dime-dime-baby-ai": {
+    durationSeconds: [9],
+    creditsByResolution: { "480P": 60, "720P": 150, "1080P": 420 },
+  },
+  "gemini-rain-couple-ai": {
+    durationSeconds: [5],
+    creditsByResolution: { "480P": 33, "720P": 83, "1080P": 233 },
+  },
+  "coffee-making-ai": {
+    durationSeconds: [15],
+    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+  },
+};
+
+/**
+ * The single server-side quote for a template, duration and resolution
+ * combination. Returns null when a tiered template is asked for a combination
+ * it does not sell; the duration-based fallback exists only for unregistered
+ * legacy callers and is not the public pricing rule for active templates.
+ */
+export function getTemplateGenerationCredits(
+  templateId: string | null | undefined,
+  duration: DurationSeconds,
+  resolution: ResolutionId
+): number | null {
+  const tier = templateId ? RESOLUTION_CREDIT_TIERS[templateId] : undefined;
+  if (tier) {
+    if (!tier.durationSeconds.includes(duration)) return null;
+    const map = tier.creditsByDuration?.[duration] ?? tier.creditsByResolution;
+    const credits = map[resolution];
+    return typeof credits === "number" ? credits : null;
+  }
+  return calculateCreditsRequired(duration);
+}
+
+export interface ResolutionPrice {
+  id: ResolutionId;
+  label: string;
+  credits: number;
+}
+
+function resolutionPriceList(map: ResolutionCreditMap): ResolutionPrice[] {
+  return RESOLUTIONS
+    .filter((item) => typeof map[item.id] === "number")
+    .map((item) => ({
+      id: item.id,
+      label: RESOLUTION_TIER_LABELS[item.id],
+      credits: map[item.id] as number,
+    }));
+}
+
+/** Low-to-high tier labels and prices for templates with tiered pricing; null elsewhere. */
+export function getTemplateResolutionPricing(
+  templateId: string | null | undefined,
+  duration?: DurationSeconds
+): ResolutionPrice[] | null {
+  const tier = templateId ? RESOLUTION_CREDIT_TIERS[templateId] : undefined;
+  if (!tier) return null;
+  const map = duration !== undefined && tier.creditsByDuration?.[duration]
+    ? tier.creditsByDuration[duration]
+    : tier.creditsByResolution;
+  return resolutionPriceList(map);
+}
+
+/** Per-duration tier prices for templates that price by duration; null elsewhere. */
+export function getTemplateResolutionPricingByDuration(
+  templateId: string | null | undefined
+): Partial<Record<DurationSeconds, ResolutionPrice[]>> | null {
+  const tier = templateId ? RESOLUTION_CREDIT_TIERS[templateId] : undefined;
+  if (!tier || !tier.creditsByDuration) return null;
+  return Object.fromEntries(
+    Object.entries(tier.creditsByDuration)
+      .map(([duration, map]) => [Number(duration), resolutionPriceList(map ?? {})])
+  );
+}
+
+export function normalizeResolution(value: string | null | undefined): ResolutionId | null {
+  if (value === "480P" || value === "480p") return "480P";
+  if (value === "720P" || value === "720p") return "720P";
+  if (value === "1080P" || value === "1080p") return "1080P";
+  return null;
+}
+export function normalizeDuration(value: string | number | null | undefined): DurationSeconds | null {
+  const number = typeof value === "number" ? value : Number(value);
+  return isBillableOutputDuration(number) ? number : null;
+}
+export function normalizeAspectRatio(value: string | null | undefined): AspectRatio | null {
+  return value === "9:16" || value === "16:9" ? value : null;
+}
