@@ -86,7 +86,7 @@ test("server billing, client display and template instructions use the same poli
     readFile(new URL("../components/generator/GeneratorTool.tsx", import.meta.url), "utf8"),
     readFile(new URL("../AGENTS.md", import.meta.url), "utf8"),
     readFile(new URL("../NEW_TEMPLATE_VARIABLES.md", import.meta.url), "utf8"),
-    readFile(new URL("../neon/migrations/0001_pioneertemplate.sql", import.meta.url), "utf8"),
+    readFile(new URL("../neon/migrations/0001_faceontrend.sql", import.meta.url), "utf8"),
   ]);
   assert.match(service, /getTemplateGenerationCredits\(template\.id,\s*duration,\s*resolution\)/);
   assert.doesNotMatch(service, /getGenerationCredits\(duration,\s*resolution\)/);

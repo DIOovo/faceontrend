@@ -165,6 +165,7 @@ export const nanoApiVideoProvider: VideoProvider = {
     });
     const payload = await nanoApiRequest("/tasks", {
       method: "POST",
+      // Retained so provider retries match tasks created before the brand migration.
       headers: { "Idempotency-Key": `pioneertemplate:${input.providerIdempotencyKey}` },
       body: JSON.stringify(body),
     }, {

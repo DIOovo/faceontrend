@@ -12,6 +12,7 @@
     "check:template": "node scripts/check-template-clean.mjs && node --experimental-strip-types scripts/check-template-registry.mjs",
     "template:check": "node --experimental-strip-types scripts/check-template-registry.mjs",
     "db:migrate": "node scripts/neon-migrate.mjs",
+    "db:migrate:brand": "node scripts/neon-migrate-brand.mjs",
     "db:migrate:guest": "node --env-file-if-exists=.env.local scripts/neon-migrate-guest.mjs",
     "db:migrate:provider": "node --env-file-if-exists=.env.local scripts/neon-migrate-provider.mjs",
     "media:prepare": "node --experimental-strip-types scripts/prepare-demo-media.mjs",

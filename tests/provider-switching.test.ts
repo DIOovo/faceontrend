@@ -20,14 +20,15 @@ test("historical and new jobs resolve their persisted provider independently of 
 
 test("provider settings migration is additive and restricts stored values", async () => {
   const db = new PGlite();
-  await db.exec("create schema pioneertemplate; create table pioneertemplate.generation_jobs(id uuid primary key, provider text not null);");
-  const migration = await readFile(new URL("../neon/migrations/0003_video_provider_settings.sql", import.meta.url), "utf8");
+  await db.exec("create schema faceontrend; create table faceontrend.generation_jobs(id uuid primary key, provider text not null);");
+  const migration = (await readFile(new URL("../neon/migrations/0003_video_provider_settings.sql", import.meta.url), "utf8"))
+    .replaceAll("pioneertemplate.", "faceontrend.");
   await db.exec(migration);
-  await db.query("insert into pioneertemplate.app_settings(key,value,updated_by) values ('video_api_provider','seeapi','admin@example.com')");
-  const selected = await db.query<{ value: string }>("select value from pioneertemplate.app_settings where key='video_api_provider'");
+  await db.query("insert into faceontrend.app_settings(key,value,updated_by) values ('video_api_provider','seeapi','admin@example.com')");
+  const selected = await db.query<{ value: string }>("select value from faceontrend.app_settings where key='video_api_provider'");
   assert.equal(selected.rows[0]?.value, "seeapi");
-  await assert.rejects(() => db.query("update pioneertemplate.app_settings set value='automatic' where key='video_api_provider'"));
-  const jobs = await db.query<{ total: number }>("select count(*)::int as total from pioneertemplate.generation_jobs");
+  await assert.rejects(() => db.query("update faceontrend.app_settings set value='automatic' where key='video_api_provider'"));
+  const jobs = await db.query<{ total: number }>("select count(*)::int as total from faceontrend.generation_jobs");
   assert.equal(jobs.rows[0]?.total, 0);
   await db.close();
 });

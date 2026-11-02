@@ -178,6 +178,7 @@ export const seeApiVideoProvider: VideoProvider = {
     const serializedBody = JSON.stringify(body);
     const payload = await seeApiRequest("/v1/generations", {
       method: "POST",
+      // Retained so provider retries match tasks created before the brand migration.
       headers: { "Idempotency-Key": `pioneertemplate:${input.providerIdempotencyKey}` },
       body: serializedBody,
     }, {

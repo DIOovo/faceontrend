@@ -17,7 +17,7 @@ Neon Auth is mounted at `/api/auth/[...path]`. Configure Google and email OTP in
 ## Storage boundaries
 
 - Existing public demos and reference videos remain in `vidoro-assets` at `https://assets.vidoro.io`; do not upload duplicates.
-- Customer photos and paid results use the separate bucket named by `R2_PRIVATE_BUCKET` under `private/pioneertemplate/`.
+- Customer photos and paid results use the separate bucket named by `R2_PRIVATE_BUCKET` under the retained compatibility prefix `private/pioneertemplate/`. Do not rename this prefix: existing database rows point to those objects.
 - The private bucket must have no public URL or custom domain. The application issues short-lived signed URLs.
 - Production fails closed if Neon or private R2 is unavailable. Local mock storage exists only outside production.
 - Real image moderation uses SeeAPI `nsfw-filter-2`; an unavailable or unknown verdict never passes.
@@ -42,4 +42,4 @@ npm run check:template
 npm run build
 ```
 
-`npm run db:check` validates a configured database without writing. `npm run db:migrate` uses only `DATABASE_URL_UNPOOLED` and applies the retained legacy `pioneertemplate` schema under a PostgreSQL advisory lock.
+`npm run db:check` validates the `faceontrend` schema without writing. Fresh databases use `npm run db:migrate`. The in-place production rename is a separate guarded operation: `CONFIRM_FACEONTREND_SCHEMA_RENAME=faceontrend npm run db:migrate:brand`. Run it only as part of a coordinated application cutover, using `DATABASE_URL_UNPOOLED` and a verified recovery branch.

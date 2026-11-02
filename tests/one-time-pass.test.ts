@@ -21,8 +21,8 @@ test("one-time purchases are fail-closed without requiring email delivery", asyn
 });
 
 test("database migration separates anonymous entitlements from account credits atomically", async () => {
-  const sql = await source("neon/migrations/0001_pioneertemplate.sql");
-  assert.match(sql, /create table if not exists pioneertemplate\.one_time_orders/i);
+  const sql = await source("neon/migrations/0001_faceontrend.sql");
+  assert.match(sql, /create table if not exists faceontrend\.one_time_orders/i);
   assert.match(sql, /purchase_mode='credits' and user_id is not null/i);
   assert.match(sql, /purchase_mode='one_time' and user_id is null/i);
   assert.match(sql, /generation_jobs_one_active_one_time_idx/i);
@@ -35,14 +35,14 @@ test("database migration separates anonymous entitlements from account credits a
 });
 
 test("browser-delivery migration is minimal, permanent-compatible and preserves legacy email RPCs", async () => {
-  const sql = await source("neon/migrations/0001_pioneertemplate.sql");
+  const sql = await source("neon/migrations/0001_faceontrend.sql");
   assert.match(sql, /valid_days between 0 and 365/i);
   assert.match(sql, /delivery_mode in \('email','browser'\)/i);
   assert.match(sql, /when v_order\.valid_days=0 then null/i);
   assert.match(sql, /claim_browser_one_time_generation/i);
   assert.match(sql, /delivery_mode='browser'[\s\S]*'awaiting_submission'/i);
   assert.match(sql, /delivery_mode='browser'[\s\S]*'completed'/i);
-  assert.match(sql, /create or replace function pioneertemplate\.claim_one_time_generation/i);
+  assert.match(sql, /create or replace function faceontrend\.claim_one_time_generation/i);
   assert.doesNotMatch(sql, /drop function.*claim_one_time_deliveries/i);
   assert.doesNotMatch(sql, /drop function.*finish_one_time_delivery/i);
 });

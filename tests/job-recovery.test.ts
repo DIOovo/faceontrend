@@ -78,7 +78,7 @@ test("transient recovery errors release the lease and can be retried", async () 
 
 test("database recovery uses expiring leases and skip-locked claims", async () => {
   const migration = await readFile(
-    new URL("../neon/migrations/0001_pioneertemplate.sql", import.meta.url),
+    new URL("../neon/migrations/0001_faceontrend.sql", import.meta.url),
     "utf8"
   );
   assert.match(migration, /for update skip locked/i);

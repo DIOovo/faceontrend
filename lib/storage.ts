@@ -4,6 +4,7 @@ import { Readable } from "node:stream";
 import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, ListObjectsV2Command, PutObjectCommand, R2_PRIVATE_BUCKET, getSignedUrl, r2Client, r2Configured } from "./r2.ts";
 
 const MOCK_ROOT = path.join(process.cwd(), ".mock-storage");
+// Immutable compatibility prefix: existing database rows and R2 objects use it.
 const PRIVATE_ROOT = "private/pioneertemplate";
 export const BUCKETS = { uploads: "uploads", results: "outputs", templates: "templates" } as const;
 export type BucketName = (typeof BUCKETS)[keyof typeof BUCKETS];

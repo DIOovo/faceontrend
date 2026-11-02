@@ -26,7 +26,7 @@
 - Neon PostgreSQL is the sole business database. Runtime uses pooled `DATABASE_URL`; migrations use direct `DATABASE_URL_UNPOOLED`. Credentials are server-only.
 - Neon Auth is the sole account system and must support Google plus email OTP. A verified Neon user ID is the business owner ID.
 - The production application callback is `https://faceontrend.com/api/auth/callback`; keep redirects internal and configure the Neon-managed Google callback exactly as shown by its console.
-- Cloudflare R2 is the sole binary store. `vidoro-assets` is public media only; `R2_PRIVATE_BUCKET` has no public/custom domain and stores private customer data under `private/pioneertemplate/`.
+- Cloudflare R2 is the sole binary store. `vidoro-assets` is public media only; `R2_PRIVATE_BUCKET` has no public/custom domain and stores private customer data under the retained compatibility prefix `private/pioneertemplate/`. Never rename that prefix during a brand or database migration.
 - Waffo is the payment authority. Verify raw webhook signatures before writes, then verify site/store, owner, product, currency, amount, and idempotency.
 - New Checkout sessions require exact local/remote Product ID, currency, and price parity. Historical and delayed webhooks are validated against their immutable local order snapshots.
 - Preserve the Waffo production-readiness gate: while approval cannot be reliably confirmed, do not make a real Wan request. The generation button may remain usable and return a neutral unavailable state.

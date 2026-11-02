@@ -1,15 +1,15 @@
 import "server-only";
 import { Pool, type PoolClient, type QueryResultRow } from "pg";
 
-export const DATABASE_SCHEMA = "pioneertemplate";
+export const DATABASE_SCHEMA = "faceontrend";
 export const databaseConfigured = Boolean(process.env.DATABASE_URL);
 
-const globalDatabase = globalThis as unknown as { pioneerTemplatePool?: Pool };
+const globalDatabase = globalThis as unknown as { faceOnTrendPool?: Pool };
 
 export function databasePool(): Pool {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_NOT_CONFIGURED");
-  return (globalDatabase.pioneerTemplatePool ??= new Pool({
+  return (globalDatabase.faceOnTrendPool ??= new Pool({
     connectionString,
     max: 10,
     idleTimeoutMillis: 30_000,

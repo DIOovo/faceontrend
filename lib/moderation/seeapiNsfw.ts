@@ -5,6 +5,7 @@ const DEFAULT_BASE_URL = "https://api.seeapi.com";
 const DEFAULT_TIMEOUT_MS = 45_000;
 const DEFAULT_POLL_DELAY_MS = 2_000;
 const DEFAULT_POLL_DELAYS_MS = [2_000, 2_000, 3_000, 4_000, 8_000, 8_000, 8_000, 8_000] as const;
+// Keep the established provider idempotency namespace across the brand migration.
 const IDEMPOTENCY_KEY_PREFIX = "pioneertemplate-nsfw";
 
 export type NsfwVerdict = "normal" | "nsfw";

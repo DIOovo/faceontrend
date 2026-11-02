@@ -182,7 +182,7 @@ test("production gates and the stable one-registry workflow are documented", asy
   assert.match(features, /ONE_TIME_PURCHASE_ENABLED !== "false"/);
 
   await access(new URL("../NEW_TEMPLATE_VARIABLES.md", import.meta.url));
-  await access(new URL("../neon/migrations/0001_pioneertemplate.sql", import.meta.url));
+  await access(new URL("../neon/migrations/0001_faceontrend.sql", import.meta.url));
 
   const agents = await readFile(new URL("../AGENTS.md", import.meta.url), "utf8");
   assert.match(agents, /Neon PostgreSQL/);

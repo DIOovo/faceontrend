@@ -39,28 +39,29 @@ test("all existing image and prompt verdicts fail closed except normal plus allo
 
 test("incremental guest migration preserves old orders and enforces paid, owned, single-use claims", async (t) => {
   const db = new PGlite();
-  await db.exec(await readFile(new URL("../neon/migrations/0001_pioneertemplate.sql",import.meta.url),"utf8"));
+  await db.exec(await readFile(new URL("../neon/migrations/0001_faceontrend.sql",import.meta.url),"utf8"));
   const session="a".repeat(64), other="b".repeat(64);
   const legacy=randomUUID();
-  await db.query(`insert into pioneertemplate.one_time_orders(id,anonymous_session_hash,waffo_buyer_identity,product_key,product_id,amount_cents,currency,valid_days,template_id,duration_seconds,resolution,aspect_ratio,photo_storage_ref,delivery_mode,checkout_expires_at)
+  await db.query(`insert into faceontrend.one_time_orders(id,anonymous_session_hash,waffo_buyer_identity,product_key,product_id,amount_cents,currency,valid_days,template_id,duration_seconds,resolution,aspect_ratio,photo_storage_ref,delivery_mode,checkout_expires_at)
     values($1,$2,'guest','generate-once','product',900,'USD',0,'window-peeper-ai',10,'720P','9:16','r2:private:legacy.webp','browser',now()+interval '1 day')`,[legacy,session]);
-  const migration=await readFile(new URL("../neon/migrations/0002_guest_checkout_upload.sql",import.meta.url),"utf8");
+  const migration=(await readFile(new URL("../neon/migrations/0002_guest_checkout_upload.sql",import.meta.url),"utf8"))
+    .replaceAll("pioneertemplate.","faceontrend.");
   await db.exec(migration);
   // Increment can be safely rerun; no baseline initialization is involved.
   await db.exec(migration);
   const order=randomUUID();
-  await db.query(`insert into pioneertemplate.one_time_orders(id,anonymous_session_hash,waffo_buyer_identity,product_key,product_id,amount_cents,currency,valid_days,template_id,duration_seconds,resolution,aspect_ratio,delivery_mode,upload_after_payment,checkout_expires_at)
+  await db.query(`insert into faceontrend.one_time_orders(id,anonymous_session_hash,waffo_buyer_identity,product_key,product_id,amount_cents,currency,valid_days,template_id,duration_seconds,resolution,aspect_ratio,delivery_mode,upload_after_payment,checkout_expires_at)
     values($1,$2,'guest-new','generate-once','product',900,'USD',0,'window-peeper-ai',10,'720P','9:16','browser',true,now()+interval '1 day')`,[order,session]);
-  const state=async(id=order)=>(await db.query<{payment_status:string;entitlement_status:string;workflow_status:string;photo_storage_ref:string|null;upload_after_payment:boolean}>("select * from pioneertemplate.one_time_orders where id=$1",[id])).rows[0];
-  const claim=(owner:string,ref="r2:private:validated.webp")=>db.query<{job_id:string;created:boolean}>("select * from pioneertemplate.claim_uploaded_one_time_generation($1,$2,$3,$4)",[order,owner,randomUUID(),ref]);
+  const state=async(id=order)=>(await db.query<{payment_status:string;entitlement_status:string;workflow_status:string;photo_storage_ref:string|null;upload_after_payment:boolean}>("select * from faceontrend.one_time_orders where id=$1",[id])).rows[0];
+  const claim=(owner:string,ref="r2:private:validated.webp")=>db.query<{job_id:string;created:boolean}>("select * from faceontrend.claim_uploaded_one_time_generation($1,$2,$3,$4)",[order,owner,randomUUID(),ref]);
   await t.test("unpaid visitor cannot generate",async()=>{
     assert.equal((await state()).photo_storage_ref,null);
     await assert.rejects(claim(session),/PAYMENT_NOT_CONFIRMED/);
     assert.equal((await state()).entitlement_status,"pending_payment");
   });
   await t.test("webhook fulfillment is idempotent and leads to upload",async()=>{
-    await db.query("select pioneertemplate.fulfill_one_time_order($1,$2)",[order,"waffo-new"]);
-    await db.query("select pioneertemplate.fulfill_one_time_order($1,$2)",[order,"waffo-new"]);
+    await db.query("select faceontrend.fulfill_one_time_order($1,$2)",[order,"waffo-new"]);
+    await db.query("select faceontrend.fulfill_one_time_order($1,$2)",[order,"waffo-new"]);
     assert.equal((await state()).workflow_status,"awaiting_upload");
     assert.equal((await state()).entitlement_status,"available");
   });
@@ -69,7 +70,7 @@ test("incremental guest migration preserves old orders and enforces paid, owned,
     assert.equal((await state()).entitlement_status,"available");
   });
   await t.test("missing and rejected uploads leave the pass available for corrected inputs",async()=>{
-    await assert.rejects(db.query("select * from pioneertemplate.claim_browser_one_time_generation($1,$2,$3)",[order,session,randomUUID()]),/UPLOAD_REQUIRED/);
+    await assert.rejects(db.query("select * from faceontrend.claim_browser_one_time_generation($1,$2,$3)",[order,session,randomUUID()]),/UPLOAD_REQUIRED/);
     assert.throws(()=>requireGuestModeration([{verdict:"nsfw"}],{verdict:"allow"}),/IMAGE_NOT_ALLOWED/);
     assert.equal((await state()).entitlement_status,"available");
     assert.equal((await state()).photo_storage_ref,null);
@@ -80,19 +81,19 @@ test("incremental guest migration preserves old orders and enforces paid, owned,
     assert.equal(results[0].rows[0].job_id,results[1].rows[0].job_id);
     assert.equal((await state()).photo_storage_ref,"r2:private:first.webp");
     const job=results[0].rows[0].job_id;
-    const jobs=await db.query<{credits_charged:number;user_id:string|null}>("select credits_charged,user_id from pioneertemplate.generation_jobs where id=$1",[job]);
+    const jobs=await db.query<{credits_charged:number;user_id:string|null}>("select credits_charged,user_id from faceontrend.generation_jobs where id=$1",[job]);
     assert.equal(jobs.rows[0].credits_charged,0); assert.equal(jobs.rows[0].user_id,null);
-    await db.query("update pioneertemplate.generation_jobs set status='succeeded' where id=$1",[job]);
-    await db.query("select pioneertemplate.complete_one_time_generation($1)",[job]);
+    await db.query("update faceontrend.generation_jobs set status='succeeded' where id=$1",[job]);
+    await db.query("select faceontrend.complete_one_time_generation($1)",[job]);
     assert.equal((await state()).entitlement_status,"consumed");
     assert.equal((await claim(session)).rows[0].created,false);
   });
   await t.test("old browser orders retain their pre-uploaded input path",async()=>{
     assert.equal((await state(legacy)).upload_after_payment,false);
-    await db.query("select pioneertemplate.fulfill_one_time_order($1,$2)",[legacy,"waffo-old"]);
+    await db.query("select faceontrend.fulfill_one_time_order($1,$2)",[legacy,"waffo-old"]);
     assert.equal((await state(legacy)).workflow_status,"awaiting_submission");
     assert.equal((await state(legacy)).photo_storage_ref,"r2:private:legacy.webp");
-    assert.equal((await db.query<{created:boolean}>("select * from pioneertemplate.claim_browser_one_time_generation($1,$2,$3)",[legacy,session,randomUUID()])).rows[0].created,true);
+    assert.equal((await db.query<{created:boolean}>("select * from faceontrend.claim_browser_one_time_generation($1,$2,$3)",[legacy,session,randomUUID()])).rows[0].created,true);
   });
   await db.close();
 });
