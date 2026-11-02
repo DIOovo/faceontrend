@@ -160,7 +160,7 @@ export const pages = {
         {
           title: "Generation availability and third-party services",
           paragraphs: [
-            "AI generation may fail, be delayed or be interrupted. The service currently uses SeeAPI Wan 3.0 and NanoAPI Genjutsu 1.0 for video generation, SeeAPI NSFW Filter 2.0 for image safety checks, Waffo for prompt checks and hosted checkout, Neon for authentication and business records, and Cloudflare R2 for private customer storage and public reference media. Their availability and processing may affect the service and its output.",
+            "AI generation may fail, be delayed or be interrupted. The service currently uses Wan and Seedance for video generation, SeeAPI NSFW Filter 2.0 for image safety checks, Waffo for prompt checks and hosted checkout, Neon for authentication and business records, and Cloudflare R2 for private customer storage and public reference media. Their availability and processing may affect the service and its output.",
             "No particular model, price, duration, resolution, processing time or result is promised unless it is expressly shown as available when you submit a request.",
           ],
         },
@@ -239,7 +239,7 @@ export const pages = {
         {
           title: "Third-party processing",
           paragraphs: [
-            "Uploaded content and generation parameters may be transmitted to SeeAPI Wan 3.0 and NanoAPI Genjutsu 1.0 for video generation, to SeeAPI NSFW Filter 2.0 for image safety checks, and to Waffo for configured prompt checks. These providers process data under their own terms and privacy practices; [SITE_NAME] does not claim zero retention or exclusion from model improvement unless the applicable provider has expressly confirmed it.",
+            "Uploaded content and generation parameters may be transmitted to Wan and Seedance for video generation, to SeeAPI NSFW Filter 2.0 for image safety checks, and to Waffo for configured prompt checks. These providers process data under their own terms and privacy practices; [SITE_NAME] does not claim zero retention or exclusion from model improvement unless the applicable provider has expressly confirmed it.",
             "Purchases are processed through Waffo. Waffo handles payment credentials through its hosted checkout; [SITE_NAME] keeps only the order and transaction metadata needed for fulfillment, support, accounting, fraud prevention and disputes.",
           ],
         },
