@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getRecommendedTemplates, getTemplateBySlug, templateCatalog, templateRecommendationLabel } from "@/lib/config/templateCatalog";
+import { getTemplateBySlug, templateCatalog } from "@/lib/config/templateCatalog";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, Film } from "lucide-react";
+import { ArrowLeft, Film } from "lucide-react";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { GeneratorTool } from "@/components/generator/GeneratorTool";
 import { TemplatePreviewVideo } from "@/components/templates/TemplatePreviewVideo";
@@ -115,7 +115,6 @@ export default async function TemplatePage({
     templateProviderReady(generationTemplate.providerOverride)
   );
   const editorialContent = getTemplateEditorialContent(template.slug);
-  const recommendedTemplates = getRecommendedTemplates(template.slug);
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
 
@@ -184,13 +183,6 @@ export default async function TemplatePage({
         />
       </section>
       {editorialContent ? <TemplateEditorialContent content={editorialContent} /> : null}
-      <section className="detail-more" aria-labelledby="more-templates">
-        <h2 id="more-templates">Find your next format</h2>
-        <div className="detail-more__links">{recommendedTemplates.map(item => (
-          <Link key={item.slug} href={`/templates/${item.slug}`}>{templateRecommendationLabel(item.pageTitle)}<ArrowUpRight size={15} /></Link>
-        ))}</div>
-        <Link className="detail-more__all" href="/templates">Browse all AI video templates<ArrowUpRight size={15} /></Link>
-      </section>
     </main>
     <Footer lang="en" />
     </>

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { generationTemplates } from "../lib/config/generationTemplates.ts";
-import { getRecommendedTemplates, templateCatalog, templateRecommendationLabel } from "../lib/config/templateCatalog.ts";
+import { templateCatalog } from "../lib/config/templateCatalog.ts";
 import { templateEditorialContent } from "../lib/config/templateEditorialContent.ts";
 import { calculateCreditsRequired } from "../lib/config/creditPolicy.ts";
 import { decodePhotoStorageRefs, encodePhotoStorageRefs } from "../lib/generation/inputPhotos.ts";
@@ -28,10 +28,6 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
   assert.equal(gemini?.isActive, false);
   assert.equal(gemini?.display.publicPage, false);
   assert.equal(templateCatalog.some((template) => template.slug === "gemini-rain-couple-ai"), false);
-  for (const template of templateCatalog) {
-    assert.equal(getRecommendedTemplates(template.slug).some((item) => item.slug === "gemini-rain-couple-ai"), false);
-  }
-
   const retainedTemplateIds = [
     "damon-salvatore-ai",
     "bad-times-ai",
@@ -92,8 +88,7 @@ test("all public template pages expose distinct SEO copy", () => {
   }
 });
 
-test("each template has unique editorial copy, its FAQ set and a balanced recommendation graph", () => {
-  const incoming = new Map(templateCatalog.map((template) => [template.slug, 0]));
+test("each template has unique editorial copy and its FAQ set", () => {
   const introductions = new Set<string>();
 
   for (const template of templateCatalog) {
@@ -116,48 +111,7 @@ test("each template has unique editorial copy, its FAQ set and a balanced recomm
     }
     assert.equal(introductions.has(introduction), false, `${template.slug} introduction is duplicated`);
     introductions.add(introduction);
-
-    const recommendations = getRecommendedTemplates(template.slug);
-    assert.equal(recommendations.length, 3, `${template.slug} must have three recommendations`);
-    assert.equal(new Set(recommendations.map((item) => item.slug)).size, 3);
-    assert.equal(recommendations.some((item) => item.slug === template.slug), false);
-    const sameCategory = recommendations.filter((item) => item.collection === template.collection);
-    assert.deepEqual(
-      recommendations.slice(0, sameCategory.length).map((item) => item.slug),
-      sameCategory.map((item) => item.slug),
-      `${template.slug} should list same-category templates first`,
-    );
-    for (const recommendation of recommendations) {
-      assert.equal(["ai-arrest-ai", "gemini-rain-couple-ai"].includes(recommendation.slug), false);
-      const label = templateRecommendationLabel(recommendation.pageTitle);
-      assert.match(label, / AI$/);
-      assert.doesNotMatch(label, /WindowPeeper|BadTimes/);
-      incoming.set(recommendation.slug, (incoming.get(recommendation.slug) ?? 0) + 1);
-    }
   }
-
-  const excluded = new Set(["ai-arrest-ai", "gemini-rain-couple-ai"]);
-  for (const [slug, count] of incoming) {
-    if (excluded.has(slug)) assert.equal(count, 0, slug);
-    else assert.ok(count >= 2, `${slug} has only ${count} incoming links`);
-  }
-  assert.deepEqual(getRecommendedTemplates("millionaire-ai").map((item) => item.slug), [
-    "coffee-making-ai", "window-peeper-ai", "damon-salvatore-ai",
-  ]);
-  assert.deepEqual(getRecommendedTemplates("coffee-making-ai").map((item) => item.slug), [
-    "millionaire-ai", "window-peeper-ai", "bad-times-ai",
-  ]);
-  assert.deepEqual(getRecommendedTemplates("ai-arrest-ai").map((item) => item.slug), [
-    "coffee-making-ai", "millionaire-ai", "window-peeper-ai",
-  ]);
-  assert.deepEqual(getRecommendedTemplates("window-peeper-ai").map((item) => item.slug), [
-    "coffee-making-ai", "millionaire-ai", "dime-dime-baby-ai",
-  ]);
-  assert.equal(templateRecommendationLabel("Window Peeper AI Video Generator"), "Window Peeper AI");
-  assert.equal(templateRecommendationLabel("Bad Times AI Dance Video Generator"), "Bad Times AI");
-  assert.equal(templateRecommendationLabel("Bulin 47 AI Video Generator"), "Bulin 47 AI");
-  assert.equal(templateRecommendationLabel("Damon Salvatore AI Video Generator"), "Damon Salvatore AI");
-  assert.equal(templateRecommendationLabel("Coffee Making AI Video Generator"), "Coffee Making AI");
 });
 
 test("photo reference bundles round-trip without changing the database schema", () => {

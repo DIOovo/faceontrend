@@ -64,7 +64,7 @@ One valid registry entry automatically creates:
 - the shared authenticated wallet and purchase entry;
 - Reserve / Commit / Release behavior and idempotency protection;
 - One-Time Pass support when the shared product is configured;
-- sitemap entries, metadata and related-template links;
+- sitemap entries and metadata;
 - server validation, moderation and the existing Wan 3.0 request path.
 
 ## Generation modes
