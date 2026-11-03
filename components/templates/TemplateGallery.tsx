@@ -77,7 +77,7 @@ function TemplateCard({ template, active, eager, onActiveChange }: {
       <div className="template-card__content">
         <h3>{template.title}</h3>
         <div className="template-card__meta">
-          <span>{template.generationActive ? <>{duration}s <span className="meta-dot">·</span> {template.creditQuote ?? `${calculateCreditsRequired(duration)} Credits`}</> : "Duration pending"}</span>
+          <span>{duration ? <>{duration}s <span className="meta-dot">·</span> {template.creditQuote ?? `${calculateCreditsRequired(duration)} Credits`}</> : "Duration pending"}</span>
           <span className="template-card__arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>
         </div>
       </div>

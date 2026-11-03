@@ -25,7 +25,7 @@ test("FaceOnTrend exposes the active server-owned generation configurations", ()
     "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai",
     "coffee-making-ai",
   ]);
-  assert.equal(videoConfig.templates.filter((template) => template.display.publicPage).length, 3);
+  assert.equal(videoConfig.templates.filter((template) => template.display.publicPage).length, 5);
   assert.equal(videoConfig.templates.find((template) => template.id === "window-peeper-ai")?.generationMode, "reference-edit");
   assert.equal(videoConfig.templates.find((template) => template.id === "halloween-dance-ai")?.maxPhotos, 5);
   assert.deepEqual(videoConfig.templates.find((template) => template.id === "bad-times-ai")?.durationSeconds, [15]);

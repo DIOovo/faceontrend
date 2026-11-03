@@ -48,6 +48,8 @@ test("every active template quotes server-side tiers scaled from its duration an
     "dime-dime-baby-ai": { duration: 9, prices: [60, 150, 420] },
     "gemini-rain-couple-ai": { duration: 5, prices: [33, 83, 233] },
     "coffee-making-ai": { duration: 15, prices: [100, 250, 700] },
+    "jisoo-addicted-dance-ai": { duration: 15, prices: [100, 250, 700] },
+    "first-time-in-a-fancy-cafe-ai": { duration: 15, prices: [100, 250, 700] },
   };
   const resolutionIds = ["480P", "720P", "1080P"] as const;
   for (const [slug, spec] of Object.entries(singleDurationPrices)) {

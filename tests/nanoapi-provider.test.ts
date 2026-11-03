@@ -174,14 +174,16 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
   });
 });
 
-test("all 11 NanoAPI templates build a 720P body regardless of registry prompt length", () => {
+test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 11);
+  assert.equal(nanoTemplates.length, 13);
   for (const template of nanoTemplates) {
     const duration = template.durationSeconds[0];
-    // Mirror of validateInput: the duration must have a registered reference
-    // and the photo count must stay inside the template's declared range.
-    assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
+    // Active jobs still need a registered reference. Inactive page shells may
+    // omit it until the clip exists; the body below uses a test URL only.
+    if (template.isActive) {
+      assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
+    }
     const body = buildNanoApiRequestBody({
       imageUrls: Array.from({ length: template.minPhotos ?? 1 }, (_, index) => `https://input.invalid/image-${index + 1}.png`),
       videoUrl: "https://input.invalid/reference.mp4",
@@ -215,7 +217,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");

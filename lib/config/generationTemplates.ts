@@ -404,6 +404,90 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "generationMode": "reference-edit",
     "minPhotos": 2,
     "maxPhotos": 2
+  },
+  // Page shell. Genjutsu motion_control does not accept a prompt, so `prompt`
+  // stays empty. Leave poster, preview, show file, and referenceByDuration
+  // unset until these real files exist, then set isActive to true:
+  // - public/posters/jisoo-addicted-dance-ai.webp -> display.posterUrl
+  // - a 15s hallway reference clip -> referenceByDuration[15]
+  // - a preview file -> display.showFile or display.previewVideoUrl
+  {
+    "id": "jisoo-addicted-dance-ai",
+    "display": {
+      "order": 12,
+      "updatedAt": "2026-11-03T18:15:00+08:00",
+      "title": "Jisoo Addicted Dance",
+      "pageTitle": "Jisoo Addicted Dance AI Video Generator",
+      "seoTitle": "Jisoo Addicted Dance AI Video Generator | FaceOnTrend",
+      "seoDescription": "Upload 1 or 2 photos for a 15-second hallway dance in 480P, 720P, or 1080P and 9:16. Unofficial fan remake. Generation stays off until the reference video is ready.",
+      "shortTitle": "JA",
+      "category": "Hallway dance",
+      "description": "One or two photos become a 15-second vertical hallway dance duet.",
+      "collection": "Dance & music",
+      "tone": "rose",
+      "publicPage": true
+    },
+    "title": {
+      "en": "Jisoo Addicted Dance",
+      "es": "Jisoo Addicted Dance",
+      "de": "Jisoo Addicted Dance",
+      "it": "Jisoo Addicted Dance"
+    },
+    "model": "wan3.0-video",
+    "prompt": "",
+    "durationSeconds": [15],
+    "resolutions": ["480P", "720P", "1080P"],
+    "aspectRatios": ["9:16"],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {},
+    "trustedReferenceUrlPrefixes": [],
+    "isActive": false,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "minPhotos": 1,
+    "maxPhotos": 2
+  },
+  // Page shell. Same empty NanoAPI prompt. Pending media, then isActive true:
+  // - public/posters/first-time-in-a-fancy-cafe-ai.webp -> display.posterUrl
+  // - a 15s cafe reference clip -> referenceByDuration[15]
+  // - a preview file -> display.showFile or display.previewVideoUrl
+  {
+    "id": "first-time-in-a-fancy-cafe-ai",
+    "display": {
+      "order": 13,
+      "updatedAt": "2026-11-03T18:15:00+08:00",
+      "title": "Fancy Cafe",
+      "pageTitle": "First Time in a Fancy Cafe AI Video Generator",
+      "seoTitle": "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend",
+      "seoDescription": "Upload 1 or 2 photos for a 15-second fancy-cafe comedy in 480P, 720P, or 1080P and 9:16, from a mistaken table seat to sitting the right way.",
+      "shortTitle": "FC",
+      "category": "Cafe comedy",
+      "description": "One or two photos become a 15-second fancy-cafe seating mix-up.",
+      "collection": "Comedy",
+      "tone": "amber",
+      "publicPage": true
+    },
+    "title": {
+      "en": "First Time in a Fancy Cafe",
+      "es": "First Time in a Fancy Cafe",
+      "de": "First Time in a Fancy Cafe",
+      "it": "First Time in a Fancy Cafe"
+    },
+    "model": "wan3.0-video",
+    "prompt": "",
+    "durationSeconds": [15],
+    "resolutions": ["480P", "720P", "1080P"],
+    "aspectRatios": ["9:16"],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {},
+    "trustedReferenceUrlPrefixes": [],
+    "isActive": false,
+    "provider": "nanoapi",
+    "generationMode": "reference-edit",
+    "minPhotos": 1,
+    "maxPhotos": 2
   }
 ];
 

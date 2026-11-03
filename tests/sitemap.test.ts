@@ -4,7 +4,7 @@ import { publicSitemapEntries } from "../lib/config/publicSitemap.ts";
 import { templateCatalog } from "../lib/config/templateCatalog.ts";
 
 const lastmodPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
-const taskToday = Date.parse("2026-11-02T23:59:59+08:00");
+const taskToday = Date.parse("2026-11-03T23:59:59+08:00");
 const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
 
 test("sitemap lastmod comes from content revisions and includes the guide", () => {
@@ -53,7 +53,7 @@ test("sitemap lists the indexable public pages with real revision dates", () => 
     ["https://faceontrend.com/terms", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.4 }],
     ["https://faceontrend.com/acceptable-use-policy", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.4 }],
     ["https://faceontrend.com/refund", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.4 }],
-    ["https://faceontrend.com/templates", { lastModified: "2026-11-02T12:50:00+08:00", changeFrequency: "weekly", priority: 0.7 }],
+    ["https://faceontrend.com/templates", { lastModified: "2026-11-03T18:15:00+08:00", changeFrequency: "weekly", priority: 0.7 }],
   ]);
 
   for (const [url, expectedEntry] of expected) {

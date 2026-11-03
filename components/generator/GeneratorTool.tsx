@@ -94,6 +94,8 @@ export function GeneratorTool({
   const animTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const pollFailureCount = useRef(0);
 
+  const secondPhotoOptional = maxPhotos === 2 && minPhotos < maxPhotos;
+  const secondPhotoLabel = `${photoLabels?.second ?? "Image 2"}${secondPhotoOptional ? " (optional)" : ""}`;
   const durationOptions = supportedDurations?.length ? supportedDurations : [duration];
   const resolutionOptions = supportedResolutions?.length ? supportedResolutions : [resolution];
   const activePricing = resolutionPricingByDuration?.[selectedDuration] ?? resolutionPricing;
@@ -354,7 +356,7 @@ export function GeneratorTool({
       return;
     }
     if (!file) return setErrorMsg(t.toolErrorNoFile);
-    if (maxPhotos === 2 && !file2) return setErrorMsg(`Please upload ${photoLabels?.second ?? "Image 2"}.`);
+    if (maxPhotos === 2 && !secondPhotoOptional && !file2) return setErrorMsg(`Please upload ${photoLabels?.second ?? "Image 2"}.`);
     const uploadedCount = 1 + (file2 ? 1 : 0) + additionalFiles.length;
     if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
     if (!consent.every(Boolean)) return setErrorMsg(t.toolErrorNoConsent);
@@ -524,7 +526,7 @@ export function GeneratorTool({
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-semibold text-zinc-200">{photoLabels?.second ?? "Image 2"}</label>
+                <label className="mb-1 block text-sm font-semibold text-zinc-200">{secondPhotoLabel}</label>
                 <input
                   ref={inputRef2}
                   type="file"
@@ -535,7 +537,7 @@ export function GeneratorTool({
                 {fileUrl2 ? (
                   <div className="flex items-center gap-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={fileUrl2} alt={photoLabels?.second ?? "Image 2"} className="h-16 w-16 rounded-lg object-cover" />
+                    <img src={fileUrl2} alt={secondPhotoLabel} className="h-16 w-16 rounded-lg object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm text-zinc-300">{file2?.name}</p>
                       <button
@@ -552,7 +554,7 @@ export function GeneratorTool({
                     className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
                   >
                     <span className="text-2xl">＋</span>
-                    <span className="text-sm font-semibold">{photoLabels ? `Upload ${photoLabels.second}` : "Upload Image 2"}</span>
+                    <span className="text-sm font-semibold">{`Upload ${secondPhotoLabel}`}</span>
                     <span className="px-6 text-center text-[11px] leading-snug">{t.toolUploadHint}</span>
                   </button>
                 )}

@@ -9,10 +9,10 @@ import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } fr
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
 
 test("active and preview gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 11);
+  assert.equal(generationTemplates.length, 13);
   assert.equal(generationTemplates.filter((template) => template.isActive).length, 10);
-  assert.equal(generationTemplates.filter((template) => template.display.publicPage).length, 3);
-  assert.equal(templateCatalog.length, 10);
+  assert.equal(generationTemplates.filter((template) => template.display.publicPage).length, 5);
+  assert.equal(templateCatalog.length, 12);
   for (const config of generationTemplates.filter((template) => template.isActive || template.display.publicPage)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -58,8 +58,10 @@ test("all public template pages expose distinct SEO copy", () => {
     ["ai-arrest-ai", "AI Arrest Prank Video Generator | FaceOnTrend"],
     ["dime-dime-baby-ai", "Dime Dime Baby AI Video Generator | FaceOnTrend"],
     ["coffee-making-ai", "Coffee Making AI Video Generator | FaceOnTrend"],
+    ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
+    ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
   ]);
-  assert.equal(templateCatalog.length, 10);
+  assert.equal(templateCatalog.length, 12);
   for (const template of templateCatalog) {
     assert.match(template.pageTitle, /Video Generator$/);
     assert.equal((template.pageTitle.match(/AI/g) ?? []).length, 1, template.pageTitle);
@@ -76,6 +78,8 @@ test("all public template pages expose distinct SEO copy", () => {
   assert.equal(templateCatalog.find((item) => item.slug === "dime-dime-baby-ai")?.generationActive, true);
   assert.equal(templateCatalog.find((item) => item.slug === "gemini-rain-couple-ai"), undefined);
   assert.equal(templateCatalog.find((item) => item.slug === "coffee-making-ai")?.generationActive, true);
+  assert.equal(templateCatalog.find((item) => item.slug === "jisoo-addicted-dance-ai")?.generationActive, false);
+  assert.equal(templateCatalog.find((item) => item.slug === "first-time-in-a-fancy-cafe-ai")?.generationActive, false);
 
   const expectedDurations = new Map([
     ["halloween-dance-ai", /\b12(?: s|-second)\b/],
@@ -98,7 +102,7 @@ test("each template has unique editorial copy and its FAQ set", () => {
     const wordCount = introduction.trim().split(/\s+/).length;
     assert.ok(wordCount >= 150 && wordCount <= 250, `${template.slug} introduction has ${wordCount} words`);
     const deepDiveSlugs = new Set(["halloween-dance-ai", "dime-dime-baby-ai"]);
-    const expandedFaqSlugs = new Set(["bad-times-ai", "ai-arrest-ai", "coffee-making-ai"]);
+    const expandedFaqSlugs = new Set(["bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
     if (deepDiveSlugs.has(template.slug)) {
       assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
     } else if (expandedFaqSlugs.has(template.slug)) {
@@ -207,6 +211,29 @@ test("Coffee Making is a two-photo reference-edit kitchen meme at 15 seconds", (
   assert.doesNotMatch(coffee.prompt, /TikTok|CapCut/i);
 });
 
+test("Jisoo and Fancy Cafe are inactive NanoAPI page shells with empty prompts", () => {
+  for (const id of ["jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"] as const) {
+    const template = generationTemplates.find((item) => item.id === id)!;
+    const gallery = templateCatalog.find((item) => item.slug === id);
+    assert.equal(template.provider, "nanoapi");
+    assert.equal(template.prompt, "");
+    assert.equal(template.isActive, false);
+    assert.equal(template.display.publicPage, true);
+    assert.equal(template.generationMode, "reference-edit");
+    assert.equal(template.minPhotos, 1);
+    assert.equal(template.maxPhotos, 2);
+    assert.deepEqual(template.durationSeconds, [15]);
+    assert.deepEqual(template.resolutions, ["480P", "720P", "1080P"]);
+    assert.deepEqual(template.aspectRatios, ["9:16"]);
+    assert.deepEqual(template.referenceByDuration, {});
+    assert.equal(template.display.posterUrl, undefined);
+    assert.equal(template.display.previewVideoUrl, undefined);
+    assert.equal(template.display.showFile, undefined);
+    assert.equal(gallery?.generationActive, false);
+    assert.equal(gallery?.creditQuote, "From 100 Credits");
+  }
+});
+
 test("AI Arrest is framed as a staged, nonviolent film performance", () => {
   const prompt = generationTemplates.find((template) => template.id === "ai-arrest-ai")?.prompt ?? "";
   assert.match(prompt, /cinematic, fictional police arrest scene/);
@@ -218,6 +245,10 @@ test("AI Arrest is framed as a staged, nonviolent film performance", () => {
 
 test("every registered final prompt supports non-human subjects without changing its generation mode", () => {
   for (const template of generationTemplates) {
+    if (!template.prompt.trim()) {
+      assert.equal(template.provider, "nanoapi", `${template.id} may omit a prompt only on NanoAPI`);
+      continue;
+    }
     assert.match(
       template.prompt,
       /pet|animal|cartoon character|fictional character/i,

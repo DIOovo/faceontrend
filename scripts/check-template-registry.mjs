@@ -55,7 +55,13 @@ for (const template of generationTemplates) {
   if (template.generationMode === "image-scene" && template.maxPhotos !== 1) {
     fail(id, "image-scene accepts exactly one photo");
   }
-  if (!template.prompt?.trim() || template.prompt.length > 10_000) fail(id, "prompt must contain 1-10000 characters");
+  // Genjutsu motion_control does not accept a prompt. NanoAPI entries may leave
+  // the field empty instead of storing a script the provider will never send.
+  if (typeof template.prompt !== "string" || template.prompt.length > 10_000) {
+    fail(id, "prompt must contain 0-10000 characters");
+  } else if (template.provider !== "nanoapi" && !template.prompt.trim()) {
+    fail(id, "prompt must contain 1-10000 characters");
+  }
   if (!template.durationSeconds.length || template.durationSeconds.some((value) => !Number.isInteger(value) || value < 1 || value > 30)) {
     fail(id, "durationSeconds must contain integers from 1 to 30");
   }
@@ -68,7 +74,13 @@ for (const template of generationTemplates) {
   if (template.aspectRatios.length !== 1 || template.aspectRatios[0] !== "9:16") {
     fail(id, "the current shared generator supports one 9:16 aspect ratio per template");
   }
-  if (template.generationMode !== "image-scene" && template.generationMode !== "reference-images") {
+  // Inactive page shells may omit the reference clip until the file exists.
+  // Active reference-led formats still fail closed without one.
+  if (
+    template.isActive &&
+    template.generationMode !== "image-scene" &&
+    template.generationMode !== "reference-images"
+  ) {
     for (const duration of template.durationSeconds) {
       if (!template.referenceByDuration[duration]) fail(id, `missing reference for ${duration}s`);
     }

@@ -20,10 +20,11 @@ import { templateProviderReady } from "@/lib/providers/providerSelection";
 import { getTemplateEditorialContent } from "@/lib/config/templateEditorialContent";
 import { TemplateEditorialContent } from "@/components/templates/TemplateEditorialContent";
 
-const COFFEE_PHOTO_LABELS = {
-  first: "Character A",
-  second: "Character B",
-} as const;
+const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "coffee-making-ai": { first: "Character A", second: "Character B" },
+  "jisoo-addicted-dance-ai": { first: "Lead dancer", second: "Dance partner" },
+  "first-time-in-a-fancy-cafe-ai": { first: "On the table", second: "Walks in" },
+};
 
 const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
@@ -32,14 +33,18 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
   "coffee-making-ai": "Image 1 defines Character A on the left, and Image 2 defines Character B on the right.",
   "gemini-rain-couple-ai": "Image 1 and Image 2 identify the two central subjects.",
   "halloween-dance-ai": "Photos keep the order you upload them in, so select your files in the left-to-right cast order you want on screen.",
+  "jisoo-addicted-dance-ai": "Image 1 is the lead dancer. Image 2 is an optional dance partner.",
+  "first-time-in-a-fancy-cafe-ai": "Image 1 starts on the table. Image 2 is optional and is the guest who walks in and sits on the bench.",
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
   const min = template.minPhotos ?? 1;
   const max = template.maxPhotos ?? 1;
   const photoCount = min === max
-    ? (min === 1 ? "Upload one photo." : "Upload exactly two photos.")
-    : `Upload one to ${max} photos, and each photo becomes one member of the cast.`;
+    ? (min === 1 ? "Upload one photo." : min === 2 ? "Upload exactly two photos." : `Upload exactly ${min} photos.`)
+    : max > 2
+      ? `Upload one to ${max} photos, and each photo becomes one member of the cast.`
+      : `Upload ${min} or ${max} photos.`;
   const orderNote = PHOTO_ORDER_NOTES[template.id];
   const outputSpec = `The result is a ${template.durationSeconds.join(" / ")}-second ${template.resolutions.join(" / ")} ${template.aspectRatios[0]} video.`;
   return [photoCount, orderNote, outputSpec].filter(Boolean).join(" ");
@@ -106,7 +111,7 @@ export default async function TemplatePage({
   const aspectRatio = generationTemplate
     ? (generationTemplate.height >= generationTemplate.width ? "9:16" : "16:9")
     : registeredTemplate.aspectRatios[0];
-  const modelLabel = generationTemplate?.providerOverride === "nanoapi"
+  const modelLabel = generationTemplate?.providerOverride === "nanoapi" || registeredTemplate.provider === "nanoapi"
     ? NANOAPI_MODEL_LABEL
     : registeredTemplate.model.replace("wan3.0-video", "Wan 3.0 Video");
   const generationAvailable = Boolean(
@@ -135,7 +140,7 @@ export default async function TemplatePage({
           <p className="template-detail__description">{template.seoDescription}</p>
           <div className="template-detail__facts">
             <span>{modelLabel}</span>
-            <span>{generationTemplate ? `${registeredTemplate.durationSeconds.join(" / ")}s output` : "Output duration pending verification"}</span>
+            <span>{`${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
             <span>{resolutionPricing
               ? `${resolutionPricing[0].id}–${resolutionPricing[resolutionPricing.length - 1].id} · From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`
               : "Server-priced output tier"}</span>
@@ -159,7 +164,7 @@ export default async function TemplatePage({
           <h2 id="template-generator-title">Create with this template</h2>
           <p>{generationTemplate
             ? uploadGuidance
-            : "Review the upload flow, duration, resolution and credit cost for this format. Generation stays unavailable until its source material and output specification pass verification."}</p>
+            : `${uploadGuidance} Generation stays unavailable until the reference video is in place.`}</p>
         </div>
         <GeneratorTool
           lang="en"
@@ -174,7 +179,7 @@ export default async function TemplatePage({
           minPhotos={minPhotos}
           maxPhotos={maxPhotos}
           modelLabel={modelLabel}
-          photoLabels={template.slug === "coffee-making-ai" ? COFFEE_PHOTO_LABELS : undefined}
+          photoLabels={PHOTO_LABELS[template.slug]}
           resolutionPricing={resolutionPricing ?? undefined}
           resolutionPricingByDuration={resolutionPricingByDuration ?? undefined}
           oneTimeLockResolution={resolutionPricing ? "720P" : undefined}

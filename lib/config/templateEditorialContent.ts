@@ -226,6 +226,36 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "What is the difference between Credits and the One-Time Pass?", answer: "Credits belong to your signed-in account, are shared across every format, and are returned automatically when a generation definitively fails. The One-Time Pass is a single-use entitlement that needs no account; a failed generation restores the pass for a retry instead of refunding automatically, and payment refunds follow the Refund Policy." },
     ],
   },
+  "jisoo-addicted-dance-ai": {
+    heading: "A hallway dance duet from one or two photos",
+    paragraphs: [
+      "Jisoo Addicted Dance is a 15-second vertical hallway duet for one or two authorized photos. Image 1 is the lead dancer. Image 2, when you add it, is the friend who dances beside them. Genjutsu motion control follows the reference clip, so this page does not add a written choreography prompt. Output is 480P, 720P, or 1080P at 9:16. The credit price uses the shared 15-second tiers: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact charge is shown in the generator before you generate. This is an unofficial fan remake and is not affiliated with any artist or label.",
+      "Use one or two JPG, PNG, or WEBP images, each up to 5 MB. A clear, well-lit view of the face, hair or fur, and clothing helps keep each subject recognizable. People, pets, toys, and illustrated characters can lead the clip, and a non-human subject keeps its own species. With only Image 1, the reference clip still supplies the partner motion. The page can be browsed now. Generation stays off until the hallway reference video and poster are in place. Photos used for a later generation go through safety checks, are cleaned up after success or a definitive failure, and the finished video stays in private storage for authorized download. Deletion requests follow the Privacy Policy. Publish only when you have rights to every photo and likeness. Bad Times, Dime Dime Baby, and Halloween Dance are the nearby dance formats.",
+    ],
+    faqs: [
+      { question: "Can I use a Jisoo Addicted Dance video commercially?", answer: sharedRightsGuidance },
+      { question: "How long does the hallway dance take to generate?", answer: "The finished dance is 15 seconds long. It costs 100 Credits at 480P, 250 Credits at 720P, or 700 Credits at 1080P, and the exact price is shown in the generator before you generate. Processing time is separate from output length and depends on the live queue, model processing, provider availability, and the task's status. Generation stays unavailable until the hallway reference video is in place. FaceOnTrend does not promise a fixed number of minutes." },
+      { question: "Are the dance photos saved?", answer: sharedPrivacyGuidance },
+      { question: "Which photo is the lead dancer?", answer: "Image 1 is the lead dancer. Image 2 is optional and is the dance partner. Upload them in that order. With only Image 1, the reference clip still supplies the partner's motion once that video file is added." },
+      { question: "What are the Jisoo Addicted Dance video specifications?", answer: "The configured result is 15 seconds in a vertical 9:16 frame, available in 480P, 720P, or 1080P. The credit price follows the resolution: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P." },
+      { question: "Is this an official artist video?", answer: "No. This is an unofficial fan remake and is not affiliated with the artists, their labels, or the source recording. The page does not ask the model to preserve a celebrity identity. Motion comes from the reference clip after that file is supplied, and you must have rights to every photo you upload." },
+    ],
+  },
+  "first-time-in-a-fancy-cafe-ai": {
+    heading: "A fancy-cafe seating mix-up from one or two photos",
+    paragraphs: [
+      "First Time in a Fancy Cafe is a 15-second comedy in one continuous cafe shot. Image 1 is the guest who starts on the tiny wall table. Image 2, if you add it, is the guest who walks in and sits on the bench. The reference clip carries the motion, so this format does not use a written scene prompt. The frame is vertical 9:16 in 480P, 720P, or 1080P, starting at 100 Credits. The exact price for 720P and 1080P is shown in the generator before you generate. Any sound comes from the reference ambience rather than a named commercial track.",
+      "Use one or two JPG, PNG, or WEBP images, each up to 5 MB. Image 1 should show the subject on the table, and Image 2 should show the guest who knows the bench. Clear, well-lit views help keep faces, fur, markings, and clothing consistent while the reference supplies the action. A dog stays a dog and an illustrated character keeps its design. Generation stays unavailable until the cafe reference video and poster are provided. Photos used later are processed for safety checks, cleaned up after success or a definitive failure, and the finished video stays in private storage for authorized download. Publish only when you have rights to every photo and likeness. Coffee Making AI, Window Peeper, and Millionaire AI are the nearby comedy formats.",
+    ],
+    faqs: [
+      { question: "Can I use a Fancy Cafe video commercially?", answer: sharedRightsGuidance },
+      { question: "How long does the fancy-cafe video take to generate?", answer: "The finished cafe video is 15 seconds long. It costs 100 Credits at 480P, 250 Credits at 720P, or 700 Credits at 1080P, and the exact price is shown in the generator before you generate. Processing time depends on the live queue, model processing, provider availability, and the task's status. Generation stays unavailable until the cafe reference video is in place. FaceOnTrend does not promise a fixed number of minutes." },
+      { question: "Are both fancy-cafe photos saved?", answer: sharedPrivacyGuidance },
+      { question: "Which photo sits on the table?", answer: "Image 1 is the guest who starts on the tiny wall table. Image 2 is optional and is the guest who walks in and sits on the bench. Upload the files in that order." },
+      { question: "How do I choose between 480P, 720P, and 1080P?", answer: "All three resolutions produce the same 15-second, 9:16 cafe scene. The credit price changes: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact price for your selection is shown in the generator before you generate." },
+      { question: "Does the fancy-cafe video use a specific song?", answer: "No. The page does not target a commercial track. Any sound comes from the reference clip's own ambience after that file is added, and FaceOnTrend does not grant rights to third-party music." },
+    ],
+  },
 };
 
 export function getTemplateEditorialContent(templateId: string): TemplateEditorialContent | undefined {
