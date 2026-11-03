@@ -5,6 +5,7 @@ import {
   buildNanoApiRequestBody,
   getNanoApiTaskId,
   mapNanoApiTask,
+  nanoApiPromptForTemplate,
   toNanoApiResolution,
 } from "./nanoapiRequest";
 import { r2Configured } from "../r2";
@@ -16,7 +17,6 @@ const DEFAULT_BASE_URL = "https://api.nanoapi.ai/v1";
 const REQUEST_TIMEOUT_MS = 20_000;
 const INPUT_URL_TTL_SECONDS = 24 * 60 * 60;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
 type NanoApiRequestContext = {
   jobId?: string;
   providerTaskId?: string;
@@ -119,6 +119,10 @@ export const nanoApiVideoProvider: VideoProvider = {
       imageUrls: Array.from({ length: input.photoCount }, (_, index) => `https://input.invalid/image-${index + 1}.png`),
       videoUrl: "https://input.invalid/reference.mp4",
       resolution: input.resolution,
+      prompt: nanoApiPromptForTemplate(
+        input.template,
+        input.photoSlots ?? Array.from({ length: input.photoCount }, (_, index) => index + 1),
+      ),
       minImages: input.template.minPhotos ?? 1,
       maxImages: input.template.maxPhotos ?? 1,
     });
@@ -160,6 +164,10 @@ export const nanoApiVideoProvider: VideoProvider = {
       imageUrls,
       videoUrl,
       resolution,
+      prompt: nanoApiPromptForTemplate(
+        input.template,
+        input.photoSlots ?? Array.from({ length: photoRefs.length }, (_, index) => index + 1),
+      ),
       minImages: minPhotos,
       maxImages: maxPhotos,
     });

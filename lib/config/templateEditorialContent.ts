@@ -6,7 +6,13 @@ export type TemplateFaq = {
 export type TemplateEditorialContent = {
   heading: string;
   paragraphs: readonly [string, string];
-  sections?: readonly { heading: string; paragraphs: readonly string[] }[];
+  aliases?: readonly string[];
+  sections?: readonly {
+    heading: string;
+    paragraphs?: readonly string[];
+    subsections?: readonly { heading: string; paragraph: string }[];
+  }[];
+  faqHeading?: string;
   faqs: readonly TemplateFaq[];
 };
 
@@ -227,33 +233,102 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     ],
   },
   "jisoo-addicted-dance-ai": {
-    heading: "A hallway dance duet from one or two photos",
+    heading: "What Is the Jisoo Addicted Dance Trend?",
     paragraphs: [
-      "Jisoo Addicted Dance is a 15-second vertical hallway duet for one or two authorized photos. Image 1 is the lead dancer. Image 2, when you add it, is the friend who dances beside them. Genjutsu motion control follows the reference clip, so this page does not add a written choreography prompt. Output is 480P, 720P, or 1080P at 9:16. The credit price uses the shared 15-second tiers: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact charge is shown in the generator before you generate. This is an unofficial fan remake and is not affiliated with any artist or label.",
-      "Use one or two JPG, PNG, or WEBP images, each up to 5 MB. A clear, well-lit view of the face, hair or fur, and clothing helps keep each subject recognizable. People, pets, toys, and illustrated characters can lead the clip, and a non-human subject keeps its own species. With only Image 1, the reference clip still supplies the partner motion. The page can be browsed now. Generation stays off until the hallway reference video and poster are in place. Photos used for a later generation go through safety checks, are cleaned up after success or a definitive failure, and the finished video stays in private storage for authorized download. Deletion requests follow the Privacy Policy. Publish only when you have rights to every photo and likeness. Bad Times, Dime Dime Baby, and Halloween Dance are the nearby dance formats.",
+      "The Jisoo Addicted Dance trend is a viral hallway duet centered on two synchronized dancer roles. On FaceOnTrend, Dancer 1 (Jisoo) maps to the black-haired role in the reference video, while Dancer 2 (Rosé) maps to the blonde-haired role. Upload either role or both: each box is optional, but at least one photo is required. The template produces a 15-second vertical video in 480P, 720P, or 1080P at 9:16. The credit price uses the shared 15-second tiers: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact charge is shown before generation. This is an unofficial fan remake and is not affiliated with any artist or label.",
+      "Use one or two JPG, PNG, or WEBP images, each up to 5 MB. A clear view of the face, hair or fur, and clothing helps keep each subject recognizable. People, pets, toys, and illustrated characters can lead the clip, and a non-human subject keeps its own species. If you upload one photo, NanoAPI maps it only to the dancer box you selected and does not assign a replacement to the other role. Photos go through safety checks, are cleaned up after success or a definitive failure, and the finished video stays in private storage for authorized download. Deletion requests follow the Privacy Policy. Publish only when you have rights to every photo and likeness. Bad Times, Dime Dime Baby, and Halloween Dance are the nearby dance formats.",
     ],
+    aliases: [
+      "Jisoo Addicted Dance Challenge",
+      "Jisoo and Rosé Addicted Dance",
+      "ADDICTED Dance Trend",
+      "Chaesoo Dance",
+    ],
+    sections: [
+      {
+        heading: "How to Make a Jisoo Addicted Dance AI Video",
+        subsections: [
+          { heading: "1. Upload Your Photos", paragraph: "Choose Dancer 1 (Jisoo), Dancer 2 (Rosé), or both. Use a clear photo for every dancer role you want to replace." },
+          { heading: "2. Generate the Dance", paragraph: "Select the output settings and generate the video. The template maps each uploaded subject to the matching role in the reference dance." },
+          { heading: "3. Download Your Video", paragraph: "When generation finishes, preview the completed 15-second dance and use the available download option to save it." },
+        ],
+      },
+      {
+        heading: "Create the Jisoo and Rosé Addicted Dance With Your Photos",
+        paragraphs: [
+          "Use one photo to take over a single dancer role, or upload two photos to place yourself and a friend into the duet. Dancer 1 (Jisoo) controls the black-haired role, and Dancer 2 (Rosé) controls the blonde-haired role, so you decide exactly which person appears in each position.",
+        ],
+      },
+      {
+        heading: "What Happens in the Jisoo Addicted Dance Video?",
+        paragraphs: [
+          "The reference-led video presents a coordinated two-person dance in a vertical hallway composition. The selected subjects follow the movement, timing, and role positions of the reference clip while retaining the recognizable appearance supplied by each uploaded photo.",
+        ],
+      },
+      {
+        heading: "What Photos Work Best for the Jisoo Addicted Dance AI?",
+        paragraphs: [
+          "Choose a clear, well-lit photo with one recognizable subject per upload. Keep the face, hair or fur, and defining features visible, and avoid heavy blur or objects covering the subject. A full or partial body view can provide useful clothing and pose context, but you do not need to photograph yourself in a hallway or recreate the dance pose beforehand.",
+        ],
+      },
+    ],
+    faqHeading: "Jisoo Addicted Dance AI FAQ",
     faqs: [
       { question: "Can I use a Jisoo Addicted Dance video commercially?", answer: sharedRightsGuidance },
-      { question: "How long does the hallway dance take to generate?", answer: "The finished dance is 15 seconds long. It costs 100 Credits at 480P, 250 Credits at 720P, or 700 Credits at 1080P, and the exact price is shown in the generator before you generate. Processing time is separate from output length and depends on the live queue, model processing, provider availability, and the task's status. Generation stays unavailable until the hallway reference video is in place. FaceOnTrend does not promise a fixed number of minutes." },
+      { question: "How long does the hallway dance take to generate?", answer: "The finished dance is 15 seconds long. It costs 100 Credits at 480P, 250 Credits at 720P, or 700 Credits at 1080P, and the exact price is shown in the generator before you generate. Processing time is separate from output length and depends on the live queue, model processing, provider availability, and the task's status. FaceOnTrend does not promise a fixed number of minutes." },
       { question: "Are the dance photos saved?", answer: sharedPrivacyGuidance },
-      { question: "Which photo is the lead dancer?", answer: "Image 1 is the lead dancer. Image 2 is optional and is the dance partner. Upload them in that order. With only Image 1, the reference clip still supplies the partner's motion once that video file is added." },
+      { question: "Which photo controls each dancer?", answer: "Dancer 1 (Jisoo) controls the black-haired role, and Dancer 2 (Rosé) controls the blonde-haired role. Both upload boxes are optional, but you must upload at least one photo. With one photo, only the selected dancer role is mapped to that subject." },
       { question: "What are the Jisoo Addicted Dance video specifications?", answer: "The configured result is 15 seconds in a vertical 9:16 frame, available in 480P, 720P, or 1080P. The credit price follows the resolution: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P." },
-      { question: "Is this an official artist video?", answer: "No. This is an unofficial fan remake and is not affiliated with the artists, their labels, or the source recording. The page does not ask the model to preserve a celebrity identity. Motion comes from the reference clip after that file is supplied, and you must have rights to every photo you upload." },
+      { question: "Is this an official artist video?", answer: "No. This is an unofficial fan remake and is not affiliated with the artists, their labels, or the source recording. The page does not ask the model to preserve a celebrity identity. Motion comes from the configured reference clip, and you must have rights to every photo you upload." },
     ],
   },
   "first-time-in-a-fancy-cafe-ai": {
     heading: "A fancy-cafe seating mix-up from one or two photos",
     paragraphs: [
-      "First Time in a Fancy Cafe is a 15-second comedy in one continuous cafe shot. Image 1 is the guest who starts on the tiny wall table. Image 2, if you add it, is the guest who walks in and sits on the bench. The reference clip carries the motion, so this format does not use a written scene prompt. The frame is vertical 9:16 in 480P, 720P, or 1080P, starting at 100 Credits. The exact price for 720P and 1080P is shown in the generator before you generate. Any sound comes from the reference ambience rather than a named commercial track.",
-      "Use one or two JPG, PNG, or WEBP images, each up to 5 MB. Image 1 should show the subject on the table, and Image 2 should show the guest who knows the bench. Clear, well-lit views help keep faces, fur, markings, and clothing consistent while the reference supplies the action. A dog stays a dog and an illustrated character keeps its design. Generation stays unavailable until the cafe reference video and poster are provided. Photos used later are processed for safety checks, cleaned up after success or a definitive failure, and the finished video stays in private storage for authorized download. Publish only when you have rights to every photo and likeness. Coffee Making AI, Window Peeper, and Millionaire AI are the nearby comedy formats.",
+      "First Time in a Fancy Cafe is a 15-second comedy in one continuous cafe shot. Image 1 is the guest who starts on the tiny wall table. Image 2, if you add it, is the guest who walks in and sits on the bench. The reference clip carries the motion, while a short role-mapping instruction keeps each uploaded subject assigned to the matching character. The frame is vertical 9:16 in 480P, 720P, or 1080P, starting at 100 Credits. The exact price for 720P and 1080P is shown in the generator before you generate. Any sound comes from the reference ambience rather than a named commercial track.",
+      "Use one or two JPG, PNG, or WEBP images, each up to 5 MB. Image 1 should show the subject on the table, and Image 2 should show the guest who knows the bench. Clear, well-lit views help keep faces, fur, markings, and clothing consistent while the reference supplies the action. A dog stays a dog and an illustrated character keeps its design. Photos are processed for safety checks, cleaned up after success or a definitive failure, and the finished video stays in private storage for authorized download. Publish only when you have rights to every photo and likeness. Coffee Making AI, Window Peeper, and Millionaire AI are the nearby comedy formats.",
     ],
+    sections: [
+      {
+        heading: "What Is the First Time in a Fancy Cafe Trend?",
+        paragraphs: [
+          "The First Time in a Fancy Cafe trend is a short visual comedy about someone entering an elegant cafe without understanding how the seating works. The main character treats a tiny wall table or unusual surface as the place to sit. Another guest then walks in, uses the bench normally, and quietly reveals the mistake. The awkward realization is the punchline: the first guest has tried to look confident in a setting they do not understand, only to discover the correct seat a moment later.",
+          "The format is also known as Your First Time in a Fancy Cafe, the Fancy Cafe AI Trend, First Time at a Fancy Cafe, and the Fancy Coffee Shop Trend. These names describe the same basic setup: an unfamiliar upscale cafe, a seating misunderstanding, and a final reaction that turns the scene into a relatable meme rather than a polished lifestyle video.",
+        ],
+      },
+      {
+        heading: "How to Make a First Time in a Fancy Cafe AI Video",
+        paragraphs: [
+          "Step 1 — Upload Your Photo. Choose one clear image for the guest who begins on the table. You can add a second photo for the person who walks into the cafe and sits on the bench.",
+          "Step 2 — Generate the Video. Once generation is available, select your output settings and let the template place the uploaded subjects into the First Time in a Fancy Cafe scene. You do not need to write a prompt or edit the reference video yourself.",
+          "Step 3 — Download Your Video. When the generation finishes, preview the result and use the available download option to save your completed fancy cafe video.",
+        ],
+      },
+      {
+        heading: "What Happens in the First Time in a Fancy Cafe Video?",
+        paragraphs: [
+          "The video opens with the first guest already settled on the small table as if it were a normal seat. Their confident pose makes the misunderstanding clear without needing an explanation. A second guest enters the cafe, notices the room, and sits on the actual bench.",
+          "That ordinary action exposes the mistake. The first guest realizes how the seating is meant to work, reacts to the awkward moment, and changes position. The contrast between the elegant cafe setting and the simple social error gives the First Time in a Fancy Cafe video its comedy.",
+        ],
+      },
+      {
+        heading: "What Photo Works Best for the Fancy Cafe AI Template?",
+        paragraphs: [
+          "Use a clear, well-lit photo with one recognizable subject in each uploaded image. Keep the face or other defining features visible, and avoid heavy blur, sunglasses, hands, or objects covering important details when possible. A photo that includes some clothing and body context can also help the subject remain recognizable through the seated movement.",
+          "You do not need to take the photo inside a cafe. The cafe setting, camera angle, and actions come from the video template. Image 1 supplies the guest who starts on the table. Image 2 is optional and supplies the guest who walks in and sits on the bench.",
+        ],
+      },
+    ],
+    faqHeading: "First Time in a Fancy Cafe AI FAQ",
     faqs: [
-      { question: "Can I use a Fancy Cafe video commercially?", answer: sharedRightsGuidance },
-      { question: "How long does the fancy-cafe video take to generate?", answer: "The finished cafe video is 15 seconds long. It costs 100 Credits at 480P, 250 Credits at 720P, or 700 Credits at 1080P, and the exact price is shown in the generator before you generate. Processing time depends on the live queue, model processing, provider availability, and the task's status. Generation stays unavailable until the cafe reference video is in place. FaceOnTrend does not promise a fixed number of minutes." },
-      { question: "Are both fancy-cafe photos saved?", answer: sharedPrivacyGuidance },
-      { question: "Which photo sits on the table?", answer: "Image 1 is the guest who starts on the tiny wall table. Image 2 is optional and is the guest who walks in and sits on the bench. Upload the files in that order." },
-      { question: "How do I choose between 480P, 720P, and 1080P?", answer: "All three resolutions produce the same 15-second, 9:16 cafe scene. The credit price changes: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact price for your selection is shown in the generator before you generate." },
-      { question: "Does the fancy-cafe video use a specific song?", answer: "No. The page does not target a commercial track. Any sound comes from the reference clip's own ambience after that file is added, and FaceOnTrend does not grant rights to third-party music." },
+      { question: "What is the First Time in a Fancy Cafe trend?", answer: "It is a short comedy format in which a guest visiting an elegant cafe misunderstands the seating, sits on a small table, and realizes the mistake after another person enters and uses the bench normally." },
+      { question: "How do I make a First Time in a Fancy Cafe AI video?", answer: "Upload one clear photo, optionally add a second person, choose the available output settings, and generate the template. Once the result is ready, preview it and use the available download option." },
+      { question: "Can I use two photos?", answer: "Yes. Image 1 is the guest who starts on the tiny wall table. Image 2 is optional and is the guest who walks in and sits on the bench. Upload the files in that order." },
+      { question: "What photo should I upload?", answer: "Use a clear, well-lit image with one recognizable subject and visible defining features. Avoid heavy blur or anything covering the face when possible. The photo does not need a cafe background because the template supplies the setting and action." },
+      { question: "Do I need an AI prompt?", answer: "No. The scene, character roles, and reference action are already configured by the template, so there is no prompt field for you to complete." },
+      { question: "How long is the generated video?", answer: "The finished cafe video is 15 seconds long. It costs 100 Credits at 480P, 250 Credits at 720P, or 700 Credits at 1080P, and the exact price is shown in the generator before you generate. Processing time depends on the live queue, model processing, provider availability, and the task's status. FaceOnTrend does not promise a fixed number of minutes." },
+      { question: "Is there a First Time in a Fancy Cafe CapCut template?", answer: "This page provides an AI recreation and video generator rather than an official CapCut template. You upload your own photo and use the configured AI scene instead of editing a CapCut project." },
+      { question: "What is the First Time in a Fancy Cafe AI prompt?", answer: "It refers to the instructions that define the cafe scene and the two character roles. You do not need to write or paste that prompt because the template already contains the required configuration." },
     ],
   },
 };

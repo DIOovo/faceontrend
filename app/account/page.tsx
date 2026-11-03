@@ -5,7 +5,7 @@ import { AccountClient } from "@/components/auth/AccountClient";
 import { site } from "@/lib/config/site";
 
 export const metadata: Metadata = {
-  title: `Your account — ${site.brand}`,
+  title: { absolute: `Your account — ${site.brand}` },
   description: "Your credits, orders and login details.",
   robots: { index: false, follow: false },
 };

@@ -32,6 +32,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ orde
     deliveryStatus: order.deliveryStatus,
     hasEmail: Boolean(order.contactEmail),
     uploadAfterPayment: order.uploadAfterPayment,
+    templateId: order.templateId,
     minPhotos: getTemplate(order.templateId)?.minPhotos ?? 1,
     maxPhotos: getTemplate(order.templateId)?.maxPhotos ?? 1,
     jobId: order.currentGenerationJobId,
@@ -74,7 +75,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ord
     return privateNoStoreJson({ jobId: job.id, status: job.status });
   } catch (error) {
     const code = error instanceof Error ? error.message : "INTERNAL_ERROR";
-    const status = ["INVALID_EMAIL","NO_FILE","NO_CONSENT","BAD_FILE_TYPE","NOT_ENOUGH_PHOTOS","TOO_MANY_PHOTOS","UPLOAD_REQUIRED","IMAGE_NOT_ALLOWED","PROMPT_NOT_ALLOWED"].includes(code) ? 400
+    const status = ["INVALID_EMAIL","NO_FILE","NO_CONSENT","BAD_FILE_TYPE","NOT_ENOUGH_PHOTOS","TOO_MANY_PHOTOS","PHOTO_SLOT_UNSUPPORTED","UPLOAD_REQUIRED","IMAGE_NOT_ALLOWED","PROMPT_NOT_ALLOWED"].includes(code) ? 400
       : code === "FILE_TOO_LARGE" ? 413
       : code.startsWith("SEEAPI_") || ["PAYMENT_NOT_CONFIRMED","ENTITLEMENT_NOT_AVAILABLE","TEMPLATE_NOT_READY","ENTITLEMENT_EXPIRED","PROVIDER_SPEC_NOT_SUPPORTED"].includes(code) ? 409
         : ["GENERATION_TEMPORARILY_UNAVAILABLE","MODERATION_UNAVAILABLE","PROMPT_REVIEW_REQUIRED","VIDEO_PROVIDER_NOT_CONFIGURED","GENERATION_STATE_UNCERTAIN"].includes(code) ? 503

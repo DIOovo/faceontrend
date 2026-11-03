@@ -23,7 +23,7 @@ export default function PricingPage() {
   const oneTimeReady = oneTimeCheckoutReady();
   const plans = getConfiguredPlans();
   const tieredTemplates = generationTemplates
-    .filter((template) => template.isActive)
+    .filter((template) => template.display.publicPage !== false)
     .map((template) => ({ template, pricing: getTemplateResolutionPricing(template.id, template.durationSeconds[0]), pricingByDuration: getTemplateResolutionPricingByDuration(template.id) }))
     .filter((item): item is { template: typeof item.template; pricing: NonNullable<typeof item.pricing>; pricingByDuration: typeof item.pricingByDuration } => Boolean(item.pricing));
   return (

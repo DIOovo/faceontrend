@@ -21,7 +21,6 @@ export interface VideoTemplate {
   audio: boolean;
   promptExtend: false;
   referenceByDuration: Partial<Record<number, string>>;
-  isActive: boolean;
   /** Binds one template to a non-default provider. Templates without it keep the site-wide SeeAPI/Bailian choice. */
   provider?: "nanoapi";
   generationMode?: GenerationMode;
@@ -137,18 +136,20 @@ export function getDemoVideoUrls(config: {
 }
 
 export function getTemplate(id: string | null | undefined): VideoTemplate | undefined {
-  return videoConfig.templates.find((template) => template.id === id && template.isActive);
+  return videoConfig.templates.find(
+    (template) => template.id === id && template.display.publicPage !== false
+  );
 }
 
 export function getActiveTemplate(): VideoTemplate | undefined {
-  return videoConfig.templates.find((template) => template.isActive);
+  return videoConfig.templates.find((template) => template.display.publicPage !== false);
 }
 
 export function videoConfigurationReady(templateId?: string): boolean {
   const template = templateId ? getTemplate(templateId) : getActiveTemplate();
   return Boolean(
     template &&
-      template.prompt.trim() &&
+      (template.provider === "nanoapi" || template.prompt.trim()) &&
       (!requiresReferenceVideo(template.generationMode) ||
         template.durationSeconds.every((duration) => Boolean(template.referenceByDuration[duration])))
   );

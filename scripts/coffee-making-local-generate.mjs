@@ -40,7 +40,7 @@ if (!apiKey) throw new Error("SEEAPI_API_KEY_MISSING");
 if (!accountId || !accessKeyId || !secretAccessKey || !bucket) throw new Error("R2_NOT_CONFIGURED");
 
 const coffee = generationTemplates.find((t) => t.id === "coffee-making-ai");
-if (!coffee?.isActive) throw new Error("COFFEE_TEMPLATE_INACTIVE");
+if (!coffee || coffee.display.publicPage === false) throw new Error("COFFEE_TEMPLATE_UNAVAILABLE");
 const duration = coffee.durationSeconds[0];
 const referenceRelative = coffee.referenceByDuration[duration];
 if (!referenceRelative) throw new Error("REFERENCE_MISSING_IN_CONFIG");

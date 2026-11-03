@@ -122,6 +122,10 @@ test("browser claim UI uploads after payment and auto-starts only legacy orders"
   assert.match(claim, /!status\.uploadAfterPayment/);
   assert.match(claim, /status\.uploadAfterPayment && status\.entitlementStatus === "available"/);
   assert.match(claim, /form\.set\("consent", "true"\)/);
+  assert.match(claim, /templateId/);
+  assert.match(claim, /photoSlots/);
+  assert.match(claim, /Dancer 1 \(Jisoo\) — optional/);
+  assert.match(claim, /Dancer 2 \(Rosé\) — optional/);
   assert.match(claim, /status\.result\.videoUrl/);
   assert.match(claim, /status\.result\.downloadUrl/);
   assert.match(claim, /Save the downloaded video/);

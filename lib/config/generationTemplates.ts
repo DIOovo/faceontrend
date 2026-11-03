@@ -7,12 +7,13 @@ export type TemplateDisplayDefinition = {
   pageTitle: string;
   seoTitle: string;
   seoDescription: string;
+  heroDescription?: string;
   shortTitle: string;
   category: string;
   description: string;
   destinationUrl?: string;
   posterUrl?: string;
-  /** Publishes a browseable card/page independently of generation availability. */
+  /** Set to false to hide the page and reject new generation requests. Defaults to available. */
   publicPage?: boolean;
   /** Last public-copy revision, ISO 8601 with a numeric offset. Sitemap lastmod reads this and does not use the build clock. */
   updatedAt: string;
@@ -57,7 +58,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
       "10": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatore-reference-10s.mp4",
       "15": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatore-reference-15s.mp4"
     },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1,
@@ -92,7 +92,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "referenceByDuration": {
       "14": "https://assets.vidoro.io/windowpeeper/windowpeeperreference.mp4"
     },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1,
@@ -127,7 +126,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "referenceByDuration": {
       "14": "https://assets.vidoro.io/jme/jmereference.mp4"
     },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1,
@@ -162,7 +160,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "referenceByDuration": {
       "12": "https://assets.vidoro.io/halloween-keeponsteppin/halloweenreference.mp4"
     },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "dance-edit",
     "maxPhotos": 5,
@@ -197,7 +194,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "referenceByDuration": {
       "13": "https://assets.vidoro.io/millionaire/millionreference.mp4"
     },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1,
@@ -232,7 +228,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "referenceByDuration": {
       "15": "street-freestyle/v1/motion-original-15s.mp4"
     },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1,
@@ -265,7 +260,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "referenceByDuration": {
       "15": "badtimes/original-15s.mp4"
     },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1,
@@ -299,7 +293,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "promptExtend": false,
     "referenceByDuration": { "8": "AIArrest/AIArrest-8s.mp4" },
     "trustedReferenceUrlPrefixes": [],
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1
@@ -331,7 +324,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "audio": true,
     "promptExtend": false,
     "referenceByDuration": { "9": "dime-dime-baby/reference-9s.mp4" },
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "maxPhotos": 1,
@@ -365,7 +357,6 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "promptExtend": false,
     "referenceByDuration": { "5": "GeminiRainCouple/couple.mp4" },
     "trustedReferenceUrlPrefixes": [],
-    "isActive": false,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "minPhotos": 2,
@@ -399,33 +390,32 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "promptExtend": false,
     "referenceByDuration": { "15": "CoffeeMakingAI/CoffeeMakingAIreference.mp4" },
     "trustedReferenceUrlPrefixes": [],
-    "isActive": true,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "minPhotos": 2,
     "maxPhotos": 2
   },
-  // Page shell. Genjutsu motion_control does not accept a prompt, so `prompt`
-  // stays empty. Leave poster, preview, show file, and referenceByDuration
-  // unset until these real files exist, then set isActive to true:
-  // - public/posters/jisoo-addicted-dance-ai.webp -> display.posterUrl
-  // - a 15s hallway reference clip -> referenceByDuration[15]
-  // - a preview file -> display.showFile or display.previewVideoUrl
+  // Genjutsu motion_control keeps `prompt` empty. Poster still optional.
+  // Show + reference wired from R2 (note filename spelling `refence`).
+  // Generation becomes available when the provider and media readiness checks pass.
   {
     "id": "jisoo-addicted-dance-ai",
     "display": {
       "order": 12,
-      "updatedAt": "2026-11-03T18:15:00+08:00",
+      "updatedAt": "2026-11-03T22:00:00+08:00",
       "title": "Jisoo Addicted Dance",
       "pageTitle": "Jisoo Addicted Dance AI Video Generator",
-      "seoTitle": "Jisoo Addicted Dance AI Video Generator | FaceOnTrend",
-      "seoDescription": "Upload 1 or 2 photos for a 15-second hallway dance in 480P, 720P, or 1080P and 9:16. Unofficial fan remake. Generation stays off until the reference video is ready.",
+      "seoTitle": "Jisoo Addicted Dance AI Video Generator",
+      "seoDescription": "Create the viral Jisoo Addicted Dance AI video from your photos. Upload your photos and recreate the Jisoo and Rosé ADDICTED dance in a few clicks.",
+      "heroDescription": "Upload your photos and recreate the viral Jisoo Addicted Dance. Turn yourself and, if you choose, a friend into the dancers from the ADDICTED trend.",
       "shortTitle": "JA",
       "category": "Hallway dance",
       "description": "One or two photos become a 15-second vertical hallway dance duet.",
       "collection": "Dance & music",
       "tone": "rose",
-      "publicPage": true
+      "publicPage": true,
+      "posterUrl": "/posters/jisoo-addicted-dance-7822c2bc.webp",
+      "showFile": "JisooAddictedDance.mp4"
     },
     "title": {
       "en": "Jisoo Addicted Dance",
@@ -434,39 +424,42 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
       "it": "Jisoo Addicted Dance"
     },
     "model": "wan3.0-video",
-    "prompt": "",
+    "prompt": "The subject in @Image1 is Dancer 1, the black-haired female character in @Video1. The subject in @Image2 is Dancer 2, the blonde-haired female character in @Video1.",
     "durationSeconds": [15],
     "resolutions": ["480P", "720P", "1080P"],
     "aspectRatios": ["9:16"],
     "audio": true,
     "promptExtend": false,
-    "referenceByDuration": {},
+    "referenceByDuration": {
+      "15": "JisooAddictedDance/JisooAddictedDancerefence.mp4"
+    },
     "trustedReferenceUrlPrefixes": [],
-    "isActive": false,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "minPhotos": 1,
     "maxPhotos": 2
   },
-  // Page shell. Same empty NanoAPI prompt. Pending media, then isActive true:
-  // - public/posters/first-time-in-a-fancy-cafe-ai.webp -> display.posterUrl
-  // - a 15s cafe reference clip -> referenceByDuration[15]
-  // - a preview file -> display.showFile or display.previewVideoUrl
+  // Genjutsu motion_control uses a short prompt to map the two uploaded
+  // subjects to their corresponding roles in the reference video.
+  // Show + reference wired from R2 (note filename spelling `refence`).
+  // Generation becomes available when the provider and media readiness checks pass.
   {
     "id": "first-time-in-a-fancy-cafe-ai",
     "display": {
       "order": 13,
-      "updatedAt": "2026-11-03T18:15:00+08:00",
+      "updatedAt": "2026-11-03T21:15:00+08:00",
       "title": "Fancy Cafe",
       "pageTitle": "First Time in a Fancy Cafe AI Video Generator",
-      "seoTitle": "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend",
-      "seoDescription": "Upload 1 or 2 photos for a 15-second fancy-cafe comedy in 480P, 720P, or 1080P and 9:16, from a mistaken table seat to sitting the right way.",
+      "seoTitle": "First Time in a Fancy Cafe AI Video Generator",
+      "seoDescription": "Create the viral First Time in a Fancy Cafe AI video. Upload one or two photos to recreate the popular cafe trend—no prompt or video editing required.",
       "shortTitle": "FC",
       "category": "Cafe comedy",
       "description": "One or two photos become a 15-second fancy-cafe seating mix-up.",
       "collection": "Comedy",
       "tone": "amber",
-      "publicPage": true
+      "publicPage": true,
+      "posterUrl": "/posters/first-time-in-a-fancy-cafe-ai.webp",
+      "showFile": "FirstTimeinaFancyCafe.mp4"
     },
     "title": {
       "en": "First Time in a Fancy Cafe",
@@ -475,15 +468,16 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
       "it": "First Time in a Fancy Cafe"
     },
     "model": "wan3.0-video",
-    "prompt": "",
+    "prompt": "The subject in @Image1 is the character on the table in @Video1. The subject in @Image2 is the character who walks into the scene in @Video1.",
     "durationSeconds": [15],
     "resolutions": ["480P", "720P", "1080P"],
     "aspectRatios": ["9:16"],
     "audio": true,
     "promptExtend": false,
-    "referenceByDuration": {},
+    "referenceByDuration": {
+      "15": "FirstTimeinaFancyCafe/FirstTimeinaFancyCaferefence.mp4"
+    },
     "trustedReferenceUrlPrefixes": [],
-    "isActive": false,
     "provider": "nanoapi",
     "generationMode": "reference-edit",
     "minPhotos": 1,

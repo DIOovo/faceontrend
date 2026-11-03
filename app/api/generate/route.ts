@@ -53,6 +53,10 @@ export async function POST(req: NextRequest) {
       consent: form.get("consent") === "true",
       photo,
       additionalPhotos,
+      photoSlots: String(form.get("photoSlots") ?? "")
+        .split(",")
+        .filter(Boolean)
+        .map(Number),
       simulateFail: form.get("simulateFail") === "true",
       idempotencyKey: req.headers.get("Idempotency-Key"),
     });

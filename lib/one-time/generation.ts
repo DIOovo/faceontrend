@@ -6,7 +6,7 @@ import { deleteObject, getObject } from "../storage";
 import { getJobStore } from "../jobs/store";
 import { claimBrowserOneTimeGeneration, claimOneTimeGeneration, getOneTimeOrder, getOwnedOneTimeOrder, markOneTimeWorkflow, releaseOneTimeGeneration, requireOneTimeAction } from "./store";
 import { requireWaffoProductionGeneration } from "../payments/waffoProductionReadiness";
-import { decodePhotoStorageRefs } from "../generation/inputPhotos";
+import { decodePhotoStorageBundle, decodePhotoStorageRefs } from "../generation/inputPhotos";
 import { PROVIDER_CREATE_OUTCOME_UNKNOWN } from "../providers/types";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +29,7 @@ async function submitClaimedGeneration(
   await store.update(job.id, { provider: provider.name });
 
   const template = getTemplate(order.templateId);
-  const photoRefs = decodePhotoStorageRefs(order.photoStorageRef);
+  const { refs: photoRefs, slots: photoSlots } = decodePhotoStorageBundle(order.photoStorageRef);
   const photos = await Promise.all(photoRefs.map((ref) => getObject(ref)));
   const photo = photos[0];
   if (!template || !photo || photos.some((item) => !item)) {
@@ -40,7 +40,7 @@ async function submitClaimedGeneration(
   let providerTaskId: string;
   try {
     ({ providerTaskId } = await provider.createJob({
-      photo, photoStorageRef: photoRefs[0], additionalPhotoStorageRefs: photoRefs.slice(1), template, quality: order.resolution,
+      photo, photoStorageRef: photoRefs[0], additionalPhotoStorageRefs: photoRefs.slice(1), photoSlots, template, quality: order.resolution,
       durationSeconds: order.durationSeconds, resolution: order.resolution,
       aspectRatio: order.aspectRatio as "9:16" | "16:9", simulateFail: false,
       providerIdempotencyKey: job.id,

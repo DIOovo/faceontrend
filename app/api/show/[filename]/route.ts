@@ -13,6 +13,9 @@ const ALLOWED_SHOW_FILES = new Set([
   "dime.mp4",
   "couple.mp4",
   "CoffeeMakingAI.mp4",
+  "JisooAddictedDance.mp4",
+  "JisooAddictedDancedemo.mp4",
+  "FirstTimeinaFancyCafe.mp4",
 ]);
 
 const SHOW_PREFIX = "show";

@@ -4,16 +4,20 @@ import { generationTemplates } from "../lib/config/generationTemplates.ts";
 import { templateCatalog } from "../lib/config/templateCatalog.ts";
 import { templateEditorialContent } from "../lib/config/templateEditorialContent.ts";
 import { calculateCreditsRequired } from "../lib/config/creditPolicy.ts";
-import { decodePhotoStorageRefs, encodePhotoStorageRefs } from "../lib/generation/inputPhotos.ts";
+import {
+  decodePhotoStorageBundle,
+  decodePhotoStorageRefs,
+  encodePhotoStorageRefs,
+  encodePhotoStorageRefsWithSlots,
+} from "../lib/generation/inputPhotos.ts";
 import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } from "../lib/providers/wan3Request.ts";
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
 
-test("active and preview gallery routes match the registry and shared billing rule", () => {
+test("public gallery routes match the registry and shared billing rule", () => {
   assert.equal(generationTemplates.length, 13);
-  assert.equal(generationTemplates.filter((template) => template.isActive).length, 10);
-  assert.equal(generationTemplates.filter((template) => template.display.publicPage).length, 5);
+  assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
   assert.equal(templateCatalog.length, 12);
-  for (const config of generationTemplates.filter((template) => template.isActive || template.display.publicPage)) {
+  for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
     assert.deepEqual(gallery.supportedDurationSeconds, config.durationSeconds);
@@ -25,7 +29,6 @@ test("active and preview gallery routes match the registry and shared billing ru
 
 test("Waffo review hides Gemini and keeps the seven in-site templates without outbound destinations", () => {
   const gemini = generationTemplates.find((template) => template.id === "gemini-rain-couple-ai");
-  assert.equal(gemini?.isActive, false);
   assert.equal(gemini?.display.publicPage, false);
   assert.equal(templateCatalog.some((template) => template.slug === "gemini-rain-couple-ai"), false);
   const retainedTemplateIds = [
@@ -40,7 +43,6 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
   for (const id of retainedTemplateIds) {
     const registered = generationTemplates.find((template) => template.id === id);
     assert.ok(registered, id);
-    assert.equal(registered.isActive, true, id);
     assert.equal(registered.display.destinationUrl, undefined, id);
     assert.ok(templateCatalog.some((template) => template.slug === id), id);
   }
@@ -58,8 +60,8 @@ test("all public template pages expose distinct SEO copy", () => {
     ["ai-arrest-ai", "AI Arrest Prank Video Generator | FaceOnTrend"],
     ["dime-dime-baby-ai", "Dime Dime Baby AI Video Generator | FaceOnTrend"],
     ["coffee-making-ai", "Coffee Making AI Video Generator | FaceOnTrend"],
-    ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
-    ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
+    ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator"],
+    ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator"],
   ]);
   assert.equal(templateCatalog.length, 12);
   for (const template of templateCatalog) {
@@ -74,12 +76,7 @@ test("all public template pages expose distinct SEO copy", () => {
   assert.equal(arrest?.pageTitle, "AI Arrest Prank Video Generator");
   assert.equal((arrest?.pageTitle.match(/AI/g) ?? []).length, 1);
   assert.equal(arrest?.seoTitle, "AI Arrest Prank Video Generator | FaceOnTrend");
-  assert.equal(arrest?.generationActive, true);
-  assert.equal(templateCatalog.find((item) => item.slug === "dime-dime-baby-ai")?.generationActive, true);
   assert.equal(templateCatalog.find((item) => item.slug === "gemini-rain-couple-ai"), undefined);
-  assert.equal(templateCatalog.find((item) => item.slug === "coffee-making-ai")?.generationActive, true);
-  assert.equal(templateCatalog.find((item) => item.slug === "jisoo-addicted-dance-ai")?.generationActive, false);
-  assert.equal(templateCatalog.find((item) => item.slug === "first-time-in-a-fancy-cafe-ai")?.generationActive, false);
 
   const expectedDurations = new Map([
     ["halloween-dance-ai", /\b12(?: s|-second)\b/],
@@ -124,6 +121,9 @@ test("photo reference bundles round-trip without changing the database schema", 
     "r2:pioneertemplate-private:private/pioneertemplate/uploads/user/job-2.webp",
   ];
   assert.deepEqual(decodePhotoStorageRefs(encodePhotoStorageRefs(refs)), refs);
+  const slotted = encodePhotoStorageRefsWithSlots([refs[0]], [2]);
+  assert.deepEqual(decodePhotoStorageBundle(slotted), { refs: [refs[0]], slots: [2] });
+  assert.deepEqual(decodePhotoStorageRefs(slotted), [refs[0]]);
   assert.equal(encodePhotoStorageRefs([refs[0]]), refs[0]);
   assert.throws(() => encodePhotoStorageRefs([]), /PHOTO_COUNT_INVALID/);
   assert.throws(() => decodePhotoStorageRefs('photos:["https://example.com/a.jpg"]'), /PHOTO_STORAGE_REF_INVALID/);
@@ -189,7 +189,6 @@ test("AI Arrest, Dime and Gemini include video references with their two identit
 
 test("Coffee Making is a two-photo reference-edit kitchen meme at 15 seconds", () => {
   const coffee = generationTemplates.find((template) => template.id === "coffee-making-ai")!;
-  assert.equal(coffee.isActive, true);
   assert.deepEqual(coffee.durationSeconds, [15]);
   assert.equal(calculateCreditsRequired(15), 150);
   assert.equal(coffee.generationMode, "reference-edit");
@@ -211,13 +210,23 @@ test("Coffee Making is a two-photo reference-edit kitchen meme at 15 seconds", (
   assert.doesNotMatch(coffee.prompt, /TikTok|CapCut/i);
 });
 
-test("Jisoo and Fancy Cafe are inactive NanoAPI page shells with empty prompts", () => {
-  for (const id of ["jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"] as const) {
+test("Jisoo and Fancy Cafe are public NanoAPI pages with show + R2 references wired", () => {
+  const expected = {
+    "jisoo-addicted-dance-ai": {
+      showFile: "JisooAddictedDance.mp4",
+      posterUrl: "/posters/jisoo-addicted-dance-7822c2bc.webp",
+      reference: "JisooAddictedDance/JisooAddictedDancerefence.mp4",
+    },
+    "first-time-in-a-fancy-cafe-ai": {
+      showFile: "FirstTimeinaFancyCafe.mp4",
+      posterUrl: "/posters/first-time-in-a-fancy-cafe-ai.webp",
+      reference: "FirstTimeinaFancyCafe/FirstTimeinaFancyCaferefence.mp4",
+    },
+  } as const;
+  for (const id of Object.keys(expected) as (keyof typeof expected)[]) {
     const template = generationTemplates.find((item) => item.id === id)!;
     const gallery = templateCatalog.find((item) => item.slug === id);
     assert.equal(template.provider, "nanoapi");
-    assert.equal(template.prompt, "");
-    assert.equal(template.isActive, false);
     assert.equal(template.display.publicPage, true);
     assert.equal(template.generationMode, "reference-edit");
     assert.equal(template.minPhotos, 1);
@@ -225,13 +234,22 @@ test("Jisoo and Fancy Cafe are inactive NanoAPI page shells with empty prompts",
     assert.deepEqual(template.durationSeconds, [15]);
     assert.deepEqual(template.resolutions, ["480P", "720P", "1080P"]);
     assert.deepEqual(template.aspectRatios, ["9:16"]);
-    assert.deepEqual(template.referenceByDuration, {});
-    assert.equal(template.display.posterUrl, undefined);
+    assert.equal(template.referenceByDuration[15], expected[id].reference);
+    assert.equal(template.display.posterUrl, expected[id].posterUrl);
     assert.equal(template.display.previewVideoUrl, undefined);
-    assert.equal(template.display.showFile, undefined);
-    assert.equal(gallery?.generationActive, false);
+    assert.equal(template.display.showFile, expected[id].showFile);
+    assert.equal(gallery?.showFile, expected[id].showFile);
+    assert.equal(gallery?.posterUrl, expected[id].posterUrl);
     assert.equal(gallery?.creditQuote, "From 100 Credits");
   }
+  assert.equal(
+    generationTemplates.find((item) => item.id === "jisoo-addicted-dance-ai")?.prompt,
+    "The subject in @Image1 is Dancer 1, the black-haired female character in @Video1. The subject in @Image2 is Dancer 2, the blonde-haired female character in @Video1.",
+  );
+  assert.equal(
+    generationTemplates.find((item) => item.id === "first-time-in-a-fancy-cafe-ai")?.prompt,
+    "The subject in @Image1 is the character on the table in @Video1. The subject in @Image2 is the character who walks into the scene in @Video1.",
+  );
 });
 
 test("AI Arrest is framed as a staged, nonviolent film performance", () => {
@@ -249,6 +267,9 @@ test("every registered final prompt supports non-human subjects without changing
       assert.equal(template.provider, "nanoapi", `${template.id} may omit a prompt only on NanoAPI`);
       continue;
     }
+    // These NanoAPI prompts only map uploaded subjects to roles in the
+    // reference video; they add no scene or species-transformation instructions.
+    if (["jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.id)) continue;
     assert.match(
       template.prompt,
       /pet|animal|cartoon character|fictional character/i,

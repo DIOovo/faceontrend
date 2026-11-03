@@ -456,9 +456,11 @@ test("generation service: prompt scan precedes upload, credit hold and provider 
 
 test("one-time upload scans the prompt before storing photos or reserving the entitlement", async () => {
   const upload = await readSource("lib/one-time/upload.ts");
-  const promptScan = upload.indexOf("runWaffoPromptScan(getFinalWan3Prompt(template, photos.length))");
+  const finalPrompt = upload.indexOf("const promptToScan =");
+  const promptScan = upload.indexOf("runWaffoPromptScan(promptToScan)");
   const storePhoto = upload.indexOf("putObject(");
   const reserve = upload.indexOf("startOneTimeGeneration(");
+  assert.ok(finalPrompt > -1 && finalPrompt < promptScan, "one-time flow must build the provider-specific final prompt");
   assert.ok(promptScan > -1, "one-time flow must scan the final prompt");
   assert.ok(storePhoto > promptScan, "prompt scan must precede private photo storage");
   assert.ok(reserve > promptScan, "prompt scan must precede entitlement reservation and job creation");

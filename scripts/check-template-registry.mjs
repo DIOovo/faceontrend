@@ -74,10 +74,9 @@ for (const template of generationTemplates) {
   if (template.aspectRatios.length !== 1 || template.aspectRatios[0] !== "9:16") {
     fail(id, "the current shared generator supports one 9:16 aspect ratio per template");
   }
-  // Inactive page shells may omit the reference clip until the file exists.
-  // Active reference-led formats still fail closed without one.
+  // Every available reference-led format must include its reference clip.
   if (
-    template.isActive &&
+    template.display.publicPage !== false &&
     template.generationMode !== "image-scene" &&
     template.generationMode !== "reference-images"
   ) {

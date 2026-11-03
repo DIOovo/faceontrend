@@ -7,6 +7,7 @@ import {
   buildNanoApiRequestBody,
   getNanoApiTaskId,
   mapNanoApiTask,
+  nanoApiPromptForTemplate,
   toNanoApiResolution,
 } from "../lib/providers/nanoapiRequest.ts";
 import {
@@ -43,7 +44,7 @@ test("Genjutsu motion_control maps two signed photos by position plus the signed
   assert.equal(body.resolution, "720p");
 });
 
-test("Genjutsu request bodies carry no prompt and no Wan-only duration, aspect-ratio or audio fields", () => {
+test("Genjutsu request bodies omit an optional prompt and Wan-only fields when not provided", () => {
   const body = motionControlBody();
   assert.deepEqual(Object.keys(body).sort(), ["image_urls", "mode", "model", "resolution", "video_url"]);
   assert.equal("prompt" in body, false);
@@ -54,19 +55,41 @@ test("Genjutsu request bodies carry no prompt and no Wan-only duration, aspect-r
   assert.equal("generate_audio" in body, false);
 });
 
-test("template prompt length never reaches NanoAPI: motion_control sends no prompt at all", () => {
-  // A 6000-character template prompt used to fail the old 5000-char check;
-  // the body builder no longer touches prompt text.
-  const longPrompt = "x".repeat(6000);
-  assert.ok(longPrompt.length > 5000);
+test("Genjutsu accepts a short role-mapping prompt and enforces NanoAPI's 5000-character limit", () => {
+  const prompt = "The subject in @Image1 is the character on the table in @Video1. The subject in @Image2 is the character who walks into the scene in @Video1.";
   const body = buildNanoApiRequestBody({
     imageUrls: [IMAGE_A, IMAGE_B],
     videoUrl: REFERENCE,
     resolution: "720P",
+    prompt,
     minImages: 2,
     maxImages: 2,
   });
-  assert.equal("prompt" in body, false);
+  assert.equal(body.prompt, prompt);
+
+  const longPrompt = "x".repeat(6000);
+  assert.ok(longPrompt.length > 5000);
+  assert.throws(() => buildNanoApiRequestBody({
+    imageUrls: [IMAGE_A, IMAGE_B],
+    videoUrl: REFERENCE,
+    resolution: "720P",
+    prompt: longPrompt,
+    minImages: 2,
+    maxImages: 2,
+  }), /NANOAPI_PROMPT_TOO_LONG/);
+});
+
+test("Jisoo maps either optional dancer slot to the matching reference-video role", () => {
+  const template = generationTemplates.find((item) => item.id === "jisoo-addicted-dance-ai")!;
+  assert.equal(
+    nanoApiPromptForTemplate(template, [1]),
+    "The subject in @Image1 is Dancer 1, the black-haired female character in @Video1.",
+  );
+  assert.equal(
+    nanoApiPromptForTemplate(template, [2]),
+    "The subject in @Image1 is Dancer 2, the blonde-haired female character in @Video1.",
+  );
+  assert.equal(nanoApiPromptForTemplate(template, [1, 2]), template.prompt);
 });
 
 test("resolution conversion maps the three tiers and rejects unsupported values", () => {
@@ -179,11 +202,7 @@ test("every NanoAPI template builds a 720P body regardless of registry prompt le
   assert.equal(nanoTemplates.length, 13);
   for (const template of nanoTemplates) {
     const duration = template.durationSeconds[0];
-    // Active jobs still need a registered reference. Inactive page shells may
-    // omit it until the clip exists; the body below uses a test URL only.
-    if (template.isActive) {
-      assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
-    }
+    assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
     const body = buildNanoApiRequestBody({
       imageUrls: Array.from({ length: template.minPhotos ?? 1 }, (_, index) => `https://input.invalid/image-${index + 1}.png`),
       videoUrl: "https://input.invalid/reference.mp4",
@@ -284,10 +303,9 @@ test("the adapter reuses one idempotency key per job and treats an unreadable cr
   assert.match(service, /provider = await getProvider\(template\.providerOverride\)/);
   assert.match(service, /e\.message === PROVIDER_CREATE_OUTCOME_UNKNOWN/);
   assert.match(service, /usage\.provider === "nanoapi"/);
-  // motion_control bodies carry no prompt: neither validateInput nor createJob
-  // may forward template prompt text into the NanoAPI request.
-  assert.doesNotMatch(provider, /prompt/i);
-  assert.doesNotMatch(provider, /wan3Prompt/);
+  // Role-aware templates derive the server-owned prompt from the selected upload slots.
+  assert.match(provider, /nanoApiPromptForTemplate/);
+  assert.match(provider, /input\.photoSlots/);
   // The adapter must never send a client-supplied duration to Genjutsu.
   assert.doesNotMatch(provider, /duration_seconds/);
   assert.doesNotMatch(provider, /aspect_ratio/);

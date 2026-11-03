@@ -13,6 +13,7 @@ type Status = {
   deliveryStatus?: string;
   hasEmail?: boolean;
   uploadAfterPayment?: boolean;
+  templateId?: string;
   minPhotos?: number;
   maxPhotos?: number;
   jobStatus?: string | null;
@@ -28,7 +29,12 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   const [pollRevision, setPollRevision] = useState(0);
   const autoStarted = useRef(false);
   const [files, setFiles] = useState<File[]>([]);
+  const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
   const [consent, setConsent] = useState<boolean[]>(en.toolConsentItems.map(() => false));
+  const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
+  const selectedFiles = roleAwareJisoo
+    ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
+    : files.map((file, index) => ({ file, slot: index + 1 }));
 
   const startGeneration = useCallback(async (legacyEmail?: string, upload?: FormData) => {
     setBusy(true);
@@ -52,7 +58,7 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
           : body?.error === "GENERATION_TEMPORARILY_UNAVAILABLE"
             ? "Video generation is temporarily unavailable. Please try again later."
           : body?.error === "VIDEO_PROVIDER_NOT_CONFIGURED"
-            ? "The selected video provider is not configured. Your paid entitlement remains available."
+            ? "Video generation is temporarily unavailable. Your paid entitlement remains available; please try again later or contact support."
           : body?.error === "PROMPT_REVIEW_REQUIRED"
             ? "The content-safety service marked this request for review. No generation was started, this site does not automatically re-review it, and your one-time entitlement remains available."
           : body?.error === "GENERATION_STATE_UNCERTAIN"
@@ -93,12 +99,13 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
 
   async function submitPhotos() {
     if (busy) return;
-    if (files.length < (status.minPhotos ?? 1) || files.length > (status.maxPhotos ?? 1)) return setMessage("Choose the supported number of photos.");
-    if (files.reduce((sum, file) => sum + file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
+    if (selectedFiles.length < (status.minPhotos ?? 1) || selectedFiles.length > (status.maxPhotos ?? 1)) return setMessage("Choose the supported number of photos.");
+    if (selectedFiles.reduce((sum, item) => sum + item.file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
     if (!consent.every(Boolean)) return setMessage("Confirm all authorization statements before generating.");
     const form = new FormData();
-    form.set("photo", files[0]);
-    files.slice(1).forEach((file) => form.append("additionalPhotos", file));
+    form.set("photo", selectedFiles[0].file);
+    selectedFiles.slice(1).forEach((item) => form.append("additionalPhotos", item.file));
+    form.set("photoSlots", selectedFiles.map((item) => item.slot).join(","));
     form.set("consent", "true");
     await startGeneration(undefined, form);
   }
@@ -114,12 +121,17 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   if (status.result) return <div className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
   if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div className="space-y-4">
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Upload your photos to use this pass.</p>
-    <label className="block text-sm text-zinc-300">Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order
+    {roleAwareJisoo ? <div className="grid gap-4 sm:grid-cols-2">
+      {(["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"] as const).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">{label}
+        <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(event) => { const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
+      </label>)}
+    </div> : <label className="block text-sm text-zinc-300">Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple={(status.maxPhotos ?? 1) > 1} disabled={busy} onChange={(event) => { setFiles(Array.from(event.target.files ?? [])); setMessage(""); }} className="mt-2 block w-full text-sm"/>
-    </label>
+    </label>}
+    {roleAwareJisoo && <p className="text-xs text-zinc-400">Upload either dancer or both. At least one photo is required; an empty dancer role is left unchanged.</p>}
     <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
     {en.toolConsentItems.map((item, index) => <label key={item} className="flex items-start gap-2 text-xs leading-5 text-zinc-400"><input type="checkbox" checked={consent[index]} disabled={busy} onChange={(event) => setConsent((current) => current.map((value, i) => i === index ? event.target.checked : value))} className="mt-1 accent-lime-400"/><span>{item}</span></label>)}
-    <button type="button" disabled={busy || !files.length || !consent.every(Boolean)} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
+    <button type="button" disabled={busy || !selectedFiles.length || !consent.every(Boolean)} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
     {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}
     <Link href="/one-time/orders" className="text-sm text-zinc-400 underline">Guest orders</Link>
   </div>;

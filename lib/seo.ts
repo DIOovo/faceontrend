@@ -19,7 +19,7 @@ export function seoMetadata(path: string): Metadata {
   const page = seoPage(path);
   if (!page) throw new Error(`SEO_PAGE_NOT_CONFIGURED:${path}`);
   return {
-    title: page.title,
+    title: { absolute: page.title },
     description: page.description,
     alternates: { canonical: absoluteUrl(page.path), languages: languageAlternates(page.path) },
     openGraph: { title: page.title, description: page.description, url: absoluteUrl(page.path), siteName: site.brand, type: "website" },

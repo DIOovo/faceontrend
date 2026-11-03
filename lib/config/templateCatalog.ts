@@ -7,6 +7,7 @@ export type TemplateCatalogItem = {
   pageTitle: string;
   seoTitle: string;
   seoDescription: string;
+  heroDescription?: string;
   shortTitle: string;
   category: string;
   description: string;
@@ -20,7 +21,6 @@ export type TemplateCatalogItem = {
   legacySlugs?: readonly string[];
   tone: "lime" | "blue" | "rose" | "amber" | "violet" | "slate" | "cyan";
   showFile?: string;
-  generationActive: boolean;
   /** ISO 8601 content revision used as this template URL's sitemap lastmod. */
   updatedAt: string;
   /** Server-computed gallery price quote; undefined falls back to duration × 10. */
@@ -29,7 +29,7 @@ export type TemplateCatalogItem = {
 
 /** Public homepage/subpage data derived from the single server-owned registry. */
 export const templateCatalog: readonly TemplateCatalogItem[] = [...generationTemplates]
-  .filter((template) => template.isActive || template.display.publicPage === true)
+  .filter((template) => template.display.publicPage !== false)
   .sort((a, b) => a.display.order - b.display.order)
   .map((template) => {
     const resolutionPricing = getTemplateResolutionPricing(template.id, template.durationSeconds[0]);
@@ -39,6 +39,7 @@ export const templateCatalog: readonly TemplateCatalogItem[] = [...generationTem
       pageTitle: template.display.pageTitle,
       seoTitle: template.display.seoTitle,
       seoDescription: template.display.seoDescription,
+      heroDescription: template.display.heroDescription,
       shortTitle: template.display.shortTitle,
       category: template.display.category,
       description: template.display.description,
@@ -51,7 +52,6 @@ export const templateCatalog: readonly TemplateCatalogItem[] = [...generationTem
       legacySlugs: template.display.legacySlugs,
       tone: template.display.tone,
       showFile: template.display.showFile,
-      generationActive: template.isActive,
       updatedAt: template.display.updatedAt,
       creditQuote: resolutionPricing
         ? `From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`

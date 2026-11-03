@@ -4,7 +4,7 @@ import { generationTemplates } from "@/lib/config/generationTemplates";
 
 const publicTemplateSlugs = new Set(
   generationTemplates
-    .filter((template) => template.isActive || template.display.publicPage === true)
+    .filter((template) => template.display.publicPage !== false)
     .flatMap((template) => [template.id, ...(template.display.legacySlugs ?? [])]),
 );
 

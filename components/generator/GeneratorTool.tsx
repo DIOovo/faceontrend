@@ -163,7 +163,7 @@ export function GeneratorTool({
     if (code === "INSUFFICIENT_CREDITS") return t.toolErrorInsufficient;
     if (code === "AUTH_REQUIRED") return t.toolErrorAuth;
     if (code === "GENERATION_TEMPORARILY_UNAVAILABLE") return "Video generation is temporarily unavailable. Please try again later.";
-    if (code === "VIDEO_PROVIDER_NOT_CONFIGURED") return "The selected video provider is not configured. Please contact support.";
+    if (code === "VIDEO_PROVIDER_NOT_CONFIGURED") return "Video generation is temporarily unavailable. Please try again later or contact support.";
     if (code === "PROVIDER_CREATE_FAILED") return "The video provider could not accept this request. No generation task was started, and your credits were refunded.";
     if (code === "GENERATION_STATE_UNCERTAIN" || code === "PROVIDER_CREATE_OUTCOME_UNKNOWN") return "The provider may have accepted the request, but its tracking state could not be confirmed. Do not submit again. Your credits remain reserved while support checks the task.";
     if (code === "NETWORK_ERROR") return "The network request did not reach the site reliably. Please check your connection and try again.";
@@ -355,9 +355,9 @@ export function GeneratorTool({
       setErrorMsg(t.toolBusy);
       return;
     }
-    if (!file) return setErrorMsg(t.toolErrorNoFile);
+    if (!file && !file2) return setErrorMsg(t.toolErrorNoFile);
     if (maxPhotos === 2 && !secondPhotoOptional && !file2) return setErrorMsg(`Please upload ${photoLabels?.second ?? "Image 2"}.`);
-    const uploadedCount = 1 + (file2 ? 1 : 0) + additionalFiles.length;
+    const uploadedCount = (file ? 1 : 0) + (file2 ? 1 : 0) + additionalFiles.length;
     if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
     if (!consent.every(Boolean)) return setErrorMsg(t.toolErrorNoConsent);
 
@@ -369,9 +369,14 @@ export function GeneratorTool({
 
     try {
       const fd = new FormData();
-      fd.set("photo", file);
-      if (file2) fd.append("additionalPhotos", file2);
+      const primaryFile = file ?? file2;
+      if (!primaryFile) return setErrorMsg(t.toolErrorNoFile);
+      fd.set("photo", primaryFile);
+      if (file && file2) fd.append("additionalPhotos", file2);
       additionalFiles.forEach((item) => fd.append("additionalPhotos", item));
+      if (maxPhotos === 2) {
+        fd.set("photoSlots", file && file2 ? "1,2" : file ? "1" : "2");
+      }
       fd.set("templateId", templateId);
       fd.set("duration", String(selectedDuration));
       fd.set("resolution", selectedResolution);
@@ -423,7 +428,7 @@ export function GeneratorTool({
   }
 
   async function checkoutOneTime() {
-    if (!oneTimePurchaseAvailable) return setErrorMsg("One-time purchase is not configured.");
+    if (!oneTimePurchaseAvailable) return setErrorMsg("One-time purchase is temporarily unavailable.");
     if (oneTimeLocked) return setErrorMsg(mapError("ONE_TIME_720P_ONLY"));
     if (busy) return setErrorMsg(t.toolBusy);
     setErrorMsg(null); setPhase("submitting");

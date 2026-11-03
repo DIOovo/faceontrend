@@ -25,7 +25,6 @@ export interface VideoTemplate {
   wan3ReferenceByDuration: Partial<Record<number, string>>;
   wan3TrustedReferenceUrlPrefixes: readonly string[];
   providerOverride?: "nanoapi";
-  isActive: boolean;
 }
 
 function materialize(template: ConfiguredVideoTemplate | undefined): VideoTemplate | undefined {
@@ -50,7 +49,6 @@ function materialize(template: ConfiguredVideoTemplate | undefined): VideoTempla
     wan3ReferenceByDuration: template.referenceByDuration,
     wan3TrustedReferenceUrlPrefixes: template.trustedReferenceUrlPrefixes ?? videoConfig.trustedReferenceUrlPrefixes,
     providerOverride: template.provider,
-    isActive: template.isActive,
   };
 }
 

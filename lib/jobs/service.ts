@@ -28,6 +28,7 @@ import { completeOneTimeGeneration, markOneTimeWorkflow, releaseOneTimeGeneratio
 import { requireWaffoProductionGeneration } from "../payments/waffoProductionReadiness";
 import { decodePhotoStorageRefs, encodePhotoStorageRefs } from "../generation/inputPhotos";
 import { getFinalWan3Prompt } from "../providers/wan3Request";
+import { nanoApiPromptForTemplate } from "../providers/nanoapiRequest";
 
 export class AppError extends Error {
   constructor(public code: string, public status = 400) {
@@ -63,6 +64,7 @@ export interface CreateGenerationInput {
   consent: boolean;
   photo: { data: Buffer; contentType: string } | null;
   additionalPhotos?: { data: Buffer; contentType: string }[];
+  photoSlots?: number[];
   simulateFail: boolean;
   idempotencyKey: string | null;
 }
@@ -79,6 +81,16 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
   const photos = [input.photo, ...(input.additionalPhotos ?? [])];
   if (photos.length < template.minPhotos) throw new AppError("NOT_ENOUGH_PHOTOS");
   if (photos.length > template.maxPhotos) throw new AppError("TOO_MANY_PHOTOS");
+  const defaultPhotoSlots = photos.map((_, index) => index + 1);
+  const photoSlots = input.photoSlots?.length ? input.photoSlots : defaultPhotoSlots;
+  if (
+    photoSlots.length !== photos.length ||
+    photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > template.maxPhotos) ||
+    new Set(photoSlots).size !== photoSlots.length ||
+    (template.id !== "jisoo-addicted-dance-ai" && photoSlots.some((slot, index) => slot !== index + 1))
+  ) {
+    throw new AppError("PHOTO_SLOT_UNSUPPORTED");
+  }
   for (const photo of photos) {
     if (photo.data.byteLength > MAX_IMAGE_BYTES) throw new AppError("FILE_TOO_LARGE");
     const detectedContentType = sniffImageContentType(photo.data);
@@ -131,7 +143,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     throw new AppError("GENERATION_ALREADY_IN_PROGRESS", 409);
   }
   try {
-    provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio, photoCount: photos.length });
+    provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio, photoCount: photos.length, photoSlots });
   } catch (error) {
     throw new AppError(error instanceof Error ? error.message : "PROVIDER_SPEC_NOT_SUPPORTED", 409);
   }
@@ -160,7 +172,9 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
   // (不产生 Wan 费用、不扣积分);幂等键命中的重试在上方早退,不会重复付费审核;
   // mock(本地沙盒)不出进程、不调 Wan,不审核。
   if (!provider.mock) {
-    const promptToScan = getFinalWan3Prompt(template, photos.length);
+    const promptToScan = template.providerOverride === "nanoapi"
+      ? nanoApiPromptForTemplate(template, photoSlots) ?? getFinalWan3Prompt(template, photos.length)
+      : getFinalWan3Prompt(template, photos.length);
     if (
       !promptToScan ||
       promptToScan.trim().length === 0 ||
@@ -284,6 +298,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
       photo: input.photo,
       photoStorageRef: photoRefs[0],
       additionalPhotoStorageRefs: photoRefs.slice(1),
+      photoSlots,
       template,
       quality: resolution,
       durationSeconds: duration,

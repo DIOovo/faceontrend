@@ -16,14 +16,14 @@ test("the generated configuration layer and localized content files exist", asyn
   for (const file of editable) await access(new URL(`../${file}`, import.meta.url));
 });
 
-test("FaceOnTrend exposes the active server-owned generation configurations", () => {
+test("FaceOnTrend exposes the available server-owned generation configurations", () => {
   assert.equal(videoConfigurationReady(), true);
-  const activeTemplates = videoConfig.templates.filter((template) => template.isActive);
-  assert.equal(activeTemplates.length, 10);
-  assert.deepEqual(activeTemplates.map((template) => template.id), [
+  const availableTemplates = videoConfig.templates.filter((template) => template.display.publicPage !== false);
+  assert.equal(availableTemplates.length, 12);
+  assert.deepEqual(availableTemplates.map((template) => template.id), [
     "damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai",
     "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai",
-    "coffee-making-ai",
+    "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai",
   ]);
   assert.equal(videoConfig.templates.filter((template) => template.display.publicPage).length, 5);
   assert.equal(videoConfig.templates.find((template) => template.id === "window-peeper-ai")?.generationMode, "reference-edit");
@@ -38,10 +38,11 @@ test("FaceOnTrend exposes the active server-owned generation configurations", ()
   assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.minPhotos, 2);
   assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.maxPhotos, 2);
   assert.match(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.prompt ?? "", /Video 1/);
-  assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.isActive, false);
   assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.display.publicPage, false);
+  assert.equal(videoConfigurationReady("gemini-rain-couple-ai"), false);
+  assert.equal(videoConfigurationReady("jisoo-addicted-dance-ai"), true);
+  assert.equal(videoConfigurationReady("first-time-in-a-fancy-cafe-ai"), true);
   const coffee = videoConfig.templates.find((template) => template.id === "coffee-making-ai");
-  assert.equal(coffee?.isActive, true);
   assert.equal(coffee?.generationMode, "reference-edit");
   assert.equal(coffee?.minPhotos, 2);
   assert.equal(coffee?.maxPhotos, 2);

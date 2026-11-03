@@ -6,17 +6,35 @@ export const GENJUTSU_MODE = "motion_control" as const;
 
 export type NanoApiResolution = "480p" | "720p" | "1080p";
 
-/**
- * Genjutsu 1.0 motion_control accepts no prompt (the reference video carries the
- * motion), so the body carries exactly these five fields; Wan-only prompt,
- * duration/aspect/audio params are rejected upstream.
- */
+export function nanoApiPromptForTemplate(
+  template: { id: string; wan3Prompt?: string },
+  photoSlots: readonly number[],
+): string | undefined {
+  if (template.id === "jisoo-addicted-dance-ai") {
+    return photoSlots.map((slot, index) => {
+      if (slot === 1) {
+        return `The subject in @Image${index + 1} is Dancer 1, the black-haired female character in @Video1.`;
+      }
+      if (slot === 2) {
+        return `The subject in @Image${index + 1} is Dancer 2, the blonde-haired female character in @Video1.`;
+      }
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }).join(" ");
+  }
+  if (template.id === "first-time-in-a-fancy-cafe-ai" && photoSlots.length >= 2) {
+    return template.wan3Prompt?.trim() || undefined;
+  }
+  return undefined;
+}
+
+/** Genjutsu 1.0 motion_control request. Prompt is optional and capped at 5000 characters. */
 export type NanoApiRequestBody = {
   model: typeof GENJUTSU_MODEL;
   mode: typeof GENJUTSU_MODE;
   image_urls: string[];
   video_url: string;
   resolution: NanoApiResolution;
+  prompt?: string;
 };
 
 export function toNanoApiResolution(value: string): NanoApiResolution {
@@ -44,6 +62,7 @@ export function buildNanoApiRequestBody(input: {
   imageUrls: readonly string[];
   videoUrl: string;
   resolution: string;
+  prompt?: string;
   minImages?: number;
   maxImages?: number;
 }): NanoApiRequestBody {
@@ -53,6 +72,8 @@ export function buildNanoApiRequestBody(input: {
     throw new Error("NANOAPI_PHOTO_COUNT_UNSUPPORTED");
   }
   if (input.imageUrls.some((url) => !url)) throw new Error("NANOAPI_IMAGE_URL_MISSING");
+  const prompt = input.prompt?.trim();
+  if (prompt && prompt.length > 5000) throw new Error("NANOAPI_PROMPT_TOO_LONG");
   return {
     model: GENJUTSU_MODEL,
     mode: GENJUTSU_MODE,
@@ -60,6 +81,7 @@ export function buildNanoApiRequestBody(input: {
     image_urls: input.imageUrls.map((url) => assertPublicMediaUrl(url, "IMAGE")),
     video_url: assertPublicMediaUrl(input.videoUrl, "VIDEO"),
     resolution: toNanoApiResolution(input.resolution),
+    ...(prompt ? { prompt } : {}),
   };
 }
 

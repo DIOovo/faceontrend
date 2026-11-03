@@ -22,7 +22,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
   "coffee-making-ai": { first: "Character A", second: "Character B" },
-  "jisoo-addicted-dance-ai": { first: "Lead dancer", second: "Dance partner" },
+  "jisoo-addicted-dance-ai": { first: "Dancer 1 (Jisoo) (optional)", second: "Dancer 2 (Rosé)" },
   "first-time-in-a-fancy-cafe-ai": { first: "On the table", second: "Walks in" },
 };
 
@@ -33,7 +33,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
   "coffee-making-ai": "Image 1 defines Character A on the left, and Image 2 defines Character B on the right.",
   "gemini-rain-couple-ai": "Image 1 and Image 2 identify the two central subjects.",
   "halloween-dance-ai": "Photos keep the order you upload them in, so select your files in the left-to-right cast order you want on screen.",
-  "jisoo-addicted-dance-ai": "Image 1 is the lead dancer. Image 2 is an optional dance partner.",
+  "jisoo-addicted-dance-ai": "Dancer 1 (Jisoo) is the black-haired role. Dancer 2 (Rosé) is the blonde-haired role. Upload either one or both.",
   "first-time-in-a-fancy-cafe-ai": "Image 1 starts on the table. Image 2 is optional and is the guest who walks in and sits on the bench.",
 };
 
@@ -137,7 +137,7 @@ export default async function TemplatePage({
         <div className="template-detail__copy">
           <p className="detail-category"><Film size={15} />{template.category}</p>
           <h1>{template.pageTitle}</h1>
-          <p className="template-detail__description">{template.seoDescription}</p>
+          <p className="template-detail__description">{template.heroDescription ?? template.seoDescription}</p>
           <div className="template-detail__facts">
             <span>{modelLabel}</span>
             <span>{`${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
@@ -148,8 +148,11 @@ export default async function TemplatePage({
         </div>
 
         <div className="template-detail__video-wrap">
-          {template.previewVideoUrl && template.posterUrl ? (
-            <TemplatePreviewVideo src={template.demoVideoUrl ?? template.previewVideoUrl} poster={template.posterUrl} />
+          {template.previewVideoUrl ? (
+            <TemplatePreviewVideo
+              src={template.demoVideoUrl ?? template.previewVideoUrl}
+              poster={template.posterUrl ?? ""}
+            />
           ) : (
             <div className="template-detail__empty">
               {template.posterUrl ? <Image src={template.posterUrl} alt="" fill sizes="(max-width: 767px) 100vw, 45vw" /> : <div className="template-detail__placeholder" aria-hidden="true">{template.shortTitle}</div>}
@@ -159,12 +162,21 @@ export default async function TemplatePage({
         </div>
       </div>
       <section className="template-generator" aria-labelledby="template-generator-title">
-        <div className="template-generator__intro">
+        <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>
           <p className="detail-category">FaceOnTrend generator</p>
           <h2 id="template-generator-title">Create with this template</h2>
-          <p>{generationTemplate
-            ? uploadGuidance
-            : `${uploadGuidance} Generation stays unavailable until the reference video is in place.`}</p>
+          <p className="template-generator__guidance">{uploadGuidance}</p>
+          {template.slug === "jisoo-addicted-dance-ai" && (
+            <figure className="template-generator__demo">
+              <figcaption>
+                <span className="template-generator__demo-label">Demo video</span>
+                <span>See the ADDICTED dance in motion.</span>
+              </figcaption>
+              <div className="template-generator__demo-player">
+                <TemplatePreviewVideo src="/api/show/JisooAddictedDancedemo.mp4" poster="/posters/jisoo-addicted-dance-ai.webp" />
+              </div>
+            </figure>
+          )}
         </div>
         <GeneratorTool
           lang="en"

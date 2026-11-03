@@ -41,7 +41,6 @@ Copy one existing entry with the same `generationMode`, then replace its values 
   referenceByDuration: {
     10: "https://assets.vidoro.io/verified-folder/reference.mp4",
   },
-  isActive: false,
   generationMode: "reference-edit",
   // Optional when a format requires more than one photo. Defaults to 1.
   minPhotos: 1,
@@ -83,7 +82,7 @@ An ordinary new format should select one of these modes. A genuinely new provide
 1. Put any local review file in `demovideo/` and its poster in `public/posters/`.
 2. Run `npm run media:prepare -- new-template-ai` when `localDemo` is present.
 3. Run `npm run template:check` for fast registry validation.
-4. Keep `isActive: false` until its Prompt, provider compatibility, and required references are technically verified; switch it to `true` to enable generation.
+4. Keep `display.publicPage: false` until its Prompt, provider compatibility, and required references are technically verified; remove that override to publish and enable the template.
 5. Run `npm run typecheck`, `npm test`, `npm run lint`, `npm run check:template`, and `npm run build` before release.
 
 Commercial-use authorization is managed by the project owner and is not a template field or an automatic generation gate.

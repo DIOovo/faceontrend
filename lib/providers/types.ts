@@ -34,6 +34,8 @@ export interface CreateProviderJobInput {
   photo: { data: Buffer; contentType: string };
   photoStorageRef: string | null;
   additionalPhotoStorageRefs?: readonly string[];
+  /** Original UI role slots for ordered identity photos (for example Jisoo dancer 1 or dancer 2). */
+  photoSlots?: readonly number[];
   template: {
     id: string;
     model: "wan3.0-video";
@@ -76,6 +78,7 @@ export interface VideoProvider {
     resolution: string;
     aspectRatio: "9:16" | "16:9";
     photoCount: number;
+    photoSlots?: readonly number[];
   }): void;
   createJob(input: CreateProviderJobInput): Promise<{
     providerTaskId: string;
