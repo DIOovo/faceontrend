@@ -10,9 +10,9 @@ import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductio
 
 test("active and preview gallery routes match the registry and shared billing rule", () => {
   assert.equal(generationTemplates.length, 11);
-  assert.equal(generationTemplates.filter((template) => template.isActive).length, 11);
-  assert.equal(generationTemplates.filter((template) => template.display.publicPage).length, 4);
-  assert.equal(templateCatalog.length, 11);
+  assert.equal(generationTemplates.filter((template) => template.isActive).length, 10);
+  assert.equal(generationTemplates.filter((template) => template.display.publicPage).length, 3);
+  assert.equal(templateCatalog.length, 10);
   for (const config of generationTemplates.filter((template) => template.isActive || template.display.publicPage)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -20,6 +20,33 @@ test("active and preview gallery routes match the registry and shared billing ru
     for (const duration of config.durationSeconds) {
       assert.equal(calculateCreditsRequired(duration), duration * 10);
     }
+  }
+});
+
+test("Waffo review hides Gemini and keeps the seven in-site templates without outbound destinations", () => {
+  const gemini = generationTemplates.find((template) => template.id === "gemini-rain-couple-ai");
+  assert.equal(gemini?.isActive, false);
+  assert.equal(gemini?.display.publicPage, false);
+  assert.equal(templateCatalog.some((template) => template.slug === "gemini-rain-couple-ai"), false);
+  for (const template of templateCatalog) {
+    assert.equal(getRecommendedTemplates(template.slug).some((item) => item.slug === "gemini-rain-couple-ai"), false);
+  }
+
+  const retainedTemplateIds = [
+    "damon-salvatore-ai",
+    "bad-times-ai",
+    "window-peeper-ai",
+    "jme-ai-video",
+    "bulin-47-ai",
+    "halloween-dance-ai",
+    "millionaire-ai",
+  ];
+  for (const id of retainedTemplateIds) {
+    const registered = generationTemplates.find((template) => template.id === id);
+    assert.ok(registered, id);
+    assert.equal(registered.isActive, true, id);
+    assert.equal(registered.display.destinationUrl, undefined, id);
+    assert.ok(templateCatalog.some((template) => template.slug === id), id);
   }
 });
 
@@ -34,10 +61,9 @@ test("all public template pages expose distinct SEO copy", () => {
     ["bad-times-ai", "Bad Times AI Dance Video Generator | FaceOnTrend"],
     ["ai-arrest-ai", "AI Arrest Prank Video Generator | FaceOnTrend"],
     ["dime-dime-baby-ai", "Dime Dime Baby AI Video Generator | FaceOnTrend"],
-    ["gemini-rain-couple-ai", "Gemini Rain Couple AI Video Generator | FaceOnTrend"],
     ["coffee-making-ai", "Coffee Making AI Video Generator | FaceOnTrend"],
   ]);
-  assert.equal(templateCatalog.length, 11);
+  assert.equal(templateCatalog.length, 10);
   for (const template of templateCatalog) {
     assert.match(template.pageTitle, /Video Generator$/);
     assert.equal((template.pageTitle.match(/AI/g) ?? []).length, 1, template.pageTitle);
@@ -52,7 +78,7 @@ test("all public template pages expose distinct SEO copy", () => {
   assert.equal(arrest?.seoTitle, "AI Arrest Prank Video Generator | FaceOnTrend");
   assert.equal(arrest?.generationActive, true);
   assert.equal(templateCatalog.find((item) => item.slug === "dime-dime-baby-ai")?.generationActive, true);
-  assert.equal(templateCatalog.find((item) => item.slug === "gemini-rain-couple-ai")?.generationActive, true);
+  assert.equal(templateCatalog.find((item) => item.slug === "gemini-rain-couple-ai"), undefined);
   assert.equal(templateCatalog.find((item) => item.slug === "coffee-making-ai")?.generationActive, true);
 
   const expectedDurations = new Map([
@@ -113,7 +139,7 @@ test("each template has unique editorial copy, its FAQ set and a balanced recomm
   const excluded = new Set(["ai-arrest-ai", "gemini-rain-couple-ai"]);
   for (const [slug, count] of incoming) {
     if (excluded.has(slug)) assert.equal(count, 0, slug);
-    else assert.ok(count >= 3, `${slug} has only ${count} incoming links`);
+    else assert.ok(count >= 2, `${slug} has only ${count} incoming links`);
   }
   assert.deepEqual(getRecommendedTemplates("millionaire-ai").map((item) => item.slug), [
     "coffee-making-ai", "window-peeper-ai", "damon-salvatore-ai",

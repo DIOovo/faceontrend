@@ -127,11 +127,6 @@ export default async function TemplatePage({
         <Link className="back-link" href="/templates">
           <ArrowLeft size={15} /> All AI video templates
         </Link>
-        {template.destinationUrl ? (
-          <a className="external-link" href={template.destinationUrl} rel="noreferrer">
-            Open original site <ArrowUpRight size={15} />
-          </a>
-        ) : null}
       </nav>
 
       <div className="template-detail__grid">

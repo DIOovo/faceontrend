@@ -9,7 +9,7 @@ test("active templates with configured technical specs are purchasable", () => {
   assert.equal(requireOneTimeTemplate("window-peeper-ai",14,"720P","9:16").id,"window-peeper-ai");
   assert.equal(requireOneTimeTemplate("ai-arrest-ai",8,"720P","9:16").id,"ai-arrest-ai");
   assert.equal(requireOneTimeTemplate("dime-dime-baby-ai",9,"720P","9:16").id,"dime-dime-baby-ai");
-  assert.equal(requireOneTimeTemplate("gemini-rain-couple-ai",5,"720P","9:16").id,"gemini-rain-couple-ai");
+  assert.throws(() => requireOneTimeTemplate("gemini-rain-couple-ai",5,"720P","9:16"), /TEMPLATE_NOT_READY/);
   assert.equal(requireOneTimeTemplate("coffee-making-ai",15,"720P","9:16").id,"coffee-making-ai");
   // Registry prompts longer than the removed 5000-char NanoAPI cap still pass:
   // One-Time readiness no longer forwards prompt text to the provider.

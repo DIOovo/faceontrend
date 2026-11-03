@@ -10,7 +10,7 @@ import { site } from "@/lib/config/site";
 import { generationTemplates } from "@/lib/config/generationTemplates";
 
 const lowestTierCredits = Math.min(
-  ...generationTemplates.flatMap((template) => (
+  ...generationTemplates.filter((template) => template.isActive).flatMap((template) => (
     getTemplateResolutionPricing(template.id, template.durationSeconds[0])?.map((tier) => tier.credits) ?? []
   ))
 );

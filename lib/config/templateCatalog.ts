@@ -72,7 +72,8 @@ export function getTemplateBySlug(slug: string): TemplateCatalogItem | undefined
  * ai-arrest-ai and gemini-rain-couple-ai therefore have no inbound related links.
  */
 const recommendationExcludedSlugs = new Set(["ai-arrest-ai", "gemini-rain-couple-ai"]);
-const minimumInboundRecommendations = 3;
+const recommendationsPerTemplate = 3;
+const minimumInboundRecommendations = 2;
 const templateOrder = new Map(generationTemplates.map((template) => [template.id, template.display.order]));
 
 function compareNewest(a: TemplateCatalogItem, b: TemplateCatalogItem): number {
@@ -92,7 +93,7 @@ function initialRecommendationSlots(source: TemplateCatalogItem): Recommendation
   const otherCategories = eligible
     .filter((template) => template.collection !== source.collection)
     .sort(compareNewest);
-  return [...sameCategory, ...otherCategories].slice(0, minimumInboundRecommendations).map((template, index) => ({
+  return [...sameCategory, ...otherCategories].slice(0, recommendationsPerTemplate).map((template, index) => ({
     slug: template.slug,
     locked: index < sameCategory.length,
   }));
@@ -109,12 +110,12 @@ function recommendationInbound(graph: ReadonlyMap<string, readonly Recommendatio
 /**
  * Same-category picks stay. Filler slots start as the newest other templates,
  * then move to an under-linked template when that template would otherwise
- * have fewer than three inbound links. Donors are fillers whose current target
- * already has more than three inbound links.
+ * have fewer than the minimum inbound links. Donors are fillers whose current
+ * target already exceeds that minimum.
  */
 function balanceRecommendationGraph(graph: Map<string, RecommendationSlot[]>): void {
   const recommendable = templateCatalog.filter((template) => !recommendationExcludedSlugs.has(template.slug));
-  for (let attempt = 0; attempt < recommendable.length * minimumInboundRecommendations; attempt += 1) {
+  for (let attempt = 0; attempt < recommendable.length * recommendationsPerTemplate; attempt += 1) {
     const inbound = recommendationInbound(graph);
     const underlinked = recommendable
       .filter((template) => (inbound.get(template.slug) ?? 0) < minimumInboundRecommendations)
@@ -146,7 +147,7 @@ function balanceRecommendationGraph(graph: Map<string, RecommendationSlot[]>): v
     ));
     const donor = donors[0];
     if (!donor) {
-      throw new Error(`Cannot give ${target.slug} three inbound template links without removing a same-category recommendation.`);
+      throw new Error(`Cannot give ${target.slug} ${minimumInboundRecommendations} inbound template links without removing a same-category recommendation.`);
     }
     const slots = graph.get(donor.sourceSlug);
     if (!slots) throw new Error(`Missing recommendation slots for ${donor.sourceSlug}.`);

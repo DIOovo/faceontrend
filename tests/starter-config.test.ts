@@ -19,13 +19,13 @@ test("the generated configuration layer and localized content files exist", asyn
 test("FaceOnTrend exposes the active server-owned generation configurations", () => {
   assert.equal(videoConfigurationReady(), true);
   const activeTemplates = videoConfig.templates.filter((template) => template.isActive);
-  assert.equal(activeTemplates.length, 11);
+  assert.equal(activeTemplates.length, 10);
   assert.deepEqual(activeTemplates.map((template) => template.id), [
     "damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai",
-    "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai",
+    "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai",
     "coffee-making-ai",
   ]);
-  assert.equal(videoConfig.templates.filter((template) => template.display.publicPage).length, 4);
+  assert.equal(videoConfig.templates.filter((template) => template.display.publicPage).length, 3);
   assert.equal(videoConfig.templates.find((template) => template.id === "window-peeper-ai")?.generationMode, "reference-edit");
   assert.equal(videoConfig.templates.find((template) => template.id === "halloween-dance-ai")?.maxPhotos, 5);
   assert.deepEqual(videoConfig.templates.find((template) => template.id === "bad-times-ai")?.durationSeconds, [15]);
@@ -38,6 +38,8 @@ test("FaceOnTrend exposes the active server-owned generation configurations", ()
   assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.minPhotos, 2);
   assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.maxPhotos, 2);
   assert.match(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.prompt ?? "", /Video 1/);
+  assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.isActive, false);
+  assert.equal(videoConfig.templates.find((template) => template.id === "gemini-rain-couple-ai")?.display.publicPage, false);
   const coffee = videoConfig.templates.find((template) => template.id === "coffee-making-ai");
   assert.equal(coffee?.isActive, true);
   assert.equal(coffee?.generationMode, "reference-edit");
