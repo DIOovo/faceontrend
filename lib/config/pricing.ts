@@ -146,12 +146,16 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
   },
   "jisoo-addicted-dance-ai": {
-    durationSeconds: [14],
-    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+    durationSeconds: [15, 23],
+    creditsByResolution: {},
+    creditsByDuration: {
+      15: { "480P": 100, "720P": 250, "1080P": 700 },
+      23: { "480P": 153, "720P": 383, "1080P": 1073 },
+    },
   },
   "first-time-in-a-fancy-cafe-ai": {
     durationSeconds: [21],
-    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+    creditsByResolution: { "480P": 140, "720P": 350, "1080P": 980 },
   },
 };
 

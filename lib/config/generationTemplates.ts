@@ -410,7 +410,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
       "heroDescription": "Upload your photos and recreate the viral Jisoo Addicted Dance. Turn yourself and, if you choose, a friend into the dancers from the ADDICTED trend.",
       "shortTitle": "JA",
       "category": "Hallway dance",
-      "description": "One or two photos become a 14-second vertical hallway dance duet.",
+      "description": "One or two photos become a 15- or 23-second vertical hallway dance duet.",
       "collection": "Dance & music",
       "tone": "rose",
       "publicPage": true,
@@ -425,13 +425,14 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     },
     "model": "wan3.0-video",
     "prompt": "The subject in @Image1 is Dancer 1, the black-haired female character in @Video1. The subject in @Image2 is Dancer 2, the blonde-haired female character in @Video1.",
-    "durationSeconds": [14],
+    "durationSeconds": [15, 23],
     "resolutions": ["480P", "720P", "1080P"],
     "aspectRatios": ["9:16"],
     "audio": true,
     "promptExtend": false,
     "referenceByDuration": {
-      "14": "JisooAddictedDance/JisooAddictedDancerefence.mp4"
+      "15": "JisooAddictedDance/JisooAddictedDancerefence.mp4",
+      "23": "JisooAddictedDance/JisooAddictedDancerefence23s.mp4"
     },
     "trustedReferenceUrlPrefixes": [],
     "provider": "nanoapi",

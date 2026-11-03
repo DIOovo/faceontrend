@@ -231,17 +231,20 @@ test("Jisoo and Fancy Cafe are public NanoAPI pages with show + R2 references wi
     assert.equal(template.generationMode, "reference-edit");
     assert.equal(template.minPhotos, 1);
     assert.equal(template.maxPhotos, 2);
-    const duration = id === "first-time-in-a-fancy-cafe-ai" ? 21 : 14;
-    assert.deepEqual(template.durationSeconds, [duration]);
+    const duration = id === "first-time-in-a-fancy-cafe-ai" ? 21 : 15;
+    assert.deepEqual(template.durationSeconds, id === "jisoo-addicted-dance-ai" ? [15, 23] : [21]);
     assert.deepEqual(template.resolutions, ["480P", "720P", "1080P"]);
     assert.deepEqual(template.aspectRatios, ["9:16"]);
     assert.equal(template.referenceByDuration[duration], expected[id].reference);
+    if (id === "jisoo-addicted-dance-ai") {
+      assert.equal(template.referenceByDuration[23], "JisooAddictedDance/JisooAddictedDancerefence23s.mp4");
+    }
     assert.equal(template.display.posterUrl, expected[id].posterUrl);
     assert.equal(template.display.previewVideoUrl, undefined);
     assert.equal(template.display.showFile, expected[id].showFile);
     assert.equal(gallery?.showFile, expected[id].showFile);
     assert.equal(gallery?.posterUrl, expected[id].posterUrl);
-    assert.equal(gallery?.creditQuote, "From 100 Credits");
+    assert.equal(gallery?.creditQuote, id === "jisoo-addicted-dance-ai" ? "From 100 Credits" : "From 140 Credits");
   }
   assert.equal(
     generationTemplates.find((item) => item.id === "jisoo-addicted-dance-ai")?.prompt,

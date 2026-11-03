@@ -48,8 +48,7 @@ test("every active template quotes server-side tiers scaled from its duration an
     "dime-dime-baby-ai": { duration: 9, prices: [60, 150, 420] },
     "gemini-rain-couple-ai": { duration: 5, prices: [33, 83, 233] },
     "coffee-making-ai": { duration: 15, prices: [100, 250, 700] },
-    "jisoo-addicted-dance-ai": { duration: 14, prices: [100, 250, 700] },
-    "first-time-in-a-fancy-cafe-ai": { duration: 21, prices: [100, 250, 700] },
+    "first-time-in-a-fancy-cafe-ai": { duration: 21, prices: [140, 350, 980] },
   };
   const resolutionIds = ["480P", "720P", "1080P"] as const;
   for (const [slug, spec] of Object.entries(singleDurationPrices)) {
@@ -63,6 +62,13 @@ test("every active template quotes server-side tiers scaled from its duration an
     assert.equal(getTemplateGenerationCredits(slug, 1, "720P"), null, slug);
   }
   // Damon Salvatore sells two durations with independently scaled prices.
+  for (const [duration, prices] of [[15, [100, 250, 700]], [23, [153, 383, 1073]]] as const) {
+    resolutionIds.forEach((resolution, index) => {
+      assert.equal(getTemplateGenerationCredits("jisoo-addicted-dance-ai", duration, resolution), prices[index]);
+    });
+    assert.deepEqual(getTemplateResolutionPricing("jisoo-addicted-dance-ai", duration)?.map((tier) => tier.credits), [...prices]);
+  }
+  assert.equal(getTemplateGenerationCredits("jisoo-addicted-dance-ai", 14, "720P"), null);
   assert.equal(getTemplateGenerationCredits("damon-salvatore-ai", 10, "480P"), 67);
   assert.equal(getTemplateGenerationCredits("damon-salvatore-ai", 10, "720P"), 167);
   assert.equal(getTemplateGenerationCredits("damon-salvatore-ai", 10, "1080P"), 467);
