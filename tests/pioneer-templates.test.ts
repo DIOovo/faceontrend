@@ -231,10 +231,11 @@ test("Jisoo and Fancy Cafe are public NanoAPI pages with show + R2 references wi
     assert.equal(template.generationMode, "reference-edit");
     assert.equal(template.minPhotos, 1);
     assert.equal(template.maxPhotos, 2);
-    assert.deepEqual(template.durationSeconds, [15]);
+    const duration = id === "first-time-in-a-fancy-cafe-ai" ? 21 : 14;
+    assert.deepEqual(template.durationSeconds, [duration]);
     assert.deepEqual(template.resolutions, ["480P", "720P", "1080P"]);
     assert.deepEqual(template.aspectRatios, ["9:16"]);
-    assert.equal(template.referenceByDuration[15], expected[id].reference);
+    assert.equal(template.referenceByDuration[duration], expected[id].reference);
     assert.equal(template.display.posterUrl, expected[id].posterUrl);
     assert.equal(template.display.previewVideoUrl, undefined);
     assert.equal(template.display.showFile, expected[id].showFile);

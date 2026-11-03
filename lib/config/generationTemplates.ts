@@ -410,7 +410,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
       "heroDescription": "Upload your photos and recreate the viral Jisoo Addicted Dance. Turn yourself and, if you choose, a friend into the dancers from the ADDICTED trend.",
       "shortTitle": "JA",
       "category": "Hallway dance",
-      "description": "One or two photos become a 15-second vertical hallway dance duet.",
+      "description": "One or two photos become a 14-second vertical hallway dance duet.",
       "collection": "Dance & music",
       "tone": "rose",
       "publicPage": true,
@@ -425,13 +425,13 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     },
     "model": "wan3.0-video",
     "prompt": "The subject in @Image1 is Dancer 1, the black-haired female character in @Video1. The subject in @Image2 is Dancer 2, the blonde-haired female character in @Video1.",
-    "durationSeconds": [15],
+    "durationSeconds": [14],
     "resolutions": ["480P", "720P", "1080P"],
     "aspectRatios": ["9:16"],
     "audio": true,
     "promptExtend": false,
     "referenceByDuration": {
-      "15": "JisooAddictedDance/JisooAddictedDancerefence.mp4"
+      "14": "JisooAddictedDance/JisooAddictedDancerefence.mp4"
     },
     "trustedReferenceUrlPrefixes": [],
     "provider": "nanoapi",
@@ -454,7 +454,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
       "seoDescription": "Create the viral First Time in a Fancy Cafe AI video. Upload one or two photos to recreate the popular cafe trend—no prompt or video editing required.",
       "shortTitle": "FC",
       "category": "Cafe comedy",
-      "description": "One or two photos become a 15-second fancy-cafe seating mix-up.",
+      "description": "One or two photos become a 21-second fancy-cafe seating mix-up.",
       "collection": "Comedy",
       "tone": "amber",
       "publicPage": true,
@@ -469,13 +469,13 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     },
     "model": "wan3.0-video",
     "prompt": "The subject in @Image1 is the character on the table in @Video1. The subject in @Image2 is the character who walks into the scene in @Video1.",
-    "durationSeconds": [15],
+    "durationSeconds": [21],
     "resolutions": ["480P", "720P", "1080P"],
     "aspectRatios": ["9:16"],
     "audio": true,
     "promptExtend": false,
     "referenceByDuration": {
-      "15": "FirstTimeinaFancyCafe/FirstTimeinaFancyCaferefence.mp4"
+      "21": "FirstTimeinaFancyCafe/FirstTimeinaFancyCaferefence.mp4"
     },
     "trustedReferenceUrlPrefixes": [],
     "provider": "nanoapi",

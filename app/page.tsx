@@ -36,12 +36,13 @@ export default function HomePage() {
         <Link className="hero-credit" href="/pricing">
           <span className="hero-credit__label">One wallet. Every template.<ArrowUpRight size={16} /></span>
           <span className="hero-credit__price">From <span>{lowestTierCredits}</span> credits per format</span>
+          <span className="hero-credit__one-time">Or <strong>$9.99 per video</strong> · One-Time Pass</span>
           <span className="hero-credit__note">Every format uses resolution-based pricing across 480P, 720P, and 1080P. The exact cost is shown before you generate.</span>
         </Link>
       </section>
 
       <section id="templates" className="gallery-section" aria-labelledby="gallery-title">
-        <TemplateGallery catalog={templateCatalog.map(resolveTemplateDisplayMedia)} />
+        <TemplateGallery catalog={[...templateCatalog].reverse().map(resolveTemplateDisplayMedia)} />
       </section>
 
       <footer className="site-footer">
