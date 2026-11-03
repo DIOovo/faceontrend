@@ -446,7 +446,7 @@ export function GeneratorTool({
   const busy = phase === "submitting" || phase === "running";
 
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" aria-label={t.toolGenerate}>
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>
       {phase === "done" && result ? (
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-lg font-bold text-lime-400">{t.toolProgressDone}</h3>
@@ -511,7 +511,7 @@ export function GeneratorTool({
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm text-zinc-300">{file?.name}</p>
                       <button
-                        onClick={() => inputRef.current?.click()}
+                        data-template-event="template_upload_click" data-slot="1" onClick={() => inputRef.current?.click()}
                         className="text-xs text-lime-400 underline"
                       >
                         {t.toolUploadReplace}
@@ -520,7 +520,7 @@ export function GeneratorTool({
                   </div>
                 ) : (
                   <button
-                    onClick={() => inputRef.current?.click()}
+                    data-template-event="template_upload_click" data-slot="1" onClick={() => inputRef.current?.click()}
                     className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
                   >
                     <span className="text-2xl">＋</span>
@@ -546,7 +546,7 @@ export function GeneratorTool({
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm text-zinc-300">{file2?.name}</p>
                       <button
-                        onClick={() => inputRef2.current?.click()}
+                        data-template-event="template_upload_click" data-slot="2" onClick={() => inputRef2.current?.click()}
                         className="text-xs text-lime-400 underline"
                       >
                         {t.toolUploadReplace}
@@ -555,7 +555,7 @@ export function GeneratorTool({
                   </div>
                 ) : (
                   <button
-                    onClick={() => inputRef2.current?.click()}
+                    data-template-event="template_upload_click" data-slot="2" onClick={() => inputRef2.current?.click()}
                     className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
                   >
                     <span className="text-2xl">＋</span>
@@ -588,7 +588,7 @@ export function GeneratorTool({
                       </p>
                     )}
                     <button
-                      onClick={() => inputRef.current?.click()}
+                      data-template-event="template_upload_click" data-slot="1" onClick={() => inputRef.current?.click()}
                       className="text-xs text-lime-400 underline"
                     >
                       {t.toolUploadReplace}
@@ -597,7 +597,7 @@ export function GeneratorTool({
                 </div>
               ) : (
                 <button
-                  onClick={() => inputRef.current?.click()}
+                  data-template-event="template_upload_click" data-slot="1" onClick={() => inputRef.current?.click()}
                   className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
                 >
                   <span className="text-2xl">＋</span>
@@ -643,13 +643,13 @@ export function GeneratorTool({
           <div className="grid gap-3 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 sm:grid-cols-2">
             <label className="text-sm font-semibold text-zinc-200">
               {t.toolDurationLabel}
-              <select value={selectedDuration} disabled={busy} onChange={(event) => setSelectedDuration(Number(event.target.value))} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
+              <select data-template-change="template_duration_change" value={selectedDuration} disabled={busy} onChange={(event) => setSelectedDuration(Number(event.target.value))} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
                 {durationOptions.map((item) => <option key={item} value={item}>{durationVerified ? (resolutionPricing ? `${item}s` : `${item}s · ${getGenerationCredits(item)} ${t.toolCredits}`) : "Pending verification"}</option>)}
               </select>
             </label>
             <label className="text-sm font-semibold text-zinc-200">
               Resolution
-              <select value={selectedResolution} disabled={busy} onChange={(event) => setSelectedResolution(event.target.value as ResolutionId)} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
+              <select data-template-change="template_resolution_change" value={selectedResolution} disabled={busy} onChange={(event) => setSelectedResolution(event.target.value as ResolutionId)} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
                 {resolutionOptions.map((item) => {
                   const priced = activePricing?.find((entry) => entry.id === item);
                   return <option key={item} value={item}>{priced ? `${priced.label} — ${priced.credits} ${t.toolCredits}` : item}</option>;
@@ -767,7 +767,7 @@ export function GeneratorTool({
                 </Link>
                 .
               </p>
-              <button type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || oneTimeLocked || busy} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
+              <button data-template-event="template_one_time_click" type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || oneTimeLocked || busy} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
               {oneTimePurchaseAvailable && oneTimeLocked && (
                 <p className="mt-2 text-[11px] leading-relaxed text-amber-300">
                   {mapError("ONE_TIME_720P_ONLY")}
@@ -777,7 +777,7 @@ export function GeneratorTool({
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
               <p className="font-bold text-zinc-100">Use Credits</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">Sign in required · Use your credit balance · Access videos from account history</p>
-              <button type="button" onClick={generate} disabled={!generationEnabled || busy} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : `⚡ ${t.toolGenerate}`}</button>
+              <button data-template-event="template_generate_click" type="button" onClick={generate} disabled={!generationEnabled || busy} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : `⚡ ${t.toolGenerate}`}</button>
             </div>
           </div>
 

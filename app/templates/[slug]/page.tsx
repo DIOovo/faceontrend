@@ -19,6 +19,7 @@ import { generationTemplates } from "@/lib/config/generationTemplates";
 import { templateProviderReady } from "@/lib/providers/providerSelection";
 import { getTemplateEditorialContent } from "@/lib/config/templateEditorialContent";
 import { TemplateEditorialContent } from "@/components/templates/TemplateEditorialContent";
+import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
   "coffee-making-ai": { first: "Character A", second: "Character B" },
@@ -125,6 +126,7 @@ export default async function TemplatePage({
 
   return (
     <>
+    {["jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.slug) && <TemplateAnalytics templateId={template.slug} />}
     <GalleryHeader />
     <main className="template-detail">
       <nav className="template-detail__nav" aria-label="Template page navigation">
@@ -147,7 +149,7 @@ export default async function TemplatePage({
           </div>
         </div>
 
-        <div className="template-detail__video-wrap">
+        <div className="template-detail__video-wrap" data-template-video="hero">
           {template.previewVideoUrl ? (
             <TemplatePreviewVideo
               src={template.demoVideoUrl ?? template.previewVideoUrl}
@@ -172,7 +174,7 @@ export default async function TemplatePage({
                 <span className="template-generator__demo-label">Demo video</span>
                 <span>See the ADDICTED dance in motion.</span>
               </figcaption>
-              <div className="template-generator__demo-player">
+              <div className="template-generator__demo-player" data-template-video="demo">
                 <TemplatePreviewVideo src="/api/show/JisooAddictedDancedemo.mp4" poster="/posters/jisoo-addicted-dance-ai.webp" />
               </div>
             </figure>
