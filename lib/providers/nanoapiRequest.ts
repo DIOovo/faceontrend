@@ -10,6 +10,9 @@ export function nanoApiPromptForTemplate(
   template: { id: string; wan3Prompt?: string },
   photoSlots: readonly number[],
 ): string | undefined {
+  if (template.id === "end-of-watch-ai") {
+    return template.wan3Prompt?.trim() || undefined;
+  }
   if (template.id === "jisoo-addicted-dance-ai") {
     return photoSlots.map((slot, index) => {
       if (slot === 1) {

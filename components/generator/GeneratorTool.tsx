@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { getDict, type Lang } from "@/lib/i18n/dictionaries";
 import { notifyAccountState } from "@/lib/client/accountEvents";
 import {
@@ -34,6 +35,7 @@ export function GeneratorTool({
   maxPhotos = 1,
   modelLabel = "Wan 3.0 Video",
   photoLabels,
+  photoRolePreviews,
   durationVerified = true,
   resolutionPricing,
   resolutionPricingByDuration,
@@ -55,6 +57,7 @@ export function GeneratorTool({
   modelLabel?: string;
   /** Overrides the two-photo labels. Other templates keep Image 1 / Image 2. */
   photoLabels?: { first: string; second: string };
+  photoRolePreviews?: { first: { src: string; description: string }; second: { src: string; description: string } };
   /** Hides a credit quote when the output length is not a measured duration. */
   durationVerified?: boolean;
   /** Server-quoted per-resolution prices for tiered templates. Keeps one pricing source. */
@@ -496,7 +499,12 @@ export function GeneratorTool({
           {maxPhotos === 2 ? (
             <>
               <div>
-                <label className="mb-1 block text-sm font-semibold text-zinc-200">{photoLabels?.first ?? "Image 1"}</label>
+                <label className="mb-1 block text-sm font-semibold text-zinc-200">
+                  <span className="upload-role-label">
+                    {photoRolePreviews && <Image src={photoRolePreviews.first.src} alt="Image 1 reference role" width={40} height={40} className="upload-role-avatar" />}
+                    <span>{photoLabels?.first ?? "Image 1"}{photoRolePreviews && <span className="upload-role-description">{photoRolePreviews.first.description}</span>}</span>
+                  </span>
+                </label>
                 <input
                   ref={inputRef}
                   type="file"
@@ -531,7 +539,12 @@ export function GeneratorTool({
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-semibold text-zinc-200">{secondPhotoLabel}</label>
+                <label className="mb-1 block text-sm font-semibold text-zinc-200">
+                  <span className="upload-role-label">
+                    {photoRolePreviews && <Image src={photoRolePreviews.second.src} alt="Image 2 reference role" width={40} height={40} className="upload-role-avatar" />}
+                    <span>{secondPhotoLabel}{photoRolePreviews && <span className="upload-role-description">{photoRolePreviews.second.description}</span>}</span>
+                  </span>
+                </label>
                 <input
                   ref={inputRef2}
                   type="file"
@@ -681,7 +694,7 @@ export function GeneratorTool({
               ))}
             </div>
             <p className="mt-2 text-[11px] leading-snug text-zinc-500">
-              {t.toolAspectUnsupportedReason}
+              {aspectRatio === "16:9" ? "This template follows the horizontal reference video (16:9). Vertical output is not offered for this scene." : t.toolAspectUnsupportedReason}
             </p>
           </div>
 

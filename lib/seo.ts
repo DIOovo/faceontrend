@@ -8,7 +8,7 @@ export function absoluteUrl(path: string) { return `${site.url}${path === "/" ? 
 
 function languageAlternates(path: string): Record<string, string> | undefined {
   const homes = Object.values(seoConfig.localeHomes) as string[];
-  if (!homes.includes(path)) return undefined;
+  if (homes.length < 2 || !homes.includes(path)) return undefined;
   return {
     ...Object.fromEntries(Object.entries(seoConfig.localeHomes).map(([locale, localePath]) => [locale, absoluteUrl(localePath)])),
     "x-default": absoluteUrl(seoConfig.localeHomes.en),

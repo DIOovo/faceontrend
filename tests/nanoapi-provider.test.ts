@@ -199,7 +199,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 13);
+  assert.equal(nanoTemplates.length, 14);
   for (const template of nanoTemplates) {
     const duration = template.durationSeconds[0];
     assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
@@ -236,7 +236,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -341,4 +341,16 @@ test("NanoAPI create retries honor the full Retry-After value", async () => {
   }, "create", async (milliseconds) => { waits.push(milliseconds); });
   assert.equal(response.status, 200);
   assert.deepEqual(waits, [7000]);
+});
+
+test("End of Watch keeps its two roles, nine-second tier and NanoAPI prompt", () => {
+  const template = generationTemplates.find(item => item.id === "end-of-watch-ai")!;
+  assert.deepEqual(template.durationSeconds, [9]);
+  assert.equal(template.minPhotos, 2);
+  assert.equal(template.maxPhotos, 2);
+  const prompt = nanoApiPromptForTemplate({id: template.id, wan3Prompt: template.prompt}, [1,2]);
+  assert.equal(prompt, template.prompt);
+  assert.match(prompt!, /@Image1.*bald character/);
+  assert.match(prompt!, /@Image2.*other character/);
+  assert.doesNotMatch(prompt!, /replace|swap|face.?swap/i);
 });

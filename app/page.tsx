@@ -9,6 +9,7 @@ import { templateCatalog } from "@/lib/config/templateCatalog";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { site } from "@/lib/config/site";
 import { generationTemplates } from "@/lib/config/generationTemplates";
+import { oneTimeProduct } from "@/lib/config/oneTime";
 
 const lowestTierCredits = Math.min(
   ...generationTemplates.filter((template) => template.display.publicPage !== false).flatMap((template) => (
@@ -35,6 +36,7 @@ async function HomeGallery() {
 }
 
 export default function HomePage() {
+  const oneTime = oneTimeProduct();
   return (
     <main className="home-shell home-shell--paper">
       <GalleryHeader />
@@ -48,8 +50,8 @@ export default function HomePage() {
         <Link className="hero-credit" href="/pricing">
           <span className="hero-credit__label">One wallet. Every template.<ArrowUpRight size={16} /></span>
           <span className="hero-credit__price">From <span>{lowestTierCredits}</span> credits per format</span>
-          <span className="hero-credit__one-time">Or <strong>$9.99 per video</strong> · One-Time Pass</span>
-          <span className="hero-credit__note">Every format uses resolution-based pricing across 480P, 720P, and 1080P. The exact cost is shown before you generate.</span>
+          {oneTime && <span className="hero-credit__one-time">Or <strong>{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)} per 720P video</strong> · One-Time Pass</span>}
+          <span className="hero-credit__note">Credit costs depend on video duration and resolution: 480P, 720P, or 1080P. The exact cost is shown before you generate.</span>
         </Link>
       </section>
 

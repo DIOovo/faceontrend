@@ -4,14 +4,11 @@ import test from "node:test";
 import { getDict } from "../lib/i18n/dictionaries.ts";
 import { LANGUAGE_OPTIONS } from "../lib/i18n/languages.ts";
 
-test("language menu maps every language to its real landing page", async () => {
+test("only English is publicly available while translations are withdrawn", async () => {
   assert.deepEqual(
     LANGUAGE_OPTIONS.map((option) => [option.lang, option.label, option.href]),
     [
       ["en", "English", "/"],
-      ["es", "Español", "/es"],
-      ["de", "Deutsch", "/de"],
-      ["it", "Italiano", "/it"],
     ]
   );
   const routeFiles = ["app/page.tsx", "app/[segment]/page.tsx"];
@@ -40,6 +37,7 @@ test("language menu is a real crawlable link menu with aria and keyboard support
     new URL("../components/layout/LanguageMenu.tsx", import.meta.url),
     "utf8"
   );
+  assert.match(menu, /LANGUAGE_OPTIONS.length < 2/);
   assert.match(menu, /href=\{option\.href\}/);
   assert.match(menu, /aria-haspopup="menu"/);
   assert.match(menu, /aria-expanded=\{open\}/);
@@ -54,4 +52,13 @@ test("language menu is a real crawlable link menu with aria and keyboard support
   assert.match(menu, /<Check/);
   assert.match(menu, /<Globe/);
   assert.match(menu, /<ChevronDown/);
+});
+
+test("withdrawn language URLs temporarily redirect to the matching English path", async () => {
+  const { default: config } = await import("../next.config.ts");
+  const redirects = await config.redirects!();
+  assert.deepEqual(redirects, ["es", "de", "it"].flatMap(locale => [
+    { source: `/${locale}`, destination: "/", permanent: false },
+    { source: `/${locale}/:path*`, destination: "/:path*", permanent: false },
+  ]));
 });

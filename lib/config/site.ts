@@ -31,7 +31,7 @@ export const site = {
   url: siteUrl(),
   supportEmail: productionValue("SUPPORT_EMAIL", siteProfile.supportEmail),
   defaultLocale: "en" as SupportedLocale,
-  locales: ["en", "es", "de", "it"] as const,
+  locales: ["en"] as const,
   namespace: siteProfile.slug.replace(/[^a-z0-9]+/g, "_"),
   downloadFilePrefix: siteProfile.slug,
   clientEventPrefix: siteProfile.slug,

@@ -22,6 +22,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "end-of-watch-ai": { first: "Image 1", second: "Image 2" },
   "coffee-making-ai": { first: "Character A", second: "Character B" },
   "jisoo-addicted-dance-ai": { first: "Dancer 1 (Jisoo) (optional)", second: "Dancer 2 (Rosé)" },
   "first-time-in-a-fancy-cafe-ai": { first: "On the table", second: "Walks in" },
@@ -31,6 +32,7 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "end-of-watch-ai": "Image 1 follows the bald character's actions. Image 2 is the other character. Match each photo to the role preview beside its upload label.",
   "coffee-making-ai": "Image 1 defines Character A on the left, and Image 2 defines Character B on the right.",
   "gemini-rain-couple-ai": "Image 1 and Image 2 identify the two central subjects.",
   "halloween-dance-ai": "Photos keep the order you upload them in, so select your files in the left-to-right cast order you want on screen.",
@@ -194,6 +196,10 @@ export default async function TemplatePage({
           maxPhotos={maxPhotos}
           modelLabel={modelLabel}
           photoLabels={PHOTO_LABELS[template.slug]}
+          photoRolePreviews={template.slug === "end-of-watch-ai" ? {
+            first: { src: "/posters/end-of-watch-role-1.webp", description: "Bald character" },
+            second: { src: "/posters/end-of-watch-role-2.webp", description: "Other character" },
+          } : undefined}
           resolutionPricing={resolutionPricing ?? undefined}
           resolutionPricingByDuration={resolutionPricingByDuration ?? undefined}
           oneTimeLockResolution={resolutionPricing ? "720P" : undefined}

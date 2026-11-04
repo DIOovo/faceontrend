@@ -97,6 +97,10 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "end-of-watch-ai": {
+    durationSeconds: [9],
+    creditsByResolution: { "480P": 60, "720P": 150, "1080P": 420 },
+  },
   "damon-salvatore-ai": {
     durationSeconds: [10, 15],
     creditsByResolution: {},

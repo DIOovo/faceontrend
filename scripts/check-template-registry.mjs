@@ -75,8 +75,8 @@ for (const template of generationTemplates) {
   if (template.resolutions.includes("1080P") && template.provider !== "nanoapi") {
     fail(id, "1080P is only supported by the nanoapi provider");
   }
-  if (template.aspectRatios.length !== 1 || template.aspectRatios[0] !== "9:16") {
-    fail(id, "the current shared generator supports one 9:16 aspect ratio per template");
+  if (template.aspectRatios.length !== 1 || !["9:16", "16:9"].includes(template.aspectRatios[0])) {
+    fail(id, "the shared generator supports one 9:16 or 16:9 aspect ratio per template");
   }
   // Every available reference-led format must include its reference clip.
   if (

@@ -324,6 +324,9 @@ svg { flex-shrink: 0; }
 details > summary { cursor: pointer; list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-chevron { transform: rotate(180deg); }
+.upload-role-label { display: inline-flex; align-items: center; gap: 12px; }
+.upload-role-avatar { width: 40px; height: 40px; flex-shrink: 0; object-fit: cover; border-radius: 50%; border: 1px solid #999d8f; }
+.upload-role-description { display: block; margin-top: 2px; color: #51574a; font-size: 12px; font-weight: 400; line-height: 1.5; }
 
 /* Shared paper palette for supporting pages, controls and site chrome. */
 .paper-ui { color-scheme: light; color: var(--foreground); }

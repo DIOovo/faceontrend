@@ -70,6 +70,8 @@ export function LanguageMenu({ lang }: { lang: Lang }) {
 
   const current = LANGUAGE_OPTIONS.find((option) => option.lang === lang);
 
+  if (LANGUAGE_OPTIONS.length < 2) return null;
+
   return (
     <div ref={rootRef} className="relative shrink-0" onBlur={onBlur}>
       <button

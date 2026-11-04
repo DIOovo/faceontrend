@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { content as en } from "@/content/en";
 import { MAX_GUEST_UPLOAD_BYTES } from "@/lib/one-time/uploadLimits";
@@ -32,7 +33,8 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
   const [consent, setConsent] = useState<boolean[]>(en.toolConsentItems.map(() => false));
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
-  const selectedFiles = roleAwareJisoo
+  const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
+  const selectedFiles = roleAwareJisoo || roleAwareEndOfWatch
     ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : files.map((file, index) => ({ file, slot: index + 1 }));
 
@@ -121,8 +123,12 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   if (status.result) return <div className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
   if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div className="space-y-4">
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Upload your photos to use this pass.</p>
-    {roleAwareJisoo ? <div className="grid gap-4 sm:grid-cols-2">
-      {(["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"] as const).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">{label}
+    {roleAwareJisoo || roleAwareEndOfWatch ? <div className="grid gap-4 sm:grid-cols-2">
+      {(roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
+        <span className="upload-role-label">
+          {roleAwareEndOfWatch && <Image src={`/posters/end-of-watch-role-${index + 1}.webp`} alt={`${label} reference role`} width={40} height={40} className="upload-role-avatar" />}
+          <span>{label}{roleAwareEndOfWatch && <span className="upload-role-description">{index === 0 ? "Bald character" : "Other character"}</span>}</span>
+        </span>
         <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(event) => { const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
       </label>)}
     </div> : <label className="block text-sm text-zinc-300">Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order
