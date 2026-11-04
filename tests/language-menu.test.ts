@@ -11,7 +11,7 @@ test("only English is publicly available while translations are withdrawn", asyn
       ["en", "English", "/"],
     ]
   );
-  const routeFiles = ["app/page.tsx", "app/[segment]/page.tsx"];
+  const routeFiles = ["app/page.tsx", "app/ai-video-guide/page.tsx"];
   for (const route of routeFiles) {
     await access(new URL(`../${route}`, import.meta.url));
   }
