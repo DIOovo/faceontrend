@@ -50,7 +50,7 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
-    ["flamingo-float-ai", "Flamingo Float AI Video Generator | FaceOnTrend"],
+    ["flamingo-float-ai", "Flamingo Float AI Trend Video Generator | FaceOnTrend"],
     ["chipmunks-dance-ai", "Chipmunks Dance AI Video Generator | FaceOnTrend"],
     ["end-of-watch-ai", "End of Watch AI Video Generator | FaceOnTrend"],
     ["damon-salvatore-ai", "Damon Salvatore AI Video Generator | FaceOnTrend"],

@@ -24,23 +24,24 @@ const sharedPrivacyGuidance =
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
   "flamingo-float-ai": {
-    heading: "A Rooftop Pool Moment on a Pink Flamingo Float",
+    heading: "What Is the Flamingo Float AI Trend?",
     paragraphs: [
-      "Flamingo Float AI creates a short rooftop-pool scene from one uploaded photo. Your subject becomes the focus of a pink flamingo float, with reflective water and a high-rise skyline setting the scene. The prepared video reference guides the reclining pose, the float's movement, and the changing camera view. Watch the demo above to see the atmosphere and framing before choosing your photo. This is a single-subject format, so there are no extra cast positions or separate background uploads to arrange.",
+      "The Flamingo Float AI trend turns a rooftop infinity-pool scene into a short, playful video: a subject relaxes on a bright pink flamingo inflatable, with water and a high-rise skyline filling the frame. The oversized float and the pool-edge perspective give the scene its recognizable visual hook. On FaceOnTrend, one uploaded photo supplies the subject for your own reference-led version. Watch the demo above to see the prepared scene, floating motion, and camera view before you generate. This template has one subject upload, with the setting already configured.",
       "The template offers an 8-second vertical result at 9:16, with 480P, 720P, or 1080P resolution. You provide the subject photo; the template already supplies the scene instructions and motion reference. A clear image with visible facial or other distinguishing features, clothing, and some body context gives the model useful information for the relaxed seated pose. Your source photo does not need a swimming pool or city background. Choose an output resolution, review its displayed credit cost, and complete the authorization checks before generating. Results are newly generated, so small details, poses, and scene continuity can vary between runs.",
     ],
-    aliases: ["Flamingo pool float AI", "Pink flamingo float video", "Rooftop pool AI video"],
+    aliases: ["Flamingo Float AI trend", "Infinity pool flamingo trend", "Hey bro flamingo trend", "Thank you bro trend", "Flamingo floatie AI"],
     sections: [
-      { heading: "How to Make a Flamingo Float AI Video", subsections: [
+      { heading: "How to Make the Flamingo Float AI Trend With Your Photo", subsections: [
         { heading: "1. Upload One Photo", paragraph: "Choose a clear photo of one subject you have permission to use. Keep defining features visible and include some clothing or body context when possible. Upload JPG, PNG, or WEBP within the limits shown in your purchase flow." },
         { heading: "2. Choose Your Resolution", paragraph: "The output duration is 8 seconds. Select 480P, 720P, or 1080P and review the quote shown in the generator. You can use account credits or the available 720P One-Time Pass purchase flow." },
         { heading: "3. Generate, Preview and Download", paragraph: "Complete the authorization checks and start generation through your selected flow. When the result is ready, preview it and download the video. Keep a local copy of guest-order videos before clearing your browser's site data." },
       ] },
-      { heading: "What Happens in the Flamingo Float Video?", paragraphs: ["The scene centers on a subject reclining on a bright pink flamingo inflatable in a rooftop pool. Tall buildings fill the background while the water and wider camera view give the clip a relaxed, cinematic feeling. The reference guides the action and setting; you do not need to write a prompt or manually edit a video timeline."] },
-      { heading: "What Photo Works Best?", paragraphs: ["Use one sharply focused subject with even lighting and unobstructed defining features. An image that shows more than a tightly cropped face can help communicate clothing, proportions, and overall appearance. Avoid group photos, heavy blur, and important features hidden behind objects. Use only material you own or have permission to upload."] },
+      { heading: "What Happens in the Flamingo Infinity-Pool Video?", paragraphs: ["The scene centers on a subject reclining on a bright pink flamingo inflatable in a rooftop pool. Tall buildings fill the background while the water and wider camera view give the clip a relaxed, cinematic feeling. The reference guides the action and setting; you do not need to write a prompt or manually edit a video timeline."] },
+      { heading: "What Photo Works Best for Flamingo Float AI?", paragraphs: ["Use one sharply focused subject with even lighting and unobstructed defining features. An image that shows more than a tightly cropped face can help communicate clothing, proportions, and overall appearance. Avoid group photos, heavy blur, and important features hidden behind objects. Use only material you own or have permission to upload."] },
     ],
-    faqHeading: "Flamingo Float AI FAQ",
+    faqHeading: "Flamingo Float AI Trend FAQ",
     faqs: [
+      { question: "Is this the Hey Bro or Thank You Bro flamingo trend?", answer: "Those names are associated with the pink flamingo infinity-pool video format. FaceOnTrend offers its own 8-second, reference-led version from one photo. Watch this page’s demo for the scene used here; exact dialogue, voice matching, and perfect scene reproduction are not promised." },
       { question: "How many photos do I need?", answer: "One photo is required. This template has one upload position and does not need a second subject or a separate background image." },
       { question: "How long is the Flamingo Float AI video?", answer: "The template creates an 8-second vertical video in a 9:16 frame. Processing time is separate from video length and depends on the queue and provider availability." },
       { question: "How much does it cost?", answer: "The 8-second video costs 53 Credits at 480P, 133 Credits at 720P, or 373 Credits at 1080P. The exact quote appears before generation. The available One-Time Pass uses the site's separate 720P purchase flow." },
