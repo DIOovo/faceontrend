@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Noise Background 效果预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: #0b0d0c;
+            color: #f2f3ed;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-container {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(235, 245, 227, 0.12);
+        }
+
+        .preview {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #141715 0%, #202520 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 500;
+            text-align: center;
+            padding: 40px;
+        }
+
+        canvas.film-noise {
+            position: absolute;
+            inset: 0;
+            mix-blend-mode: multiply;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .preview-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .controls {
+            padding: 30px;
+            background: #0b0d0c;
+            border-top: 1px solid rgba(235, 245, 227, 0.12);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #a1a89e;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: #202520;
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #c7f19c;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 4px rgba(199, 241, 156, 0.5);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #c7f19c;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 4px rgba(199, 241, 156, 0.5);
+        }
+
+        .value-display {
+            font-size: 14px;
+            color: #c7f19c;
+            font-family: monospace;
+            font-weight: 600;
+        }
+
+        select {
+            padding: 8px 12px;
+            background: #141715;
+            color: #f2f3ed;
+            border: 1px solid rgba(235, 245, 227, 0.12);
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        select:hover {
+            background: #202520;
+        }
+
+        .info-section {
+            padding: 30px;
+            background: #141715;
+            border-top: 1px solid rgba(235, 245, 227, 0.12);
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #c7f19c;
+        }
+
+        .code-block {
+            background: #0b0d0c;
+            border: 1px solid rgba(235, 245, 227, 0.12);
+            border-radius: 6px;
+            padding: 12px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 11px;
+            color: #a1a89e;
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px;
+            background: #0b0d0c;
+            border-radius: 6px;
+            border: 1px solid rgba(235, 245, 227, 0.12);
+        }
+
+        .stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #a1a89e;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            color: #c7f19c;
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        a {
+            color: #c7f19c;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(199, 241, 156, 0.3);
+        }
+
+        a:hover {
+            border-bottom-color: #c7f19c;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <div class="preview">
+            <canvas class="film-noise"></canvas>
+            <div class="preview-content">
+                Film Noise Background 效果预览 🎬
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="alpha-slider">噪点不透明度 (Alpha)</label>
+            <input type="range" id="alpha-slider" min="0" max="255" value="12">
+            <div class="value-display"><span id="alpha-value">12</span> / 255</div>
+        </div>
+
+        <div class="control-group">
+            <label for="opacity-slider">整体不透明度</label>
+            <input type="range" id="opacity-slider" min="0" max="100" value="60">
+            <div class="value-display"><span id="opacity-value">60</span>%</div>
+        </div>
+
+        <div class="control-group">
+            <label for="blend-mode">混合模式</label>
+            <select id="blend-mode">
+                <option value="multiply">Multiply (推荐)</option>
+                <option value="screen">Screen</option>
+                <option value="overlay">Overlay</option>
+                <option value="soft-light">Soft Light</option>
+                <option value="hard-light">Hard Light</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="update-freq">更新频率 (ms)</label>
+            <input type="range" id="update-freq" min="10" max="200" value="50" step="10">
+            <div class="value-display"><span id="freq-value">50</span>ms (~<span id="fps-value">20</span> fps)</div>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h2>🎬 Film Noise Background 实现</h2>
+        <p style="color: #b8c0b2; line-height: 1.6; margin-bottom: 16px;">
+            老电影风格的动态噪点背景效果已在 faceontrend 项目中实现。该组件使用 Canvas API 生成像素级别的随机噪点，
+            通过 requestAnimationFrame 进行高效动画，使用 CSS mix-blend-mode 创建逼真的胶片混合效果。
+        </p>
+        
+        <h2>📝 核心代码</h2>
+        <div class="code-block">
+&lt;canvas
+  ref={canvasRef}
+  className="fixed inset-0 pointer-events-none z-[9999]"
+  style={{
+    mixBlendMode: "multiply",
+    opacity: 0.6,
+  }}
+/&gt;
+        </div>
+
+        <h2>📊 性能指标</h2>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">Canvas 分辨率</div>
+                <div class="stat-value"><span id="canvas-width">0</span>x<span id="canvas-height">0</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">每帧像素数</div>
+                <div class="stat-value"><span id="pixel-count">0</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">每秒数据量</div>
+                <div class="stat-value"><span id="data-per-sec">0</span> MB</div>
+            </div>
+        </div>
+
+        <h2>🔗 相关文件</h2>
+        <p style="color: #b8c0b2; line-height: 1.8;">
+            📄 <code style="background: #0b0d0c; padding: 2px 6px; border-radius: 3px;">components/FilmNoise.tsx</code> - 主要组件 <br>
+            📄 <code style="background: #0b0d0c; padding: 2px 6px; border-radius: 3px;">app/layout.tsx</code> - 根布局集成 <br>
+            📄 <code style="background: #0b0d0c; padding: 2px 6px; border-radius: 3px;">FILM_NOISE_README.md</code> - 完整文档
+        </p>
+    </div>
+
+    <script>
+        const canvas = document.querySelector('canvas.film-noise');
+        const ctx = canvas.getContext('2d');
+        
+        const alphaSlider = document.getElementById('alpha-slider');
+        const opacitySlider = document.getElementById('opacity-slider');
+        const blendModeSelect = document.getElementById('blend-mode');
+        const updateFreqSlider = document.getElementById('update-freq');
+        
+        let alpha = 12;
+        let updateFreq = 50;
+        let animationId;
+        
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            updateStats();
+        }
+        
+        function drawNoise() {
+            const imageData = ctx.createImageData(canvas.width, canvas.height);
+            const data = imageData.data;
+            
+            for (let i = 0; i < data.length; i += 4) {
+                const noise = Math.floor(Math.random() * 255);
+                data[i] = noise;
+                data[i + 1] = noise;
+                data[i + 2] = noise;
+                data[i + 3] = alpha;
+            }
+            
+            ctx.putImageData(imageData, 0, 0);
+        }
+        
+        function animate() {
+            drawNoise();
+            setTimeout(() => {
+                animationId = requestAnimationFrame(animate);
+            }, updateFreq);
+        }
+        
+        function updateStats() {
+            const pixelCount = canvas.width * canvas.height;
+            const dataPerFrame = (pixelCount * 4) / (1024 * 1024);
+            const fps = 1000 / updateFreq;
+            const dataPerSec = (dataPerFrame * fps).toFixed(2);
+            
+            document.getElementById('canvas-width').textContent = canvas.width;
+            document.getElementById('canvas-height').textContent = canvas.height;
+            document.getElementById('pixel-count').textContent = pixelCount.toLocaleString();
+            document.getElementById('data-per-sec').textContent = dataPerSec;
+        }
+        
+        alphaSlider.addEventListener('input', (e) => {
+            alpha = parseInt(e.target.value);
+            document.getElementById('alpha-value').textContent = alpha;
+        });
+        
+        opacitySlider.addEventListener('input', (e) => {
+            const opacity = e.target.value / 100;
+            canvas.style.opacity = opacity;
+            document.getElementById('opacity-value').textContent = e.target.value;
+        });
+        
+        blendModeSelect.addEventListener('change', (e) => {
+            canvas.style.mixBlendMode = e.target.value;
+        });
+        
+        updateFreqSlider.addEventListener('input', (e) => {
+            updateFreq = parseInt(e.target.value);
+            document.getElementById('freq-value').textContent = updateFreq;
+            document.getElementById('fps-value').textContent = Math.round(1000 / updateFreq);
+        });
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animate();
+    </script>
+</body>
+</html>

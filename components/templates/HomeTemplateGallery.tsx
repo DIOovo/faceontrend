@@ -5,14 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { TemplateCatalogItem } from "@/lib/config/templateCatalog";
+import { getLatestTemplates, getPopularTemplates } from "@/lib/config/homeCollections";
 
 const filters = ["All templates", "Cinematic", "Comedy", "Dance & music"] as const;
 const collections = ["Latest", "Popular picks", "All templates"] as const;
-// Editorial selection, not a claim about measured views or purchases.
-const popularSlugs = [
-  "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "damon-salvatore-ai",
-  "bad-times-ai", "coffee-making-ai", "window-peeper-ai",
-];
 
 function Preview({ template }: { template: TemplateCatalogItem }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -31,17 +27,25 @@ function Preview({ template }: { template: TemplateCatalogItem }) {
   </>;
 }
 
-export function HomeTemplateGallery({ catalog }: { catalog: readonly TemplateCatalogItem[] }) {
+export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonly TemplateCatalogItem[]; initialTime: number }) {
+  const [now, setNow] = useState(initialTime);
   const [collection, setCollection] = useState<(typeof collections)[number]>("Latest");
   const [filter, setFilter] = useState<(typeof filters)[number]>("All templates");
   const [centerSlug, setCenterSlug] = useState(catalog[0]?.slug);
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
-  // The homepage supplies the registry's newest-first publishing order.
-  const latest = catalog.slice(0, 6);
-  const popular = popularSlugs.flatMap((slug) => {
-    const template = catalog.find((item) => item.slug === slug);
-    return template ? [template] : [];
-  });
+  useEffect(() => {
+    const refresh = () => setNow(Date.now());
+    const initial = window.setTimeout(refresh, 0);
+    const interval = window.setInterval(refresh, 60_000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  const latest = getLatestTemplates(catalog, now);
+  const popular = getPopularTemplates(catalog);
   const collectionItems = collection === "Latest" ? latest : collection === "Popular picks" ? popular : catalog;
   const templates = collectionItems.filter((item) => filter === "All templates" || item.collection === filter);
   const centerIndex = Math.max(0, templates.findIndex((item) => item.slug === centerSlug));
@@ -56,7 +60,6 @@ export function HomeTemplateGallery({ catalog }: { catalog: readonly TemplateCat
     select(templates[(centerIndex + direction + templates.length) % templates.length]);
   }
 
-  if (!centered) return null;
   return <div className="film-wall">
     <div className="section-heading">
       <div className="section-title"><h2 id="gallery-title">The template collection</h2><span>{catalog.length} formats</span></div>
@@ -84,6 +87,7 @@ export function HomeTemplateGallery({ catalog }: { catalog: readonly TemplateCat
       </div>
       <span className="gallery-count">{templates.length} templates · Click a card to play</span>
     </div>
+    {centered ? <>
     <div className="film-wall__stage" id="home-collection-gallery" role="region" aria-label={`${collection} template gallery`}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -132,6 +136,12 @@ export function HomeTemplateGallery({ catalog }: { catalog: readonly TemplateCat
       </div>
       <button type="button" className="film-wall__arrow" aria-label="Preview next template" onClick={() => step(1)}><ChevronRight size={18} /></button>
     </div>
+    </> : <div className="film-wall__empty" id="home-collection-gallery" role="status">
+      <p>{collectionItems.length ? "No templates match this filter." : collection === "Latest" ? "No new templates this week." : "No templates in this collection yet."}</p>
+      <button type="button" className="film-wall__create" onClick={() => {
+        setCollection("All templates"); setFilter("All templates"); setPlayingSlug(null); setCenterSlug(catalog[0]?.slug);
+      }}>Explore all templates <ArrowUpRight size={18} /></button>
+    </div>}
     <p className="gallery-browse-all"><Link href="/templates">Browse all templates <ArrowUpRight size={13} /></Link></p>
   </div>;
 }

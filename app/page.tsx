@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { HomeTemplateGallery } from "@/components/templates/HomeTemplateGallery";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
@@ -22,6 +23,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+async function getHomeGalleryData() {
+  "use cache";
+  cacheLife("minutes");
+  return { catalog: [...templateCatalog].reverse().map(resolveTemplateDisplayMedia), initialTime: Date.now() };
+}
+
+async function HomeGallery() {
+  const data = await getHomeGalleryData();
+  return <HomeTemplateGallery {...data} />;
+}
+
 export default function HomePage() {
   return (
     <main className="home-shell home-shell--paper">
@@ -42,7 +54,7 @@ export default function HomePage() {
       </section>
 
       <section id="templates" className="gallery-section" aria-labelledby="gallery-title">
-        <HomeTemplateGallery catalog={[...templateCatalog].reverse().map(resolveTemplateDisplayMedia)} />
+        <HomeGallery />
       </section>
 
       <footer className="site-footer">

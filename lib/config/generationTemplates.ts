@@ -15,6 +15,8 @@ export type TemplateDisplayDefinition = {
   posterUrl?: string;
   /** Set to false to hide the page and reject new generation requests. Defaults to available. */
   publicPage?: boolean;
+  /** Fixed first-publication time. Latest expires seven days after this timestamp. */
+  publishedAt: string;
   /** Last public-copy revision, ISO 8601 with a numeric offset. Sitemap lastmod reads this and does not use the build clock. */
   updatedAt: string;
   collection: "Cinematic" | "Comedy" | "Dance & music";
@@ -31,7 +33,7 @@ export type RegisteredVideoTemplate = VideoTemplate & { display: TemplateDisplay
 export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   {
     "id": "damon-salvatore-ai",
-    "display": { "order": 1, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Damon Salvatore AI", "pageTitle": "Damon Salvatore AI Video Generator", "seoTitle": "Damon Salvatore AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a cinematic Damon Salvatore church entrance video in 10 or 15 seconds, in 480P, 720P, or 1080P and 9:16. Watch the real template demo first.", "shortTitle": "DS", "category": "Cinematic entrance", "description": "A dramatic church entrance format built around a single portrait.", "posterUrl": "/posters/damon-salvatore-show.webp", "collection": "Cinematic", "tone": "slate", "previewVideoUrl": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatoredemo-1.mp4", "previewHasSidebars": true, "localDemo": { "sourceFile": "damonsalvatoreai.mp4", "posterSeconds": 1 }, "showFile": "damonsalvatoreai.mp4" },
+    "display": { "order": 1, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Damon Salvatore AI", "pageTitle": "Damon Salvatore AI Video Generator", "seoTitle": "Damon Salvatore AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a cinematic Damon Salvatore church entrance video in 10 or 15 seconds, in 480P, 720P, or 1080P and 9:16. Watch the real template demo first.", "shortTitle": "DS", "category": "Cinematic entrance", "description": "A dramatic church entrance format built around a single portrait.", "posterUrl": "/posters/damon-salvatore-show.webp", "collection": "Cinematic", "tone": "slate", "previewVideoUrl": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatoredemo-1.mp4", "previewHasSidebars": true, "localDemo": { "sourceFile": "damonsalvatoreai.mp4", "posterSeconds": 1 }, "showFile": "damonsalvatoreai.mp4" },
     "title": {
       "en": "Church Entrance",
       "es": "Church Entrance",
@@ -67,7 +69,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "window-peeper-ai",
-    "display": { "order": 2, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "WindowPeeper", "pageTitle": "Window Peeper AI Video Generator", "seoTitle": "Window Peeper AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 14-second Window Peeper comedy scene in 480P, 720P, or 1080P and 9:16, with a late-night window reveal and an awkward look to camera.", "shortTitle": "WP", "category": "Comedy scene", "description": "A late-night window scene with an awkward look straight to camera.", "posterUrl": "/posters/window-peeper-show.webp", "collection": "Comedy", "tone": "amber", "previewVideoUrl": "https://assets.vidoro.io/windowpeeper/windowpeeperdemo-1.mp4", "legacySlugs": ["windowpeeper"], "localDemo": { "sourceFile": "windowpeeper.mp4", "posterSeconds": 1 }, "showFile": "windowpeeper.mp4" },
+    "display": { "order": 2, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "WindowPeeper", "pageTitle": "Window Peeper AI Video Generator", "seoTitle": "Window Peeper AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 14-second Window Peeper comedy scene in 480P, 720P, or 1080P and 9:16, with a late-night window reveal and an awkward look to camera.", "shortTitle": "WP", "category": "Comedy scene", "description": "A late-night window scene with an awkward look straight to camera.", "posterUrl": "/posters/window-peeper-show.webp", "collection": "Comedy", "tone": "amber", "previewVideoUrl": "https://assets.vidoro.io/windowpeeper/windowpeeperdemo-1.mp4", "legacySlugs": ["windowpeeper"], "localDemo": { "sourceFile": "windowpeeper.mp4", "posterSeconds": 1 }, "showFile": "windowpeeper.mp4" },
     "title": {
       "en": "Window Peeper AI Video",
       "es": "Window Peeper AI Video",
@@ -101,7 +103,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "jme-ai-video",
-    "display": { "order": 3, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "JME AI Video", "pageTitle": "JME AI Video Generator", "seoTitle": "JME AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a 14-second JME-style UK grime performance video in 480P, 720P, or 1080P and 9:16, with portrait-led staging and music-video energy.", "shortTitle": "JM", "category": "Music portrait", "description": "A portrait-led AI video format inspired by the JME trend.", "posterUrl": "/posters/jme-ai-show.webp", "collection": "Dance & music", "tone": "cyan", "previewVideoUrl": "https://assets.vidoro.io/jme/jmedemo-1.mp4", "localDemo": { "sourceFile": "jme-ai-video.mp4", "posterSeconds": 1 }, "showFile": "jme-ai-video.mp4" },
+    "display": { "order": 3, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "JME AI Video", "pageTitle": "JME AI Video Generator", "seoTitle": "JME AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a 14-second JME-style UK grime performance video in 480P, 720P, or 1080P and 9:16, with portrait-led staging and music-video energy.", "shortTitle": "JM", "category": "Music portrait", "description": "A portrait-led AI video format inspired by the JME trend.", "posterUrl": "/posters/jme-ai-show.webp", "collection": "Dance & music", "tone": "cyan", "previewVideoUrl": "https://assets.vidoro.io/jme/jmedemo-1.mp4", "localDemo": { "sourceFile": "jme-ai-video.mp4", "posterSeconds": 1 }, "showFile": "jme-ai-video.mp4" },
     "title": {
       "en": "JME Freestyle",
       "es": "JME Freestyle",
@@ -135,7 +137,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "halloween-dance-ai",
-    "display": { "order": 4, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Halloween Dance", "pageTitle": "Halloween Dance AI Video Generator", "seoTitle": "Halloween Dance AI Video Generator | FaceOnTrend", "seoDescription": "Upload 1 to 5 photos to create a 12-second Halloween group dance in 480P, 720P, or 1080P and 9:16, with spooky ensemble choreography built around each subject.", "shortTitle": "HD", "category": "Seasonal dance", "description": "Turn one to five portraits into a vertical Halloween group dance.", "posterUrl": "/posters/halloween-dance-show.webp", "collection": "Dance & music", "tone": "violet", "previewVideoUrl": "https://assets.vidoro.io/halloween-keeponsteppin/halloweenreferencedemo-1.mp4", "legacySlugs": ["halloween-dance"], "localDemo": { "sourceFile": "halloween-keeponsteppin.mp4", "posterSeconds": 1 }, "showFile": "halloween-keeponsteppin.mp4" },
+    "display": { "order": 4, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Halloween Dance", "pageTitle": "Halloween Dance AI Video Generator", "seoTitle": "Halloween Dance AI Video Generator | FaceOnTrend", "seoDescription": "Upload 1 to 5 photos to create a 12-second Halloween group dance in 480P, 720P, or 1080P and 9:16, with spooky ensemble choreography built around each subject.", "shortTitle": "HD", "category": "Seasonal dance", "description": "Turn one to five portraits into a vertical Halloween group dance.", "posterUrl": "/posters/halloween-dance-show.webp", "collection": "Dance & music", "tone": "violet", "previewVideoUrl": "https://assets.vidoro.io/halloween-keeponsteppin/halloweenreferencedemo-1.mp4", "legacySlugs": ["halloween-dance"], "localDemo": { "sourceFile": "halloween-keeponsteppin.mp4", "posterSeconds": 1 }, "showFile": "halloween-keeponsteppin.mp4" },
     "title": {
       "en": "Halloween Keep On Steppin AI Dance",
       "es": "Baile de IA Keep On Steppin de Halloween",
@@ -169,7 +171,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "millionaire-ai",
-    "display": { "order": 5, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Millionaire AI", "pageTitle": "Millionaire AI Video Generator", "seoTitle": "Millionaire AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 13-second Millionaire AI comedy skit in 480P, 720P, or 1080P and 9:16, with a phone question, blunt advice and an offended reaction on camera.", "shortTitle": "MA", "category": "Comedy skit", "description": "A short, reaction-driven millionaire advice comedy format.", "posterUrl": "/posters/millionaire-ai.webp", "collection": "Comedy", "tone": "lime", "previewVideoUrl": "https://assets.vidoro.io/millionaire/milliondemo-1.mp4" },
+    "display": { "order": 5, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Millionaire AI", "pageTitle": "Millionaire AI Video Generator", "seoTitle": "Millionaire AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 13-second Millionaire AI comedy skit in 480P, 720P, or 1080P and 9:16, with a phone question, blunt advice and an offended reaction on camera.", "shortTitle": "MA", "category": "Comedy skit", "description": "A short, reaction-driven millionaire advice comedy format.", "posterUrl": "/posters/millionaire-ai.webp", "collection": "Comedy", "tone": "lime", "previewVideoUrl": "https://assets.vidoro.io/millionaire/milliondemo-1.mp4" },
     "title": {
       "en": "How I Become a Millionaire skit",
       "es": "How I Become a Millionaire skit",
@@ -203,7 +205,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "bulin-47-ai",
-    "display": { "order": 7, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Bulin 47", "pageTitle": "Bulin 47 AI Video Generator", "seoTitle": "Bulin 47 AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a 15-second Bulin 47 freestyle street performance in 480P, 720P, or 1080P and 9:16, with rhythmic gestures and vertical-video energy.", "shortTitle": "B47", "category": "Freestyle video", "description": "A freestyle performance template built for vertical video.", "posterUrl": "/posters/bulin-47-show.webp", "collection": "Dance & music", "tone": "blue", "legacySlugs": ["bulin-47"], "localDemo": { "sourceFile": "bulin47.mp4", "posterSeconds": 1 }, "showFile": "bulin47.mp4" },
+    "display": { "order": 7, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Bulin 47", "pageTitle": "Bulin 47 AI Video Generator", "seoTitle": "Bulin 47 AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a 15-second Bulin 47 freestyle street performance in 480P, 720P, or 1080P and 9:16, with rhythmic gestures and vertical-video energy.", "shortTitle": "B47", "category": "Freestyle video", "description": "A freestyle performance template built for vertical video.", "posterUrl": "/posters/bulin-47-show.webp", "collection": "Dance & music", "tone": "blue", "legacySlugs": ["bulin-47"], "localDemo": { "sourceFile": "bulin47.mp4", "posterSeconds": 1 }, "showFile": "bulin47.mp4" },
     "title": {
       "en": "Bulin 47 Freestyle",
       "es": "Freestyle callejero",
@@ -235,7 +237,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "bad-times-ai",
-    "display": { "order": 6, "updatedAt": "2026-11-02T12:50:00+08:00", "title": "BadTimes AI", "pageTitle": "Bad Times AI Dance Video Generator", "seoTitle": "Bad Times AI Dance Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 15-second Bad Times dance video with the original choreography in 480P, 720P, or 1080P and 9:16. No account or email needed; preview before you pay.", "shortTitle": "BT", "category": "AI video template", "description": "Turn one photo into a 15-second Bad Times dance remake with the original choreography.", "posterUrl": "/posters/bad-times-show.webp", "collection": "Cinematic", "tone": "rose", "legacySlugs": ["badtimes-ai"], "localDemo": { "sourceFile": "BadTimes.mp4", "posterSeconds": 1 }, "showFile": "BadTimes.mp4" },
+    "display": { "order": 6, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "BadTimes AI", "pageTitle": "Bad Times AI Dance Video Generator", "seoTitle": "Bad Times AI Dance Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 15-second Bad Times dance video with the original choreography in 480P, 720P, or 1080P and 9:16. No account or email needed; preview before you pay.", "shortTitle": "BT", "category": "AI video template", "description": "Turn one photo into a 15-second Bad Times dance remake with the original choreography.", "posterUrl": "/posters/bad-times-show.webp", "collection": "Cinematic", "tone": "rose", "legacySlugs": ["badtimes-ai"], "localDemo": { "sourceFile": "BadTimes.mp4", "posterSeconds": 1 }, "showFile": "BadTimes.mp4" },
     "title": {
       "en": "BadTimes AI",
       "es": "BadTimes AI",
@@ -269,6 +271,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "id": "ai-arrest-ai",
     "display": {
       "order": 8,
+      "publishedAt": "2026-11-02T20:37:54+08:00",
       "updatedAt": "2026-11-02T12:50:00+08:00",
       "title": "AI Arrest",
       "pageTitle": "AI Arrest Prank Video Generator",
@@ -301,6 +304,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "id": "dime-dime-baby-ai",
     "display": {
       "order": 9,
+      "publishedAt": "2026-11-02T20:37:54+08:00",
       "updatedAt": "2026-11-02T12:50:00+08:00",
       "title": "Dime Dime Baby",
       "pageTitle": "Dime Dime Baby AI Video Generator",
@@ -333,6 +337,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "id": "gemini-rain-couple-ai",
     "display": {
       "order": 10,
+      "publishedAt": "2026-11-02T20:37:54+08:00",
       "updatedAt": "2026-11-02T12:50:00+08:00",
       "title": "Gemini Rain Couple",
       "pageTitle": "Gemini Rain Couple AI Video Generator",
@@ -366,6 +371,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "id": "coffee-making-ai",
     "display": {
       "order": 11,
+      "publishedAt": "2026-11-02T20:37:54+08:00",
       "updatedAt": "2026-11-01T22:31:07+08:00",
       "title": "Coffee Making AI",
       "pageTitle": "Coffee Making AI Video Generator",
@@ -402,6 +408,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "id": "jisoo-addicted-dance-ai",
     "display": {
       "order": 12,
+      "publishedAt": "2026-11-03T22:58:23+08:00",
       "updatedAt": "2026-11-03T22:00:00+08:00",
       "title": "Jisoo Addicted Dance",
       "pageTitle": "Jisoo Addicted Dance AI Video Generator",
@@ -448,6 +455,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     "id": "first-time-in-a-fancy-cafe-ai",
     "display": {
       "order": 13,
+      "publishedAt": "2026-11-03T22:58:23+08:00",
       "updatedAt": "2026-11-03T21:15:00+08:00",
       "title": "Fancy Cafe",
       "pageTitle": "First Time in a Fancy Cafe AI Video Generator",

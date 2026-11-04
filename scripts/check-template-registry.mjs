@@ -1,6 +1,7 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { generationTemplates } from "../lib/config/generationTemplates.ts";
+import { POPULAR_TEMPLATE_SLUGS } from "../lib/config/homeCollections.ts";
 
 const errors = [];
 const ids = new Set();
@@ -32,6 +33,9 @@ for (const template of generationTemplates) {
   }
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(template.display?.updatedAt ?? "")) {
     fail(id, "display.updatedAt must be an ISO 8601 timestamp with a numeric timezone offset");
+  }
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(template.display?.publishedAt ?? "") || !Number.isFinite(Date.parse(template.display.publishedAt))) {
+    fail(id, "display.publishedAt must be a fixed first-publication timestamp with timezone offset");
   }
   if (template.display?.destinationUrl && !/^https:\/\//.test(template.display.destinationUrl)) fail(id, "destinationUrl must be HTTPS");
   if (template.display?.posterUrl && !template.display.posterUrl.startsWith("/")) fail(id, "posterUrl must be site-relative");
@@ -97,6 +101,11 @@ for (const template of generationTemplates) {
       fail(id, `local demo is missing: ${file}`);
     }
   }
+}
+
+if (new Set(POPULAR_TEMPLATE_SLUGS).size !== POPULAR_TEMPLATE_SLUGS.length) fail("Popular picks", "duplicate template selection");
+for (const slug of POPULAR_TEMPLATE_SLUGS) {
+  if (!ids.has(slug)) fail("Popular picks", `unknown template ${slug}`);
 }
 
 if (errors.length) {

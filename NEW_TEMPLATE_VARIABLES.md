@@ -9,6 +9,7 @@ Copy one existing entry with the same `generationMode`, then replace its values 
   id: "new-template-ai",
   display: {
     order: 8,
+    publishedAt: "2026-11-01T14:28:25+08:00", // Actual first public launch; keep fixed afterward.
     updatedAt: "2026-11-01T14:28:25+08:00",
     title: "New Template",
     pageTitle: "New Template AI Video Generator",
@@ -52,6 +53,12 @@ Copy one existing entry with the same `generationMode`, then replace its values 
 ```
 
 ## What is automatic
+
+Homepage Latest uses `display.publishedAt`, includes all public templates from the last 7 × 24 hours, and expires them automatically. Use the actual first launch time (including timezone) when adding a video. Keep it unchanged when updating SEO, demos, references, or generation settings; `updatedAt` remains the separate sitemap/copy revision time. Expired videos remain in All templates. An empty Latest section never hides the collection navigation.
+
+Popular picks is owner-managed only: edit `POPULAR_TEMPLATE_SLUGS` in `lib/config/homeCollections.ts` in the desired order. New videos do not enter Popular picks automatically. The current selection is retained until the owner requests a change.
+
+Existing imported templates were initialized from this repository's initial import (2026-11-02); Jisoo and Fancy Cafe use the commit that first made them public (2026-11-03). These dates do not claim to predate the project's Git history.
 
 One valid registry entry automatically creates:
 

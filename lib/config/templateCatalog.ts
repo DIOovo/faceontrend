@@ -23,6 +23,7 @@ export type TemplateCatalogItem = {
   showFile?: string;
   /** ISO 8601 content revision used as this template URL's sitemap lastmod. */
   updatedAt: string;
+  publishedAt: string;
   /** Server-computed gallery price quote; undefined falls back to duration × 10. */
   creditQuote?: string;
 };
@@ -53,6 +54,7 @@ export const templateCatalog: readonly TemplateCatalogItem[] = [...generationTem
       tone: template.display.tone,
       showFile: template.display.showFile,
       updatedAt: template.display.updatedAt,
+      publishedAt: template.display.publishedAt,
       creditQuote: resolutionPricing
         ? `From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`
         : undefined,
