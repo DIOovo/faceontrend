@@ -32,6 +32,7 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "chipmunks-dance-ai": "Upload Center, Left and Right photos in that order. Positions refer to the first frame as you see it, not the dancers' own left and right. Background is optional; without it, the reference setting is used.",
   "end-of-watch-ai": "Image 1 follows the bald character's actions. Image 2 is the other character. Match each photo to the role preview beside its upload label.",
   "coffee-making-ai": "Image 1 defines Character A on the left, and Image 2 defines Character B on the right.",
   "gemini-rain-couple-ai": "Image 1 and Image 2 identify the two central subjects.",
@@ -43,7 +44,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
   const min = template.minPhotos ?? 1;
   const max = template.maxPhotos ?? 1;
-  const photoCount = min === max
+  const photoCount = template.id === "chipmunks-dance-ai" ? "Upload three dancer photos and, optionally, one background image." : min === max
     ? (min === 1 ? "Upload one photo." : min === 2 ? "Upload exactly two photos." : `Upload exactly ${min} photos.`)
     : max > 2
       ? `Upload one to ${max} photos, and each photo becomes one member of the cast.`

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { RolePhotoUploads } from "./RolePhotoUploads";
 import { getDict, type Lang } from "@/lib/i18n/dictionaries";
 import { notifyAccountState } from "@/lib/client/accountEvents";
 import {
@@ -77,6 +78,8 @@ export function GeneratorTool({
     { id: "16:9", enabled: aspectRatio === "16:9" },
   ];
   const [file, setFile] = useState<File | null>(null);
+  const chipmunks = templateId === "chipmunks-dance-ai";
+  const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null]);
   const [additionalFiles, setAdditionalFiles] = useState<File[]>([]);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [file2, setFile2] = useState<File | null>(null);
@@ -358,10 +361,14 @@ export function GeneratorTool({
       setErrorMsg(t.toolBusy);
       return;
     }
+    if (chipmunks) {
+      if (roleFiles.slice(0, 3).some((item) => !item)) return setErrorMsg("Upload the Center, Left and Right photos. Background is optional.");
+    } else {
     if (!file && !file2) return setErrorMsg(t.toolErrorNoFile);
     if (maxPhotos === 2 && !secondPhotoOptional && !file2) return setErrorMsg(`Please upload ${photoLabels?.second ?? "Image 2"}.`);
     const uploadedCount = (file ? 1 : 0) + (file2 ? 1 : 0) + additionalFiles.length;
     if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
+    }
     if (!consent.every(Boolean)) return setErrorMsg(t.toolErrorNoConsent);
 
     setErrorMsg(null);
@@ -372,13 +379,18 @@ export function GeneratorTool({
 
     try {
       const fd = new FormData();
-      const primaryFile = file ?? file2;
+      const primaryFile = chipmunks ? roleFiles[0] : file ?? file2;
       if (!primaryFile) return setErrorMsg(t.toolErrorNoFile);
       fd.set("photo", primaryFile);
+      if (chipmunks) {
+        roleFiles.slice(1).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
+        fd.set("photoSlots", roleFiles.flatMap((item, index) => item ? [index + 1] : []).join(","));
+      } else {
       if (file && file2) fd.append("additionalPhotos", file2);
       additionalFiles.forEach((item) => fd.append("additionalPhotos", item));
       if (maxPhotos === 2) {
         fd.set("photoSlots", file && file2 ? "1,2" : file ? "1" : "2");
+      }
       }
       fd.set("templateId", templateId);
       fd.set("duration", String(selectedDuration));
@@ -496,7 +508,10 @@ export function GeneratorTool({
         </div>
       ) : (
         <div className="flex flex-col gap-5">
-          {maxPhotos === 2 ? (
+          {chipmunks ? <RolePhotoUploads files={roleFiles} disabled={busy} onChange={(index, next) => {
+            setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
+            setPhase("idle"); setErrorMsg(null);
+          }} /> : maxPhotos === 2 ? (
             <>
               <div>
                 <label className="mb-1 block text-sm font-semibold text-zinc-200">

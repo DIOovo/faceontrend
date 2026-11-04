@@ -199,7 +199,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 14);
+  assert.equal(nanoTemplates.length, 16);
   for (const template of nanoTemplates) {
     const duration = template.durationSeconds[0];
     assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
@@ -236,7 +236,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -353,4 +353,21 @@ test("End of Watch keeps its two roles, nine-second tier and NanoAPI prompt", ()
   assert.match(prompt!, /@Image1.*bald character/);
   assert.match(prompt!, /@Image2.*other character/);
   assert.doesNotMatch(prompt!, /replace|swap|face.?swap/i);
+});
+
+test("Flamingo Float submits one subject with its scene prompt and rejects a second image", () => {
+  const template = generationTemplates.find(item => item.id === "flamingo-float-ai")!;
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.deepEqual(template.durationSeconds, [8]);
+  const prompt = nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, [1]);
+  assert.equal(prompt, template.prompt);
+  const input = {
+    imageUrls: ["https://example.invalid/subject.png"],
+    videoUrl: "https://example.invalid/flamingo.mp4",
+    resolution: "720P", minImages: template.minPhotos, maxImages: template.maxPhotos, prompt,
+  };
+  assert.equal(buildNanoApiRequestBody(input).image_urls.length, 1);
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [...input.imageUrls, "https://example.invalid/other.png"] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.doesNotMatch(prompt!, /face.?swap|replace|swap/i);
 });

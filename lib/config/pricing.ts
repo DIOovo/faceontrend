@@ -97,6 +97,18 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "flamingo-float-ai": {
+    durationSeconds: [8],
+    creditsByResolution: { "480P": 53, "720P": 133, "1080P": 373 },
+  },
+  "chipmunks-dance-ai": {
+    durationSeconds: [10, 20],
+    creditsByResolution: {},
+    creditsByDuration: {
+      10: { "480P": 67, "720P": 167, "1080P": 467 },
+      20: { "480P": 133, "720P": 333, "1080P": 933 },
+    },
+  },
   "end-of-watch-ai": {
     durationSeconds: [9],
     creditsByResolution: { "480P": 60, "720P": 150, "1080P": 420 },

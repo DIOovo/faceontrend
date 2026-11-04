@@ -10,7 +10,15 @@ export function nanoApiPromptForTemplate(
   template: { id: string; wan3Prompt?: string },
   photoSlots: readonly number[],
 ): string | undefined {
-  if (template.id === "end-of-watch-ai") {
+  if (template.id === "chipmunks-dance-ai") {
+    if (photoSlots.length < 3 || photoSlots.length > 4 || photoSlots.some((slot, index) => slot !== index + 1)) {
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }
+    return `${template.wan3Prompt?.trim() ?? ""} ${photoSlots.includes(4)
+      ? "Use @Image4 only as the background and environment for the new video. Adapt the lighting and ground contact naturally to this setting. It is a scene image, not an additional dancer."
+      : "Follow the reference video's background and environment."}`.trim();
+  }
+  if (template.id === "end-of-watch-ai" || template.id === "flamingo-float-ai") {
     return template.wan3Prompt?.trim() || undefined;
   }
   if (template.id === "jisoo-addicted-dance-ai") {

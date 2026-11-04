@@ -23,6 +23,62 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "flamingo-float-ai": {
+    heading: "A Rooftop Pool Moment on a Pink Flamingo Float",
+    paragraphs: [
+      "Flamingo Float AI creates a short rooftop-pool scene from one uploaded photo. Your subject becomes the focus of a pink flamingo float, with reflective water and a high-rise skyline setting the scene. The prepared video reference guides the reclining pose, the float's movement, and the changing camera view. Watch the demo above to see the atmosphere and framing before choosing your photo. This is a single-subject format, so there are no extra cast positions or separate background uploads to arrange.",
+      "The template offers an 8-second vertical result at 9:16, with 480P, 720P, or 1080P resolution. You provide the subject photo; the template already supplies the scene instructions and motion reference. A clear image with visible facial or other distinguishing features, clothing, and some body context gives the model useful information for the relaxed seated pose. Your source photo does not need a swimming pool or city background. Choose an output resolution, review its displayed credit cost, and complete the authorization checks before generating. Results are newly generated, so small details, poses, and scene continuity can vary between runs.",
+    ],
+    aliases: ["Flamingo pool float AI", "Pink flamingo float video", "Rooftop pool AI video"],
+    sections: [
+      { heading: "How to Make a Flamingo Float AI Video", subsections: [
+        { heading: "1. Upload One Photo", paragraph: "Choose a clear photo of one subject you have permission to use. Keep defining features visible and include some clothing or body context when possible. Upload JPG, PNG, or WEBP within the limits shown in your purchase flow." },
+        { heading: "2. Choose Your Resolution", paragraph: "The output duration is 8 seconds. Select 480P, 720P, or 1080P and review the quote shown in the generator. You can use account credits or the available 720P One-Time Pass purchase flow." },
+        { heading: "3. Generate, Preview and Download", paragraph: "Complete the authorization checks and start generation through your selected flow. When the result is ready, preview it and download the video. Keep a local copy of guest-order videos before clearing your browser's site data." },
+      ] },
+      { heading: "What Happens in the Flamingo Float Video?", paragraphs: ["The scene centers on a subject reclining on a bright pink flamingo inflatable in a rooftop pool. Tall buildings fill the background while the water and wider camera view give the clip a relaxed, cinematic feeling. The reference guides the action and setting; you do not need to write a prompt or manually edit a video timeline."] },
+      { heading: "What Photo Works Best?", paragraphs: ["Use one sharply focused subject with even lighting and unobstructed defining features. An image that shows more than a tightly cropped face can help communicate clothing, proportions, and overall appearance. Avoid group photos, heavy blur, and important features hidden behind objects. Use only material you own or have permission to upload."] },
+    ],
+    faqHeading: "Flamingo Float AI FAQ",
+    faqs: [
+      { question: "How many photos do I need?", answer: "One photo is required. This template has one upload position and does not need a second subject or a separate background image." },
+      { question: "How long is the Flamingo Float AI video?", answer: "The template creates an 8-second vertical video in a 9:16 frame. Processing time is separate from video length and depends on the queue and provider availability." },
+      { question: "How much does it cost?", answer: "The 8-second video costs 53 Credits at 480P, 133 Credits at 720P, or 373 Credits at 1080P. The exact quote appears before generation. The available One-Time Pass uses the site's separate 720P purchase flow." },
+      { question: "Do I need a photo taken at a pool?", answer: "No. Your photo supplies the subject, while the prepared reference guides the pink flamingo float, rooftop pool, skyline, and motion." },
+      { question: "Do I need to write an AI prompt?", answer: "No. The scene and reference instructions are already included. Upload your photo, choose an available resolution, and follow the generation flow." },
+      { question: "Can I share the generated video?", answer: sharedRightsGuidance },
+      { question: "What happens to my uploaded photo?", answer: sharedPrivacyGuidance },
+    ],
+  },
+  "chipmunks-dance-ai": {
+    heading: "What Is the Chipmunks Dance AI Trend?",
+    paragraphs: [
+      "Chipmunks Dance is a three-person dance format built around coordinated turns, footwork, and changes of position. This FaceOnTrend template creates a new performance from your three uploaded subject photos, guided by the prepared dance reference. The opening frame determines the cast: Center is the subject at the front and middle, Left is the dancer on the left as you see the screen, and Right is the dancer on the right. Those assignments follow the same performers throughout the movement, rather than changing whenever they cross the frame.",
+      "Choose a 10- or 20-second vertical video in 480P, 720P, or 1080P. You can also provide a separate background image to guide the environment of your new scene. If you leave Background empty, the reference setting guides the result. Your dancer photos and optional background remain separate inputs, so a scene image is not treated as a fourth cast member. Review the demo, match your three photos to the role portraits, select your output settings, and check the displayed quote before generating. No editing timeline or prompt writing is required.",
+    ],
+    aliases: ["Chipmunks Dance trend", "Three-person AI dance", "Chipmunks trio dance"],
+    sections: [
+      { heading: "How to Make a Chipmunks Dance AI Video", subsections: [
+        { heading: "1. Choose Center, Left and Right", paragraph: "Upload three separate, clear photos in the labeled positions. Use the first frame and the small role portraits as your guide. Left and Right refer to your view of the screen, not the dancers' own left and right." },
+        { heading: "2. Add a Background If You Want", paragraph: "Background is optional. Upload a setting you have permission to use, or leave it empty to follow the reference environment. A clear scene with room for three dancers gives the model useful spatial guidance." },
+        { heading: "3. Choose 10 or 20 Seconds and Generate", paragraph: "Select the duration and resolution. The matching reference and credit quote update together. Complete the authorization checks, then use account credits or the available 720P One-Time Pass flow." },
+        { heading: "4. Preview and Download", paragraph: "When generation finishes, preview the result and check all three subjects through the turns and overlapping movements. Download your completed video using the available controls." },
+      ] },
+      { heading: "What Photos Work Best for the Chipmunks Dance?", paragraphs: ["Use one recognizable subject per dancer photo, with a sharp face, visible clothing, and even lighting. A fuller body view can provide useful outfit and proportion details for the dance. Avoid group shots, heavy blur, and features hidden by objects. Upload JPG, PNG, or WEBP files within the limits shown in your purchase flow. All photos, including the optional background, undergo the existing safety checks."] },
+      { heading: "Keep Each Dancer in Their Opening Role", paragraphs: ["Center, Left and Right describe the starting positions only. The same subject should continue through that performer's choreography as the group turns and changes places. AI motion, fine details, and background consistency can vary, so review the whole performance before sharing. The template generates a new video and is not an official TikTok, CapCut, or character-brand product."] },
+    ],
+    faqHeading: "Chipmunks Dance AI FAQ",
+    faqs: [
+      { question: "How many photos are required?", answer: "Three dancer photos are required: Center, Left and Right. You may add one more image for Background, making four uploads in total. The background image is optional." },
+      { question: "Which dancer is Center, Left or Right?", answer: "Use the first frame of the reference video as seen on your screen. Center is the opening middle dancer, Left is the opening left dancer, and Right is the opening right dancer. The role portraits beside the upload labels show the assignments." },
+      { question: "Can I choose the video length?", answer: "Yes. Choose 10 seconds or 20 seconds. Each option uses its own matching reference clip; the 20-second option is not simply a loop of the 10-second result." },
+      { question: "Can I use my own background?", answer: "Yes. Upload an image in the optional Background position. It guides the setting while your three dancer photos guide the subjects. Without a background upload, the reference environment is used. Exact scene reproduction is not guaranteed." },
+      { question: "How much does a Chipmunks Dance video cost?", answer: "For 10 seconds, the costs are 67 / 167 / 467 Credits at 480P / 720P / 1080P. For 20 seconds, they are 133 / 333 / 933 Credits. The generator shows your selected quote before submission. One-Time Pass uses the site's separate 720P purchase flow." },
+      { question: "Do I need to write a prompt?", answer: "No. The template already contains the three role assignments, choreography guidance, and optional background instructions. Select your photos and settings in the browser." },
+      { question: "Can I share or use the generated video commercially?", answer: sharedRightsGuidance },
+      { question: "What happens to my photos and background image?", answer: sharedPrivacyGuidance },
+    ],
+  },
   "end-of-watch-ai": {
     heading: "What Is the End of Watch AI Locker Room Scene?",
     paragraphs: [
