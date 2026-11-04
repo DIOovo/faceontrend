@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="home-shell">
+    <main className="home-shell home-shell--paper">
       <GalleryHeader />
 
       <section className="hero" aria-labelledby="hero-title">
