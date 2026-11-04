@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TemplateGallery } from "@/components/templates/TemplateGallery";
+import { HomeTemplateGallery } from "@/components/templates/HomeTemplateGallery";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { getTemplateResolutionPricing } from "@/lib/config/pricing";
@@ -42,7 +42,7 @@ export default function HomePage() {
       </section>
 
       <section id="templates" className="gallery-section" aria-labelledby="gallery-title">
-        <TemplateGallery catalog={[...templateCatalog].reverse().map(resolveTemplateDisplayMedia)} />
+        <HomeTemplateGallery catalog={[...templateCatalog].reverse().map(resolveTemplateDisplayMedia)} />
       </section>
 
       <footer className="site-footer">

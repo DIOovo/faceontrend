@@ -1,0 +1,137 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import type { TemplateCatalogItem } from "@/lib/config/templateCatalog";
+
+const filters = ["All templates", "Cinematic", "Comedy", "Dance & music"] as const;
+const collections = ["Latest", "Popular picks", "All templates"] as const;
+// Editorial selection, not a claim about measured views or purchases.
+const popularSlugs = [
+  "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "damon-salvatore-ai",
+  "bad-times-ai", "coffee-making-ai", "window-peeper-ai",
+];
+
+function Preview({ template }: { template: TemplateCatalogItem }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const stop = () => { if (document.hidden) ref.current?.pause(); };
+    document.addEventListener("visibilitychange", stop);
+    return () => document.removeEventListener("visibilitychange", stop);
+  }, []);
+  return <>
+    <video ref={ref} autoPlay muted loop playsInline preload="none" poster={template.posterUrl}
+      onError={() => setFailed(true)} aria-hidden="true">
+      <source src={template.demoVideoUrl ?? template.previewVideoUrl} type="video/mp4" />
+    </video>
+    {failed && <span className="film-wall__error">Preview unavailable. Open the template to explore.</span>}
+  </>;
+}
+
+export function HomeTemplateGallery({ catalog }: { catalog: readonly TemplateCatalogItem[] }) {
+  const [collection, setCollection] = useState<(typeof collections)[number]>("Latest");
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All templates");
+  const [centerSlug, setCenterSlug] = useState(catalog[0]?.slug);
+  const [playingSlug, setPlayingSlug] = useState<string | null>(null);
+  // The homepage supplies the registry's newest-first publishing order.
+  const latest = catalog.slice(0, 6);
+  const popular = popularSlugs.flatMap((slug) => {
+    const template = catalog.find((item) => item.slug === slug);
+    return template ? [template] : [];
+  });
+  const collectionItems = collection === "Latest" ? latest : collection === "Popular picks" ? popular : catalog;
+  const templates = collectionItems.filter((item) => filter === "All templates" || item.collection === filter);
+  const centerIndex = Math.max(0, templates.findIndex((item) => item.slug === centerSlug));
+  const centered = templates[centerIndex];
+
+  function select(template: TemplateCatalogItem) {
+    setCenterSlug(template.slug);
+    setPlayingSlug((current) => current === template.slug ? null : template.slug);
+  }
+  function step(direction: number) {
+    if (!templates.length) return;
+    select(templates[(centerIndex + direction + templates.length) % templates.length]);
+  }
+
+  if (!centered) return null;
+  return <div className="film-wall">
+    <div className="section-heading">
+      <div className="section-title"><h2 id="gallery-title">The template collection</h2><span>{catalog.length} formats</span></div>
+      <span className="gallery-hint">Pick a frame. See it come to life.</span>
+    </div>
+    <div className="film-wall__collections" role="group" aria-label="Browse template collections">
+      {collections.map((item) => <button key={item} type="button" aria-pressed={collection === item}
+        aria-controls="home-collection-gallery"
+        onClick={() => {
+          setCollection(item);
+          setFilter("All templates");
+          setPlayingSlug(null);
+          setCenterSlug((item === "Latest" ? latest : item === "Popular picks" ? popular : catalog)[0]?.slug);
+        }}>{item}<span>{item === "Latest" ? latest.length : item === "Popular picks" ? popular.length : catalog.length}</span></button>)}
+    </div>
+    <p className="film-wall__collection-note" aria-live="polite">{collection === "Latest"
+      ? "Fresh additions, ready for your first take."
+      : collection === "Popular picks"
+        ? "A handpicked mix of dance, comedy, and cinematic formats."
+        : "Every format. Find the one that feels like you."}</p>
+    <div className="gallery-toolbar">
+      <div className="gallery-filters" role="group" aria-label="Filter templates">
+        {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item}
+          onClick={() => { setFilter(item); setPlayingSlug(null); }}>{item}</button>)}
+      </div>
+      <span className="gallery-count">{templates.length} templates · Click a card to play</span>
+    </div>
+    <div className="film-wall__stage" id="home-collection-gallery" role="region" aria-label={`${collection} template gallery`}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault(); step(event.key === "ArrowLeft" ? -1 : 1);
+        }
+        if (event.key === "Escape") setPlayingSlug(null);
+      }}>
+      {templates.map((template, index) => {
+        let offset = (index - centerIndex + templates.length) % templates.length;
+        if (offset > templates.length / 2) offset -= templates.length;
+        const column = Math.ceil(Math.abs(offset) / 2);
+        const isCenter = offset === 0;
+        const playing = playingSlug === template.slug;
+        const style = {
+          "--direction": Math.sign(offset),
+          "--column": column,
+          "--row": Math.abs(offset) % 2 === 1 ? -1 : 1,
+        } as CSSProperties;
+        return <article key={template.slug} className="film-wall__card" style={style}
+          data-center={isCenter} data-playing={playing} data-distant={column > 1}>
+          <button type="button" className="film-wall__media" onClick={() => select(template)}
+            tabIndex={column > 1 ? -1 : 0} aria-pressed={playing}
+            aria-label={`${playing ? "Pause" : "Preview"} ${template.title}`}>
+            {template.posterUrl && <Image src={template.posterUrl} alt="" fill
+              sizes="(max-width: 767px) 76vw, (max-width: 1100px) 350px, 440px" preload={index === 0} />}
+            {playing && (template.demoVideoUrl ?? template.previewVideoUrl) && <Preview template={template} />}
+            <span className="film-wall__play" aria-hidden="true">{playing ? <Pause size={22} /> : <Play size={22} />}</span>
+          </button>
+          <span className="film-wall__caption">{template.title}</span>
+        </article>;
+      })}
+    </div>
+    <div className="film-wall__details">
+      <div className="film-wall__selection" aria-live="polite">
+        <span className="film-wall__eyebrow">{playingSlug === centered.slug ? "Now previewing · Muted" : "Click the frame to preview"}</span>
+        <h3>{centered.title}</h3>
+        <p>{centered.supportedDurationSeconds.join(" / ")}s · {centered.creditQuote}</p>
+      </div>
+      <Link className="film-wall__create" href={`/templates/${centered.slug}`}>Create this video <ArrowUpRight size={18} /></Link>
+    </div>
+    <div className="film-wall__navigation">
+      <button type="button" className="film-wall__arrow" aria-label="Preview previous template" onClick={() => step(-1)}><ChevronLeft size={18} /></button>
+      <div className="film-wall__dots" role="group" aria-label="Choose a template">
+        {templates.map((template) => <button key={template.slug} type="button" aria-label={`Select ${template.title}`}
+          aria-pressed={centered.slug === template.slug} onClick={() => select(template)}><span /></button>)}
+      </div>
+      <button type="button" className="film-wall__arrow" aria-label="Preview next template" onClick={() => step(1)}><ChevronRight size={18} /></button>
+    </div>
+    <p className="gallery-browse-all"><Link href="/templates">Browse all templates <ArrowUpRight size={13} /></Link></p>
+  </div>;
+}

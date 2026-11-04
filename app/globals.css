@@ -45,6 +45,55 @@ svg { flex-shrink: 0; }
 .hero-credit__one-time { grid-column: 1 / -1; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .hero-credit__one-time strong { color: var(--foreground); font-weight: 500; }
 .gallery-section { margin: 0 auto; max-width: 1440px; padding: 0 48px 64px; }
+.film-wall { --focus-width: clamp(280px, 27vw, 340px); --side-width: clamp(170px, 18vw, 240px); --wall-gap: 28px; }
+.film-wall__collections { display: flex; gap: clamp(20px, 4vw, 48px); margin-top: 26px; border-bottom: 1px solid var(--line); }
+.film-wall__collections button { display: inline-flex; align-items: center; gap: 9px; position: relative; padding: 14px 0 18px; border: 0; background: none; color: var(--muted); font-size: clamp(18px, 2.3vw, 27px); font-weight: 500; letter-spacing: -.035em; }
+.film-wall__collections button[aria-pressed="true"] { color: var(--foreground); }
+.film-wall__collections button[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+.film-wall__collections button span { align-self: flex-start; margin-top: 3px; font-family: var(--font-geist-mono), monospace; color: var(--muted); font-size: 10px; letter-spacing: 0; }
+.film-wall__collection-note { margin: 16px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.film-wall__stage { position: relative; height: calc(var(--focus-width) * 16 / 9 + 64px); overflow: clip; margin: 8px -48px 0; isolation: isolate; }
+.film-wall__card { position: absolute; width: var(--side-width); height: 248px; top: calc(50% + var(--row) * 145px); left: calc(50% + var(--direction) * (var(--focus-width) / 2 + var(--wall-gap) + var(--side-width) / 2 + (var(--column) - 1) * (var(--side-width) + var(--wall-gap)))); transform: translate(-50%, -50%); transition: left 700ms cubic-bezier(.22,1,.36,1), top 700ms cubic-bezier(.22,1,.36,1), width 700ms cubic-bezier(.22,1,.36,1), height 700ms cubic-bezier(.22,1,.36,1); }
+.film-wall__card[data-center="true"] { left: 50%; top: 50%; width: var(--focus-width); height: calc(var(--focus-width) * 16 / 9 + 30px); z-index: 2; }
+.film-wall__card[data-distant="true"] { opacity: .5; }
+.film-wall__media { position: relative; display: block; width: 100%; height: calc(100% - 30px); padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--surface); }
+.film-wall__media img, .film-wall__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-wall__media img { filter: grayscale(1) brightness(.75); transition: filter 500ms ease; }
+.film-wall__card[data-center="true"] img { filter: none; }
+.film-wall__media video { object-fit: cover; background: #000; }
+.film-wall__play { position: absolute; inset: 0; display: grid; place-items: center; color: white; background: rgb(0 0 0 / .06); }
+.film-wall__play svg { box-sizing: content-box; padding: 15px; border: 1px solid rgb(255 255 255 / .55); border-radius: 50%; background: rgb(0 0 0 / .25); backdrop-filter: blur(6px); }
+.film-wall__card[data-playing="true"] .film-wall__play { opacity: 0; }
+.film-wall__card[data-playing="true"] .film-wall__media:hover .film-wall__play, .film-wall__media:focus-visible .film-wall__play { opacity: 1; }
+.film-wall__caption { display: block; padding-top: 9px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.film-wall__card[data-center="true"] .film-wall__caption { visibility: hidden; }
+.film-wall__error { position: absolute; inset: 0; display: grid; place-items: center; background: var(--surface); color: var(--foreground); padding: 30px; font-size: 14px; }
+.film-wall__details { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.film-wall__eyebrow { display: block; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.film-wall__selection h3 { margin: 10px 0 8px; font-size: clamp(24px, 2.5vw, 32px); letter-spacing: -.035em; font-weight: 500; }
+.film-wall__selection p { margin: 0; font-family: var(--font-geist-mono), monospace; font-size: 11px; color: var(--muted); }
+.film-wall__create { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 22px; border-radius: 999px; background: var(--accent); color: #142010; padding: 16px 22px; font-size: 13px; font-weight: 600; }
+.film-wall__create:hover { background: #dbf9be; }
+.film-wall__navigation { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; }
+.film-wall__arrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--foreground); }
+.film-wall__arrow:hover { background: var(--surface-raised); }
+.film-wall__dots { display: flex; flex-wrap: wrap; justify-content: center; }
+.film-wall__dots button { display: grid; place-items: center; width: 24px; height: 36px; padding: 0; border: 0; background: transparent; }
+.film-wall__dots span { width: 5px; height: 5px; border-radius: 50%; background: #576052; }
+.film-wall__dots button[aria-pressed="true"] span { background: var(--accent); width: 18px; border-radius: 3px; }
+@media (max-width: 767px) {
+  .film-wall { --focus-width: min(70vw, 330px); --side-width: 37vw; --wall-gap: 16px; }
+  .film-wall__collections { gap: 16px; justify-content: space-between; }
+  .film-wall__collections button { font-size: 16px; gap: 6px; white-space: nowrap; }
+  .film-wall__stage { margin-left: -22px; margin-right: -22px; }
+  .film-wall__card { height: 194px; top: calc(50% + var(--row) * 112px); }
+  .film-wall__card[data-center="true"] { top: 50%; }
+  .film-wall__media { border-radius: 14px; }
+  .film-wall__details { flex-direction: column; text-align: center; gap: 18px; }
+  .film-wall__create { padding: 14px 22px; }
+  .film-wall__navigation { gap: 6px; }
+  .film-wall__dots button { width: 20px; }
+}
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 29px; }
 .section-title { display: flex; align-items: center; gap: 14px; }
 .section-heading h2 { margin: 0; font-size: 23px; font-weight: 550; letter-spacing: -0.03em; }
