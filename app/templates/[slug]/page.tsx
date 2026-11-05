@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/config/site";
 import { getDemoDurationSeconds } from "@/lib/config/demoVideoMetadata";
+import { RelatedTemplates } from "@/components/templates/RelatedTemplates";
 import { TemplateStructuredData } from "@/components/templates/TemplateStructuredData";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -215,7 +216,8 @@ export default async function TemplatePage({
           creditPackReference={getCreditPackReference()}
         />
       </section>
-      {editorialContent ? <TemplateEditorialContent content={editorialContent} /> : null}
+      {editorialContent ? <TemplateEditorialContent content={editorialContent} currentSlug={template.slug} /> : null}
+      <RelatedTemplates slug={template.slug} />
     </main>
     <Footer lang="en" />
     </>

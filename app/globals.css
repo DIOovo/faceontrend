@@ -569,3 +569,20 @@ body:has(.home-shell--paper) { background: #eae9e4; }
 @media (prefers-reduced-motion: reduce) {
   .home-shell--paper::before { animation: none; }
 }
+
+/* Template cross-links follow the existing paper/editorial palette. */
+.related-templates { margin-top: 64px; padding-top: 36px; border-top: 1px solid var(--line); }
+.related-templates h2 { margin: 0 0 24px; color: var(--foreground); font-size: clamp(26px, 3vw, 38px); font-weight: 520; line-height: 1.15; letter-spacing: -.03em; }
+.related-templates ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 36px; list-style: none; margin: 0; padding: 0; }
+.related-templates li { border-bottom: 1px solid var(--line); }
+.related-templates a { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding: 20px 0; color: var(--foreground); font-size: 17px; line-height: 1.45; text-decoration: none; }
+.related-templates a svg { flex-shrink: 0; }
+.related-templates a:hover span { text-decoration: underline; text-underline-offset: 5px; }
+.related-templates a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.template-mention-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.template-mention-link:hover { text-decoration-thickness: 2px; }
+@media (max-width: 767px) {
+  .related-templates { margin-top: 44px; padding-top: 28px; }
+  .related-templates ul { grid-template-columns: minmax(0, 1fr); }
+  .related-templates a { min-height: 64px; font-size: 16px; }
+}

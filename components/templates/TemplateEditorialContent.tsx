@@ -1,6 +1,8 @@
 import type { TemplateEditorialContent as TemplateEditorialContentData } from "@/lib/config/templateEditorialContent";
 
-export function TemplateEditorialContent({ content }: { content: TemplateEditorialContentData }) {
+import { TemplateNameLinks } from "./TemplateNameLinks";
+
+export function TemplateEditorialContent({ content, currentSlug }: { content: TemplateEditorialContentData; currentSlug: string }) {
   return (
     <section className="template-editorial" aria-labelledby="template-editorial-title">
       {content.aliases?.length ? (
@@ -9,7 +11,7 @@ export function TemplateEditorialContent({ content }: { content: TemplateEditori
       <div className="template-editorial__intro">
         <h2 id="template-editorial-title">{content.heading}</h2>
         <div className="template-editorial__prose">
-          {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {content.paragraphs.map((paragraph) => <p key={paragraph}><TemplateNameLinks text={paragraph} currentSlug={currentSlug} /></p>)}
         </div>
       </div>
 
@@ -19,13 +21,13 @@ export function TemplateEditorialContent({ content }: { content: TemplateEditori
           <div className="template-editorial__body">
             {section.paragraphs?.length ? (
               <div className="template-editorial__prose">
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph) => <p key={paragraph}><TemplateNameLinks text={paragraph} currentSlug={currentSlug} /></p>)}
               </div>
             ) : null}
             {section.subsections?.map((subsection) => (
               <div key={subsection.heading} className="template-editorial__subsection">
                 <h3>{subsection.heading}</h3>
-                <p>{subsection.paragraph}</p>
+                <p><TemplateNameLinks text={subsection.paragraph} currentSlug={currentSlug} /></p>
               </div>
             ))}
           </div>
@@ -38,7 +40,7 @@ export function TemplateEditorialContent({ content }: { content: TemplateEditori
           {content.faqs.map((faq) => (
             <article key={faq.question}>
               <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
+              <p><TemplateNameLinks text={faq.answer} currentSlug={currentSlug} /></p>
             </article>
           ))}
         </div>
