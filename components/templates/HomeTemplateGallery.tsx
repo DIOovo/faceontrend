@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
+import { templateImageAlt } from "@/lib/seo/templateImageAlt";
 import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { TemplateCatalogItem } from "@/lib/config/templateCatalog";
@@ -111,7 +112,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
           <button type="button" className="film-wall__media" onClick={() => select(template)}
             tabIndex={column > 1 ? -1 : 0} aria-pressed={playing}
             aria-label={`${playing ? "Pause" : "Preview"} ${template.title}`}>
-            {template.posterUrl && <Image src={template.posterUrl} alt="" fill
+            {template.posterUrl && <Image src={template.posterUrl} alt={templateImageAlt(template.title)} fill
               sizes="(max-width: 767px) 76vw, (max-width: 1100px) 350px, 440px" preload={index === 0} />}
             {playing && (template.demoVideoUrl ?? template.previewVideoUrl) && <Preview template={template} />}
             <span className="film-wall__play" aria-hidden="true">{playing ? <Pause size={22} /> : <Play size={22} />}</span>

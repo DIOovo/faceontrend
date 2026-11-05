@@ -50,9 +50,9 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
-    ["2027-new-year-ai-trend", "2027 New Year AI Trend Video Generator | FaceOnTrend"],
+    ["2027-new-year-ai-trend", "2027 New Year AI Video Generator | FaceOnTrend"],
     ["58th-floor-ai", "58th Floor AI Video Generator | FaceOnTrend"],
-    ["flamingo-float-ai", "Flamingo Float AI Trend Video Generator | FaceOnTrend"],
+    ["flamingo-float-ai", "Flamingo Float AI Video Generator | FaceOnTrend"],
     ["chipmunks-dance-ai", "Chipmunks Dance AI Video Generator | FaceOnTrend"],
     ["end-of-watch-ai", "End of Watch AI Video Generator | FaceOnTrend"],
     ["damon-salvatore-ai", "Damon Salvatore AI Video Generator | FaceOnTrend"],
@@ -61,15 +61,18 @@ test("all public template pages expose distinct SEO copy", () => {
     ["halloween-dance-ai", "Halloween Dance AI Video Generator | FaceOnTrend"],
     ["millionaire-ai", "Millionaire AI Video Generator | FaceOnTrend"],
     ["bulin-47-ai", "Bulin 47 AI Video Generator | FaceOnTrend"],
-    ["bad-times-ai", "Bad Times AI Dance Video Generator | FaceOnTrend"],
-    ["ai-arrest-ai", "AI Arrest Prank Video Generator | FaceOnTrend"],
+    ["bad-times-ai", "Bad Times AI Video Generator | FaceOnTrend"],
+    ["ai-arrest-ai", "AI Arrest Video Generator | FaceOnTrend"],
     ["dime-dime-baby-ai", "Dime Dime Baby AI Video Generator | FaceOnTrend"],
     ["coffee-making-ai", "Coffee Making AI Video Generator | FaceOnTrend"],
-    ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator"],
-    ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator"],
+    ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
+    ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
   ]);
   assert.equal(templateCatalog.length, 17);
+  assert.equal(new Set(templateCatalog.map(template => template.seoTitle)).size, templateCatalog.length);
   for (const template of templateCatalog) {
+    assert.ok(template.seoTitle.length <= 60, `${template.slug} exceeds the 60-character title limit`);
+    assert.ok(template.seoTitle.endsWith(" | FaceOnTrend"), `${template.slug} is missing the brand suffix`);
     assert.match(template.pageTitle, /Video Generator$/);
     assert.equal((template.pageTitle.match(/AI/g) ?? []).length, 1, template.pageTitle);
     assert.equal(template.seoTitle, expectedTitles.get(template.slug));
@@ -80,7 +83,7 @@ test("all public template pages expose distinct SEO copy", () => {
   const arrest = templateCatalog.find((item) => item.slug === "ai-arrest-ai");
   assert.equal(arrest?.pageTitle, "AI Arrest Prank Video Generator");
   assert.equal((arrest?.pageTitle.match(/AI/g) ?? []).length, 1);
-  assert.equal(arrest?.seoTitle, "AI Arrest Prank Video Generator | FaceOnTrend");
+  assert.equal(arrest?.seoTitle, "AI Arrest Video Generator | FaceOnTrend");
   assert.equal(templateCatalog.find((item) => item.slug === "gemini-rain-couple-ai"), undefined);
 
   const expectedDurations = new Map([

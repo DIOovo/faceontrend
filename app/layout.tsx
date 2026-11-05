@@ -11,6 +11,17 @@ export const metadata:Metadata={
   title:{default:site.brand,template:`%s | ${site.brand}`},
   description:"A curated index of trending AI video templates.",
   icons:{icon:"/logo.svg"},
+  openGraph:{
+    title:"FaceOnTrend | Trending AI Video Templates",
+    description:"Explore trending AI video templates and open the format you want to create next.",
+    url:site.url,
+    type:"website",
+  },
+  twitter:{
+    card:"summary_large_image",
+    title:"FaceOnTrend | Trending AI Video Templates",
+    description:"Explore trending AI video templates and open the format you want to create next.",
+  },
 };
 const jsonLd=[
   {"@context":"https://schema.org","@type":"Organization",name:site.brand,url:site.url},

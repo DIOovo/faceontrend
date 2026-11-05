@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { templateImageAlt } from "@/lib/seo/templateImageAlt";
 import { ArrowUpRight } from "lucide-react";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
@@ -47,7 +48,7 @@ export default function AllTemplatesPage() {
                 <Link key={template.slug} className="index-card" href={`/templates/${template.slug}`}>
                   <div className="index-card__poster">
                     {template.posterUrl ? (
-                      <Image src={template.posterUrl} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1100px) 44vw, 300px" />
+                      <Image src={template.posterUrl} alt={templateImageAlt(template.title)} fill sizes="(max-width: 767px) 100vw, (max-width: 1100px) 44vw, 300px" />
                     ) : (
                       <span aria-hidden="true">{template.shortTitle}</span>
                     )}

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { site } from "@/lib/config/site";
+import { getDemoDurationSeconds } from "@/lib/config/demoVideoMetadata";
+import { TemplateStructuredData } from "@/components/templates/TemplateStructuredData";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTemplateBySlug, templateCatalog } from "@/lib/config/templateCatalog";
@@ -126,11 +129,13 @@ export default async function TemplatePage({
     templateProviderReady(generationTemplate.providerOverride)
   );
   const editorialContent = getTemplateEditorialContent(template.slug);
+  const demoDurationSeconds = getDemoDurationSeconds(template.demoVideoUrl ?? template.previewVideoUrl);
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
 
   return (
     <>
+    <TemplateStructuredData template={template} editorialContent={editorialContent} siteUrl={site.url} demoDurationSeconds={demoDurationSeconds} />
     {["jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.slug) && <TemplateAnalytics templateId={template.slug} />}
     <GalleryHeader />
     <main className="template-detail">
@@ -154,7 +159,7 @@ export default async function TemplatePage({
           </div>
         </div>
 
-        <div className="template-detail__video-wrap" data-template-video="hero">
+        <div className="template-detail__video-wrap" data-template-video="hero" data-duration={demoDurationSeconds}>
           {template.previewVideoUrl ? (
             <TemplatePreviewVideo
               src={template.demoVideoUrl ?? template.previewVideoUrl}
