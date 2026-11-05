@@ -10,6 +10,8 @@ import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { site } from "@/lib/config/site";
 import { generationTemplates } from "@/lib/config/generationTemplates";
 import { oneTimeProduct } from "@/lib/config/oneTime";
+import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION } from "@/lib/config/homeSeo";
+import { HomeGeneratorContent } from "@/components/templates/HomeGeneratorContent";
 
 const lowestTierCredits = Math.min(
   ...generationTemplates.filter((template) => template.display.publicPage !== false).flatMap((template) => (
@@ -18,9 +20,8 @@ const lowestTierCredits = Math.min(
 );
 
 export const metadata: Metadata = {
-  title: "FaceOnTrend | Trending AI Video Templates",
-  description:
-    "Explore trending AI video templates and open the format you want to create next.",
+  title: { absolute: HOME_SEO_TITLE },
+  description: HOME_SEO_DESCRIPTION,
   alternates: { canonical: "/" },
 };
 
@@ -43,8 +44,9 @@ export default function HomePage() {
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <h1 id="hero-title">Find the trend.<br /><span>Make it yours.</span></h1>
-          <p className="hero-intro">The internet’s next favorite video starts with you.<br className="desktop-break" /> Explore a template. Bring your own photo.</p>
+          <h1 id="hero-title">AI Video Generator for <span>Trending Formats</span></h1>
+          <p className="hero-tagline">Find the trend. Make it yours.</p>
+          <p className="hero-intro">Turn your photos into a dance, a cinematic scene, or the next shareable moment. Choose your format and create with FaceOnTrend.</p>
           <a className="hero-browse" href="#templates">Find your template <ArrowDown size={16} /></a>
         </div>
         <Link className="hero-credit" href="/pricing">
@@ -58,6 +60,8 @@ export default function HomePage() {
       <section id="templates" className="gallery-section" aria-labelledby="gallery-title">
         <HomeGallery />
       </section>
+
+      <HomeGeneratorContent oneTimePrice={oneTime ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100) : undefined} />
 
       <footer className="site-footer">
         <span>Good ideas deserve a first take.</span>

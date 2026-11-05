@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/config/site";
+import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION } from "@/lib/config/homeSeo";
 import { FilmNoise } from "@/components/FilmNoise";
 const geistSans=Geist({variable:"--font-geist-sans",subsets:["latin"]});
 const geistMono=Geist_Mono({variable:"--font-geist-mono",subsets:["latin"]});
@@ -12,15 +13,15 @@ export const metadata:Metadata={
   description:"A curated index of trending AI video templates.",
   icons:{icon:"/logo.svg"},
   openGraph:{
-    title:"FaceOnTrend | Trending AI Video Templates",
-    description:"Explore trending AI video templates and open the format you want to create next.",
+    title:HOME_SEO_TITLE,
+    description:HOME_SEO_DESCRIPTION,
     url:site.url,
     type:"website",
   },
   twitter:{
     card:"summary_large_image",
-    title:"FaceOnTrend | Trending AI Video Templates",
-    description:"Explore trending AI video templates and open the format you want to create next.",
+    title:HOME_SEO_TITLE,
+    description:HOME_SEO_DESCRIPTION,
   },
 };
 const jsonLd=[
