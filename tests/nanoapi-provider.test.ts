@@ -419,4 +419,9 @@ test("2027 New Year submits the uploaded subject to Seedance 2.5 with explicit f
   assert.throws(() => buildSeedanceRequestBody({ ...body, imageUrls: [], aspectRatio: "9:16", audio: true }), /PHOTO_COUNT/);
   assert.throws(() => buildSeedanceRequestBody({ ...body, imageUrls: [IMAGE_A], aspectRatio: "9:16", audio: true, duration: 3 }), /DURATION_INVALID/);
   assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 4, resolution)), [27, 67, 187]);
+  const { getTemplateEditorialContent } = await import("../lib/config/templateEditorialContent.ts");
+  const pricingFaq = getTemplateEditorialContent(template.id)!.faqs.find(item => item.question === "How many Credits does the video cost?")!.answer;
+  for (const resolution of ["480P", "720P", "1080P"] as const) {
+    assert.ok(pricingFaq.includes(`${getTemplateGenerationCredits(template.id, 4, resolution)} Credits at ${resolution}`));
+  }
 });
