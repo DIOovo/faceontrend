@@ -199,8 +199,9 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 17);
+  assert.equal(nanoTemplates.length, 18);
   for (const template of nanoTemplates) {
+    if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
     assert.ok(template.referenceByDuration[duration], `${template.id} reference for ${duration}s`);
     const body = buildNanoApiRequestBody({
@@ -236,7 +237,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -389,4 +390,33 @@ test("58th Floor keeps both opening-frame roles in its NanoAPI prompt", () => {
   };
   assert.equal(buildNanoApiRequestBody(input).image_urls.length, 2);
   assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: input.imageUrls.slice(0, 1) }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+});
+
+test("2027 New Year submits the uploaded subject to Seedance 2.5 with explicit four-second output", async () => {
+  const { buildSeedanceRequestBody, SEEDANCE_MODEL } = await import("../lib/providers/seedanceRequest.ts");
+  const { getTemplate } = await import("../lib/config/templates.ts");
+  const template = getTemplate("2027-new-year-ai-trend")!;
+  assert.equal(template.nanoApiModel, SEEDANCE_MODEL);
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.equal(template.generationMode, "image-scene");
+  const body = buildSeedanceRequestBody({ imageUrls: [IMAGE_A], prompt: template.wan3Prompt,
+    duration: template.durationSeconds, resolution: "720P", aspectRatio: "9:16", audio: true });
+  assert.equal(body.model, "seedance-2.5");
+  assert.equal(body.mode, "reference_to_video");
+  assert.equal(body.duration, 4);
+  assert.equal(body.aspect_ratio, "9:16");
+  assert.equal(body.generate_audio, true);
+  assert.equal(body.prompt, template.wan3Prompt);
+  assert.equal(nanoApiPromptForTemplate(template, [1]), body.prompt);
+  assert.match(body.prompt, /subject from @Image1/);
+  assert.match(body.prompt, /0:02 to 0:04/);
+  assert.match(body.prompt, /Negative prompt:/);
+  assert.equal("video_url" in body, false);
+  assert.equal("video_urls" in body, false);
+  assert.equal(getNanoApiTaskId({ data: { model: SEEDANCE_MODEL, id: "seedance-task" } }, SEEDANCE_MODEL), "seedance-task");
+  assert.throws(() => getNanoApiTaskId({ data: { model: GENJUTSU_MODEL, id: "wrong-model" } }, SEEDANCE_MODEL), /MODEL_MISMATCH/);
+  assert.throws(() => buildSeedanceRequestBody({ ...body, imageUrls: [], aspectRatio: "9:16", audio: true }), /PHOTO_COUNT/);
+  assert.throws(() => buildSeedanceRequestBody({ ...body, imageUrls: [IMAGE_A], aspectRatio: "9:16", audio: true, duration: 3 }), /DURATION_INVALID/);
+  assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 4, resolution)), [27, 67, 187]);
 });

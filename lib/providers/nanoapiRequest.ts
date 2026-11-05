@@ -7,9 +7,10 @@ export const GENJUTSU_MODE = "motion_control" as const;
 export type NanoApiResolution = "480p" | "720p" | "1080p";
 
 export function nanoApiPromptForTemplate(
-  template: { id: string; wan3Prompt?: string },
+  template: { id: string; wan3Prompt?: string; nanoApiModel?: "seedance-2.5" },
   photoSlots: readonly number[],
 ): string | undefined {
+  if (template.nanoApiModel === "seedance-2.5") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "chipmunks-dance-ai") {
     if (photoSlots.length < 3 || photoSlots.length > 4 || photoSlots.some((slot, index) => slot !== index + 1)) {
       throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
@@ -56,7 +57,7 @@ export function toNanoApiResolution(value: string): NanoApiResolution {
   return normalized;
 }
 
-function assertPublicMediaUrl(value: string, field: string): string {
+export function assertPublicMediaUrl(value: string, field: string): string {
   let url: URL;
   try {
     url = new URL(value);
@@ -143,10 +144,10 @@ function readTask(payload: unknown): NanoApiTask | null {
   return data && typeof data === "object" ? data as NanoApiTask : null;
 }
 
-export function getNanoApiTaskId(payload: unknown): string {
+export function getNanoApiTaskId(payload: unknown, expectedModel: string = GENJUTSU_MODEL): string {
   const task = readTask(payload);
   if (!task) throw new Error("NANOAPI_TASK_MISSING");
-  if (task.model !== GENJUTSU_MODEL) throw new Error("NANOAPI_MODEL_MISMATCH");
+  if (task.model !== expectedModel) throw new Error("NANOAPI_MODEL_MISMATCH");
   const id = typeof task.id === "string" ? task.id.trim() : "";
   if (!id) throw new Error("NANOAPI_TASK_ID_MISSING");
   return id;

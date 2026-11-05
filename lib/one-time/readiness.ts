@@ -24,6 +24,7 @@ export async function requirePurchasableTemplate(templateId: string, duration: n
         audio: template.audio,
         promptExtend: template.promptExtend,
         wan3Prompt: template.prompt,
+        nanoApiModel: template.nanoApiModel,
         wan3ReferenceByDuration: template.referenceByDuration,
         wan3TrustedReferenceUrlPrefixes: template.trustedReferenceUrlPrefixes,
         generationMode: template.generationMode,

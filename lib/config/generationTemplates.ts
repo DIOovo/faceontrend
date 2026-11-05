@@ -627,5 +627,59 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
     generationMode: "reference-edit",
     minPhotos: 2,
     maxPhotos: 2,
+  },
+  {
+    id: "2027-new-year-ai-trend",
+    display: {
+      order: 18,
+      publishedAt: "2026-11-05T16:20:15+08:00",
+      updatedAt: "2026-11-05T16:20:15+08:00",
+      title: "2027 New Year AI",
+      pageTitle: "2027 New Year AI Trend Video Generator",
+      seoTitle: "2027 New Year AI Trend Video Generator | FaceOnTrend",
+      seoDescription: "Create the 2027 New Year AI trend from one photo. Climb giant 2027 numbers on a mountain at sunset in a 4-second vertical video with Seedance 2.5.",
+      shortTitle: "2027",
+      category: "Mountain celebration",
+      description: "Your photo becomes a mountain-top celebration on giant 2027 numbers at sunset.",
+      collection: "Cinematic",
+      tone: "amber",
+      posterUrl: "/posters/2027-new-year-ai-trend.webp",
+      showFile: "epicmountain2027.mp4",
+    },
+    title: { en: "2027 New Year", es: "2027 New Year", de: "2027 New Year", it: "2027 New Year" },
+    model: "wan3.0-video",
+    provider: "nanoapi",
+    nanoApiModel: "seedance-2.5",
+    prompt: `Use the subject from @Image1 as the single main subject performing the mountain actions throughout both shots, retaining their recognizable appearance. The following is the configured scene script:
+
+Creating the 2027 Mountain Trend
+The video showcases a viral visual effect of people standing atop giant 3D '2027' typography on a mountain peak
+
+Format: 9:16,4s
+Look: Live action combined with 3D CGI typography in natural mountain landscape, transitioning into top-down screencast footage.
+Lighting: Golden hour sunlight in the visual effect shots, soft neutral interior lighting in the phone tutorial.
+Camera: Dramatic dynamic pull-out zoom shots followed by an overhead static phone framing.
+Mood: Triumphant, celebratory, instructive.
+Audio: Catchy mid-tempo electronic pop beat. / French female voiceover providing step-by-step tutorial instructions. / Digital stylus tap sounds.
+
+Master prompt (Any model):
+A celebratory cinematic sequence begins with a young woman in a white hooded puffer jacket climbing over the ledge of massive 3D text. The camera rapidly zooms out to reveal her standing triumphantly with outstretched arms atop giant white '2027' numerals situated on a rugged mountain peak during sunset.
+
+Shot by shot:
+1. 0:00 to 0:02, close-up: Close-up of a young woman with long brown hair wearing a white winter jacket with faux fur trim and beige gloves, struggling and pulling herself up onto the edge of a giant white block letter, golden hour sky behind her.
+2. 0:02 to 0:04, extreme wide shot: Extreme wide shot pulling back fast, a young woman in white winter clothes standing triumphant with arms outstretched on top of massive white 3D '2027' numbers resting on a rocky mountain summit, sunset horizon and distant peaks, photorealistic CGI blending.
+
+
+Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy transition, shaky handheld, oversaturated.`,
+    durationSeconds: [4],
+    resolutions: ["480P", "720P", "1080P"],
+    aspectRatios: ["9:16"],
+    audio: true,
+    promptExtend: false,
+    referenceByDuration: {},
+    trustedReferenceUrlPrefixes: [],
+    generationMode: "image-scene",
+    minPhotos: 1,
+    maxPhotos: 1,
   }
 ];

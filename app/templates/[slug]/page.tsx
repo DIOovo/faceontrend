@@ -118,7 +118,7 @@ export default async function TemplatePage({
     ? (generationTemplate.height >= generationTemplate.width ? "9:16" : "16:9")
     : registeredTemplate.aspectRatios[0];
   const modelLabel = generationTemplate?.providerOverride === "nanoapi" || registeredTemplate.provider === "nanoapi"
-    ? NANOAPI_MODEL_LABEL
+    ? (registeredTemplate.nanoApiModel === "seedance-2.5" ? "Seedance 2.5" : NANOAPI_MODEL_LABEL)
     : registeredTemplate.model.replace("wan3.0-video", "Wan 3.0 Video");
   const generationAvailable = Boolean(
     generationTemplate && generationPublicEnabled &&

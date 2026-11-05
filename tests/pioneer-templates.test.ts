@@ -14,9 +14,9 @@ import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } fr
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 17);
+  assert.equal(generationTemplates.length, 18);
   assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
-  assert.equal(templateCatalog.length, 16);
+  assert.equal(templateCatalog.length, 17);
   for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -50,6 +50,7 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
+    ["2027-new-year-ai-trend", "2027 New Year AI Trend Video Generator | FaceOnTrend"],
     ["58th-floor-ai", "58th Floor AI Video Generator | FaceOnTrend"],
     ["flamingo-float-ai", "Flamingo Float AI Trend Video Generator | FaceOnTrend"],
     ["chipmunks-dance-ai", "Chipmunks Dance AI Video Generator | FaceOnTrend"],
@@ -67,7 +68,7 @@ test("all public template pages expose distinct SEO copy", () => {
     ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator"],
     ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator"],
   ]);
-  assert.equal(templateCatalog.length, 16);
+  assert.equal(templateCatalog.length, 17);
   for (const template of templateCatalog) {
     assert.match(template.pageTitle, /Video Generator$/);
     assert.equal((template.pageTitle.match(/AI/g) ?? []).length, 1, template.pageTitle);
@@ -103,7 +104,7 @@ test("each template has unique editorial copy and its FAQ set", () => {
     const wordCount = introduction.trim().split(/\s+/).length;
     assert.ok(wordCount >= 150 && wordCount <= 250, `${template.slug} introduction has ${wordCount} words`);
     const deepDiveSlugs = new Set(["halloween-dance-ai", "dime-dime-baby-ai"]);
-    const expandedFaqSlugs = new Set(["58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
+    const expandedFaqSlugs = new Set(["2027-new-year-ai-trend", "58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
     if (deepDiveSlugs.has(template.slug)) {
       assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
     } else if (expandedFaqSlugs.has(template.slug)) {
@@ -277,7 +278,7 @@ test("every registered final prompt supports non-human subjects without changing
     }
     // These NanoAPI prompts only map uploaded subjects to roles in the
     // reference video; they add no scene or species-transformation instructions.
-    if (["chipmunks-dance-ai", "end-of-watch-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.id)) continue;
+    if (["2027-new-year-ai-trend", "chipmunks-dance-ai", "end-of-watch-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.id)) continue;
     assert.match(
       template.prompt,
       /pet|animal|cartoon character|fictional character/i,

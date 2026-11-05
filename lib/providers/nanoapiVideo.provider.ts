@@ -1,13 +1,13 @@
 import type { CreateProviderJobInput, VideoProvider } from "./types";
 import { PROVIDER_CREATE_OUTCOME_UNKNOWN } from "./types";
 import {
-  GENJUTSU_MODEL,
   buildNanoApiRequestBody,
   getNanoApiTaskId,
   mapNanoApiTask,
   nanoApiPromptForTemplate,
   toNanoApiResolution,
 } from "./nanoapiRequest";
+import { buildSeedanceRequestBody, SEEDANCE_MODEL } from "./seedanceRequest";
 import { r2Configured } from "../r2";
 import { BUCKETS, createDownloadRedirect, privateObjectRef } from "../storage";
 import { requiresReferenceVideo, resolveReferenceVideoSource } from "../config/video";
@@ -113,6 +113,14 @@ export const nanoApiVideoProvider: VideoProvider = {
   mock: false,
 
   validateInput(input) {
+    if (input.template.nanoApiModel === SEEDANCE_MODEL) {
+      buildSeedanceRequestBody({
+        imageUrls: Array.from({ length: input.photoCount }, (_, index) => `https://input.invalid/image-${index + 1}.png`),
+        prompt: input.template.wan3Prompt ?? "", duration: input.durationSeconds,
+        resolution: input.resolution, aspectRatio: input.aspectRatio, audio: input.template.audio,
+      });
+      return;
+    }
     const referencePath = input.template.wan3ReferenceByDuration?.[input.durationSeconds];
     if (!referencePath) throw new Error("NANOAPI_REFERENCE_MISSING");
     buildNanoApiRequestBody({
@@ -148,21 +156,24 @@ export const nanoApiVideoProvider: VideoProvider = {
     if (requiresReferenceVideo(input.template.generationMode) && !reference) {
       throw new Error("NANOAPI_REFERENCE_MISSING");
     }
-    if (!reference) throw new Error("NANOAPI_REFERENCE_MISSING");
+    if (!reference && input.template.nanoApiModel !== SEEDANCE_MODEL) throw new Error("NANOAPI_REFERENCE_MISSING");
 
     // Genjutsu has no output-duration field, so the result length follows the
     // registered reference clip (kept inside the 4-30s motion_control window);
     // FaceOnTrend bills its own duration-based credit tier regardless.
     const [imageUrls, videoUrl] = await Promise.all([
       Promise.all(photoRefs.map((ref) => signedInputUrl(ref!))),
-      reference.type === "https"
+      !reference ? Promise.resolve(undefined) : reference.type === "https"
         ? Promise.resolve(reference.url)
         : signedInputUrl(privateObjectRef(BUCKETS.templates, reference.path)),
     ]);
 
-    const body = buildNanoApiRequestBody({
+    const body = input.template.nanoApiModel === SEEDANCE_MODEL ? buildSeedanceRequestBody({
+      imageUrls, prompt: input.template.wan3Prompt ?? "", duration,
+      resolution, aspectRatio: input.aspectRatio ?? "9:16", audio: input.template.audio,
+    }) : buildNanoApiRequestBody({
       imageUrls,
-      videoUrl,
+      videoUrl: videoUrl!,
       resolution,
       prompt: nanoApiPromptForTemplate(
         input.template,
@@ -184,7 +195,7 @@ export const nanoApiVideoProvider: VideoProvider = {
 
     let providerTaskId: string;
     try {
-      providerTaskId = getNanoApiTaskId(payload);
+      providerTaskId = getNanoApiTaskId(payload, body.model);
     } catch (error) {
       // A 2xx create response means a billed task may exist even if its payload
       // is malformed. Treat the outcome as unknown rather than refundable.
@@ -192,7 +203,7 @@ export const nanoApiVideoProvider: VideoProvider = {
     }
     return {
       providerTaskId,
-      runMode: `nanoapi:${GENJUTSU_MODEL}:motion_control:${body.resolution}`,
+      runMode: `nanoapi:${body.model}:${body.mode}:${body.resolution}`,
     };
   },
 

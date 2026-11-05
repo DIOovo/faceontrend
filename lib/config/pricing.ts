@@ -97,6 +97,10 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "2027-new-year-ai-trend": {
+    durationSeconds: [4],
+    creditsByResolution: { "480P": 27, "720P": 67, "1080P": 187 },
+  },
   "58th-floor-ai": {
     durationSeconds: [15],
     creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },

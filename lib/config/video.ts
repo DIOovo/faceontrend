@@ -23,6 +23,7 @@ export interface VideoTemplate {
   referenceByDuration: Partial<Record<number, string>>;
   /** Binds one template to a non-default provider. Templates without it keep the site-wide SeeAPI/Bailian choice. */
   provider?: "nanoapi";
+  nanoApiModel?: "seedance-2.5";
   generationMode?: GenerationMode;
   minPhotos?: number;
   maxPhotos?: number;

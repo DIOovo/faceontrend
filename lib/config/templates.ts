@@ -4,7 +4,7 @@ import {
   videoConfig,
   type VideoTemplate as ConfiguredVideoTemplate,
   type GenerationMode,
-} from "./video";
+} from "./video.ts";
 
 export interface VideoTemplate {
   id: string;
@@ -25,6 +25,7 @@ export interface VideoTemplate {
   wan3ReferenceByDuration: Partial<Record<number, string>>;
   wan3TrustedReferenceUrlPrefixes: readonly string[];
   providerOverride?: "nanoapi";
+  nanoApiModel?: "seedance-2.5";
 }
 
 function materialize(template: ConfiguredVideoTemplate | undefined): VideoTemplate | undefined {
@@ -49,6 +50,7 @@ function materialize(template: ConfiguredVideoTemplate | undefined): VideoTempla
     wan3ReferenceByDuration: template.referenceByDuration,
     wan3TrustedReferenceUrlPrefixes: template.trustedReferenceUrlPrefixes ?? videoConfig.trustedReferenceUrlPrefixes,
     providerOverride: template.provider,
+    nanoApiModel: template.nanoApiModel,
   };
 }
 

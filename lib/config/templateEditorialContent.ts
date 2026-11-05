@@ -23,6 +23,34 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "2027-new-year-ai-trend": {
+    heading: "What Is the 2027 New Year AI Trend?",
+    paragraphs: [
+      "The 2027 New Year AI trend imagines a bold arrival into the new year: a subject climbs onto enormous 2027 numbers above a mountain landscape, then celebrates as the camera reveals the view. Sunset light, oversized white typography and the sudden change from close-up to wide shot give the scene its visual hook. On FaceOnTrend, one photo supplies the main subject for a newly generated four-second version. The configured scene starts with a climb over the edge of the structure and ends with an open-arm pose above the peaks.",
+      "This template uses NanoAPI Seedance 2.5 with a portrait 9:16 frame and a fixed four-second output. Choose 480P, 720P or 1080P, then review the displayed credit quote before you generate. You do not need a mountain photo, a winter outfit or a prompt of your own: the scene script is already configured. Use a sharp photo showing one recognizable subject, with clear features and some body context when possible. Complete the authorization checks, generate through your selected purchase flow and preview the finished result before downloading. AI generation can vary in its motion, clothing, text shapes and fine details; check the whole clip before sharing it.",
+    ],
+    aliases: ["Hello 2027 AI", "Welcome 2027 AI", "2027 mountain trend", "Giant 2027 numbers AI video"],
+    sections: [
+      { heading: "How to Make a 2027 New Year AI Video", subsections: [
+        { heading: "1. Upload One Photo", paragraph: "Choose a clear image of one subject you have permission to use. Keep defining features visible. Your photo provides the subject; the template supplies the mountain setting and celebration." },
+        { heading: "2. Choose Your Resolution and Generate", paragraph: "Select 480P, 720P or 1080P for the four-second output. Review the quote and complete the authorization checks. Use account Credits or the available 720P One-Time Pass flow." },
+        { heading: "3. Preview and Download", paragraph: "Once generation finishes, review the subject, movement and 2027 lettering, then download your video. Save a local copy of guest-order videos before clearing browser data." },
+      ] },
+      { heading: "Climb Giant 2027 Numbers Above the Mountains", paragraphs: ["The four-second script has two shots: a close view of the subject climbing during the first two seconds, followed by a dramatic pull-out to reveal the full 2027 structure on the summit. The uploaded photo identifies the same main subject through both shots."] },
+      { heading: "What Photo Works Best for the Hello 2027 AI Trend?", paragraphs: ["Use one well-lit subject per photo, with sharp features and little obstruction. A waist-up or fuller view can provide useful appearance and clothing context. Avoid group images, heavy blur and extreme filters. You do not need to photograph the subject climbing or standing outdoors."] },
+    ],
+    faqHeading: "2027 New Year AI Trend FAQ",
+    faqs: [
+      { question: "How many photos do I need?", answer: "One photo. The subject from that image appears throughout the two mountain shots. This template has one upload position." },
+      { question: "How long is the generated video?", answer: "The output is four seconds in a vertical 9:16 frame. Available resolutions are 480P, 720P and 1080P. Output duration is separate from processing time, which depends on the provider and queue." },
+      { question: "How many Credits does the video cost?", answer: "A four-second video costs 27 Credits at 480P, 67 Credits at 720P or 227 Credits at 1080P. The generator displays the selected quote before submission. The 720P One-Time Pass is a separate purchase flow." },
+      { question: "Which AI model does this template use?", answer: "This template calls Seedance 2.5 through NanoAPI using your uploaded photo and the configured scene prompt. It does not use the Genjutsu motion-control request used by other FaceOnTrend templates." },
+      { question: "Do I need a CapCut template or a prompt?", answer: "No. You can generate this mountain scene directly on FaceOnTrend. The prompt is already configured, so no separate editing app or prompt entry is required." },
+      { question: "Will the result exactly match the scene description?", answer: "No exact match is guaranteed. AI-generated lettering, gestures, clothing and camera movement may vary. Preview the full result before sharing it." },
+      { question: "Can I publish my New Year video?", answer: sharedRightsGuidance },
+      { question: "What happens to my uploaded photo?", answer: sharedPrivacyGuidance },
+    ],
+  },
   "58th-floor-ai": {
     heading: "What Is the 58th Floor AI Trend?",
     paragraphs: [
