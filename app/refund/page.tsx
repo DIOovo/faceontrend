@@ -3,16 +3,18 @@ import { ConfiguredDocument } from "@/components/content/ConfiguredDocument";
 import { pageShareMetadata } from "@/lib/seo/pageShareImages";
 import { site } from "@/lib/config/site";
 
+const description = "Read the FaceOnTrend Refund Policy to understand payment refund eligibility, failed-generation credit returns and restoration of One-Time Pass access.";
+
 export async function generateMetadata(_props: unknown, parent: ResolvingMetadata): Promise<Metadata> {
   const inherited = await parent;
   const share = pageShareMetadata("refund");
   return {
     ...share,
-    // Add images without changing this page's currently inherited sharing text.
-    openGraph: { ...inherited.openGraph, ...share.openGraph },
-    twitter: { ...inherited.twitter, ...share.twitter },
+    // Keep inherited sharing titles and URL; share the page description across all tags.
+    openGraph: { ...inherited.openGraph, ...share.openGraph, description },
+    twitter: { ...inherited.twitter, ...share.twitter, description },
     title: "Refund Policy",
-    description: "How payment refunds and generation credit returns are handled.",
+    description,
     alternates: { canonical: `${site.url}/refund` },
   };
 }
