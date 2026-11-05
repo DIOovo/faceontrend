@@ -19,11 +19,11 @@ test("the generated configuration layer and localized content files exist", asyn
 test("FaceOnTrend exposes the available server-owned generation configurations", () => {
   assert.equal(videoConfigurationReady(), true);
   const availableTemplates = videoConfig.templates.filter((template) => template.display.publicPage !== false);
-  assert.equal(availableTemplates.length, 15);
+  assert.equal(availableTemplates.length, 16);
   assert.deepEqual(availableTemplates.map((template) => template.id), [
     "damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai",
     "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai",
-    "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai",
+    "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai",
   ]);
   assert.equal(videoConfig.templates.filter((template) => template.display.publicPage).length, 5);
   assert.equal(videoConfig.templates.find((template) => template.id === "window-peeper-ai")?.generationMode, "reference-edit");

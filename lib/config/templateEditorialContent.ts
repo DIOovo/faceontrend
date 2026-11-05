@@ -23,6 +23,34 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "58th-floor-ai": {
+    heading: "What Is the 58th Floor AI Trend?",
+    paragraphs: [
+      "58th Floor AI brings a two-person studio performance to your own photos. The recognizable setting is a teal room with a microphone suspended between the performers. On FaceOnTrend, Image 1 takes the role on the left in the opening frame, while Image 2 takes the role on the right, as you see the video. Those starting positions identify the roles even when the camera cuts to a closer view. Watch the supplied demo to check the gestures, framing and performance before choosing your photos. You do not need to write a prompt or record a performance yourself.",
+      "Upload two separate, clear photos with one subject in each. Visible features, clothing and some body context help the model carry each subject through the movement. The configured output is 15 seconds, available at 480P, 720P or 1080P. The uploaded reference is a 16:9 file containing a vertical performance with black side bars; this template follows that reference framing. Select a resolution and review the displayed credit quote before generating. When the result is ready, preview the full video and download it. AI-generated details and motion can vary, so review the finished clip before sharing it and use only photos and material you have permission to use.",
+    ],
+    aliases: ["58th Floor AI trend", "Teal studio rap trend", "Hanging mic AI video", "58th Floor duo video"],
+    sections: [
+      { heading: "How to Make a 58th Floor AI Video", subsections: [
+        { heading: "1. Upload Two Photos", paragraph: "Add Image 1 for the opening left-side performer and Image 2 for the opening right-side performer. Positions are from the viewer's perspective. Use a separate photo for each subject." },
+        { heading: "2. Choose Your Resolution and Generate", paragraph: "Choose 480P, 720P or 1080P for the 15-second performance. Review the quote, complete the authorization checks and generate through the available Credits or 720P One-Time Pass flow." },
+        { heading: "3. Preview and Download", paragraph: "When generation completes, watch the result and download your video. Save a local copy of a guest-order video before clearing your browser's site data." },
+      ] },
+      { heading: "Two Photos, Two Roles in the Teal Studio", paragraphs: ["The starting left and right positions define Image 1 and Image 2. The motion reference guides the studio performance, gestures and camera cuts; the photos provide the subjects. A close-up does not change which photo belongs to which role."] },
+      { heading: "What Photos Work Best for 58th Floor AI?", paragraphs: ["Use sharp, well-lit images with one recognizable subject per photo. Keep important features visible and include clothing or body context where possible. Avoid heavy blur, group photos and objects covering the subject. You do not need a teal background or a microphone in your source images."] },
+    ],
+    faqHeading: "58th Floor AI FAQ",
+    faqs: [
+      { question: "What is the 58th Floor AI video?", answer: "It is a newly generated duo performance guided by the supplied teal-studio reference, with a hanging microphone and two subjects from your uploaded photos." },
+      { question: "Which photo controls each performer?", answer: "Image 1 controls the performer on the left in the opening frame. Image 2 controls the performer on the right. Left and right are as seen by the viewer, and the assignments stay consistent through camera cuts." },
+      { question: "How long is the video, and what does it cost?", answer: "The configured output is 15 seconds. It costs 100 Credits at 480P, 250 Credits at 720P or 700 Credits at 1080P. The selected quote appears before generation. Processing time is separate from output duration and depends on the provider and queue." },
+      { question: "Is the output vertical?", answer: "The uploaded reference is a 1920 × 1080 horizontal file with a vertical performance centered between black side bars. The template uses 16:9 framing to match that file; it does not promise a cropped, full-frame vertical export." },
+      { question: "Do I need a 58th Floor AI prompt or CapCut template?", answer: "No. The scene instructions and reference are already configured. Upload two photos and use the generator on this page without writing a prompt or preparing a CapCut project." },
+      { question: "Is this the official artist performance?", answer: "No. This is an independent AI template, not an official performance or an endorsement by the artists. Generated details and motion may vary." },
+      { question: "Can I share the generated video?", answer: sharedRightsGuidance },
+      { question: "What happens to my photos?", answer: sharedPrivacyGuidance },
+    ],
+  },
   "flamingo-float-ai": {
     heading: "What Is the Flamingo Float AI Trend?",
     paragraphs: [

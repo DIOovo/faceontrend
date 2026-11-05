@@ -22,6 +22,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "58th-floor-ai": { first: "Image 1 (left)", second: "Image 2 (right)" },
   "end-of-watch-ai": { first: "Image 1", second: "Image 2" },
   "coffee-making-ai": { first: "Character A", second: "Character B" },
   "jisoo-addicted-dance-ai": { first: "Dancer 1 (Jisoo) (optional)", second: "Dancer 2 (Rosé)" },
@@ -32,6 +33,7 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "58th-floor-ai": "Upload two photos. Image 1 follows the performer on the left in the opening frame; Image 2 follows the performer on the right, as seen by the viewer. Roles stay assigned through camera cuts. The 15-second reference has a vertical scene inside a 16:9 frame with side bars.",
   "chipmunks-dance-ai": "Upload Center, Left and Right photos in that order. Positions refer to the first frame as you see it, not the dancers' own left and right. Background is optional; without it, the reference setting is used.",
   "end-of-watch-ai": "Image 1 follows the bald character's actions. Image 2 is the other character. Match each photo to the role preview beside its upload label.",
   "coffee-making-ai": "Image 1 defines Character A on the left, and Image 2 defines Character B on the right.",

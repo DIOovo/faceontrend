@@ -97,6 +97,10 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "58th-floor-ai": {
+    durationSeconds: [15],
+    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+  },
   "flamingo-float-ai": {
     durationSeconds: [8],
     creditsByResolution: { "480P": 53, "720P": 133, "1080P": 373 },

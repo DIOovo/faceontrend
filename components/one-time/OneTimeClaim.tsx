@@ -36,10 +36,11 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   const [consent, setConsent] = useState<boolean[]>(en.toolConsentItems.map(() => false));
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
   const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
+  const roleAware58thFloor = status.templateId === "58th-floor-ai";
   const chipmunks = status.templateId === "chipmunks-dance-ai";
   const selectedFiles = chipmunks
     ? roleFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
-    : roleAwareJisoo || roleAwareEndOfWatch
+    : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor
     ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : files.map((file, index) => ({ file, slot: index + 1 }));
 
@@ -131,8 +132,8 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Upload your photos to use this pass.</p>
     {chipmunks ? <RolePhotoUploads files={roleFiles} disabled={busy} onChange={(index, file) => {
       setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
-    }} /> : roleAwareJisoo || roleAwareEndOfWatch ? <div className="grid gap-4 sm:grid-cols-2">
-      {(roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
+    }} /> : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor ? <div className="grid gap-4 sm:grid-cols-2">
+      {(roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
         <span className="upload-role-label">
           {roleAwareEndOfWatch && <Image src={`/posters/end-of-watch-role-${index + 1}.webp`} alt={`${label} reference role`} width={40} height={40} className="upload-role-avatar" />}
           <span>{label}{roleAwareEndOfWatch && <span className="upload-role-description">{index === 0 ? "Bald character" : "Other character"}</span>}</span>

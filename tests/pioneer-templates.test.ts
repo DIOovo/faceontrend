@@ -14,9 +14,9 @@ import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } fr
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 16);
+  assert.equal(generationTemplates.length, 17);
   assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
-  assert.equal(templateCatalog.length, 15);
+  assert.equal(templateCatalog.length, 16);
   for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -50,6 +50,7 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
+    ["58th-floor-ai", "58th Floor AI Video Generator | FaceOnTrend"],
     ["flamingo-float-ai", "Flamingo Float AI Trend Video Generator | FaceOnTrend"],
     ["chipmunks-dance-ai", "Chipmunks Dance AI Video Generator | FaceOnTrend"],
     ["end-of-watch-ai", "End of Watch AI Video Generator | FaceOnTrend"],
@@ -66,7 +67,7 @@ test("all public template pages expose distinct SEO copy", () => {
     ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator"],
     ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator"],
   ]);
-  assert.equal(templateCatalog.length, 15);
+  assert.equal(templateCatalog.length, 16);
   for (const template of templateCatalog) {
     assert.match(template.pageTitle, /Video Generator$/);
     assert.equal((template.pageTitle.match(/AI/g) ?? []).length, 1, template.pageTitle);
@@ -102,7 +103,7 @@ test("each template has unique editorial copy and its FAQ set", () => {
     const wordCount = introduction.trim().split(/\s+/).length;
     assert.ok(wordCount >= 150 && wordCount <= 250, `${template.slug} introduction has ${wordCount} words`);
     const deepDiveSlugs = new Set(["halloween-dance-ai", "dime-dime-baby-ai"]);
-    const expandedFaqSlugs = new Set(["flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
+    const expandedFaqSlugs = new Set(["58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
     if (deepDiveSlugs.has(template.slug)) {
       assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
     } else if (expandedFaqSlugs.has(template.slug)) {

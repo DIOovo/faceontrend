@@ -18,7 +18,7 @@ export function nanoApiPromptForTemplate(
       ? "Use @Image4 only as the background and environment for the new video. Adapt the lighting and ground contact naturally to this setting. It is a scene image, not an additional dancer."
       : "Follow the reference video's background and environment."}`.trim();
   }
-  if (template.id === "end-of-watch-ai" || template.id === "flamingo-float-ai") {
+  if (template.id === "end-of-watch-ai" || template.id === "flamingo-float-ai" || template.id === "58th-floor-ai") {
     return template.wan3Prompt?.trim() || undefined;
   }
   if (template.id === "jisoo-addicted-dance-ai") {
