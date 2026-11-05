@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { getPosterDimensions } from "@/lib/config/posterDimensions";
 import { templateImageAlt } from "@/lib/seo/templateImageAlt";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Play, VolumeX } from "lucide-react";
 import { type TemplateCatalogItem } from "@/lib/config/templateCatalog";
@@ -58,7 +59,7 @@ function TemplateCard({ template, active, eager, onActiveChange }: {
       onFocus={startPreview} onBlur={() => onActiveChange(null)}
       aria-label={`Open ${template.title} template`}>
       {template.posterUrl ? (
-        <Image className="template-card__poster" src={template.posterUrl} alt={templateImageAlt(template.title)} fill
+        <Image className="template-card__poster" src={template.posterUrl} alt={templateImageAlt(template.title)} {...getPosterDimensions(template.posterUrl)}
           sizes="(max-width: 767px) 82vw, (max-width: 1100px) 44vw, 220px"
           preload={eager} />
       ) : (

@@ -5,7 +5,8 @@ import { RelatedTemplates } from "@/components/templates/RelatedTemplates";
 import { TemplateStructuredData } from "@/components/templates/TemplateStructuredData";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getTemplateBySlug, templateCatalog } from "@/lib/config/templateCatalog";
+import { canonicalTemplateRoutes } from "@/lib/config/templateRoutes";
+import { getTemplateBySlug } from "@/lib/config/templateCatalog";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
 import Image from "next/image";
@@ -63,12 +64,7 @@ function templateUploadGuidance(template: (typeof generationTemplates)[number]):
 export const instant = false;
 
 export function generateStaticParams() {
-  return templateCatalog.flatMap((template) => {
-    const { slug, legacySlugs = [] } = template as typeof template & {
-      legacySlugs?: readonly string[];
-    };
-    return [slug, ...legacySlugs].map((routeSlug) => ({ slug: routeSlug }));
-  });
+  return [...canonicalTemplateRoutes.keys()].map(slug => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -78,14 +74,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const template = getTemplateBySlug(slug);
-  if (!template) return {};
+  const canonical = canonicalTemplateRoutes.get(slug);
+  if (!template || !canonical) return {};
   return {
     title: { absolute: template.seoTitle },
     description: template.seoDescription,
     openGraph: {
       title: template.seoTitle,
       description: template.seoDescription,
-      url: `/templates/${template.slug}`,
+      url: canonical.pathname,
       type: "website",
     },
     twitter: {
@@ -93,7 +90,7 @@ export async function generateMetadata({
       title: template.seoTitle,
       description: template.seoDescription,
     },
-    alternates: { canonical: `/templates/${template.slug}` },
+    alternates: { canonical: canonical.pathname },
   };
 }
 
@@ -104,7 +101,7 @@ export default async function TemplatePage({
 }) {
   const { slug } = await params;
   const configuredTemplate = getTemplateBySlug(slug);
-  if (!configuredTemplate) notFound();
+  if (!configuredTemplate || !canonicalTemplateRoutes.has(slug)) notFound();
   const template = resolveTemplateDisplayMedia(configuredTemplate);
   const generationTemplate = getGenerationTemplate(template.slug);
   const registeredTemplate = generationTemplates.find((item) => item.id === template.slug);

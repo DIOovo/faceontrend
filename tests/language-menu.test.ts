@@ -57,7 +57,7 @@ test("language menu is a real crawlable link menu with aria and keyboard support
 test("withdrawn language URLs temporarily redirect to the matching English path", async () => {
   const { default: config } = await import("../next.config.ts");
   const redirects = await config.redirects!();
-  assert.deepEqual(redirects, ["es", "de", "it"].flatMap(locale => [
+  assert.deepEqual(redirects.filter(rule => "permanent" in rule && rule.permanent === false), ["es", "de", "it"].flatMap(locale => [
     { source: `/${locale}`, destination: "/", permanent: false },
     { source: `/${locale}/:path*`, destination: "/:path*", permanent: false },
   ]));

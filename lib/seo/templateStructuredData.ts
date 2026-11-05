@@ -1,3 +1,4 @@
+import { buildFaqPage } from "./faqStructuredData.ts";
 import type { TemplateCatalogItem } from "../config/templateCatalog.ts";
 import type { TemplateEditorialContent } from "../config/templateEditorialContent.ts";
 
@@ -33,15 +34,7 @@ export function buildTemplateStructuredData({ template, editorialContent, siteUr
     ...(demoDurationSeconds && Number.isFinite(demoDurationSeconds) && demoDurationSeconds > 0
       ? { duration: `PT${Number(demoDurationSeconds.toFixed(3))}S` } : {}),
   } : undefined;
-  const faq = editorialContent?.faqs.length ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: editorialContent.faqs.map(({ question, answer }) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
-    })),
-  } : undefined;
+  const faq = buildFaqPage(editorialContent?.faqs ?? []);
   return [breadcrumbs, ...(video ? [video] : []), ...(faq ? [faq] : [])];
 }
 

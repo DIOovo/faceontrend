@@ -1,23 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 import { neonAuth, neonAuthConfigured } from "@/lib/auth";
-import { generationTemplates } from "@/lib/config/generationTemplates";
-
-const publicTemplateSlugs = new Set(
-  generationTemplates
-    .filter((template) => template.display.publicPage !== false)
-    .flatMap((template) => [template.id, ...(template.display.legacySlugs ?? [])]),
-);
+import { resolveTemplatePathname } from "@/lib/config/templateRoutes";
 
 // Official Neon middleware exchanges the OAuth session verifier before our
 // callback reads the session. Public pages and guest checkout stay unprotected.
 export function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/templates/")) {
-    const slug = request.nextUrl.pathname.slice("/templates/".length);
-    if (!publicTemplateSlugs.has(slug)) {
+    const route = resolveTemplatePathname(request.nextUrl.pathname);
+    if (route.kind === "not-found") {
       return new NextResponse("Not Found", {
         status: 404,
         headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
       });
+    }
+    if (route.kind === "redirect") {
+      // A cloned NextURL retains the request's trailingSlash formatting flag.
+      const destination = new URL(request.url);
+      destination.pathname = route.canonical.pathname;
+      return NextResponse.redirect(destination, 301);
     }
     return NextResponse.next();
   }

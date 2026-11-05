@@ -1,15 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Template detail URLs need a single 301, before framework slash normalization.
+  skipTrailingSlashRedirect: true,
   async redirects() {
-    return ["es", "de", "it"].flatMap((locale) => [
-      { source: `/${locale}`, destination: "/", permanent: false },
-      {
-      source: `/${locale}/:path*`,
-      destination: "/:path*",
-      permanent: false,
-      },
-    ]);
+    return [
+      // Preserve Next's existing 308 slash removal everywhere except template details.
+      { source: "/:path((?!templates/[^/]+/$).+)/", destination: "/:path", statusCode: 308 },
+      ...["es", "de", "it"].flatMap((locale) => [
+        { source: `/${locale}`, destination: "/", permanent: false },
+        { source: `/${locale}/:path*`, destination: "/:path*", permanent: false },
+      ]),
+    ];
   },
   /* config options here */
   // NEXT_DIST_DIR 允许测试构建写到独立目录,不影响运行中的 dev 实例(.next)

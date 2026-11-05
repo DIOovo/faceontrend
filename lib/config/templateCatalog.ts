@@ -65,6 +65,6 @@ export type TemplateSlug = (typeof generationTemplates)[number]["id"];
 
 export function getTemplateBySlug(slug: string): TemplateCatalogItem | undefined {
   return templateCatalog.find(
-    (template) => template.slug === slug || template.legacySlugs?.includes(slug)
+    (template) => template.slug === slug
   );
 }

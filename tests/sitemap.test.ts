@@ -31,7 +31,7 @@ test("sitemap lastmod comes from content revisions and includes the guide", () =
   assert.equal(home.priority, 1);
 
   const guide = entries.find((entry) => entry.url === "https://faceontrend.com/ai-video-guide");
-  assert.equal(guide?.lastModified, "2026-10-27T20:53:55+08:00");
+  assert.equal(guide?.lastModified, "2026-11-05T22:37:37+08:00");
 
   for (const template of templateCatalog) {
     const entry = entries.find((item) => item.url === `https://faceontrend.com/templates/${template.slug}`);

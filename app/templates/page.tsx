@@ -1,3 +1,7 @@
+import { pageShareMetadata } from "@/lib/seo/pageShareImages";
+import { canonicalTemplateRoutes } from "@/lib/config/templateRoutes";
+import { serializeJsonLd } from "@/lib/seo/templateStructuredData";
+import { getPosterDimensions } from "@/lib/config/posterDimensions";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -9,7 +13,13 @@ import { templateCatalog } from "@/lib/config/templateCatalog";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { calculateCreditsRequired } from "@/lib/config/creditPolicy";
 
+const shareMetadata = pageShareMetadata("templates");
+const description = "Browse every FaceOnTrend AI video template: cinematic scenes, comedy skits, and dance formats that turn your photos into short vertical videos.";
+
 export const metadata: Metadata = {
+  ...shareMetadata,
+  openGraph: { ...shareMetadata.openGraph, title: "All AI Video Templates | FaceOnTrend", description, url: "https://faceontrend.com/templates", type: "website" },
+  twitter: { ...shareMetadata.twitter, title: "All AI Video Templates | FaceOnTrend", description, card: "summary_large_image" },
   title: { absolute: "All AI Video Templates | FaceOnTrend" },
   description:
     "Browse every FaceOnTrend AI video template: cinematic scenes, comedy skits, and dance formats that turn your photos into short vertical videos.",
@@ -25,8 +35,17 @@ export default function AllTemplatesPage() {
     templates: catalog.filter((template) => template.collection === collection),
   }));
 
+  const itemList = {
+    "@context": "https://schema.org", "@type": "ItemList",
+    itemListElement: groups.flatMap(group => group.templates).map((template, index) => ({
+      "@type": "ListItem", position: index + 1,
+      url: canonicalTemplateRoutes.get(template.slug)!.url, name: template.title,
+    })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemList) }} />
       <GalleryHeader />
       <main className="templates-index">
         <header className="templates-index__intro">
@@ -48,7 +67,7 @@ export default function AllTemplatesPage() {
                 <Link key={template.slug} className="index-card" href={`/templates/${template.slug}`}>
                   <div className="index-card__poster">
                     {template.posterUrl ? (
-                      <Image src={template.posterUrl} alt={templateImageAlt(template.title)} fill sizes="(max-width: 767px) 100vw, (max-width: 1100px) 44vw, 300px" />
+                      <Image src={template.posterUrl} alt={templateImageAlt(template.title)} {...getPosterDimensions(template.posterUrl)} sizes="(max-width: 767px) 100vw, (max-width: 1100px) 44vw, 300px" />
                     ) : (
                       <span aria-hidden="true">{template.shortTitle}</span>
                     )}

@@ -13,9 +13,8 @@
  * SEO/display-accuracy release (2026-11-01 22:31 +0800) and gained the same
  * two gallery cards (2026-11-03 18:15 +0800).
  *
- * Guide: content/en.ts `pages.keyword` and the `/ai-video-guide` entry in
- * lib/config/seo.ts were added in the initial commit (2026-10-27 20:53:55 +0800)
- * and have not changed. Later ConfiguredLanding edits are inside the non-guide branch.
+ * Guide: rebuilt as a detailed operational guide with matching FAQ data on
+ * 2026-11-05. Its fixed editorial revision time is used below, not the build clock.
  *
  * Pricing and Privacy: their page content changed in the SEO/content-deepening
  * release (commit timestamp below). The other public pages (About, AI Models,
@@ -24,7 +23,7 @@
  */
 export const homepageContentUpdatedAt = "2026-11-03T18:15:00+08:00";
 export const templatesContentUpdatedAt = "2026-11-03T18:15:00+08:00";
-export const aiVideoGuideContentUpdatedAt = "2026-10-27T20:53:55+08:00";
+export const aiVideoGuideContentUpdatedAt = "2026-11-05T22:37:37+08:00";
 export const pricingContentUpdatedAt = "2026-11-02T12:50:00+08:00";
 export const privacyContentUpdatedAt = "2026-11-01T21:49:16+08:00";
 export const staticPagesContentUpdatedAt = "2026-10-27T20:53:55+08:00";

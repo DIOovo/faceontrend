@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageShareKey, pageShareMetadata } from "./seo/pageShareImages";
 import { site } from "./config/site";
 import { seoConfig, seoPage } from "./config/seo";
 
@@ -18,11 +19,14 @@ function languageAlternates(path: string): Record<string, string> | undefined {
 export function seoMetadata(path: string): Metadata {
   const page = seoPage(path);
   if (!page) throw new Error(`SEO_PAGE_NOT_CONFIGURED:${path}`);
+  const imageKey = pageShareKey(path);
+  const share = imageKey ? pageShareMetadata(imageKey) : {};
   return {
+    ...share,
     title: { absolute: page.title },
     description: page.description,
     alternates: { canonical: absoluteUrl(page.path), languages: languageAlternates(page.path) },
-    openGraph: { title: page.title, description: page.description, url: absoluteUrl(page.path), siteName: site.brand, type: "website" },
-    twitter: { card: "summary_large_image", title: page.title, description: page.description },
+    openGraph: { ...share.openGraph, title: page.title, description: page.description, url: absoluteUrl(page.path), siteName: site.brand, type: "website" },
+    twitter: { ...share.twitter, card: "summary_large_image", title: page.title, description: page.description },
   };
 }

@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import sharp from "sharp";
+import sharp, { type OverlayOptions } from "sharp";
 import { cacheLife } from "next/cache";
 import { getTemplateBySlug, templateCatalog, type TemplateCatalogItem } from "../config/templateCatalog.ts";
 import { templateImageAlt } from "./templateImageAlt.ts";
@@ -43,4 +43,31 @@ export async function renderShareImage(template: TemplateCatalogItem): Promise<R
   return new Response(await shareImageBytes(template.posterUrl), {
     headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=3600, s-maxage=86400" },
   });
+}
+
+/** The same Sharp/JPEG pipeline serves information-page cards and the index collage. */
+export async function renderPageShareImage(key: import("./pageShareImages").PageShareKey): Promise<Response> {
+  return new Response(await pageShareImageBytes(key), {
+    headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=3600, s-maxage=86400" },
+  });
+}
+
+async function pageShareImageBytes(key: import("./pageShareImages").PageShareKey): Promise<Uint8Array<ArrayBuffer>> {
+  "use cache";
+  cacheLife("max");
+  const { pageShareImages } = await import("./pageShareImages");
+  const card = pageShareImages[key];
+  // All text is trusted site-owned copy; escape before embedding it in an SVG.
+  const escape = (text: string) => text.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]!);
+  const collage = key === "templates";
+  const title = key === "acceptable-use-policy" ? ["Acceptable Use", "Policy"] : key === "ai-video-guide" ? ["AI Video", "Generator Guide"] : [card.topic];
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#eeede5"/><rect x="56" y="52" width="178" height="36" rx="6" fill="#272c22"/><text x="70" y="77" font-family="sans-serif" font-weight="700" font-size="23" fill="#eeede5">FaceOnTrend</text><path d="M56 120H1144" stroke="#bfc2b5"/><text x="56" y="${collage ? 191 : 254}" font-family="sans-serif" font-weight="700" font-size="${collage ? 52 : 68}" fill="#272c22">${escape(title[0])}</text>${title[1] ? `<text x="56" y="337" font-family="sans-serif" font-weight="700" font-size="68" fill="#272c22">${escape(title[1])}</text>` : ""}<text x="56" y="${collage ? 235 : 410}" font-family="sans-serif" font-size="27" fill="#525c49">${escape(card.subtitle)}</text><text x="56" y="580" font-family="sans-serif" font-size="23" fill="#525c49">faceontrend.com${collage ? "/templates" : `/${key}`}</text><circle cx="1128" cy="574" r="17" fill="#bddb83"/></svg>`);
+  const overlays: OverlayOptions[] = [];
+  if (collage) {
+    const picks = [...templateCatalog].reverse().slice(0, 5);
+    const posters = await Promise.all(picks.map(async template => sharp(await readFile(path.join(process.cwd(), "public", template.posterUrl!))).resize(204, 262, { fit: "cover" }).toBuffer()));
+    posters.forEach((input, index) => overlays.push({ input, left: 56 + index * 220, top: 270 }));
+  }
+  const image = await sharp(svg).composite(overlays).jpeg({ quality: 88 }).toBuffer();
+  return new Uint8Array(image);
 }
