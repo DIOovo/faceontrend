@@ -120,7 +120,7 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   }
 
   if (status.error === "NOT_FOUND") return <p className="text-sm text-zinc-400">This order cannot be accessed in this browser. The order ID alone is not an access credential. If the browser session was cleared, contact support with your payment receipt.</p>;
-  if (status.paymentStatus !== "paid") return <p className="text-sm text-zinc-400">Confirming your payment through the verified Waffo webhook. You can safely leave this page and return from <Link href="/one-time/orders" className="text-lime-400 underline">Guest orders</Link> in this browser.</p>;
+  if (status.paymentStatus !== "paid") return <p className="text-sm text-zinc-400">We’re waiting for confirmation from the payment provider. You can safely leave this page and return from <Link href="/one-time/orders" className="text-lime-400 underline">Guest orders</Link> in this browser.</p>;
 
   // Compatibility path for orders created before browser delivery was introduced.
   if (status.deliveryMode === "email" && status.workflowStatus === "awaiting_email") {
