@@ -11,7 +11,7 @@ export function GalleryHeader() {
       <nav className="header-nav" aria-label="Main navigation">
         <Link className="header-link header-link--browse" href="/#templates">Explore templates</Link>
         <Link className="header-link" href="/templates">All AI video templates</Link>
-        <Link className="header-link" href="/pricing">Credits</Link>
+        <Link className="header-link" href="/pricing">Pricing</Link>
         <Link className="account-link" href="/account">My account <ArrowUpRight size={15} /></Link>
       </nav>
     </header>

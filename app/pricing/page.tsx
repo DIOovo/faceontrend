@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { seoMetadata } from "@/lib/seo";
 import { PageShell } from "@/components/layout/PageShell";
+import { OneTimePurchase } from "@/components/one-time/OneTimePurchase";
+import { requireOneTimeTemplate } from "@/lib/one-time/validation";
 import { BuyButton } from "@/components/generator/BuyButton";
 import { CheckoutReturnNotice } from "@/components/payments/CheckoutReturnNotice";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
@@ -21,6 +23,17 @@ const PROVIDER_MODEL_LABELS: Record<string, string> = { nanoapi: "Genjutsu 1.0" 
 export default function PricingPage() {
   const oneTime = oneTimeProduct();
   const oneTimeReady = oneTimeCheckoutReady();
+  const oneTimeTemplates = generationTemplates
+    .filter((template) => template.display.publicPage !== false && oneTimeCheckoutReady(template.id))
+    .map((template) => ({
+      id: template.id,
+      name: template.display.title,
+      durations: template.durationSeconds.filter((duration) => {
+        try { requireOneTimeTemplate(template.id, duration, "720P", "9:16"); return true; }
+        catch { return false; }
+      }),
+    }))
+    .filter((template) => template.durations.length > 0);
   const plans = getConfiguredPlans();
   const tieredTemplates = generationTemplates
     .filter((template) => template.display.publicPage !== false)
@@ -37,7 +50,7 @@ export default function PricingPage() {
           <p className="mt-2 text-sm text-zinc-400">No account required. Choose a template and pay first. Once payment is confirmed, upload your authorized photos, generate, then preview and download in this browser. No delivery email is required.</p>
           {oneTime && <p className="mt-3 text-2xl font-black text-lime-400">{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)}</p>}
           {oneTime && <p className="mt-2 text-sm text-zinc-400">The One-Time Pass is available for each template&apos;s 720P tier only.</p>}
-          {oneTimeReady ? <div className="mt-4 flex flex-wrap gap-4"><Link href="/" className="inline-block rounded-xl bg-lime-400 px-5 py-3 text-sm font-bold text-zinc-950">Prepare a one-time generation</Link><Link href="/one-time/orders" className="inline-block rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold text-zinc-200">View guest orders</Link></div> : <p className="mt-3 text-sm text-amber-300">One-time checkout is temporarily unavailable.</p>}
+          {oneTimeReady ? <div className="mt-4 flex flex-wrap gap-4"><OneTimePurchase templates={oneTimeTemplates} priceLabel={oneTime ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100) : ""} /><Link href="/one-time/orders" className="inline-block rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold text-zinc-200">View guest orders</Link></div> : <p className="mt-3 text-sm text-amber-300">One-time checkout is temporarily unavailable.</p>}
         </section>
         <h2 className="mt-12 text-xl font-bold">Credit Packs</h2>
         <p className="mt-2 text-sm text-zinc-400">Sign in to buy credits, use your existing balance and access completed videos from account history.</p>
