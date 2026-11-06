@@ -4,7 +4,7 @@ import { publicSitemapEntries } from "../lib/config/publicSitemap.ts";
 import { templateCatalog } from "../lib/config/templateCatalog.ts";
 
 const lastmodPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
-const taskToday = Date.parse("2026-11-03T23:59:59+08:00");
+const taskToday = Date.parse("2026-11-06T16:12:17+08:00");
 const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
 
 test("sitemap lastmod comes from content revisions and includes the guide", () => {
@@ -31,7 +31,7 @@ test("sitemap lastmod comes from content revisions and includes the guide", () =
   assert.equal(home.priority, 1);
 
   const guide = entries.find((entry) => entry.url === "https://faceontrend.com/ai-video-guide");
-  assert.equal(guide?.lastModified, "2026-11-05T22:37:37+08:00");
+  assert.equal(guide?.lastModified, "2026-11-06T16:12:17+08:00");
 
   for (const template of templateCatalog) {
     const entry = entries.find((item) => item.url === `https://faceontrend.com/templates/${template.slug}`);
@@ -46,14 +46,14 @@ test("sitemap lists the indexable public pages with real revision dates", () => 
   const urls = entries.map((entry) => entry.url);
 
   const expected = new Map([
-    ["https://faceontrend.com/pricing", { lastModified: "2026-11-02T12:50:00+08:00", changeFrequency: "weekly", priority: 0.7 }],
+    ["https://faceontrend.com/pricing", { lastModified: "2026-11-06T16:12:17+08:00", changeFrequency: "weekly", priority: 0.7 }],
     ["https://faceontrend.com/privacy", { lastModified: "2026-11-01T21:49:16+08:00", changeFrequency: "monthly", priority: 0.4 }],
     ["https://faceontrend.com/ai-models", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.5 }],
     ["https://faceontrend.com/about", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.4 }],
     ["https://faceontrend.com/terms", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.4 }],
     ["https://faceontrend.com/acceptable-use-policy", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.4 }],
     ["https://faceontrend.com/refund", { lastModified: "2026-10-27T20:53:55+08:00", changeFrequency: "monthly", priority: 0.4 }],
-    ["https://faceontrend.com/templates", { lastModified: "2026-11-03T18:15:00+08:00", changeFrequency: "weekly", priority: 0.7 }],
+    ["https://faceontrend.com/templates", { lastModified: "2026-11-06T16:12:17+08:00", changeFrequency: "weekly", priority: 0.7 }],
   ]);
 
   for (const [url, expectedEntry] of expected) {

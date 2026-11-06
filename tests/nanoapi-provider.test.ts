@@ -199,7 +199,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 18);
+  assert.equal(nanoTemplates.length, 21);
   for (const template of nanoTemplates) {
     if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
@@ -237,7 +237,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -424,4 +424,67 @@ test("2027 New Year submits the uploaded subject to Seedance 2.5 with explicit f
   for (const resolution of ["480P", "720P", "1080P"] as const) {
     assert.ok(pricingFaq.includes(`${getTemplateGenerationCredits(template.id, 4, resolution)} Credits at ${resolution}`));
   }
+});
+
+test("Hop Hop Hop preserves opening-frame roles and sends two images to NanoAPI", () => {
+  const template = generationTemplates.find(item => item.id === "hop-hop-hop-ai")!;
+  assert.deepEqual(template.durationSeconds, [8]);
+  assert.deepEqual(template.aspectRatios, ["9:16"]);
+  assert.equal(template.referenceByDuration[8], "hophophop/hophophopreference.mp4");
+  const prompt = nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, [1, 2]);
+  assert.equal(prompt, template.prompt);
+  assert.match(prompt!, /@Image1.*nearest the camera/);
+  assert.match(prompt!, /@Image2.*farther back/);
+  assert.match(prompt!, /exchange positions/);
+  assert.doesNotMatch(prompt!, /replace|swap|face.?swap/i);
+  const input = {
+    imageUrls: ["https://example.invalid/near.png", "https://example.invalid/far.png"],
+    videoUrl: "https://example.invalid/reference.mp4",
+    resolution: "720P", minImages: template.minPhotos, maxImages: template.maxPhotos, prompt,
+  };
+  const body = buildNanoApiRequestBody(input);
+  assert.equal(body.image_urls.length, 2);
+  assert.equal(body.video_url, input.videoUrl);
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: input.imageUrls.slice(0, 1) }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 8, resolution)), [53, 133, 373]);
+});
+
+test("Fancy Restaurant uses one guest, one reflection and the verified thirteen-second reference", () => {
+  const template = generationTemplates.find(item => item.id === "first-time-at-a-fancy-restaurant-ai")!;
+  assert.equal(template.provider, "nanoapi");
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.deepEqual(template.durationSeconds, [13]);
+  assert.deepEqual(template.aspectRatios, ["9:16"]);
+  assert.equal(template.referenceByDuration[13], "FirstTimeataFancyRestaurant/FirstTimeataFancyRestaurantreference.mp4");
+  const prompt = nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, [1]);
+  assert.equal(prompt, template.prompt);
+  assert.match(prompt!, /@Image1/);
+  assert.match(prompt!, /hanging tap/);
+  assert.match(prompt!, /reflection belongs to the same uploaded subject/);
+  assert.doesNotMatch(prompt!, /@Image2|replace|swap|face.?swap/i);
+  const input = { imageUrls: ["https://example.invalid/guest.png"], videoUrl: "https://example.invalid/restaurant.mp4", resolution: "720P", minImages: 1, maxImages: 1, prompt };
+  assert.equal(buildNanoApiRequestBody(input).prompt, prompt);
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [...input.imageUrls, "https://example.invalid/other.png"] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 13, resolution)), [87, 217, 607]);
+});
+
+test("Money Flex sends one subject and its cash sequence to NanoAPI at fifteen seconds", () => {
+  const template = generationTemplates.find(item => item.id === "money-flex-ai")!;
+  assert.equal(template.provider, "nanoapi");
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.deepEqual(template.durationSeconds, [15]);
+  assert.deepEqual(template.aspectRatios, ["9:16"]);
+  assert.equal(template.referenceByDuration[15], "MoneyFlex/MoneyFlexreference.mp4");
+  const prompt = nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, [1]);
+  assert.equal(prompt, template.prompt);
+  assert.match(prompt!, /@Image1/);
+  assert.match(prompt!, /chain of cash bundles/);
+  assert.match(prompt!, /wide fan/);
+  assert.doesNotMatch(prompt!, /@Image2|replace|swap|face.?swap/i);
+  const input = { imageUrls: ["https://example.invalid/subject.png"], videoUrl: "https://example.invalid/moneyflex.mp4", resolution: "720P", minImages: 1, maxImages: 1, prompt };
+  assert.equal(buildNanoApiRequestBody(input).prompt, prompt);
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [...input.imageUrls, "https://example.invalid/other.png"] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 15, resolution)), [100, 250, 700]);
 });

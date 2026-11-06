@@ -6,10 +6,10 @@ import { splitTemplateMentions } from "../lib/seo/templateMentions.ts";
 import { getTemplateEditorialContent } from "../lib/config/templateEditorialContent.ts";
 
 const groups = [
-  ["halloween-dance-ai", "jisoo-addicted-dance-ai", "bad-times-ai", "dime-dime-baby-ai", "chipmunks-dance-ai"],
+  ["halloween-dance-ai", "jisoo-addicted-dance-ai", "bad-times-ai", "dime-dime-baby-ai", "chipmunks-dance-ai", "hop-hop-hop-ai"],
   ["ai-arrest-ai", "bulin-47-ai"],
   ["damon-salvatore-ai", "end-of-watch-ai", "58th-floor-ai"],
-  ["first-time-in-a-fancy-cafe-ai", "window-peeper-ai", "jme-ai-video", "millionaire-ai", "coffee-making-ai", "flamingo-float-ai", "2027-new-year-ai-trend"],
+  ["first-time-at-a-fancy-restaurant-ai", "first-time-in-a-fancy-cafe-ai", "window-peeper-ai", "jme-ai-video", "money-flex-ai", "millionaire-ai", "coffee-making-ai", "flamingo-float-ai", "2027-new-year-ai-trend"],
 ];
 
 test("related links use five distinct public destinations, prioritizing four topic peers", () => {

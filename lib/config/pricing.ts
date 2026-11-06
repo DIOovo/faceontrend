@@ -97,6 +97,18 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "money-flex-ai": {
+    durationSeconds: [15],
+    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+  },
+  "first-time-at-a-fancy-restaurant-ai": {
+    durationSeconds: [13],
+    creditsByResolution: { "480P": 87, "720P": 217, "1080P": 607 },
+  },
+  "hop-hop-hop-ai": {
+    durationSeconds: [8],
+    creditsByResolution: { "480P": 53, "720P": 133, "1080P": 373 },
+  },
   "2027-new-year-ai-trend": {
     durationSeconds: [4],
     creditsByResolution: { "480P": 27, "720P": 67, "1080P": 187 },

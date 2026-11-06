@@ -23,6 +23,128 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "money-flex-ai": {
+    heading: "What Is the Money Flex AI Trend?",
+    paragraphs: [
+      "Money Flex AI turns one uploaded photo into a playful cash-display video. The main performer holds a long chain of bundled notes, brings it toward the camera, tosses it forward and finishes with a wide fan of bills near their face. A low, fixed viewpoint makes the cash fill the foreground while the subject remains the focus of the scene. The format is also known as the All My Money Is Cash trend. On FaceOnTrend, the supplied reference guides the gestures, room, framing and timing, so you do not need to buy props, film a performance or write your own scene instructions.",
+      "Upload one clear photo of a subject you have permission to use, then choose 480P, 720P or 1080P for the 15-second vertical video. A waist-up or fuller view can provide useful clothing and body context for the arm movements. Review the displayed credit quote and complete the photo permissions before generating. The cash is part of a generated meme scene, not a statement about the subject's real finances. AI-generated hands, banknotes, clothing and movement can vary, so preview the complete result before downloading or publishing. For another exaggerated scene, explore Millionaire AI or Flamingo Float AI within FaceOnTrend.",
+    ],
+    aliases: ["All My Money Is Cash AI", "Money Flex trend", "Cash chain AI video", "Money fan AI effect"],
+    sections: [
+      { heading: "How to Make a Money Flex AI Video", subsections: [
+        { heading: "1. Upload One Photo", paragraph: "Choose one sharp, authorized photo of the subject. Keep defining features visible and include some clothing and upper-body context when possible. No cash, special outfit or room setup is required in the uploaded image." },
+        { heading: "2. Choose a Resolution and Generate", paragraph: "Select 480P, 720P or 1080P for the 15-second output, check the quote and complete the required permissions. Use account Credits or the available 720P One-Time Pass flow. The scene prompt and motion reference are already configured." },
+        { heading: "3. Preview and Download", paragraph: "Review the subject, cash gestures and final fan of bills when generation finishes. Download the completed video and check your permissions before posting it. Output length is separate from generation time, which depends on the provider and queue." },
+      ] },
+      { heading: "What Happens in the Money Flex Video?", subsections: [
+        { heading: "Display the Chain of Cash Bundles", paragraph: "The subject holds and presents a long arrangement of bundled notes. Bringing it toward the fixed camera makes the cash appear large in the foreground." },
+        { heading: "Toss the Cash Toward the Camera", paragraph: "The performer moves the chain through the frame and throws it forward. The reference controls the movement and pacing rather than requiring you to animate individual notes." },
+        { heading: "Open a Bundle", paragraph: "The subject picks up a cash bundle, works it open and prepares to spread the bills. Hands and small objects can vary in AI output, so review this part of the completed clip." },
+        { heading: "Finish With a Fan of Bills", paragraph: "The sequence ends with the performer holding a wide fan of notes near their face and looking toward the lens. Your photo identifies the same subject throughout the scene." },
+      ] },
+      { heading: "Create the All My Money Is Cash Meme From Your Photo", paragraphs: ["This template recreates the recognizable cash-display sequence through FaceOnTrend's existing NanoAPI reference workflow. It is a visual joke built around oversized bundles and confident gestures. You do not need a separate CapCut template or a second AI website. Millionaire AI offers a different wealth-themed scene, while First Time at a Fancy Restaurant uses an awkward everyday misunderstanding rather than a cash performance."] },
+      { heading: "What Photo Works Best for Money Flex AI?", paragraphs: ["Use a clear JPG, PNG or WEBP image with one recognizable subject, good lighting and unobstructed features. A waist-up or fuller photo gives the model more information about clothing and body appearance than a tight face crop. Avoid heavy filters, blur and group photos where the intended subject is ambiguous. You do not need to hold money in your photo.", "Account uploads allow up to 5 MB per photo; the guest purchase flow has a smaller combined limit shown in its upload form. Photos are processed through the existing safety and generation services. AI output may change small details, so choose your input carefully and inspect the result before sharing it."] },
+      { heading: "Money Flex AI Video Length, Resolution and Credits", paragraphs: ["The output follows the approximately 15-second reference in a portrait 9:16 frame. Choose 480P for 100 Credits, 720P for 250 Credits or 1080P for 700 Credits. These are FaceOnTrend's shared duration-and-resolution tiers. The measured example video is approximately 15.046 seconds, and the quote uses the 15-second generation tier.", "Credits and the available 720P One-Time Pass are separate purchase flows. Review the selected quote or checkout amount before generation. Credit costs depend on the selected output length and resolution, and eligible templates use the same account wallet."] },
+    ],
+    faqHeading: "Money Flex AI FAQ",
+    faqs: [
+      { question: "What is the Money Flex AI trend?", answer: "It is a photo-to-video meme featuring a performer showing a chain of cash bundles, tossing it toward the camera, opening a bundle and holding a fan of bills. It is also called the All My Money Is Cash trend." },
+      { question: "How many photos do I need?", answer: "One photo. The uploaded subject is the single main performer throughout the cash-display sequence. This template has one photo upload position." },
+      { question: "How long is the Money Flex video?", answer: "The generated clip follows an approximately 15-second reference in 9:16, with 480P, 720P or 1080P options. The example measures about 15.046 seconds. Processing time depends on the provider and queue; no fixed completion time is promised." },
+      { question: "How many Credits does Money Flex AI cost?", answer: "A 15-second video costs 100 Credits at 480P, 250 Credits at 720P or 700 Credits at 1080P. The generator displays the selected amount before submission. The available 720P One-Time Pass is a separate purchase option." },
+      { question: "Do I need a prompt, cash props or a CapCut template?", answer: "No. The scene prompt and motion reference are already configured. Upload one authorized photo and select your resolution; you do not need to film yourself, supply money props or use another editing app." },
+      { question: "What happens if generation fails?", answer: "A confirmed failed Credits generation returns the reserved Credits to your balance. A failed One-Time Pass task follows the existing entitlement retry or support process. A refund to the original payment method is separate and follows the Refund Policy." },
+      { question: "What happens to my uploaded photo?", answer: sharedPrivacyGuidance },
+      { question: "Can I publish or commercially use my Money Flex video?", answer: sharedRightsGuidance },
+    ],
+  },
+  "first-time-at-a-fancy-restaurant-ai": {
+    heading: "A fancy-restaurant tap mix-up from one photo",
+    paragraphs: [
+      "First Time at a Fancy Restaurant turns an unfamiliar washroom fixture into a short comedy. The guest stands at a stone basin beneath hanging taps, tries to work out how the water starts and reacts to the unexpected setup. Your photo supplies that one main subject, including the same subject's reflection in the mirror. The reference guides the gestures, room, camera framing and timing. This FaceOnTrend version follows a roughly 13-second reference in a vertical 9:16 frame, with 480P, 720P and 1080P options. It uses the awkward discovery at the basin rather than the seating mistake in First Time in a Fancy Cafe.",
+      "Upload one clear JPG, PNG or WEBP photo with visible features and some clothing or body context when possible. You do not need to photograph the subject in a restaurant or write a prompt: the scene and actions are already configured. Choose a resolution, review the credit quote and complete the authorization checks before generating. Preview the result before downloading or sharing, because AI motion, appearance and reflections can vary. Use only photos and likenesses you have permission to use. If you enjoy this kind of visual misunderstanding, explore First Time in a Fancy Cafe, Coffee Making AI and Window Peeper for other formats available directly on FaceOnTrend.",
+    ],
+    aliases: ["Your First Time at a Fancy Restaurant", "First Time in a Fancy Restaurant", "Fancy Restaurant AI trend", "Fancy restaurant hanging-tap trend"],
+    sections: [
+      {
+        heading: "What Is the First Time at a Fancy Restaurant Trend?",
+        paragraphs: [
+          "The First Time at a Fancy Restaurant trend finds comedy in trying to look comfortable around an unfamiliar luxury fixture. In this reference, the guest is at a restaurant washbasin with taps suspended from above. They try different hand movements, examine the fixture and react as they work out what to do. The elegant setting and the guest's uncertainty create the contrast that makes the moment relatable.",
+          "It has a similar awkward-first-visit tone to the fancy cafe trend, but the action is different. This restaurant video focuses on washing hands, not sitting on a small table or waiting for a second guest to enter. The visible mirror image is a reflection of the same character, so this version needs only one uploaded subject.",
+        ],
+      },
+      {
+        heading: "How to Make a First Time at a Fancy Restaurant AI Video",
+        subsections: [
+          { heading: "1. Upload Your Photo", paragraph: "Choose one authorized photo for the guest at the basin. Keep the subject's defining features clear. A waist-up or fuller image can provide more clothing and body context than a tight face-only crop." },
+          { heading: "2. Select Your Resolution and Generate", paragraph: "Choose 480P, 720P or 1080P, check the displayed credit quote and complete the required photo permissions. The configured NanoAPI reference workflow supplies the restaurant actions; no prompt entry or separate editing app is needed." },
+          { heading: "3. Preview and Download Your Video", paragraph: "When generation finishes, review the main subject, hand movements and mirror reflection. Download the result when you are ready. Generation time depends on the provider and queue and is separate from the clip's output length." },
+        ],
+      },
+      {
+        heading: "What Happens in the Fancy Restaurant Video?",
+        paragraphs: [
+          "The guest stands at the stone washbasin and faces an unusual hanging tap. They bring their hands beneath the fixture, inspect it and try to understand the unfamiliar controls. The gestures and reactions carry the joke without needing an elaborate story or a second performer.",
+          "The reference supplies the bright restaurant washroom, mirror, hanging fixtures and timing. Your uploaded subject follows the guest's actions. The mirror should represent the same subject throughout the scene; AI-generated reflections and fine hand details can still vary, so inspect the full result before publishing it.",
+        ],
+      },
+      {
+        heading: "What Photo Works Best for the Fancy Restaurant AI Template?",
+        paragraphs: [
+          "Use a sharp, well-lit image with one recognizable subject. Avoid heavy blur, extreme filters or objects hiding defining features. Include some clothing and body context when possible, since a face close-up gives the model less information about the rest of the subject. You do not need to hold your hands in a washing pose or stand beside a tap in the uploaded photo.",
+          "Account uploads support JPG, PNG or WEBP files up to 5 MB per photo. The One-Time Pass flow has a smaller combined upload limit shown in its form. Only one photo is used for this restaurant scene; the mirror reflection is not a second upload role.",
+        ],
+      },
+      {
+        heading: "Fancy Restaurant Video Length and Credits",
+        paragraphs: [
+          "The reference video measures approximately 12.885 seconds. The template uses a rounded 13-second generation and pricing tier: 87 Credits at 480P, 217 Credits at 720P or 607 Credits at 1080P. The output follows the reference timing, so the finished length is approximately 13 seconds. The separate example video measures about 13.605 seconds and does not determine the charge.",
+          "Account Credits and the available 720P One-Time Pass use separate purchase flows. Check the selected quote or checkout amount before generating. A confirmed failed Credits generation returns the reserved Credits; a card-payment refund follows the separate Refund Policy.",
+        ],
+      },
+    ],
+    faqHeading: "First Time at a Fancy Restaurant AI FAQ",
+    faqs: [
+      { question: "What is the First Time at a Fancy Restaurant trend?", answer: "It is a short comedy about a guest trying to use an unfamiliar hanging tap at a fancy restaurant washbasin. The reference follows the guest's hand gestures and puzzled reactions in that setting." },
+      { question: "How do I make a First Time at a Fancy Restaurant AI video?", answer: "Upload one clear photo, choose 480P, 720P or 1080P, check the quote and generate through the available Credits or One-Time Pass flow. Preview the result before downloading it." },
+      { question: "Do I need a second photo for the mirror reflection?", answer: "No. The reflection belongs to the same guest supplied by the single uploaded photo. This template has one photo upload position." },
+      { question: "How is this different from First Time in a Fancy Cafe?", answer: "The cafe template follows a seating misunderstanding and supports an optional second guest. This restaurant template follows one guest trying to use a hanging tap at a washbasin. It does not use the cafe's table or bench roles." },
+      { question: "How long is the generated restaurant video?", answer: "The reference is about 12.885 seconds, and the generation quote uses a rounded 13-second tier. The displayed example is about 13.605 seconds. All output options use a vertical 9:16 frame." },
+      { question: "How many Credits does this template cost?", answer: "The 13-second tier costs 87 Credits at 480P, 217 Credits at 720P or 607 Credits at 1080P. The generator displays the selected amount before submission. A 720P One-Time Pass is a separate purchase option." },
+      { question: "Do I need a prompt or video editing skills?", answer: "No prompt entry or manual reference editing is required. The scene instructions and reference are configured on FaceOnTrend. Generation can vary in appearance, movement and reflections, so preview the completed clip before sharing." },
+      { question: "Can I use someone else's photo and publish the result?", answer: sharedRightsGuidance },
+    ],
+  },
+  "hop-hop-hop-ai": {
+    heading: "What Is the Hop Hop Hop AI Trend?",
+    paragraphs: [
+      "Hop Hop Hop AI brings a playful two-person dance to your photos. One performer starts close to the camera while the other stands farther back. Small hops lead into a flat-palm gesture that makes the distant performer appear to crouch under a giant hand. The pair then exchange positions and take turns in the visual joke. The effect comes from perspective and timing, rather than physical contact. The FaceOnTrend example uses an indoor room and a fixed vertical view. Watch it before uploading so you can identify both starting roles and the moment they swap.",
+      "On FaceOnTrend, upload two separate photos and assign one subject to each role. The configured reference guides the movement, room, camera framing and sequence; you do not need to film yourself dancing or write a prompt. Generate an eight-second 9:16 video at 480P, 720P or 1080P and review the displayed credit quote before submitting. Use clear photos with visible features and some body context when possible. AI-generated movement, clothing and fine details can vary, so preview the finished clip before sharing it. If you want another duo performance, explore Jisoo Addicted Dance or Chipmunks Dance AI within FaceOnTrend.",
+    ],
+    aliases: ["Hop Hop Hop dance", "Squished or get squashed", "Hop Hop Hop duo trend", "Palm squish AI video"],
+    sections: [
+      { heading: "How to Make a Hop Hop Hop AI Video", subsections: [
+        { heading: "1. Upload Two Photos and Assign the Roles", paragraph: "Choose one authorized photo for each performer. Image 1 follows the person nearest the camera in the opening frame. Image 2 follows the person farther back. Use a separate image for each slot so the intended roles are clear." },
+        { heading: "2. Select Your Resolution and Generate", paragraph: "Choose 480P, 720P or 1080P for the eight-second clip. Check the displayed price, complete the photo authorization checks and generate with account Credits or the available 720P One-Time Pass flow." },
+        { heading: "3. Review and Download Your Video", paragraph: "Preview the full result when generation finishes. Check both subjects, the palm gesture and the position swap before downloading or publishing. Processing time depends on the provider and queue; eight seconds describes the finished clip, not the waiting time." },
+      ] },
+      { heading: "What Happens in the Hop Hop Hop Dance Video?", paragraphs: ["The supplied example begins with one performer in the foreground and a partner behind them. The hops and palm gesture create a playful forced-perspective squish. A change in positions lets the other person perform the foreground gesture. Your uploaded subjects keep their assigned roles through this exchange. The reference guides the room, movement and timing, while AI generation can introduce variations; an exact frame-for-frame match is not guaranteed."] },
+      { heading: "Create the Squished or Get Squashed Trend With a Friend", paragraphs: ["Image 1 and Image 2 identify performers, not permanent screen positions. The subject assigned to the foreground role remains the same subject when that performer moves back, and the second subject remains assigned to the partner who comes forward. For a different rhythm or a larger cast, compare Halloween Dance and Chipmunks Dance AI before choosing your format."] },
+      { heading: "Hop Hop Hop AI Output Options and Credits", paragraphs: ["The generated video is eight seconds in a portrait 9:16 frame. It costs 53 Credits at 480P, 133 Credits at 720P or 373 Credits at 1080P. These are the shared duration-and-resolution tiers used by FaceOnTrend, rather than the prices on a separate trend website. The 720P One-Time Pass is a separate purchase option; review the checkout amount and selected template before payment. The example video's measured duration is approximately 8.264 seconds and is separate from the eight-second generation quote."] },
+      { heading: "What Photos Work Best for the Hop Hop Hop AI Generator?", paragraphs: ["Use JPG, PNG or WEBP files, with one clear subject in each. Account uploads allow up to 5 MB per photo; the guest flow has a smaller combined upload limit shown in its form. Good light and visible clothing or body context help describe the subjects beyond a face close-up. Avoid heavy filters, blur, masks and group photos that make the intended subject ambiguous. You do not need to photograph either person hopping or standing in the reference room."] },
+    ],
+    faqHeading: "Hop Hop Hop AI FAQ",
+    faqs: [
+      { question: "How many photos do I need for Hop Hop Hop AI?", answer: "This FaceOnTrend template requires two separate photos, one for each performer. Upload them to Image 1 and Image 2. The two-photo requirement is shown before you generate." },
+      { question: "Who performs the palm squish first?", answer: "Image 1 follows the performer nearest the camera in the reference video's opening frame. Image 2 follows the performer farther back. These role assignments remain consistent when the performers exchange positions." },
+      { question: "How long is the video and what resolutions are available?", answer: "Generation produces an eight-second 9:16 video at 480P, 720P or 1080P. The displayed reference example measures about 8.264 seconds. Output duration does not describe generation time." },
+      { question: "How many Credits does a Hop Hop Hop video cost?", answer: "The eight-second video costs 53 Credits at 480P, 133 Credits at 720P or 373 Credits at 1080P. The generator shows the selected quote before submission. A 720P One-Time Pass uses its own purchase flow instead of deducting account Credits." },
+      { question: "Do I need a prompt or a CapCut template?", answer: "No. The motion reference and short scene prompt are already configured on FaceOnTrend. Upload your photos, assign the roles and choose a resolution; there is no need to visit a separate AI video site or enter a prompt." },
+      { question: "Will a face-only selfie preserve the whole outfit and body?", answer: "A face-only image gives the model limited information about clothing and body appearance. A sharp waist-up or fuller photo can provide more context. AI results can still vary in features, clothing and movement; review the complete clip before sharing." },
+      { question: "What happens if generation fails?", answer: "A confirmed failed Credits generation returns the reserved Credits to your balance. A failed One-Time Pass task follows the existing entitlement retry or support process. A card-payment refund is separate and follows the Refund Policy; a result you dislike is not automatically a confirmed generation failure." },
+      { question: "Can I use a friend's photo and share the finished video?", answer: sharedRightsGuidance },
+    ],
+  },
   "2027-new-year-ai-trend": {
     heading: "What Is the 2027 New Year AI Trend?",
     paragraphs: [

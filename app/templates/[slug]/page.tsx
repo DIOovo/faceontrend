@@ -27,6 +27,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "hop-hop-hop-ai": { first: "Image 1 (near the camera)", second: "Image 2 (farther back)" },
   "58th-floor-ai": { first: "Image 1 (left)", second: "Image 2 (right)" },
   "end-of-watch-ai": { first: "Image 1", second: "Image 2" },
   "coffee-making-ai": { first: "Character A", second: "Character B" },
@@ -38,6 +39,9 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "money-flex-ai": "Upload one photo for the main performer. A waist-up or fuller view provides useful body and clothing context for the cash-bundle gestures.",
+  "first-time-at-a-fancy-restaurant-ai": "Upload one photo for the guest trying to use the hanging tap. The mirror reflection is the same subject; a second photo is not needed.",
+  "hop-hop-hop-ai": "Upload two separate photos. Image 1 follows the performer nearest the camera in the opening frame. Image 2 follows the performer farther back. Each photo stays assigned to the same performer when they exchange positions.",
   "58th-floor-ai": "Upload two photos. Image 1 follows the performer on the left in the opening frame; Image 2 follows the performer on the right, as seen by the viewer. Roles stay assigned through camera cuts. The 15-second reference has a vertical scene inside a 16:9 frame with side bars.",
   "chipmunks-dance-ai": "Upload Center, Left and Right photos in that order. Positions refer to the first frame as you see it, not the dancers' own left and right. Background is optional; without it, the reference setting is used.",
   "end-of-watch-ai": "Image 1 follows the bald character's actions. Image 2 is the other character. Match each photo to the role preview beside its upload label.",

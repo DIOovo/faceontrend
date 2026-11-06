@@ -1,5 +1,6 @@
 /**
  * Stable public-content revision times for sitemap lastmod.
+ * Homepage, template index, guide and pricing gained Hop Hop Hop, Fancy Restaurant and Money Flex on 2026-11-06.
  * Each value is the commit timestamp (+08:00) of the last change that altered
  * that URL's rendered content. Do not replace these with the build clock.
  *
@@ -21,9 +22,9 @@
  * Terms, Acceptable Use Policy, Refund) were added in the initial commit
  * (2026-10-27 20:53:55 +0800) and have not changed.
  */
-export const homepageContentUpdatedAt = "2026-11-03T18:15:00+08:00";
-export const templatesContentUpdatedAt = "2026-11-03T18:15:00+08:00";
-export const aiVideoGuideContentUpdatedAt = "2026-11-05T22:37:37+08:00";
-export const pricingContentUpdatedAt = "2026-11-02T12:50:00+08:00";
+export const homepageContentUpdatedAt = "2026-11-06T16:12:17+08:00";
+export const templatesContentUpdatedAt = "2026-11-06T16:12:17+08:00";
+export const aiVideoGuideContentUpdatedAt = "2026-11-06T16:12:17+08:00";
+export const pricingContentUpdatedAt = "2026-11-06T16:12:17+08:00";
 export const privacyContentUpdatedAt = "2026-11-01T21:49:16+08:00";
 export const staticPagesContentUpdatedAt = "2026-10-27T20:53:55+08:00";

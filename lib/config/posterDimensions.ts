@@ -76,6 +76,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 160,
     "height": 160
   },
+  "/posters/first-time-at-a-fancy-restaurant-ai.webp": {
+    "width": 720,
+    "height": 1280
+  },
   "/posters/first-time-in-a-fancy-cafe-ai.webp": {
     "width": 720,
     "height": 1282
@@ -96,6 +100,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1280
   },
+  "/posters/hop-hop-hop-ai.webp": {
+    "width": 576,
+    "height": 1024
+  },
   "/posters/jisoo-addicted-dance-7822c2bc.webp": {
     "width": 640,
     "height": 360
@@ -115,6 +123,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/millionaire-ai.webp": {
     "width": 640,
     "height": 1138
+  },
+  "/posters/money-flex-ai.webp": {
+    "width": 576,
+    "height": 1024
   },
   "/posters/window-peeper-ai.webp": {
     "width": 640,
