@@ -1,3 +1,5 @@
+import { selectedPaymentProvider, paymentProductSnapshot } from "@/lib/payments/paymentProvider";
+import { createDodoLiveCheckout, verifyDodoLiveProduct } from "@/lib/payments/providers/dodoLive";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { oneTimeCheckoutReady, oneTimeProduct } from "@/lib/config/oneTime";
@@ -16,8 +18,10 @@ export async function POST(req: NextRequest) {
   const product = oneTimeProduct();
   const session = getOrCreateOneTimeSession(req);
   if (!product || !session) return fail("ONE_TIME_NOT_CONFIGURED", 503);
+  const provider = selectedPaymentProvider();
   try {
-    await requireWaffoCheckoutCatalogReady();
+    if (provider === "waffo") await requireWaffoCheckoutCatalogReady();
+    else await verifyDodoLiveProduct(product.productId, product.amountCents);
   } catch {
     return fail("GENERATION_TEMPORARILY_UNAVAILABLE", 503);
   }
@@ -43,24 +47,25 @@ export async function POST(req: NextRequest) {
   const orderId = crypto.randomUUID();
   const buyerIdentity = `one-time-${crypto.randomUUID()}`;
   try {
-    await insertOneTimeOrder({ id: orderId, sessionHash: session.sessionHash, buyerIdentity, productKey: product.productKey, productId: product.productId, amountCents: product.amountCents, currency: product.currency, validDays: product.validDays, templateId, durationSeconds: duration, resolution, aspectRatio, photoStorageRef: null });
+    await insertOneTimeOrder({ id: orderId, sessionHash: session.sessionHash, buyerIdentity, productKey: product.productKey, productId: paymentProductSnapshot(provider, product.productId), amountCents: product.amountCents, currency: product.currency, validDays: product.validDays, templateId, durationSeconds: duration, resolution, aspectRatio, photoStorageRef: null });
   } catch (error) {
     console.error("one-time order create failed", error instanceof Error ? error.message.slice(0, 120) : "UNKNOWN");
     return fail("ORDER_CREATE_FAILED", 500);
   }
   try {
-    const checkout = await createWaffoCheckout({
+    const checkout = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: buyerIdentity, productKey: product.productKey, oneTime: true, returnUrl: `${site.url}/one-time/claim?order=${orderId}` }) : await createWaffoCheckout({
       productId: product.productId, currency: product.currency, buyerIdentity,
       successUrl: `${site.url}/one-time/claim?order=${orderId}`,
       metadata: { purchase_mode: "one_time", product_key: product.productKey, waffo_product_id: product.productId, order_id: orderId, site_id: site.id, waffo_store_id: process.env.WAFFO_STORE_ID?.trim() || "" },
       orderMerchantExternalId: orderId, language: "en", idempotencyKey: waffoCheckoutIdempotencyKey(orderId),
     });
-    await linkOneTimeGateway(orderId, checkout.sessionId).catch(() => {});
+    if (provider === "dodo") await linkOneTimeGateway(orderId, JSON.stringify({ provider, sessionId: checkout.sessionId }));
+    else await linkOneTimeGateway(orderId, checkout.sessionId).catch(() => {});
     const response = NextResponse.json({ url: checkout.checkoutUrl, orderId });
     if (session.cookieValue) setOneTimeSessionCookie(response, session.cookieValue);
     return response;
   } catch (error) {
-    console.error("one-time checkout failed", error instanceof Error ? error.message.slice(0, 120) : "UNKNOWN");
+    console.error("one-time checkout failed", provider === "dodo" ? "DODO_CHECKOUT_ERROR" : error instanceof Error ? error.message.slice(0, 120) : "UNKNOWN");
     const response = fail("WAFFO_ERROR", 502);
     if (session.cookieValue) setOneTimeSessionCookie(response, session.cookieValue);
     return response;

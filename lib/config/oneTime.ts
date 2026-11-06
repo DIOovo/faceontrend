@@ -1,3 +1,5 @@
+import { selectedPaymentProvider } from "../payments/paymentProvider";
+import { dodoLiveConfigured, dodoProductFor } from "../payments/providers/dodoLive";
 import { databaseConfigured } from "../database";
 import { r2Configured } from "../r2";
 import { generationPublicEnabled, oneTimePurchaseEnabled } from "./features";
@@ -20,10 +22,11 @@ function validityDays(): number | null {
 }
 
 export function oneTimeProduct() {
-  const productId = process.env.WAFFO_PRODUCT_ONE_TIME?.trim();
-  const amountCents = positiveInt("ONE_TIME_PRICE_CENTS", 10_000_000);
+  const dodo = selectedPaymentProvider() === "dodo" ? dodoProductFor("generate-once") : null;
+  const productId = dodo?.productId ?? process.env.WAFFO_PRODUCT_ONE_TIME?.trim();
+  const amountCents = dodo?.amountCents ?? positiveInt("ONE_TIME_PRICE_CENTS", 10_000_000);
   const validDays = validityDays();
-  const currency = (process.env.ONE_TIME_CURRENCY || "USD").trim().toUpperCase();
+  const currency = dodo?.currency ?? (process.env.ONE_TIME_CURRENCY || "USD").trim().toUpperCase();
   if (!productId || !amountCents || validDays === null || !/^[A-Z]{3}$/.test(currency)) return null;
   return { productKey: ONE_TIME_PRODUCT_KEY, productId, amountCents, currency, validDays } as const;
 }
@@ -45,7 +48,7 @@ export function oneTimeCheckoutReady(templateId?: string): boolean {
   );
   return Boolean(
     oneTimePurchaseEnabled && generationPublicEnabled && realGenerationEnabled &&
-    templateReady && videoConfigurationReady(templateId) && databaseConfigured && r2Configured && waffoConfigured() && oneTimeProduct() &&
+    templateReady && videoConfigurationReady(templateId) && databaseConfigured && r2Configured && (selectedPaymentProvider() === "dodo" ? dodoLiveConfigured() : waffoConfigured()) && oneTimeProduct() &&
     oneTimeSessionConfigured()
   );
 }

@@ -1,3 +1,4 @@
+import { orderPaymentProvider } from "@/lib/payments/paymentProvider";
 import { NextRequest, NextResponse } from "next/server";
 import { databaseConfigured, query, table } from "@/lib/database";
 import { purchaseCredits, reverseCreditPurchase } from "@/lib/jobs/credits";
@@ -103,6 +104,7 @@ export async function POST(req: NextRequest) {
       await recordEvent(auditId, `${event.eventType}:one_time_not_found`);
       return ok();
     }
+    if (orderPaymentProvider(order.productId) !== "waffo") return ok();
     const notifiedCents = displayAmountToCents(isRefundSucceeded ? data.refundedAmount ?? data.amount : data.chargedAmount ?? data.listPrice?.total ?? data.amount);
     const valid =
       data.orderMetadata?.product_key === order.productKey &&
@@ -143,6 +145,8 @@ export async function POST(req: NextRequest) {
     console.error("waffo webhook: order not found", orderKey);
     return ok();
   }
+
+  if (orderPaymentProvider(String(order.product_id)) !== "waffo") return ok();
 
   if (isRefundSucceeded) {
     const refundedCents = displayAmountToCents(data.refundedAmount ?? data.amount);

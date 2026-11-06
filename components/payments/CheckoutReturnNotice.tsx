@@ -42,7 +42,7 @@ export function CheckoutReturnNotice({ lang }: { lang: Lang }) {
       attempts += 1;
       try {
         const res = await fetch(
-          `/api/waffo/order-status?order=${encodeURIComponent(orderId)}`,
+          `/api/payments/order-status?order=${encodeURIComponent(orderId)}`,
           { cache: "no-store" }
         );
         if (!alive) return;

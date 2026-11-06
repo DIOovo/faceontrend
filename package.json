@@ -27,6 +27,7 @@
     "@neondatabase/auth": "^0.6.0-beta",
     "@neondatabase/serverless": "^1.2.0",
     "@waffo/pancake-ts": "^0.26.0",
+    "dodopayments": "^2.61.1",
     "lucide-react": "^1.55.0",
     "next": "16.4.1",
     "pg": "^8.23.1",

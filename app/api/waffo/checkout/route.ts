@@ -1,3 +1,5 @@
+import { selectedPaymentProvider, paymentProductSnapshot } from "@/lib/payments/paymentProvider";
+import { createDodoLiveCheckout, dodoLiveConfigured, verifyDodoLiveProduct } from "@/lib/payments/providers/dodoLive";
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { getVerifiedAuthUser } from "@/lib/auth";
@@ -44,11 +46,13 @@ export async function POST(req: NextRequest) {
   if (!databaseConfigured) {
     return NextResponse.json({ error: "CHECKOUT_UNAVAILABLE" }, { status: 503 });
   }
-  if (!waffoConfigured()) {
+  const provider = selectedPaymentProvider();
+  if (provider === "waffo" ? !waffoConfigured() : !dodoLiveConfigured()) {
     return NextResponse.json({ error: "WAFFO_NOT_CONFIGURED" }, { status: 503 });
   }
   try {
-    await requireWaffoCheckoutCatalogReady();
+    if (provider === "waffo") await requireWaffoCheckoutCatalogReady();
+    else await verifyDodoLiveProduct(product.productId, product.amountCents);
   } catch {
     return NextResponse.json({ error: "CHECKOUT_NOT_ALLOWED" }, { status: 503 });
   }
@@ -56,7 +60,7 @@ export async function POST(req: NextRequest) {
   // 本地 pending 订单:金额/积分取自服务端目录,不信任前端
   const orderId = crypto.randomUUID();
   try {
-    await query(`insert into ${table("payment_orders")} (id,user_id,plan_id,product_id,currency,amount_cents,credits,status) values ($1,$2,$3,$4,$5,$6,$7,'pending')`, [orderId,user.id,product.planId,product.productId,product.currency,product.amountCents,product.credits]);
+    await query(`insert into ${table("payment_orders")} (id,user_id,plan_id,product_id,currency,amount_cents,credits,status) values ($1,$2,$3,$4,$5,$6,$7,'pending')`, [orderId,user.id,product.planId,paymentProductSnapshot(provider, product.productId),product.currency,product.amountCents,product.credits]);
   } catch (error) {
     console.error("waffo checkout order insert error", error instanceof Error ? error.message : "unknown");
     return NextResponse.json({ error: "ORDER_CREATE_FAILED" }, { status: 500 });
@@ -64,7 +68,7 @@ export async function POST(req: NextRequest) {
 
   const base = site.url.replace(/\/$/, "");
   try {
-    const result = await createWaffoCheckout({
+    const result = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: user.id, productKey: product.planId, oneTime: false, returnUrl: `${base}/pricing?checkout=success&order=${orderId}` }) : await createWaffoCheckout({
       productId: product.productId,
       currency: product.currency,
       buyerIdentity: user.id,
@@ -84,12 +88,14 @@ export async function POST(req: NextRequest) {
     });
 
     // 保存会话关联:失败不影响支付(webhook 仍凭 order_id 定位);仅记录,不阻断返回
-    await query(`update ${table("payment_orders")} set gateway_order_id=$2,updated_at=now() where id=$1`, [orderId,result.sessionId]).catch((error) => console.error("waffo checkout link error", error instanceof Error ? error.message : "unknown"));
+    const saveGateway = query(`update ${table("payment_orders")} set gateway_order_id=$2,updated_at=now() where id=$1`, [orderId,provider === "dodo" ? JSON.stringify({ provider, sessionId: result.sessionId }) : result.sessionId]);
+    if (provider === "dodo") await saveGateway;
+    else await saveGateway.catch((error) => console.error("waffo checkout link error", error instanceof Error ? error.message : "unknown"));
 
     return NextResponse.json({ url: result.checkoutUrl });
   } catch (e) {
     // 不把订单标记为 failed:无法确认网关侧是否已创建会话,保持 pending 避免已付款订单无法入账
-    console.error("waffo checkout error", e instanceof Error ? e.message : "unknown");
+    console.error("payment checkout unavailable", provider === "dodo" ? "DODO_CHECKOUT_ERROR" : e instanceof Error ? e.message : "unknown");
     return NextResponse.json({ error: "WAFFO_ERROR" }, { status: 502 });
   }
 }

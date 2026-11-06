@@ -62,7 +62,7 @@ function requiredProductIds(): string[] | null {
 function requiredCheckoutProducts(): WaffoCheckoutProduct[] | null {
   const plans = getConfiguredPlans();
   if (plans.length !== PLANS.length) return null;
-  const products = plans.map((plan) => resolveCatalogProduct(plan.id));
+  const products = plans.map((plan) => resolveCatalogProduct(plan.id, "waffo"));
   if (products.some((product) => !product)) return null;
   const expected = products.map((product) => ({
     id: product!.productId,

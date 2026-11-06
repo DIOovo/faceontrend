@@ -24,7 +24,7 @@ export function BuyButton({ productKey, label, purchasesEnabled, lang }: Props) 
     setMessage("");
     try {
       // 浏览器只提交 productKey;金额/积分/Product ID 由服务端目录决定
-      const res = await fetch("/api/waffo/checkout", {
+      const res = await fetch("/api/payments/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ productKey }),

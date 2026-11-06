@@ -1,3 +1,5 @@
+import { selectedPaymentProvider, type PaymentProvider } from "./paymentProvider.ts";
+import { dodoProductFor } from "./providers/dodoLive.ts";
 import { CHECKOUT_CURRENCY, PLANS, getConfiguredPlan, type PlanId } from "../config/pricing.ts";
 export { CHECKOUT_CURRENCY } from "../config/pricing.ts";
 
@@ -31,7 +33,11 @@ function productIdFor(planId: PlanId): string {
 }
 
 /** 按 productKey 解析商品;非法 key 返回 null */
-export function resolveCatalogProduct(productKey: string): CatalogProduct | null {
+export function resolveCatalogProduct(productKey: string, provider: PaymentProvider = selectedPaymentProvider()): CatalogProduct | null {
+  if (provider === "dodo") {
+    const p = dodoProductFor(productKey);
+    return p && productKey !== "generate-once" ? { planId: productKey, ...p } : null;
+  }
   const basePlan = PLANS.find((p) => p.id === productKey);
   if (!basePlan) return null;
   const plan = getConfiguredPlan(basePlan.id);
@@ -51,7 +57,7 @@ export function resolveCatalogProduct(productKey: string): CatalogProduct | null
 export function resolveCatalogProductById(productId: string): CatalogProduct | null {
   if (!productId) return null;
   for (const plan of PLANS) {
-    if (productIdFor(plan.id) === productId) return resolveCatalogProduct(plan.id);
+    if (productIdFor(plan.id) === productId) return resolveCatalogProduct(plan.id, "waffo");
   }
   return null;
 }
