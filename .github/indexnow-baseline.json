@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "host": "faceontrend.com",
+  "pages": {
+    "https://faceontrend.com": {
+      "status": 200,
+      "hash": "f1b3bf1ee4e878a328bff39d6f805bb1d46c08c7eba18dd22acd4bcceeeeace8"
+    },
+    "https://faceontrend.com/about": {
+      "status": 200,
+      "hash": "351f4f11c581e67933cb15ec838763afa1abad65b164fc86fc5784974d5b212f"
+    },
+    "https://faceontrend.com/acceptable-use-policy": {
+      "status": 200,
+      "hash": "2596fcf9cc89a33fa4eb454ebc0a086eea51449e4c164b7814a215332d58cdc0"
+    },
+    "https://faceontrend.com/ai-models": {
+      "status": 200,
+      "hash": "7dc42dd56fa01c3692ff04830d75e8682e7c1e2a91bc2666f9d2fbea3eeca798"
+    },
+    "https://faceontrend.com/ai-video-guide": {
+      "status": 200,
+      "hash": "74cb7208328437018b18aac6bedda00034b073dfb61d49c846320db80821fa17"
+    },
+    "https://faceontrend.com/pricing": {
+      "status": 200,
+      "hash": "ab2815090b83f15cc4f3a1185784d632ae23c266e2f36393bf767d1fd801252c"
+    },
+    "https://faceontrend.com/privacy": {
+      "status": 200,
+      "hash": "b9964e78364f5d49bfc28589cdecd7623d553a9a944d44b5dab08da9ae54b6bf"
+    },
+    "https://faceontrend.com/refund": {
+      "status": 200,
+      "hash": "49787f60b442d5fb866ba5e4dc420e60f10c0cebe06b219815ac5c91ccd74fe8"
+    },
+    "https://faceontrend.com/templates": {
+      "status": 200,
+      "hash": "151e55bffc4e3607f97893fb00aab9451a300374093cc2a033439ee8bb889367"
+    },
+    "https://faceontrend.com/templates/2027-new-year-ai-trend": {
+      "status": 200,
+      "hash": "0748eff47233763a238fd07fcce02782210f80fa7dba4c3ea23c6809e74bbb8a"
+    },
+    "https://faceontrend.com/templates/58th-floor-ai": {
+      "status": 200,
+      "hash": "75c840316ce6477408a4f3fea9b0591d72a27a337df11e64959f0384fd7da1b1"
+    },
+    "https://faceontrend.com/templates/ai-arrest-ai": {
+      "status": 200,
+      "hash": "a533121a72977e44bd2444a1bb4b9839b6c21fdf81e7e731b450bb79282434bd"
+    },
+    "https://faceontrend.com/templates/bad-times-ai": {
+      "status": 200,
+      "hash": "3c96f5c5e9f17a44cbe89e64d734070cb58faa8acfc808c04ee606d31033d2bd"
+    },
+    "https://faceontrend.com/templates/bulin-47-ai": {
+      "status": 200,
+      "hash": "3881c67fd713a70b1f27f6aaa1d11b7a2b630978cddd9b29ba2d376111b5885e"
+    },
+    "https://faceontrend.com/templates/chipmunks-dance-ai": {
+      "status": 200,
+      "hash": "9b31d937387358459b38202204da159ad35cdde9c5164973458f09d7bf359123"
+    },
+    "https://faceontrend.com/templates/coffee-making-ai": {
+      "status": 200,
+      "hash": "0041e7ad58eb13ac78bbf0311affc904da19435d1a22cf6d76f1d994d90ddff8"
+    },
+    "https://faceontrend.com/templates/damon-salvatore-ai": {
+      "status": 200,
+      "hash": "6bdd4fa9e831400f9663caa7dbebf5fea07cef28e7f52b3ee9cf129b47c1063e"
+    },
+    "https://faceontrend.com/templates/dime-dime-baby-ai": {
+      "status": 200,
+      "hash": "5399d1c96d2489ae54587b43d5954d0f305a9a6d931fdcb6ffec06ceb1262b9d"
+    },
+    "https://faceontrend.com/templates/end-of-watch-ai": {
+      "status": 200,
+      "hash": "12dfe486c1a08bfb266bdb680581cf4f9951a4f33b87e0121432fb583896723c"
+    },
+    "https://faceontrend.com/templates/first-time-in-a-fancy-cafe-ai": {
+      "status": 200,
+      "hash": "cd91737aa0c6e461e4c6e67022a0f5e37fba91554088ff8d99b95e6dbdf46e47"
+    },
+    "https://faceontrend.com/templates/flamingo-float-ai": {
+      "status": 200,
+      "hash": "1201c6f76ad63b88f4700c5a892f3796f54e6e51ab481e654474aadcaca76140"
+    },
+    "https://faceontrend.com/templates/halloween-dance-ai": {
+      "status": 200,
+      "hash": "2f665252a4eba752473464749bbab51048acefbd5e3ad35b17c9485c1f2e8c02"
+    },
+    "https://faceontrend.com/templates/jisoo-addicted-dance-ai": {
+      "status": 200,
+      "hash": "df65e36ef02856dd80a4801bd08c8975d409d9ff3b858d0a1983f798ba25e80b"
+    },
+    "https://faceontrend.com/templates/jme-ai-video": {
+      "status": 200,
+      "hash": "3a2647f679a218af7e42a732bc2697003b79cbaa304b652d967197592651a198"
+    },
+    "https://faceontrend.com/templates/millionaire-ai": {
+      "status": 200,
+      "hash": "dff619ddc7e5674b220edf184fe632097f741121e6a7beefe3f8ae7e2a2edb34"
+    },
+    "https://faceontrend.com/templates/window-peeper-ai": {
+      "status": 200,
+      "hash": "96e5651540f920ebf8ba7f6e5f28ca3e5f788baa382e90f1a2652b1434492dc5"
+    },
+    "https://faceontrend.com/terms": {
+      "status": 200,
+      "hash": "add195ae8a6fcbc4e207a70f95a8597ee0723d54b55ffc026ed32ebce417a525"
+    }
+  }
+}

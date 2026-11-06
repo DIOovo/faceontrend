@@ -1,0 +1,50 @@
+name: IndexNow production URL changes
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Retry failed submissions and catch manual production redeploys, without a Vercel Cron.
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.repository == 'DIOovo/faceontrend' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Independent of Vercel's deploy job: IndexNow failure must not block the site.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Restore the last accepted baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/indexnow-restore-state.mjs
+      - name: Wait for this production commit, compare pages and submit changes
+        continue-on-error: true
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: node scripts/indexnow.mjs --state .indexnow/state.json --expected-sha "$EXPECTED_SHA" --submit
+      - name: Retain the accepted baseline for the next deployment
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: indexnow-state
+          path: .indexnow/state.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90

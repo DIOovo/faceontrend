@@ -17,7 +17,9 @@
     "db:migrate:provider": "node --env-file-if-exists=.env.local scripts/neon-migrate-provider.mjs",
     "media:prepare": "node --experimental-strip-types scripts/prepare-demo-media.mjs",
     "db:check": "node scripts/neon-check.mjs",
-    "media:dimensions": "node scripts/update-poster-dimensions.mjs"
+    "media:dimensions": "node scripts/update-poster-dimensions.mjs",
+    "prebuild": "node scripts/indexnow-release.mjs",
+    "indexnow:check": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1157.0",

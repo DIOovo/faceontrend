@@ -51,3 +51,7 @@ test-output/
 .mock-storage/
 supabase/generated/
 .idea/
+
+# IndexNow local state and build-generated production version marker
+/.indexnow/
+/public/indexnow-release.json
