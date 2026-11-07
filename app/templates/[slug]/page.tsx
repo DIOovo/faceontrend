@@ -1,3 +1,4 @@
+import "./template-detail.css";
 import type { Metadata } from "next";
 import { site } from "@/lib/config/site";
 import { getDemoDurationSeconds } from "@/lib/config/demoVideoMetadata";
@@ -177,7 +178,7 @@ export default async function TemplatePage({
         </Link>
       </nav>
 
-      <div className="template-detail__grid">
+      <header className="template-detail__heading">
         <div className="template-detail__copy">
           <p className="detail-category"><Film size={15} />{template.category}</p>
           <h1>{template.pageTitle}</h1>
@@ -191,7 +192,10 @@ export default async function TemplatePage({
           </div>
         </div>
 
-        <div className="template-detail__video-wrap" style={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai") ? { height: "auto", aspectRatio: "16 / 9" } : undefined} data-template-video="hero" data-duration={demoDurationSeconds}>
+      </header>
+      <div className="template-workspace">
+        <div className="template-stage">
+        <div className="template-detail__video-wrap" data-frame={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai" || aspectRatio === "16:9") ? "landscape" : "portrait"} data-template-video="hero" data-duration={demoDurationSeconds}>
           {template.previewVideoUrl ? (
             <TemplatePreviewVideo
               src={template.demoVideoUrl ?? template.previewVideoUrl}
@@ -204,26 +208,18 @@ export default async function TemplatePage({
             </div>
           )}
         </div>
+          {/* Additional Jisoo demo temporarily hidden; the source video remains available. */}
       </div>
       <section className="template-generator" aria-labelledby="template-generator-title">
         <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>
           <p className="detail-category">FaceOnTrend generator</p>
           <h2 id="template-generator-title">Create with this template</h2>
           <p className="template-generator__guidance">{uploadGuidance}</p>
-          {template.slug === "jisoo-addicted-dance-ai" && (
-            <figure className="template-generator__demo">
-              <figcaption>
-                <span className="template-generator__demo-label">Demo video</span>
-                <span>See the ADDICTED dance in motion.</span>
-              </figcaption>
-              <div className="template-generator__demo-player" data-template-video="demo">
-                <TemplatePreviewVideo src="/api/show/JisooAddictedDancedemo.mp4" poster="/posters/jisoo-addicted-dance-ai.webp" />
-              </div>
-            </figure>
-          )}
+
         </div>
         {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds }))}/> : <GeneratorTool {...generatorProps}/>}
       </section>
+      </div>
       {editorialContent ? <TemplateEditorialContent content={editorialContent} currentSlug={template.slug} /> : null}
       <RelatedTemplates slug={template.slug} />
     </main>

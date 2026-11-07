@@ -515,12 +515,12 @@ export function GeneratorTool({
           </button>
         </div>
       ) : (
-        <div className="flex flex-col gap-5">
+        <div className="generator-form flex flex-col gap-5">
           {chipmunks ? <RolePhotoUploads files={roleFiles} disabled={busy} onChange={(index, next) => {
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
           }} /> : maxPhotos === 2 ? (
-            <>
+            <div className="generator-photo-pair">
               <div>
                 <label className="mb-1 block text-sm font-semibold text-zinc-200">
                   <span className="upload-role-label">
@@ -600,7 +600,7 @@ export function GeneratorTool({
                   </button>
                 )}
               </div>
-            </>
+            </div>
           ) : (
             <div>
               <label className="mb-1 block text-sm font-semibold text-zinc-200">{t.toolUploadLabel}</label>
@@ -645,7 +645,7 @@ export function GeneratorTool({
             </div>
           )}
 
-          <div>
+          <div className="generator-consents">
             <p className="mb-2 text-sm font-semibold text-zinc-200">{t.toolConsentTitle}</p>
             <div className="flex flex-col gap-2">
               {t.toolConsentItems.map((item, i) => (
