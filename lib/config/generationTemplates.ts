@@ -1246,7 +1246,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     "updatedAt": "2026-11-07T20:05:34+08:00",
     "title": "Tiny Desk AI",
     "pageTitle": "Outstanding Tiny Desk AI Video Generator",
-    "seoTitle": "Tiny Desk AI Video Generator | FaceOnTrend",
+    "seoTitle": "Outstanding Tiny Desk AI Video Generator | FaceOnTrend",
     "seoDescription": "Create an Outstanding Tiny Desk AI video from 1\u20135 photos. Cast the lead, keys, sax and backing singers in a 19-second band clip with AI musicians.",
     "heroDescription": "Your lead singer. Your band. Cast one to five photos in the Outstanding Tiny Desk performance, with fictional AI musicians in the seats you leave open.",
     "shortTitle": "Tiny Desk",

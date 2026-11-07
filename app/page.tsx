@@ -1,3 +1,4 @@
+import { HOME_SHARE_IMAGE } from "@/lib/seo/pageShareImages";
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
@@ -23,6 +24,19 @@ export const metadata: Metadata = {
   title: { absolute: HOME_SEO_TITLE },
   description: HOME_SEO_DESCRIPTION,
   alternates: { canonical: "/" },
+  openGraph: {
+    title: HOME_SEO_TITLE,
+    description: HOME_SEO_DESCRIPTION,
+    url: site.url,
+    type: "website",
+    images: [HOME_SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_SEO_TITLE,
+    description: HOME_SEO_DESCRIPTION,
+    images: [HOME_SHARE_IMAGE],
+  },
 };
 
 async function getHomeGalleryData() {

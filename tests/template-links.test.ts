@@ -5,38 +5,26 @@ import { getRelatedTemplates } from "../lib/config/relatedTemplates.ts";
 import { splitTemplateMentions } from "../lib/seo/templateMentions.ts";
 import { getTemplateEditorialContent } from "../lib/config/templateEditorialContent.ts";
 
-const groups = [
-  ["halloween-dance-ai", "jisoo-addicted-dance-ai", "bad-times-ai", "dime-dime-baby-ai", "chipmunks-dance-ai", "hop-hop-hop-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai"],
-  ["ai-arrest-ai", "bulin-47-ai", "closing-door-prank-ai", "my-ride-is-here-ai", "epic-dunk-ai"],
-  ["damon-salvatore-ai", "end-of-watch-ai", "58th-floor-ai"],
-  ["first-time-at-a-fancy-restaurant-ai", "first-time-in-a-fancy-cafe-ai", "window-peeper-ai", "jme-ai-video", "money-flex-ai", "millionaire-ai", "coffee-making-ai", "flamingo-float-ai", "2027-new-year-ai-trend", "bicep-heart-ai"],
-];
-
-test("related links use five distinct public destinations, prioritizing four topic peers", () => {
-  const publicSlugs = new Set(templateCatalog.map(item => item.slug));
+test("related links follow the catalog collection and circular display order", () => {
   for (const template of templateCatalog) {
-    const related = getRelatedTemplates(template.slug).map(item => item.slug);
-    assert.equal(related.length, 5, template.slug);
-    assert.equal(new Set(related).size, related.length);
-    assert.ok(!related.includes(template.slug));
-    assert.ok(related.every(slug => publicSlugs.has(slug)));
-    const group = groups.find(items => items.includes(template.slug))!;
-    assert.equal(related.filter(slug => group.includes(slug)).length, Math.min(group.length - 1, 4));
+    const group = templateCatalog.filter(item => item.collection === template.collection);
+    const index = group.findIndex(item => item.slug === template.slug);
+    const expected = Array.from({ length: Math.min(5, group.length - 1) }, (_, offset) => group[(index + offset + 1) % group.length].slug);
+    const related = getRelatedTemplates(template.slug);
+    assert.deepEqual(related.map(item => item.slug), expected, template.slug);
+    assert.equal(new Set(related.map(item => item.slug)).size, related.length);
+    assert.ok(related.every(item => item.collection === template.collection && item.slug !== template.slug));
   }
   assert.deepEqual(getRelatedTemplates("unknown-template"), []);
+  const cinematic = templateCatalog.find(item => item.collection === "Cinematic")!;
+  assert.equal(getRelatedTemplates(cinematic.slug).length, 4);
+  assert.ok(new Set(templateCatalog.map(item => getRelatedTemplates(item.slug).map(peer => peer.slug).join(","))).size > 5);
 });
 
-test("every template can reach every other template through related links alone", () => {
-  for (const template of templateCatalog) {
-    const reached = new Set([template.slug]);
-    const pending = [template.slug];
-    while (pending.length) {
-      for (const next of getRelatedTemplates(pending.shift()!)) {
-        if (!reached.has(next.slug)) { reached.add(next.slug); pending.push(next.slug); }
-      }
-    }
-    assert.equal(reached.size, templateCatalog.length, template.slug);
-  }
+test("the three requested recommendation examples match exactly", () => {
+  assert.deepEqual(getRelatedTemplates("toc-toc-dance-ai").map(item => item.slug), ["wassup-in-a-minute-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "jme-ai-video"]);
+  assert.deepEqual(getRelatedTemplates("epic-dunk-ai").map(item => item.slug), ["window-peeper-ai", "millionaire-ai", "ai-arrest-ai", "coffee-making-ai", "first-time-in-a-fancy-cafe-ai"]);
+  assert.deepEqual(getRelatedTemplates("first-time-in-a-fancy-cafe-ai").map(item => item.slug), ["first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "my-ride-is-here-ai"]);
 });
 
 test("existing sibling mentions become canonical links without altering paragraph text", () => {

@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 import { siteProfile } from "../config/siteProfile.ts";
 
+/** Home-only image configuration. Existing page and template cards are unchanged. */
+export const HOME_SHARE_IMAGE = {
+  url: new URL("/api/share/home", siteProfile.domain).href,
+  width: 1200, height: 630,
+  type: "image/jpeg",
+  alt: "FaceOnTrend AI video template gallery",
+} as const;
+export const HOME_SHARE_POSTER_SLUGS = [
+  "halloween-dance-ai", "first-time-in-a-fancy-cafe-ai", "damon-salvatore-ai",
+  "flamingo-float-ai", "my-ride-is-here-ai",
+] as const;
+
 /** Shared page-level image metadata; existing text metadata stays with each page. */
 export const pageShareImages = {
   templates: { topic: "All AI Video Templates", subtitle: "Dance, comedy, cinematic scenes and trending formats" },
