@@ -65,7 +65,7 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <span>Good ideas deserve a first take.</span>
-        <nav aria-label="Footer"><Link href="/templates">All AI video templates</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/acceptable-use-policy">Acceptable use</Link></nav>
+        <nav aria-label="Footer"><Link href="/templates">All AI video templates</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/acceptable-use-policy">Acceptable use</Link><Link href="/refund">Refund Policy</Link></nav>
         <span>© FaceOnTrend · Support: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></span>
       </footer>
     </main>
