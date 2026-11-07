@@ -22,6 +22,19 @@ export function nanoApiPromptForTemplate(
       : "Include every uploaded subject as a distinct member of the cast. Choose their stage positions freely, without fixed image-to-position mapping. Keep their identities stable across shots and assign the reference choreography naturally. Add new AI-created extras beyond the uploaded cast to match approximately the source ensemble size.";
     return `${template.wan3Prompt?.trim() ?? ""} ${cast}. ${assignment}`.trim();
   }
+  if (template.id === "tiny-desk-ai") {
+    const roles = ["lead singer shown in the solo close-ups", "keys player seated at the keyboard in the front band shot", "sax player shown in the saxophone close-up", "back-left singer as seen by the viewer in the band shot", "back-right singer as seen by the viewer in the band shot"];
+    if (photoSlots.length < 1 || photoSlots.length > 5 || photoSlots[0] !== 1 || photoSlots.some((slot, i) => !Number.isInteger(slot) || slot < 1 || slot > 5 || (i > 0 && slot <= photoSlots[i - 1]))) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    const cast = photoSlots.map((slot, i) => `@Image${i + 1} is the ${roles[slot - 1]}. Keep this subject in that role across all shots.`);
+    const empty = roles.filter((_, i) => !photoSlots.includes(i + 1)).map(role => `The ${role} must be a new fictional AI musician unrelated to every original source performer.`);
+    return [template.wan3Prompt?.trim() ?? "", ...cast, ...empty].join(" ").trim();
+  }
+  if (template.id === "dame-hombro-ai") {
+    const count = photoSlots.length;
+    if (count < 1 || count > 3 || photoSlots.some((slot, index) => slot !== index + 1)) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    const cast = photoSlots.map((_, i) => `@Image${i + 1} defines distinct performer ${i + 1}`).join(". ");
+    return `${template.wan3Prompt?.trim() ?? ""} ${cast}. Show exactly ${count} distinct uploaded subject${count === 1 ? "" : "s"} and no other people. @Image1 follows the foreground lead's movements. ${count > 1 ? "The other uploaded subjects follow the accompanying shoulder choreography." : "Omit both accompanying source performers entirely."} Every unuploaded source role must be absent, not filled by a source performer or an AI extra.`.trim();
+  }
   if (template.id === "toc-toc-dance-ai") {
     const count = photoSlots.length;
     if (count < 1 || count > 4 || photoSlots.some((slot, index) => slot !== index + 1)) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");

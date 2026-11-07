@@ -6,7 +6,7 @@ import { splitTemplateMentions } from "../lib/seo/templateMentions.ts";
 import { getTemplateEditorialContent } from "../lib/config/templateEditorialContent.ts";
 
 const groups = [
-  ["halloween-dance-ai", "jisoo-addicted-dance-ai", "bad-times-ai", "dime-dime-baby-ai", "chipmunks-dance-ai", "hop-hop-hop-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "burning-bridges-ai"],
+  ["halloween-dance-ai", "jisoo-addicted-dance-ai", "bad-times-ai", "dime-dime-baby-ai", "chipmunks-dance-ai", "hop-hop-hop-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai"],
   ["ai-arrest-ai", "bulin-47-ai", "closing-door-prank-ai", "my-ride-is-here-ai", "epic-dunk-ai"],
   ["damon-salvatore-ai", "end-of-watch-ai", "58th-floor-ai"],
   ["first-time-at-a-fancy-restaurant-ai", "first-time-in-a-fancy-cafe-ai", "window-peeper-ai", "jme-ai-video", "money-flex-ai", "millionaire-ai", "coffee-making-ai", "flamingo-float-ai", "2027-new-year-ai-trend", "bicep-heart-ai"],

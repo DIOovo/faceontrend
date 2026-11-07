@@ -60,6 +60,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1282
   },
+  "/posters/dame-hombro-ai.webp": {
+    "width": 560,
+    "height": 752
+  },
   "/posters/damon-salvatore-portrait.webp": {
     "width": 640,
     "height": 1136
@@ -151,6 +155,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/my-ride-is-here-crash.webp": {
     "width": 1920,
     "height": 1080
+  },
+  "/posters/tiny-desk-ai.webp": {
+    "width": 720,
+    "height": 1280
   },
   "/posters/toc-toc-dance-ai.webp": {
     "width": 576,

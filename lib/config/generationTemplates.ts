@@ -1189,4 +1189,102 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 5
 },
+{
+  "id": "dame-hombro-ai",
+  "display": {
+    "order": 29,
+    "publishedAt": "2026-11-07T19:39:29+08:00",
+    "updatedAt": "2026-11-07T19:39:29+08:00",
+    "title": "Dame Hombro AI",
+    "pageTitle": "Dame Hombro AI Video Generator",
+    "seoTitle": "Dame Hombro AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Dame Hombro AI dance video from 1\u20133 photos. Follow the shoulder moves in a roughly 15-second clip, with only your uploaded cast at 480P\u20131080P.",
+    "heroDescription": "Bring your photos into the Dame Hombro shoulder dance. Create a solo, duo or trio performance with only the subjects you upload.",
+    "shortTitle": "Hombro",
+    "category": "Shoulder dance trend",
+    "description": "One, two or three uploaded subjects follow the Dame Hombro shoulder dance.",
+    "collection": "Dance & music",
+    "tone": "amber",
+    "posterUrl": "/posters/dame-hombro-ai.webp",
+    "showFile": "hombro.mp4"
+  },
+  "title": {
+    "en": "Dame Hombro",
+    "es": "Dame Hombro",
+    "de": "Dame Hombro",
+    "it": "Dame Hombro"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Dame Hombro shoulder-dance performance guided by @Video1. Use the uploaded subjects as the only people in the generated video. Follow the reference shoulder movements, hand gestures, timing, camera and street setting. Preserve each uploaded subject's recognizable features, clothing or markings, proportions and species-appropriate anatomy throughout. Uploaded pets, animals and illustrated characters keep their own species and appearance. None of the original performers, faces, hairstyles or distinctive outfits may appear unless independently shown in an uploaded image. Do not preserve unuploaded source performers, introduce AI extras, duplicate subjects or fill empty roles. Do not add text, logos, watermarks or unrelated scenes.",
+  "durationSeconds": [
+    15
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "15": "hombro/hombroreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 3
+},
+{
+  "id": "tiny-desk-ai",
+  "display": {
+    "order": 30,
+    "publishedAt": "2026-11-07T20:05:34+08:00",
+    "updatedAt": "2026-11-07T20:05:34+08:00",
+    "title": "Tiny Desk AI",
+    "pageTitle": "Outstanding Tiny Desk AI Video Generator",
+    "seoTitle": "Tiny Desk AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create an Outstanding Tiny Desk AI video from 1\u20135 photos. Cast the lead, keys, sax and backing singers in a 19-second band clip with AI musicians.",
+    "heroDescription": "Your lead singer. Your band. Cast one to five photos in the Outstanding Tiny Desk performance, with fictional AI musicians in the seats you leave open.",
+    "shortTitle": "Tiny Desk",
+    "category": "Desk concert performance",
+    "description": "Cast the lead singer and optional band members in an Outstanding Tiny Desk performance.",
+    "collection": "Dance & music",
+    "tone": "amber",
+    "posterUrl": "/posters/tiny-desk-ai.webp",
+    "showFile": "TinyDesk.mp4"
+  },
+  "title": {
+    "en": "Tiny Desk",
+    "es": "Tiny Desk",
+    "de": "Tiny Desk",
+    "it": "Tiny Desk"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Outstanding Tiny Desk band performance guided by @Video1. The source guides performance gestures, instrument playing, shot order, camera, setting and timing only. Uploaded photos define the cast and their own recognizable features, clothing or markings, body proportions and species-appropriate anatomy. Keep uploaded pets, animals and illustrated characters in their own species and appearance. Maintain a five-person band with one lead singer, keys, sax and two back-row singers. Every unuploaded seat must be a distinct fictional AI musician, never the original performer. Exclude all source identities, recognizable source clothing, team insignia and logos unless independently shown in an uploaded image. Do not clone uploaded subjects into empty seats, move identities between roles, add extra band members, captions or watermarks.",
+  "durationSeconds": [
+    19
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "19": "TinyDesk/TinyDeskreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 5
+},
 ];

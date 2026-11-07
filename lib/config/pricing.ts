@@ -98,6 +98,14 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "tiny-desk-ai": {
+    durationSeconds: [19],
+    creditsByResolution: { "480P": 127, "720P": 317, "1080P": 887 },
+  },
+  "dame-hombro-ai": {
+    durationSeconds: [15],
+    creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
+  },
   "burning-bridges-ai": {
     durationSeconds: [29],
     creditsByResolution: { "480P": 193, "720P": 483, "1080P": 1353 },

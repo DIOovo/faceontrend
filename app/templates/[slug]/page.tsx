@@ -42,6 +42,8 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
   "burning-bridges-ai": "One photo follows the foreground lead’s choreography; the rest of the cast is AI-generated. With multiple photos, positions are not fixed. AI-created extras keep the ensemble close to the reference size. Original reference characters are excluded. The reference is approximately 28.83 seconds; pricing uses the 29-second tier.",
+  "tiny-desk-ai": "Lead is required. Keys, Sax, Back left and Back right are optional fixed band seats. Left and right are from the viewer’s perspective in the band shot. Empty seats use new fictional AI musicians, not the original performers.",
+  "dame-hombro-ai": "Upload Image 1 for the lead; Image 2 and Image 3 are optional additional performers. Only uploaded subjects appear. Unuploaded reference performers are omitted, not filled with AI extras.",
   "wassup-in-a-minute-ai": "Upload one photo for the single illustrated subject. Choose one of the four reference versions before uploading. The original clips are around 3.5 seconds, with a 4-second minimum pricing tier. Their original 16:9 frame and side bars are preserved.",
   "toc-toc-dance-ai": "Upload 1–4 photos in cast order. Each photo identifies one dancer. Only the uploaded subjects are requested in the output; unuploaded reference performers are omitted.",
   "money-flex-ai": "Upload one photo for the main performer. A waist-up or fuller view provides useful body and clothing context for the cash-bundle gestures.",
@@ -66,7 +68,8 @@ function templateUploadGuidance(template: (typeof generationTemplates)[number]):
       ? `Upload one to ${max} photos, and each photo becomes one member of the cast.`
       : `Upload ${min} or ${max} photos.`;
   const orderNote = PHOTO_ORDER_NOTES[template.id];
-  const outputSpec = template.id === "my-ride-is-here-ai"
+  const outputSpec = template.id === "dame-hombro-ai" ? "The reference is approximately 15.04 seconds in its original 560×752 portrait frame. Choose 480P / 720P / 1080P; pricing uses the 15-second tier. Motion-control output follows the reference framing."
+    : template.id === "my-ride-is-here-ai"
     ? "Choose Crash for 6 seconds or Car / Traffic Stop for 12 seconds. Output is 9:16 at 480P / 720P / 1080P. Generation uses your photo and the selected prompt, without a reference video."
     : template.referenceVersions?.length
     ? `The references are short clips around 3.5 seconds in their original ${template.aspectRatios[0]} frame. Choose ${template.resolutions.join(" / ")}; pricing uses a 4-second minimum.`

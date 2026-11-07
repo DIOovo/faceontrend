@@ -23,6 +23,218 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "tiny-desk-ai": {
+  "heading": "What Is the Outstanding Tiny Desk AI Trend?",
+  "paragraphs": [
+    "Outstanding Tiny Desk AI brings your photos into an intimate band-performance scene. The format combines a featured lead singer, keyboard playing, saxophone moments and two backing singers, with camera cuts between individual performers and the group. FaceOnTrend uses the uploaded performance reference to guide gestures, instrument movement and timing. You cast the lead from one required photo and decide whether to add your own subjects to any of the four optional band seats. You do not need to record a performance, write a scene prompt or assemble an editing timeline.",
+    "Each upload stays attached to its named role rather than shifting to the next available seat. Lead controls the main singer in the solo close-ups; Keys controls the keyboard player; Sax controls the saxophone player; Back left and Back right identify the backing singers as seen by the viewer. Leave any optional seat empty to use a new fictional AI musician, not an original source performer. The clip is approximately nineteen seconds in vertical 9:16 framing. Choose your resolution, review the Credits quote and complete the required permissions before generating. Check every cast member and instrument in the finished result, because AI likeness and movement can vary. For another group performance, explore Burning Bridges AI or Jisoo Addicted Dance AI."
+  ],
+  "aliases": [
+    "Outstanding Tiny Desk AI",
+    "Tiny Desk AI band video",
+    "Tiny Desk concert meme"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make Your Tiny Desk AI Video",
+      "subsections": [
+        {
+          "heading": "1. Cast the Lead and Band Seats",
+          "paragraph": "Upload a clear Lead photo, then optionally add Keys, Sax, Back left and Back right photos. Each field keeps its own role even when earlier optional fields are empty. Use one intended subject per image and select photos you are authorized to use."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Quote",
+          "paragraph": "Choose 480P, 720P or 1080P for the nineteen-second tier. The reference and scene instructions are configured already. Review the Credits cost or available 720P One-Time Pass and confirm all photo authorizations before generating."
+        },
+        {
+          "heading": "3. Review and Download the Band Performance",
+          "paragraph": "Watch the full result, including the lead close-ups, keyboard, saxophone and group shots. Check whether every uploaded subject appears in the intended role and review any generated musician or audio before sharing. Processing time depends on the provider and queue."
+        }
+      ]
+    },
+    {
+      "heading": "Five Fixed Roles for Your Tiny Desk Band",
+      "subsections": [
+        {
+          "heading": "Lead: Required Main Singer",
+          "paragraph": "The Lead photo identifies the main singer in the solo close-ups, including expressions and performance gestures. This photo is required whether you are casting only yourself or a full five-subject lineup."
+        },
+        {
+          "heading": "Keys and Sax: Optional Instrument Players",
+          "paragraph": "Keys is the keyboard player in the front band shot. Sax is the musician in the saxophone close-up. Upload either, both or neither. Leaving Keys empty while adding Sax does not turn the sax photo into the keyboard player."
+        },
+        {
+          "heading": "Back Left and Back Right: Optional Backing Singers",
+          "paragraph": "Left and right are from the viewer’s perspective in the group shot. These fields identify the two back-row singers. Choose either seat independently; the other becomes a fictional AI musician if left empty."
+        }
+      ]
+    },
+    {
+      "heading": "What Happens When You Upload Only One Photo?",
+      "paragraphs": [
+        "The uploaded subject performs as the lead singer. The remaining four seats use distinct fictional AI musicians. The prompt excludes original source faces, recognizable costumes and team insignia unless independently shown in an uploaded photo.",
+        "With two to four uploads, each selected seat uses its own photo and only the unselected seats are AI-generated. With five uploads, all five band roles use your subjects. The model is instructed not to duplicate one subject into another seat or move identities between roles. Review the result because these instructions are not a guarantee of perfect role fidelity."
+      ]
+    },
+    {
+      "heading": "Tiny Desk Output Specifications and Credits",
+      "paragraphs": [
+        "The uploaded performance measures approximately 19.06 seconds and uses a vertical 9:16 frame. Motion-control generation follows that reference; FaceOnTrend quotes the nineteen-second tier. Photo count does not add a surcharge to that resolution tier.",
+        "The tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The $9.99 One-Time Pass covers one selected template generation at 720P through its separate entitlement workflow. The quote shown before submission comes from the same server-owned pricing table used for charging."
+      ]
+    },
+    {
+      "heading": "Photo Tips for Lead, Keys, Sax and Backing Singers",
+      "paragraphs": [
+        "Use sharp, well-lit images with visible features and one subject per photo. A chest-up or fuller view provides useful clothing and proportion information. Avoid crowded group shots, heavy filters, strong shadows and objects covering important features.",
+        "Only use photos and likenesses you own or have permission to use. Existing safety checks apply to every image. Pets or illustrated characters keep their own appearance and species, with actions adapted to their anatomy. Complex instrument contact and fast gestures still require careful review."
+      ]
+    },
+    {
+      "heading": "Review Your Tiny Desk Parody Before Sharing",
+      "paragraphs": [
+        "This is an AI-generated band scene, not an official concert or evidence of a real musical performance. FaceOnTrend is not affiliated with NPR, Tiny Desk, Charlie Wilson, The Gap Band or other people and organizations associated with the trend.",
+        "Check the soundtrack and your rights before publishing, and follow platform requirements for labeling AI-generated media. This page does not provide the reference site’s free-preview service, subscription offers or retention promises. Use FaceOnTrend’s displayed purchase and storage terms. For a different cast format, compare Dame Hombro AI or Chipmunks Dance AI."
+      ]
+    }
+  ],
+  "faqHeading": "Tiny Desk AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos can I upload?",
+      "answer": "Upload one to five photos. Lead is required. Keys, Sax, Back left and Back right are optional fixed roles."
+    },
+    {
+      "question": "Can I use only a lead photo?",
+      "answer": "Yes. Your subject performs as the lead, while all four optional band seats become distinct fictional AI musicians rather than the original source performers."
+    },
+    {
+      "question": "Can I add Sax without adding Keys?",
+      "answer": "Yes. Each upload is bound to its named role. A Sax photo still controls the saxophone player when Keys is empty; the keyboard seat uses a fictional AI musician."
+    },
+    {
+      "question": "Which side is Back left?",
+      "answer": "Back left and Back right are from the viewer’s perspective in the band shot. They identify the two back-row singers and are independent optional seats."
+    },
+    {
+      "question": "How long is the Tiny Desk AI video?",
+      "answer": "The uploaded source is approximately 19.06 seconds in vertical 9:16 framing. The output follows the reference, and the Credits quote uses the nineteen-second tier."
+    },
+    {
+      "question": "Does adding more band photos cost more?",
+      "answer": "No photo-count surcharge is added. The nineteen-second tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The available $9.99 One-Time Pass covers one 720P generation."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Is this an official Tiny Desk concert?",
+      "answer": "No. This is an independent AI parody template. Review the output, use authorized photos and soundtrack material, and follow platform AI-labeling requirements. No official artist or broadcaster endorsement is implied."
+    }
+  ]
+},
+  "dame-hombro-ai": {
+  "heading": "What Is the Dame Hombro AI Dance Trend?",
+  "paragraphs": [
+    "Dame Hombro AI brings your photos into a short shoulder-led dance performance. The movement combines upper-body rhythm, hand gestures and playful reactions in a street setting. FaceOnTrend uses your uploaded reference to guide the choreography and camera, while the photos identify the performers in the new video. This version supports a solo, duo or trio: upload one main subject and optionally add two more. You do not need to film the movements yourself or write a scene prompt. Choose clear images of subjects you are authorized to use.",
+    "Only uploaded subjects belong in the result. With one photo, the subject follows the foreground lead while both accompanying reference performers are omitted. With two photos, the prompt requests exactly two distinct subjects. Three photos create the full uploaded trio. No original reference identities or AI extras should fill unuploaded roles. The source measures approximately 15.04 seconds and keeps its original portrait framing; the quote uses the fifteen-second tier. Choose 480P, 720P or 1080P and review the cost before generating. AI results can vary, so check cast count, identity and movement before sharing. For other group routines, explore Toc Toc Dance AI, Chipmunks Dance AI or Jisoo Addicted Dance AI."
+  ],
+  "aliases": [
+    "Dame Hombro dance",
+    "Dame Hombro shoulder dance",
+    "Dame Hombro AI trend"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Dame Hombro AI Video",
+      "subsections": [
+        {
+          "heading": "1. Add Your Performer Photos",
+          "paragraph": "Upload Image 1 for the lead performer. Image 2 and Image 3 are optional additional subjects. Use one subject per image, with clear features and enough body visible to guide clothing and proportions. Supported images are JPG, PNG and WEBP, up to 5 MB each."
+        },
+        {
+          "heading": "2. Review Resolution and Cost",
+          "paragraph": "Choose 480P, 720P or 1080P and review the displayed Credits quote. The reference and shoulder-dance instructions are already configured. Complete the photo permissions before generating, or use the available 720P One-Time Pass through its normal purchase flow."
+        },
+        {
+          "heading": "3. Generate and Check the Cast",
+          "paragraph": "Review the completed movement and every visible subject. A solo should contain one uploaded subject, a duo two and a trio three. The instructions exclude the original reference performers and extra people, but AI mistakes can still occur. Check the finished video before downloading or publishing."
+        }
+      ]
+    },
+    {
+      "heading": "Solo, Duo and Trio: How the Photos Are Used",
+      "paragraphs": [
+        "Image 1 follows the foreground lead’s choreography. Additional images identify separate accompanying performers, with their own recognizable appearance. The uploaded photos guide identity and clothing; the reference supplies shoulder movement, gestures and camera timing.",
+        "Uploading fewer than three photos does not keep the remaining source performers. Those roles are omitted, with no AI-generated crowd or duplicate uploaded subject filling the gap. Each subject should remain visually consistent across the full clip."
+      ]
+    },
+    {
+      "heading": "What Happens in the Dame Hombro Video?",
+      "paragraphs": [
+        "The source shows three performers moving their shoulders and hands together in front of a street shutter. The foreground lead carries the main action while the accompanying performers respond to the rhythm. The camera stays close enough to show expressions and upper-body gestures.",
+        "The configured prompt follows that routine and setting with a new uploaded cast. It does not ask to preserve the original people or their distinctive outfits. A single-photo result uses only the lead action, while additional photos add accompanying choreography."
+      ]
+    },
+    {
+      "heading": "Dame Hombro Duration, Framing and Credits",
+      "paragraphs": [
+        "The uploaded reference is approximately 15.04 seconds long, with a 560×752 portrait frame. Motion-control generation follows that reference framing rather than promising a different crop. FaceOnTrend quotes the fifteen-second tier, separately from processing time.",
+        "The tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. Photo count does not change that resolution quote. The $9.99 One-Time Pass covers one generation at 720P through its separate entitlement workflow. Review the quote shown before submitting."
+      ]
+    },
+    {
+      "heading": "Photo Tips for the Shoulder Dance",
+      "paragraphs": [
+        "Choose a sharp image with unobstructed features and even light. A full or partial body view gives the model more information about clothing and proportions than a tightly cropped face. Avoid crowded group shots, heavy filters and strong shadows across the subject.",
+        "Use images and likenesses you own or have permission to use. Uploaded animals or illustrated characters keep their species and recognizable features, with movement adapted to their anatomy. Fast hands, identity consistency and the requested cast count still need careful review in the result."
+      ]
+    },
+    {
+      "heading": "Sharing Your Dame Hombro AI Video",
+      "paragraphs": [
+        "Review the output as AI-generated media rather than genuine footage of someone performing. Check any soundtrack and other rights before publishing, and use the destination platform’s AI disclosures where required. FaceOnTrend does not grant rights to third-party songs, artists, names or likenesses.",
+        "The reference site describes a different freestyle source and its own payment options. This FaceOnTrend page uses your uploaded shoulder-dance clip and the specifications shown here. For another gesture routine, explore Bicep Heart AI; each template keeps its own cast rules and pricing."
+      ]
+    }
+  ],
+  "faqHeading": "Dame Hombro AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos does Dame Hombro AI use?",
+      "answer": "Upload one to three photos. Image 1 is the lead; Image 2 and Image 3 are optional additional performers. Use a separate image for each intended subject."
+    },
+    {
+      "question": "What happens if I upload only one or two photos?",
+      "answer": "The prompt requests exactly the uploaded number of subjects. Unuploaded source roles are omitted, not kept as original performers and not filled with AI extras."
+    },
+    {
+      "question": "Do the original video people appear in the result?",
+      "answer": "The configured instructions explicitly exclude original source identities and distinctive outfits unless independently shown in an uploaded photo. AI can still make mistakes, so review the generated result before sharing."
+    },
+    {
+      "question": "Do I need to film the dance or write a prompt?",
+      "answer": "No. Your photos identify the subjects. The configured reference and prompt guide the shoulder choreography, gestures and camera timing through NanoAPI Genjutsu 1.0."
+    },
+    {
+      "question": "How long is the video and what is its frame?",
+      "answer": "The source measures approximately 15.04 seconds in a 560×752 portrait frame. Generated motion follows the reference framing, and pricing uses the fifteen-second tier."
+    },
+    {
+      "question": "How much does Dame Hombro cost?",
+      "answer": "The fifteen-second tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+    },
+    {
+      "question": "Are Credits returned if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Can I post my Dame Hombro video?",
+      "answer": "Use authorized photos and likenesses, review the finished video and any soundtrack rights, and follow the platform’s AI-labeling rules. FaceOnTrend is not affiliated with the source performers or music rights holders."
+    }
+  ]
+},
   "burning-bridges-ai": {
   "heading": "What Is Burning Bridges AI?",
   "paragraphs": [

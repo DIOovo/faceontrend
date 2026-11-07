@@ -1,4 +1,5 @@
 "use client";
+import { TINY_DESK_PHOTO_ROLES } from "@/lib/config/tinyDeskPhotoRoles";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -80,8 +81,10 @@ export function GeneratorTool({
     { id: "16:9", enabled: aspectRatio === "16:9" },
   ];
   const [file, setFile] = useState<File | null>(null);
+  const tinyDesk = templateId === "tiny-desk-ai";
+  const hombro = templateId === "dame-hombro-ai";
   const chipmunks = templateId === "chipmunks-dance-ai";
-  const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null]);
+  const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null, null]);
   const [additionalFiles, setAdditionalFiles] = useState<File[]>([]);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [file2, setFile2] = useState<File | null>(null);
@@ -368,7 +371,11 @@ export function GeneratorTool({
       setErrorMsg(t.toolBusy);
       return;
     }
-    if (chipmunks) {
+    if (tinyDesk) {
+      if (!roleFiles[0]) return setErrorMsg("Please upload the Lead photo. All four band seats are optional.");
+    } else if (hombro) {
+      if (!roleFiles[0]) return setErrorMsg("Please upload Image 1. Image 2 and Image 3 are optional.");
+    } else if (chipmunks) {
       if (roleFiles.slice(0, 3).some((item) => !item)) return setErrorMsg("Upload the Center, Left and Right photos. Background is optional.");
     } else {
     if (!file && !file2) return setErrorMsg(t.toolErrorNoFile);
@@ -386,12 +393,12 @@ export function GeneratorTool({
 
     try {
       const fd = new FormData();
-      const primaryFile = chipmunks ? roleFiles[0] : file ?? file2;
+      const primaryFile = (chipmunks || hombro || tinyDesk) ? roleFiles[0] : file ?? file2;
       if (!primaryFile) return setErrorMsg(t.toolErrorNoFile);
       fd.set("photo", primaryFile);
-      if (chipmunks) {
-        roleFiles.slice(1).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
-        fd.set("photoSlots", roleFiles.flatMap((item, index) => item ? [index + 1] : []).join(","));
+      if (chipmunks || hombro || tinyDesk) {
+        roleFiles.slice(1, tinyDesk ? 5 : hombro ? 3 : 4).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
+        fd.set("photoSlots", (hombro ? roleFiles.slice(0, 3).filter(Boolean).map((_, i) => i + 1) : roleFiles.flatMap((item, index) => item ? [index + 1] : [])).join(","));
       } else {
       if (file && file2) fd.append("additionalPhotos", file2);
       additionalFiles.forEach((item) => fd.append("additionalPhotos", item));
@@ -516,7 +523,7 @@ export function GeneratorTool({
         </div>
       ) : (
         <div className="generator-form flex flex-col gap-5">
-          {chipmunks ? <RolePhotoUploads files={roleFiles} disabled={busy} onChange={(index, next) => {
+          {(chipmunks || hombro || tinyDesk) ? <RolePhotoUploads roles={tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
           }} /> : maxPhotos === 2 ? (
@@ -712,12 +719,12 @@ export function GeneratorTool({
                       : "border-zinc-700 hover:border-zinc-500"
                   } ${!a.enabled ? "cursor-not-allowed opacity-40" : ""}`}
                 >
-                  <span className="block text-sm font-bold">{a.id}</span>
+                  <span className="block text-sm font-bold">{hombro && a.id === "9:16" ? "Source portrait" : a.id}</span>
                 </button>
               ))}
             </div>
             <p className="mt-2 text-[11px] leading-snug text-zinc-500">
-              {aspectRatio === "16:9" ? "This template follows the horizontal reference video (16:9). Vertical output is not offered for this scene." : t.toolAspectUnsupportedReason}
+              {hombro ? "Output follows the original 560×752 portrait reference frame." : aspectRatio === "16:9" ? "This template follows the horizontal reference video (16:9). Vertical output is not offered for this scene." : t.toolAspectUnsupportedReason}
             </p>
           </div>
 

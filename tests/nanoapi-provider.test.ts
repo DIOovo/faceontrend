@@ -199,7 +199,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 28);
+  assert.equal(nanoTemplates.length, 30);
   for (const template of nanoTemplates) {
     if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
@@ -237,7 +237,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -588,4 +588,41 @@ test("Burning Bridges follows lead motion for one photo and adds new extras for 
   }
   for(const slots of [[],[2],[1,3],[1,2,3,4,5,6]])assert.throws(()=>nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},slots),/PHOTO_SLOT_UNSUPPORTED/);
   assert.deepEqual((["480P","720P","1080P"]as const).map(r=>getTemplateGenerationCredits(t.id,29,r)),[193,483,1353]);
+});
+
+test("Dame Hombro requests exactly the uploaded cast and omits all original source performers", () => {
+  const t=generationTemplates.find(x=>x.id==='dame-hombro-ai')!;
+  assert.equal(t.minPhotos,1);assert.equal(t.maxPhotos,3);
+  assert.equal(t.referenceByDuration[15],'hombro/hombroreference.mp4');
+  for(let n=1;n<=3;n++){
+    const slots=Array.from({length:n},(_,i)=>i+1);
+    const prompt=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},slots)!;
+    assert.match(prompt,new RegExp(`Show exactly ${n} distinct uploaded subject`));
+    for(const i of slots)assert.match(prompt,new RegExp('@Image'+i));
+    assert.doesNotMatch(prompt,new RegExp('@Image'+(n+1)));
+    assert.match(prompt,/Every unuploaded source role must be absent/);assert.match(prompt,/or an AI extra/);
+    assert.doesNotMatch(prompt,/replace|swap/i);
+    assert.equal(buildNanoApiRequestBody({imageUrls:slots.map(i=>`https://example.invalid/${i}.webp`),videoUrl:'https://example.invalid/hombro.mp4',resolution:'720P',minImages:1,maxImages:3,prompt}).prompt,prompt);
+  }
+  for(const slots of [[],[2],[1,3],[1,2,3,4]])assert.throws(()=>nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},slots),/PHOTO_SLOT_UNSUPPORTED/);
+  assert.deepEqual((["480P","720P","1080P"] as const).map(r=>getTemplateGenerationCredits(t.id,15,r)),[100,250,700]);
+});
+
+test("Tiny Desk retains every fixed seat when optional uploads have gaps", () => {
+  const t=generationTemplates.find(x=>x.id==='tiny-desk-ai')!;
+  assert.equal(t.minPhotos,1);assert.equal(t.maxPhotos,5);
+  assert.equal(t.referenceByDuration[19],'TinyDesk/TinyDeskreference.mp4');
+  const roles=['lead singer','keys player','sax player','back-left singer','back-right singer'];
+  for(let mask=0;mask<16;mask++){
+    const slots=[1,...[2,3,4,5].filter((_,i)=>mask&(1<<i))];
+    const prompt=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},slots)!;
+    for(const [i,slot]of slots.entries())assert.match(prompt,new RegExp(`@Image${i+1} is the ${roles[slot-1]}`));
+    assert.doesNotMatch(prompt,new RegExp('@Image'+(slots.length+1)));
+    for(const slot of [2,3,4,5].filter(x=>!slots.includes(x)))assert.match(prompt,new RegExp(`The ${roles[slot-1]}.*must be a new fictional AI musician`));
+    assert.equal(buildNanoApiRequestBody({imageUrls:slots.map(i=>`https://example.invalid/${i}.webp`),videoUrl:'https://example.invalid/tiny.mp4',resolution:'720P',minImages:1,maxImages:5,prompt}).prompt,prompt);
+  }
+  const sparse=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},[1,5])!;
+  assert.match(sparse,/@Image2 is the back-right singer/);assert.doesNotMatch(sparse,/@Image2 is the keys/);
+  for(const slots of [[],[2],[1,1],[1,5,3],[1,6],[1,NaN]])assert.throws(()=>nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},slots),/PHOTO_SLOT_UNSUPPORTED/);
+  assert.deepEqual((["480P","720P","1080P"]as const).map(r=>getTemplateGenerationCredits(t.id,19,r)),[127,317,887]);
 });

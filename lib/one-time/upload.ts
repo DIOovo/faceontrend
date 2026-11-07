@@ -33,7 +33,8 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
     photoSlots.length !== files.length ||
     photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > template.maxPhotos) ||
     new Set(photoSlots).size !== photoSlots.length ||
-    (template.id !== "jisoo-addicted-dance-ai" && photoSlots.some((slot, index) => slot !== index + 1))
+    (template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
+    (template.id === "tiny-desk-ai" && (photoSlots[0] !== 1 || photoSlots.some((slot, i) => i > 0 && slot <= photoSlots[i - 1])))
   ) {
     throw new Error("PHOTO_SLOT_UNSUPPORTED");
   }
