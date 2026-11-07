@@ -22,6 +22,12 @@ export function ConfiguredDocument({ kind }: { kind: "about" | LegalKind }) {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-3xl font-black tracking-tight">{page.title}</h1>
         <p className="mt-6 text-sm leading-7 text-zinc-300">{page.body}</p>
+        {kind === "refund" && (
+          <div className="mt-6 rounded-xl border border-zinc-700 bg-zinc-900/60 p-5">
+            <a href={`mailto:${site.supportEmail}?subject=FaceOnTrend%20Refund%20Request`} className="inline-flex rounded-lg bg-lime-400 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-lime-300">Request a Refund</a>
+            <p className="mt-3 text-sm leading-6 text-zinc-300">Email <a className="text-lime-400 underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> with your order ID and purchase email. Do not include full payment-card details. Refunds are subject to the policy below.</p>
+          </div>
+        )}
         {page.supplemental.map((section) => (
           <section key={section.title} className="mt-9">
             <h2 className="text-xl font-bold text-zinc-100">{section.title}</h2>

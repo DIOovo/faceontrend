@@ -327,7 +327,7 @@ export const pages = {
         {
           title: "Payment refund",
           paragraphs: [
-            "An approved payment refund is returned to the original payment method through Waffo. A refund is not created merely because credits are returned to a service balance or a One-Time Pass is restored.",
+            "An approved payment refund is returned to the original payment method through the provider that processed the order (Waffo or Dodo, as applicable). A refund is not created merely because credits are returned to a service balance or a One-Time Pass is restored.",
           ],
         },
         {
