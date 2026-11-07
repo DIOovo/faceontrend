@@ -199,7 +199,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 21);
+  assert.equal(nanoTemplates.length, 28);
   for (const template of nanoTemplates) {
     if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
@@ -237,7 +237,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -487,4 +487,105 @@ test("Money Flex sends one subject and its cash sequence to NanoAPI at fifteen s
   assert.equal(buildNanoApiRequestBody(input).prompt, prompt);
   assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [...input.imageUrls, "https://example.invalid/other.png"] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
   assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 15, resolution)), [100, 250, 700]);
+});
+
+test("Bicep Heart uses one photo and its seven-second reference with shared resolution billing", () => {
+  const template = generationTemplates.find(item => item.id === "bicep-heart-ai")!;
+  assert.equal(template.provider, "nanoapi");
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.deepEqual(template.durationSeconds, [7]);
+  assert.equal(template.referenceByDuration[7], "BicepHeartAI/BicepHeartAIreference.mp4");
+  const prompt = nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, [1]);
+  assert.equal(prompt, template.prompt);
+  assert.match(prompt!, /@Image1/);
+  assert.match(prompt!, /heart beside the shoulder/);
+  assert.doesNotMatch(prompt!, /@Image2|replace|swap|face.?swap/i);
+  const input = { imageUrls: ["https://example.invalid/subject.png"], videoUrl: "https://example.invalid/bicepheart.mp4", resolution: "720P", minImages: 1, maxImages: 1, prompt };
+  assert.equal(buildNanoApiRequestBody(input).prompt, prompt);
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [...input.imageUrls, "https://example.invalid/other.png"] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 7, resolution)), [47, 117, 327]);
+  assert.equal(getTemplateGenerationCredits(template.id, 8, "720P"), null);
+});
+
+test("Closing Door Prank follows the uploaded twenty-second family reference with one runner photo", () => {
+  const template = generationTemplates.find(item => item.id === "closing-door-prank-ai")!;
+  assert.equal(template.provider, "nanoapi");
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.deepEqual(template.durationSeconds, [20]);
+  assert.equal(template.referenceByDuration[20], "Closingdoorprank/Closingdoorprankreference.mp4");
+  const prompt = nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, [1]);
+  assert.equal(prompt, template.prompt);
+  assert.match(prompt!, /@Image1 as the runner/);
+  assert.match(prompt!, /later reaction and close-up shots/);
+  assert.doesNotMatch(prompt!, /@Image2|replace|swap|face.?swap/i);
+  const input = { imageUrls: ["https://example.invalid/runner.png"], videoUrl: "https://example.invalid/closingdoor.mp4", resolution: "720P", minImages: 1, maxImages: 1, prompt };
+  assert.equal(buildNanoApiRequestBody(input).prompt, prompt);
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [...input.imageUrls, "https://example.invalid/other.png"] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 20, resolution)), [133, 333, 933]);
+  assert.equal(getTemplateGenerationCredits(template.id, 9, "720P"), null);
+});
+
+test("Toc Toc sends exactly the uploaded cast and only the retained doorway reference", () => {
+  const template = generationTemplates.find(item => item.id === "toc-toc-dance-ai")!;
+  assert.equal(template.provider, "nanoapi");
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 4);
+  assert.deepEqual(template.durationSeconds, [12]);
+  assert.deepEqual(template.referenceByDuration, { 12: "toctoc/toctocreference.mp4" });
+  for (const count of [1, 2, 3, 4]) {
+    const slots = Array.from({ length: count }, (_, index) => index + 1);
+    const prompt = nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, slots)!;
+    assert.ok(prompt.includes(`Show exactly ${count} distinct dancer`));
+    assert.match(prompt, /Omit every unuploaded reference dancer completely/);
+    assert.doesNotMatch(prompt, /replace|swap|face.?swap/i);
+    for (const slot of slots) assert.ok(prompt.includes(`@Image${slot} is Dancer ${slot}`));
+    assert.ok(!prompt.includes(`@Image${count + 1}`));
+    const urls = slots.map(i => `https://example.invalid/dancer-${i}.png`);
+    const body = buildNanoApiRequestBody({ imageUrls: urls, videoUrl: "https://example.invalid/toctoc.mp4", resolution: "720P", minImages: 1, maxImages: 4, prompt });
+    assert.equal(body.image_urls.length, count);
+    assert.equal(body.prompt, prompt);
+  }
+  for (const slots of [[], [2], [1, 3], [1, 2, 3, 4, 5]]) assert.throws(() => nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, slots), /NANOAPI_PHOTO_SLOT_UNSUPPORTED/);
+  assert.throws(() => buildNanoApiRequestBody({ imageUrls: Array(5).fill("https://example.invalid/person.png"), videoUrl: "https://example.invalid/toctoc.mp4", resolution: "720P", minImages: 1, maxImages: 4 }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 12, resolution)), [80, 200, 560]);
+  assert.equal(getTemplateGenerationCredits(template.id, 24, "720P"), null);
+  assert.equal(getTemplateGenerationCredits(template.id, 11, "720P"), null);
+});
+
+test("Epic Dunk binds one uploaded subject to the original basketball reference and six-second quote", () => {
+  const template = generationTemplates.find(item => item.id === "epic-dunk-ai")!;
+  assert.equal(template.provider, "nanoapi");
+  assert.equal(template.generationMode, "reference-edit");
+  assert.equal(template.minPhotos, 1); assert.equal(template.maxPhotos, 1);
+  assert.deepEqual(template.durationSeconds, [6]);
+  assert.deepEqual(template.aspectRatios, ["16:9"]);
+  assert.equal(template.referenceByDuration[6], "EpicDunk/EpicDunkreference.mp4");
+  const prompt = nanoApiPromptForTemplate({ id:template.id,wan3Prompt:template.prompt },[1]);
+  assert.equal(prompt,template.prompt); assert.match(prompt!,/one-handed slam dunk/);
+  assert.doesNotMatch(prompt!,/replace|swap|@Image2/i);
+  const input={imageUrls:["https://example.invalid/photo.webp"],videoUrl:"https://example.invalid/EpicDunkreference.mp4",resolution:"720P",minImages:1,maxImages:1,prompt};
+  const body=buildNanoApiRequestBody(input); assert.equal(body.model,"genjutsu-1.0");assert.equal(body.video_url,input.videoUrl);assert.equal(body.prompt,prompt);
+  assert.throws(()=>buildNanoApiRequestBody({...input,imageUrls:[...input.imageUrls,input.imageUrls[0]]}),/PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P","720P","1080P"] as const).map(r=>getTemplateGenerationCredits(template.id,6,r)),[40,100,280]);
+  assert.equal(getTemplateGenerationCredits(template.id,12,"720P"),null);
+});
+
+test("Burning Bridges follows lead motion for one photo and adds new extras for every cast size", () => {
+  const t=generationTemplates.find(x=>x.id==='burning-bridges-ai')!;
+  assert.equal(t.maxPhotos,5);assert.equal(t.minPhotos,1);
+  assert.equal(t.referenceByDuration[29],'burningbridges/burningbridgesreference.mp4');
+  for(let n=1;n<=5;n++){
+    const slots=Array.from({length:n},(_,i)=>i+1);
+    const prompt=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},slots)!;
+    for(const slot of slots)assert.match(prompt,new RegExp('@Image'+slot));
+    assert.match(prompt,/AI-created.*extras/);assert.match(prompt,/None of the original video characters/);
+    if(n===1)assert.match(prompt,/performs the foreground lead choreography/);
+    else assert.match(prompt,/without fixed image-to-position mapping/);
+    assert.doesNotMatch(prompt,new RegExp('@Image'+(n+1)));
+    assert.equal(buildNanoApiRequestBody({imageUrls:slots.map(i=>`https://example.invalid/${i}.webp`),videoUrl:'https://example.invalid/ref.mp4',resolution:'720P',minImages:1,maxImages:5,prompt}).prompt,prompt);
+  }
+  for(const slots of [[],[2],[1,3],[1,2,3,4,5,6]])assert.throws(()=>nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},slots),/PHOTO_SLOT_UNSUPPORTED/);
+  assert.deepEqual((["480P","720P","1080P"]as const).map(r=>getTemplateGenerationCredits(t.id,29,r)),[193,483,1353]);
 });

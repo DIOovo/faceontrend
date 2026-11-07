@@ -159,7 +159,8 @@ export const nanoApiVideoProvider: VideoProvider = {
     if (!reference && input.template.nanoApiModel !== SEEDANCE_MODEL) throw new Error("NANOAPI_REFERENCE_MISSING");
 
     // Genjutsu has no output-duration field, so the result length follows the
-    // registered reference clip (kept inside the 4-30s motion_control window);
+    // registered reference clip (API motion_control sources can be up to 30s;
+    // its minimum billed length is 4s, including shorter source clips);
     // FaceOnTrend bills its own duration-based credit tier regardless.
     const [imageUrls, videoUrl] = await Promise.all([
       Promise.all(photoRefs.map((ref) => signedInputUrl(ref!))),

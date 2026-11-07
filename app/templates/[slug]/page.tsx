@@ -12,6 +12,7 @@ import { Footer } from "@/components/layout/chrome";
 import Image from "next/image";
 import { ArrowLeft, Film } from "lucide-react";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
+import { ReferenceVersionGenerator } from "@/components/generator/ReferenceVersionGenerator";
 import { GeneratorTool } from "@/components/generator/GeneratorTool";
 import { TemplatePreviewVideo } from "@/components/templates/TemplatePreviewVideo";
 import { getTemplate as getGenerationTemplate } from "@/lib/config/templates";
@@ -39,6 +40,9 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "burning-bridges-ai": "One photo follows the foreground lead’s choreography; the rest of the cast is AI-generated. With multiple photos, positions are not fixed. AI-created extras keep the ensemble close to the reference size. Original reference characters are excluded. The reference is approximately 28.83 seconds; pricing uses the 29-second tier.",
+  "wassup-in-a-minute-ai": "Upload one photo for the single illustrated subject. Choose one of the four reference versions before uploading. The original clips are around 3.5 seconds, with a 4-second minimum pricing tier. Their original 16:9 frame and side bars are preserved.",
+  "toc-toc-dance-ai": "Upload 1–4 photos in cast order. Each photo identifies one dancer. Only the uploaded subjects are requested in the output; unuploaded reference performers are omitted.",
   "money-flex-ai": "Upload one photo for the main performer. A waist-up or fuller view provides useful body and clothing context for the cash-bundle gestures.",
   "first-time-at-a-fancy-restaurant-ai": "Upload one photo for the guest trying to use the hanging tap. The mirror reflection is the same subject; a second photo is not needed.",
   "hop-hop-hop-ai": "Upload two separate photos. Image 1 follows the performer nearest the camera in the opening frame. Image 2 follows the performer farther back. Each photo stays assigned to the same performer when they exchange positions.",
@@ -61,7 +65,11 @@ function templateUploadGuidance(template: (typeof generationTemplates)[number]):
       ? `Upload one to ${max} photos, and each photo becomes one member of the cast.`
       : `Upload ${min} or ${max} photos.`;
   const orderNote = PHOTO_ORDER_NOTES[template.id];
-  const outputSpec = `The result is a ${template.durationSeconds.join(" / ")}-second ${template.resolutions.join(" / ")} ${template.aspectRatios[0]} video.`;
+  const outputSpec = template.id === "my-ride-is-here-ai"
+    ? "Choose Crash for 6 seconds or Car / Traffic Stop for 12 seconds. Output is 9:16 at 480P / 720P / 1080P. Generation uses your photo and the selected prompt, without a reference video."
+    : template.referenceVersions?.length
+    ? `The references are short clips around 3.5 seconds in their original ${template.aspectRatios[0]} frame. Choose ${template.resolutions.join(" / ")}; pricing uses a 4-second minimum.`
+    : `The result is a ${template.durationSeconds.join(" / ")}-second ${template.resolutions.join(" / ")} ${template.aspectRatios[0]} video.`;
   return [photoCount, orderNote, outputSpec].filter(Boolean).join(" ");
 }
 
@@ -135,6 +143,28 @@ export default async function TemplatePage({
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
 
+  const generatorProps = {
+    lang: "en" as const,
+    generationEnabled: generationAvailable,
+    oneTimePurchaseAvailable: Boolean(generationTemplate && oneTimeCheckoutReady(template.slug)),
+    templateId: template.slug,
+    duration: supportedDurations[0],
+    resolution: initialResolution,
+    aspectRatio,
+    supportedDurations,
+    supportedResolutions: supportedResolutions as readonly ResolutionId[],
+    minPhotos, maxPhotos, modelLabel,
+    photoLabels: PHOTO_LABELS[template.slug],
+    photoRolePreviews: template.slug === "end-of-watch-ai" ? {
+      first: { src: "/posters/end-of-watch-role-1.webp", description: "Bald character" },
+      second: { src: "/posters/end-of-watch-role-2.webp", description: "Other character" },
+    } : undefined,
+    resolutionPricing: resolutionPricing ?? undefined,
+    resolutionPricingByDuration: resolutionPricingByDuration ?? undefined,
+    oneTimeLockResolution: resolutionPricing ? "720P" as const : undefined,
+    oneTimePrice: oneTime ? { amountCents: oneTime.amountCents, currency: oneTime.currency } : undefined,
+    creditPackReference: getCreditPackReference(),
+  };
   return (
     <>
     <TemplateStructuredData template={template} editorialContent={editorialContent} siteUrl={site.url} demoDurationSeconds={demoDurationSeconds} />
@@ -154,14 +184,14 @@ export default async function TemplatePage({
           <p className="template-detail__description">{template.heroDescription ?? template.seoDescription}</p>
           <div className="template-detail__facts">
             <span>{modelLabel}</span>
-            <span>{`${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
+            <span>{registeredTemplate.id === "my-ride-is-here-ai" ? "6s Crash / 12s Car output" : registeredTemplate.referenceVersions?.length ? "~3.5s clips · 4s pricing tier" : `${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
             <span>{resolutionPricing
               ? `${resolutionPricing[0].id}–${resolutionPricing[resolutionPricing.length - 1].id} · From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`
               : "Server-priced output tier"}</span>
           </div>
         </div>
 
-        <div className="template-detail__video-wrap" data-template-video="hero" data-duration={demoDurationSeconds}>
+        <div className="template-detail__video-wrap" style={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai") ? { height: "auto", aspectRatio: "16 / 9" } : undefined} data-template-video="hero" data-duration={demoDurationSeconds}>
           {template.previewVideoUrl ? (
             <TemplatePreviewVideo
               src={template.demoVideoUrl ?? template.previewVideoUrl}
@@ -192,30 +222,7 @@ export default async function TemplatePage({
             </figure>
           )}
         </div>
-        <GeneratorTool
-          lang="en"
-          generationEnabled={generationAvailable}
-          oneTimePurchaseAvailable={Boolean(generationTemplate && oneTimeCheckoutReady(template.slug))}
-          templateId={template.slug}
-          duration={supportedDurations[0]}
-          resolution={initialResolution}
-          aspectRatio={aspectRatio}
-          supportedDurations={supportedDurations}
-          supportedResolutions={supportedResolutions as readonly ResolutionId[]}
-          minPhotos={minPhotos}
-          maxPhotos={maxPhotos}
-          modelLabel={modelLabel}
-          photoLabels={PHOTO_LABELS[template.slug]}
-          photoRolePreviews={template.slug === "end-of-watch-ai" ? {
-            first: { src: "/posters/end-of-watch-role-1.webp", description: "Bald character" },
-            second: { src: "/posters/end-of-watch-role-2.webp", description: "Other character" },
-          } : undefined}
-          resolutionPricing={resolutionPricing ?? undefined}
-          resolutionPricingByDuration={resolutionPricingByDuration ?? undefined}
-          oneTimeLockResolution={resolutionPricing ? "720P" : undefined}
-          oneTimePrice={oneTime ? { amountCents: oneTime.amountCents, currency: oneTime.currency } : undefined}
-          creditPackReference={getCreditPackReference()}
-        />
+        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds }))}/> : <GeneratorTool {...generatorProps}/>}
       </section>
       {editorialContent ? <TemplateEditorialContent content={editorialContent} currentSlug={template.slug} /> : null}
       <RelatedTemplates slug={template.slug} />

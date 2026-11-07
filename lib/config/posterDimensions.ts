@@ -20,6 +20,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 360,
     "height": 640
   },
+  "/posters/bicep-heart-ai.webp": {
+    "width": 720,
+    "height": 1280
+  },
   "/posters/bulin-47-ai.webp": {
     "width": 640,
     "height": 1112
@@ -27,6 +31,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/bulin-47-show.webp": {
     "width": 720,
     "height": 1280
+  },
+  "/posters/burning-bridges-ai.webp": {
+    "width": 1280,
+    "height": 720
   },
   "/posters/chipmunks-center.webp": {
     "width": 160,
@@ -43,6 +51,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/chipmunks-right.webp": {
     "width": 160,
     "height": 160
+  },
+  "/posters/closing-door-prank-ai.webp": {
+    "width": 720,
+    "height": 1280
   },
   "/posters/coffee-making-ai.webp": {
     "width": 720,
@@ -75,6 +87,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/end-of-watch-role-2.webp": {
     "width": 160,
     "height": 160
+  },
+  "/posters/epic-dunk-ai.webp": {
+    "width": 1920,
+    "height": 1080
   },
   "/posters/first-time-at-a-fancy-restaurant-ai.webp": {
     "width": 720,
@@ -127,6 +143,34 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/money-flex-ai.webp": {
     "width": 576,
     "height": 1024
+  },
+  "/posters/my-ride-is-here-car.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/my-ride-is-here-crash.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/toc-toc-dance-ai.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/wassup-in-a-minute-ai-1.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/wassup-in-a-minute-ai-2.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/wassup-in-a-minute-ai-3.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/wassup-in-a-minute-ai-4.webp": {
+    "width": 1920,
+    "height": 1080
   },
   "/posters/window-peeper-ai.webp": {
     "width": 640,

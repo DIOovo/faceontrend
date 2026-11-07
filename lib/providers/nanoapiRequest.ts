@@ -1,3 +1,4 @@
+import { findReferenceVersion } from "../config/referenceVersions.ts";
 import type { ProviderPollResult } from "./types";
 import { safeProviderResultUrl } from "./resultUrl.ts";
 
@@ -11,6 +12,22 @@ export function nanoApiPromptForTemplate(
   photoSlots: readonly number[],
 ): string | undefined {
   if (template.nanoApiModel === "seedance-2.5") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "wassup-in-a-minute-ai" || findReferenceVersion(template.id)?.parent.id === "wassup-in-a-minute-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "burning-bridges-ai") {
+    const count = photoSlots.length;
+    if (count < 1 || count > 5 || photoSlots.some((slot, index) => slot !== index + 1)) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    const cast = photoSlots.map((_, index) => `@Image${index + 1} defines distinct uploaded cast member ${index + 1}`).join(". ");
+    const assignment = count === 1
+      ? "The subject from @Image1 performs the foreground lead choreography demonstrated by the red-and-black masked lead (Deadpool) in the source. Transfer only the lead actions, never the source identity, mask or costume. All other visible performers must be new AI-created extras."
+      : "Include every uploaded subject as a distinct member of the cast. Choose their stage positions freely, without fixed image-to-position mapping. Keep their identities stable across shots and assign the reference choreography naturally. Add new AI-created extras beyond the uploaded cast to match approximately the source ensemble size.";
+    return `${template.wan3Prompt?.trim() ?? ""} ${cast}. ${assignment}`.trim();
+  }
+  if (template.id === "toc-toc-dance-ai") {
+    const count = photoSlots.length;
+    if (count < 1 || count > 4 || photoSlots.some((slot, index) => slot !== index + 1)) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    const cast = photoSlots.map((_, index) => `@Image${index + 1} is Dancer ${index + 1}`).join(". ");
+    return `${template.wan3Prompt?.trim() ?? ""} ${cast}. Show exactly ${count} distinct dancer${count === 1 ? "" : "s"}, using only the ${count} uploaded subject${count === 1 ? "" : "s"}. Keep each subject separate and consistent across all shots. Omit every unuploaded reference dancer completely. Do not keep the original reference cast, fill empty roles, duplicate a subject to fill the group, or add background people, crowds, extra faces, silhouettes or additional performer identities. A one-photo video contains only that one dancer; two photos contain only those two dancers, and so on.`.trim();
+  }
   if (template.id === "chipmunks-dance-ai") {
     if (photoSlots.length < 3 || photoSlots.length > 4 || photoSlots.some((slot, index) => slot !== index + 1)) {
       throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
@@ -19,7 +36,7 @@ export function nanoApiPromptForTemplate(
       ? "Use @Image4 only as the background and environment for the new video. Adapt the lighting and ground contact naturally to this setting. It is a scene image, not an additional dancer."
       : "Follow the reference video's background and environment."}`.trim();
   }
-  if (template.id === "end-of-watch-ai" || template.id === "flamingo-float-ai" || template.id === "58th-floor-ai" || template.id === "hop-hop-hop-ai" || template.id === "first-time-at-a-fancy-restaurant-ai" || template.id === "money-flex-ai") {
+  if (template.id === "epic-dunk-ai" || template.id === "end-of-watch-ai" || template.id === "flamingo-float-ai" || template.id === "58th-floor-ai" || template.id === "hop-hop-hop-ai" || template.id === "first-time-at-a-fancy-restaurant-ai" || template.id === "money-flex-ai" || template.id === "bicep-heart-ai" || template.id === "closing-door-prank-ai") {
     return template.wan3Prompt?.trim() || undefined;
   }
   if (template.id === "jisoo-addicted-dance-ai") {

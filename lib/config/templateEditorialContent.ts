@@ -23,6 +23,733 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "burning-bridges-ai": {
+  "heading": "What Is Burning Bridges AI?",
+  "paragraphs": [
+    "Burning Bridges AI creates an ensemble performance guided by your photos and an uploaded choreography reference. The reference supplies the gestures, rhythm, room layout, camera movement and approximate cast size. Your photos define the recognizable subjects in the new scene, while AI-generated extras complete the group. This FaceOnTrend format does not retain the original video characters, masks or superhero identities. The goal is a new cast performing familiar movements, rather than a copy of the original performers. Upload one to five photos, with one intended subject in each image.",
+    "With one photo, your subject follows the foreground lead’s choreography and everyone else is a new AI-generated performer. With several photos, their stage positions are chosen freely rather than assigned to fixed left or right slots. The model still adds background performers so the scene is not limited to your uploaded cast. The source is approximately 28.83 seconds long in a horizontal 16:9 frame, and pricing uses the twenty-nine-second tier. Choose 480P, 720P or 1080P, review the quote and complete the photo permissions before submitting. For different group performances, explore Toc Toc Dance AI, Chipmunks Dance AI or Jisoo Addicted Dance AI."
+  ],
+  "aliases": [
+    "Burning Bridges ensemble video",
+    "AI cast performance",
+    "Photo-guided group choreography"
+  ],
+  "sections": [
+    {
+      "heading": "How to Create a Burning Bridges AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One to Five Photos",
+          "paragraph": "Use one clear, authorized photo per intended subject. JPG, PNG and WEBP files up to 5 MB each are supported. Select the photos together when adding a cast. Full-body photos give more guidance for outfits and proportions than tight face crops."
+        },
+        {
+          "heading": "2. Review Your Cast and Output Settings",
+          "paragraph": "One uploaded subject performs the foreground lead choreography. With multiple subjects, the model chooses their positions without a fixed photo-to-position mapping. AI-created extras complete the ensemble in either case. Choose a resolution and review the Credits quote or available 720P One-Time Pass."
+        },
+        {
+          "heading": "3. Generate and Review the Performance",
+          "paragraph": "NanoAPI Genjutsu 1.0 uses the configured reference and cast instructions. Review every uploaded subject, background performer and fast-moving gesture in the finished video. Identity, placement and choreography can vary; the configured instructions do not guarantee a perfect match."
+        }
+      ]
+    },
+    {
+      "heading": "How Uploaded Photos Become the Cast",
+      "paragraphs": [
+        "A single photo is assigned the movements of the foreground lead demonstrated by Deadpool in the reference. Only the action role is used: the source character, red-and-black mask and recognizable costume are excluded. The uploaded subject keeps its own recognizable features, clothing or markings.",
+        "With two to five photos, each image defines a distinct cast member. Positions are not fixed to image numbers; the model arranges the group and assigns movements naturally. Subjects should stay consistent across shots rather than moving between identities. Do not include the same subject repeatedly unless you intend that ambiguity."
+      ]
+    },
+    {
+      "heading": "AI Extras and the Original Reference Cast",
+      "paragraphs": [
+        "The remaining ensemble is filled with distinct AI-created extras. The prompt asks for approximately the reference cast size, not an exact headcount. Unuploaded roles are not left empty, and the model is instructed not to duplicate uploaded subjects to fill them.",
+        "Original performers and recognizable source character costumes are excluded, including background roles. The reference guides movement and composition rather than cast identity. Check the actual result for residual source details before sharing; generation can still make mistakes."
+      ]
+    },
+    {
+      "heading": "Burning Bridges Duration, Resolution and Credits",
+      "paragraphs": [
+        "This uploaded source measures approximately 28.83 seconds and keeps its 16:9 frame. Motion-control generation follows the source length, while FaceOnTrend uses the twenty-nine-second pricing tier. Output length is separate from processing time, which depends on the provider queue.",
+        "At this tier, 480P costs 193 Credits, 720P costs 483 Credits and 1080P costs 1353 Credits. The $9.99 One-Time Pass covers one generation at 720P through its separate entitlement workflow, without a duration surcharge. The selected quote is shown before submission."
+      ]
+    },
+    {
+      "heading": "Preparing Photos for a Group Performance",
+      "paragraphs": [
+        "Give each subject a separate, sharp image with visible features and enough body information to guide the movement. Keep lighting even and avoid obstructed faces, crowded compositions or heavy filters. Photos showing clothing help the model distinguish the uploaded cast from generated extras.",
+        "You must have permission to use every photo and depicted likeness. Existing safety checks still apply. Pets and illustrated subjects retain their own appearance and species-appropriate anatomy, though complex ensemble movement requires careful review. FaceOnTrend does not grant rights to protected characters, costumes or music."
+      ]
+    },
+    {
+      "heading": "Review and Share Your Generated Ensemble",
+      "paragraphs": [
+        "Watch the full result for missing cast members, repeated identities, unwanted source characters and inconsistent hands or gestures. Review the audio before publishing and use only material you have rights to share. Label AI-generated media as required by the destination platform.",
+        "For a smaller cast, compare the photo requirements of Toc Toc Dance AI or Jisoo Addicted Dance AI. Each template has its own choreography, cast rules and pricing; the extra-performer rule on this page does not change those other formats."
+      ]
+    }
+  ],
+  "faqHeading": "Burning Bridges AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos can I upload?",
+      "answer": "Upload one to five photos, with one intended subject in each image. One photo follows the lead choreography; multiple photos become distinct cast members without fixed stage positions."
+    },
+    {
+      "question": "What happens when I upload only one photo?",
+      "answer": "Your subject performs the foreground lead movements demonstrated by Deadpool in the source. The source identity, mask and costume are excluded. All other performers are new AI-created extras."
+    },
+    {
+      "question": "Are multiple photo positions fixed?",
+      "answer": "No. The model chooses their positions freely and should keep each uploaded subject’s identity consistent across shots. Placement can vary between generations."
+    },
+    {
+      "question": "Will the video contain only my uploaded subjects?",
+      "answer": "No. AI-created extras fill the remaining ensemble so its overall size is approximately like the reference. The prompt excludes the original cast and asks not to clone uploaded subjects to fill the scene."
+    },
+    {
+      "question": "How long is the Burning Bridges video?",
+      "answer": "The uploaded source measures approximately 28.83 seconds in 16:9 framing. Generated movement follows that source, and the Credits quote uses the twenty-nine-second tier."
+    },
+    {
+      "question": "What does Burning Bridges cost?",
+      "answer": "The twenty-nine-second tier costs 193 Credits at 480P, 483 at 720P or 1353 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+    },
+    {
+      "question": "Does the reference control the cast identities?",
+      "answer": "No. It guides actions, camera movement, room layout and approximate cast size. Uploaded photos define your cast, and the remaining performers are AI-created. Review the output because source details or identity errors can still occur."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    }
+  ]
+},
+  "epic-dunk-ai": {
+  "heading": "What Is the AI Dunk Video Trend?",
+  "paragraphs": [
+    "Epic Dunk AI turns a still photo into a short basketball performance. The sequence follows a player handling the ball, approaching the basket, gathering for a jump and finishing above the rim. The appeal is the contrast between a familiar subject and an unexpected athletic moment: you can make a playful highlight without filming a court session or attempting a dunk. FaceOnTrend uses the uploaded Epic Dunk reference to guide the movement, arena setting and camera sequence. Your single photo identifies the main ball handler throughout the action.",
+    "The FaceOnTrend version uses NanoAPI Genjutsu 1.0 and the existing photo safety checks. Its reference is approximately 6.24 seconds long, and the quote uses the six-second pricing tier. Choose 480P, 720P or 1080P before generating. The source video is stored in a horizontal 16:9 frame with a portrait performance in the center; this page preserves that framing rather than promising a cropped vertical export. Check the displayed cost, complete the photo permissions and review the finished movement before sharing. For another lighthearted performance from a photo, explore Bicep Heart AI, Flamingo Float AI or My Ride Is Here AI."
+  ],
+  "aliases": [
+    "AI dunk trend",
+    "Epic dunk meme",
+    "Basketball dunk AI",
+    "One-photo dunk video"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make an AI Dunk Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Subject Photo",
+          "paragraph": "Choose one clear, authorized JPG, PNG or WEBP image up to 5 MB. A full-body image supplies more information about clothing, legs and shoes than a tight face crop. Keep the subject well lit and avoid groups or obstructed features."
+        },
+        {
+          "heading": "2. Choose the Output Resolution",
+          "paragraph": "Select 480P, 720P or 1080P. Review the Credits quote or choose the available 720P One-Time Pass, then complete the required authorization checks. The reference and action prompt are already configured; no prompt writing or extra reference upload is required."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "After generation finishes, inspect the subject, ball, hands and basket contact. AI movement can contain imperfections, so review the result before sharing or editing it into a post. Processing time depends on the provider and queue, not just the length of the clip."
+        }
+      ]
+    },
+    {
+      "heading": "What Happens in the Epic Dunk Video?",
+      "subsections": [
+        {
+          "heading": "The Approach",
+          "paragraph": "The ball handler advances across the basketball court while the camera follows the movement. The reference supplies the court setting, spectators and camera progression. Your photo guides the main subject’s recognizable appearance."
+        },
+        {
+          "heading": "The Gather and Jump",
+          "paragraph": "The subject brings the ball into position and takes off toward the basket. The prompt asks for consistent proportions, coherent limbs and a continuous ball path through the action, while following the uploaded reference timing."
+        },
+        {
+          "heading": "The One-Handed Finish",
+          "paragraph": "The camera follows the raised ball toward the hoop for the slam. This is a generated basketball scene, not evidence of an actual sporting performance. Review the rim contact and landing details that appear in your finished result."
+        }
+      ]
+    },
+    {
+      "heading": "Epic Dunk Output Specifications and Credits",
+      "paragraphs": [
+        "The reference measures approximately 6.24 seconds. NanoAPI motion-control output follows the reference rather than an independently chosen runtime; FaceOnTrend prices this format at the six-second tier. The source retains its original 16:9 video frame and black side areas around the portrait action.",
+        "At that tier, 480P costs 40 Credits, 720P costs 100 Credits and 1080P costs 280 Credits. The server uses the same quote shown in the generator. The $9.99 One-Time Pass covers one 720P generation through its separate entitlement workflow. Resolution changes do not add new story scenes."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for an AI Basketball Dunk?",
+      "paragraphs": [
+        "A sharp, well-lit image showing one subject from head to shoes gives the model more useful appearance information. Avoid heavy filters, sunglasses covering key features, motion blur and busy group compositions. A face-only crop leaves body appearance and clothing details less defined.",
+        "Use images and likenesses you own or have permission to use. The template can describe a playful non-human subject while preserving its species and adapting movement to its anatomy, but complex limbs and fast motion may require closer review. No exact likeness or physically perfect ball handling is guaranteed."
+      ]
+    },
+    {
+      "heading": "Sharing Your Generated Basketball Highlight",
+      "paragraphs": [
+        "Present the result as an AI-created clip. Do not describe it as genuine match footage or suggest that a league, athlete or team endorses it. Check any visible marks and the soundtrack before posting, and follow the destination platform’s rules for AI-generated media.",
+        "If your post needs a portrait canvas, review the composition in your editor before cropping the horizontal file; important parts of the ball path or hoop can be cut off. FaceOnTrend keeps the uploaded framing rather than silently changing the reference."
+      ]
+    },
+    {
+      "heading": "More Photo-to-Video Ideas on FaceOnTrend",
+      "paragraphs": [
+        "Bicep Heart AI offers a smaller gesture-based performance, while Flamingo Float AI uses a playful floating scene. For another fast visual joke, try My Ride Is Here AI or Closing Door Prank AI. Each template has its own photo requirements, source material and Credits quote."
+      ]
+    }
+  ],
+  "faqHeading": "AI Dunk Video FAQ",
+  "faqs": [
+    {
+      "question": "What is an AI dunk video?",
+      "answer": "It is a generated basketball clip that animates the subject from a photo through a dunk sequence. FaceOnTrend uses the Epic Dunk reference for movement, court setting and camera timing."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "Upload one photo of the main subject. A clear full-body image provides more information about clothing and proportions. You do not need to upload the court, crowd or a second player."
+    },
+    {
+      "question": "Do I need to write a prompt or upload a reference?",
+      "answer": "No. The Epic Dunk action prompt and reference video are configured on this page. Your photo, chosen resolution and authorization confirmations are the inputs you provide."
+    },
+    {
+      "question": "How long is the Epic Dunk output?",
+      "answer": "The uploaded reference is approximately 6.24 seconds long and the generated motion follows that clip. Credits use the six-second tier. The stored reference has a 16:9 frame with portrait content in the center."
+    },
+    {
+      "question": "What does this AI dunk video cost?",
+      "answer": "The six-second tier costs 40 Credits at 480P, 100 at 720P or 280 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+    },
+    {
+      "question": "Will the result look exactly like the example?",
+      "answer": "The reference guides the scene and movement, but the result can vary. Check the subject’s features, clothing, limbs, ball path and basket contact before downloading or publishing."
+    },
+    {
+      "question": "Are Credits returned if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses a separate entitlement and retry workflow; payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Can I share the AI dunk video?",
+      "answer": "Use photos and likenesses you are authorized to use, review the output and any soundtrack rights, and follow platform AI-labeling rules. FaceOnTrend does not grant rights to third-party names, music, characters, teams or logos."
+    }
+  ]
+},
+  "my-ride-is-here-ai": {
+  "heading": "What Is the My Ride Is Here Broom Trend?",
+  "paragraphs": [
+    "My Ride Is Here turns ordinary street travel into a flying-broom joke. A rider treats a wooden broom as everyday transport, then breaks the rules of gravity in a scene filmed like a casual phone recording. FaceOnTrend offers two different storylines: Crash follows a broom rider along a suburban road toward a roadside billboard, while Car / Traffic Stop shows a hovering rider speaking with an officer before flying away. Choose the scene you want before uploading your photo. Each option uses one subject image, with the scene and camera described by its own configured prompt.",
+    "This is photo-guided video generation with NanoAPI Seedance 2.5, not a reference-video edit. The uploaded examples help you choose a storyline but are not sent to the model. Crash generates a six-second scene; Car / Traffic Stop generates twelve seconds. Both outputs are vertical 9:16, with 480P, 720P and 1080P options. Review the selected version and its credit quote before generating. AI invents the movement and surroundings, so the result can differ from the example. For more short comedy ideas, explore Closing Door Prank AI or AI Arrest on FaceOnTrend."
+  ],
+  "aliases": [
+    "Flying broom trend",
+    "Broomstick trend",
+    "Broom riding trend",
+    "Witch broom trend",
+    "My ride is here meme",
+    "Broom crash"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a My Ride Is Here AI Video",
+      "subsections": [
+        {
+          "heading": "1. Choose Your Scene and Upload One Photo",
+          "paragraph": "Choose Crash or Car / Traffic Stop, then upload one clear, authorized JPG, PNG or WEBP image, up to 5 MB. A well-lit photo showing the subject’s face and body gives the model more appearance information than a tightly cropped face. Choose the version before adding your photo."
+        },
+        {
+          "heading": "2. Review Duration, Resolution and Price",
+          "paragraph": "Crash uses a six-second script; Car / Traffic Stop uses a twelve-second script. Select 480P, 720P or 1080P and review the quote. The 720P One-Time Pass is also available at its fixed price, without a duration surcharge. Complete the photo permissions before submitting."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "NanoAPI Seedance 2.5 receives the photo and selected scene prompt without a reference clip. Review the finished subject, broom, limbs and camera movement before downloading. Processing time depends on the provider queue and is separate from the video’s output duration."
+        }
+      ]
+    },
+    {
+      "heading": "Two Flying Broom Scenes: Crash and Car",
+      "subsections": [
+        {
+          "heading": "Crash: A Six-Second Street Stunt",
+          "paragraph": "The scene uses a single continuous phone-style take at dusk. The broom rider glides along a residential road, acknowledges the camera, then heads toward a sidewalk billboard for a playful crash ending. The prompt describes a fictional visual-effects stunt rather than instructions for performing a real stunt."
+        },
+        {
+          "heading": "Car / Traffic Stop: A Twelve-Second Getaway",
+          "paragraph": "The camera watches from inside a car as a broom rider hovers beside a police officer at an overcast suburban intersection. After the conversation and document check, the rider accelerates away. A second view through the windshield follows the flight down the open street."
+        }
+      ]
+    },
+    {
+      "heading": "One Photo and a Prompt, Without a Reference Video",
+      "paragraphs": [
+        "The uploaded photo identifies the broom rider. The configured script supplies the clothing direction, environment, camera movement and action. Other scene characters, such as the officer, are described by the prompt and do not require another photo. There is no reference-video upload or motion-copying step in this workflow.",
+        "The two examples are approximately 5.64 and 11.56 seconds long and stored in horizontal video containers. They are display examples only. The requested generated outputs are six and twelve seconds respectively, both in vertical 9:16. Exact framing and movement can vary between generated results."
+      ]
+    },
+    {
+      "heading": "My Ride Is Here Output Options and Credits",
+      "paragraphs": [
+        "Crash costs 40 Credits at 480P, 100 at 720P or 280 at 1080P for its six-second output. Car / Traffic Stop costs 80 Credits at 480P, 200 at 720P or 560 at 1080P for twelve seconds. The displayed quote and server charge use the same pricing table.",
+        "The $9.99 One-Time Pass generates one selected version at 720P without a duration surcharge. Credits are a shared wallet used across formats. Neither option guarantees that a generated result will match every detail of the sample or that a social post will reach a particular audience."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for the Flying Broom Trend?",
+      "paragraphs": [
+        "Use a sharp image of a single subject with unobstructed features and enough body visible to guide appearance. Avoid heavy filters, strong backlighting and crowded group photos. The model must animate a seated or hovering rider, so a face-only close-up provides less information about clothing and proportions.",
+        "Use photos and likenesses you own or have permission to use. Uploads must pass the existing safety checks. Review anatomy, contact with the broom and the finish of the scene before publishing; avoid presenting the fictional flight as a real event."
+      ]
+    },
+    {
+      "heading": "Share Your Broom Video as a Short Comedy Clip",
+      "paragraphs": [
+        "The vertical output is suited to a short-video composition for TikTok, Reels or Shorts. Review the exported sound before posting and add only music you are permitted to use. A concise caption can set up the transport joke without claiming the flight is real. Use platform AI disclosures where required.",
+        "For a different playful character performance, try Bicep Heart AI or Flamingo Float AI. Those formats use their own scene settings and prices; choosing another template starts its normal FaceOnTrend workflow."
+      ]
+    }
+  ],
+  "faqHeading": "My Ride Is Here AI FAQ",
+  "faqs": [
+    {
+      "question": "What is the My Ride Is Here broom trend?",
+      "answer": "It is a short-video joke in which a broom becomes a magical form of transport. FaceOnTrend provides a street-crash version and a traffic-stop version, each generated from one photo and its own scene prompt."
+    },
+    {
+      "question": "How many photos do I upload?",
+      "answer": "Upload one photo for the broom rider. The car, street, officer and other scene details come from the selected prompt; you do not need extra photos for them."
+    },
+    {
+      "question": "Does this template use a reference video?",
+      "answer": "No. NanoAPI Seedance 2.5 generates the scene from your photo and the configured prompt. The example videos are for previewing the two storylines and are not sent as reference clips."
+    },
+    {
+      "question": "How long are Crash and Car / Traffic Stop?",
+      "answer": "Crash requests a six-second output. Car / Traffic Stop requests twelve seconds. Both generated outputs use vertical 9:16 framing; example file lengths and framing are separate from generation settings."
+    },
+    {
+      "question": "How many Credits does each version cost?",
+      "answer": "Crash costs 40, 100 or 280 Credits at 480P, 720P or 1080P. Car / Traffic Stop costs 80, 200 or 560 Credits at the same resolutions. Review the quote before submitting."
+    },
+    {
+      "question": "Can I use a One-Time Pass for either version?",
+      "answer": "Yes. The $9.99 One-Time Pass covers one selected version at 720P with no duration surcharge. Choose the scene you want before purchasing; the selected version stays attached to the order."
+    },
+    {
+      "question": "Will my result match the example exactly?",
+      "answer": "No exact match is promised. This is new video generation, so the scene, movement and appearance may differ from the example. A clear subject photo gives the model better visual guidance."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery flow. Contact support for unresolved orders rather than repeatedly submitting new purchases."
+    }
+  ]
+},
+  "wassup-in-a-minute-ai": {
+  "heading": "What Is the Wassup in a Minute AI Trend?",
+  "paragraphs": [
+    "Wassup in a Minute AI turns your photo into an illustrated character sway. The format combines a recognizable subject, an anime-style drawing and a small repeating rocking movement. FaceOnTrend offers four uploaded motion references with different poses and outfits: a standing cash pose, a seated bench pose, a leaning figure and a purple-outfit pose. Choose the one you want before uploading your photo. The selected reference guides the drawing treatment, scene and movement, while your image identifies the single main subject.",
+    "These FaceOnTrend versions are short loops, not ten- or fifteen-second scenes. The uploaded clips measure approximately 3.48 to 3.6 seconds and retain their original horizontal 16:9 frame with side bars around the illustration. The quote uses a four-second minimum pricing tier. Choose 480P, 720P or 1080P, review the cost and complete the photo permissions before generating. You do not need to draw the character, build animation keyframes or write a prompt. Review the finished likeness, clothing and movement before sharing, because AI results can vary. For another playful performance, explore Money Flex AI, Bicep Heart AI or Toc Toc Dance AI within FaceOnTrend."
+  ],
+  "aliases": [
+    "Wassup been a minute trend",
+    "In a minute wassup",
+    "Wassup sway",
+    "Wasala in a minute",
+    "Atlanta Lock edit"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Wassup in a Minute AI Video",
+      "subsections": [
+        {
+          "heading": "1. Choose a Reference and Upload One Photo",
+          "paragraph": "Pick one of the four reference previews, then upload a clear, authorized JPG, PNG or WEBP photo of one subject. Choosing another version changes the reference sent to the model. Each video uses one photo and one selected motion clip; you do not need to upload four people."
+        },
+        {
+          "heading": "2. Choose a Resolution and Generate",
+          "paragraph": "Select 480P, 720P or 1080P, review the quote and complete the authorization checks. Generate with account Credits or the available 720P One-Time Pass. The scene prompt and reference are already configured through FaceOnTrend's NanoAPI workflow."
+        },
+        {
+          "heading": "3. Preview and Download Your Character Loop",
+          "paragraph": "Watch the completed illustration and movement before downloading. Check that the intended subject remains consistent and that hands, clothing and props look acceptable. Output length is separate from processing time, which depends on the provider and queue. Review the soundtrack and your usage permissions before publishing."
+        }
+      ]
+    },
+    {
+      "heading": "Four Wassup in a Minute Reference Versions",
+      "subsections": [
+        {
+          "heading": "Version 1: Standing With Cash",
+          "paragraph": "The first uploaded clip shows a full-body illustrated figure with a cash prop and a gentle repeating sway. Use this version for the standing money-pose composition. Its reference is approximately 3.6 seconds long."
+        },
+        {
+          "heading": "Version 2: Seated on a Bench",
+          "paragraph": "The second reference follows a seated figure with a bench and bright shoes. It keeps a different body position from the standing examples. Its reference is also approximately 3.6 seconds long."
+        },
+        {
+          "heading": "Version 3: Leaning Side Sway",
+          "paragraph": "The third reference uses a leaning full-body figure and a small rocking movement. The pose and clothing follow this selected clip rather than the other versions. Its reference measures approximately 3.48 seconds."
+        },
+        {
+          "heading": "Version 4: Purple Outfit Pose",
+          "paragraph": "The fourth reference features a purple outfit and a single-leg pose. Choose it for that illustration and balance, with the model following its short movement. Its reference measures approximately 3.52 seconds."
+        }
+      ]
+    },
+    {
+      "heading": "Your Photo as an Illustrated Wassup Character",
+      "paragraphs": [
+        "The uploaded photo identifies the subject, while the chosen reference guides the anime-style rendering, clothing design, pose and environment. A useful source image keeps the face or distinguishing features clear and includes some body context. The result is a generated illustration, so it will not preserve a photographic appearance pixel for pixel. The four versions each have their own composition; selecting the seated example should not send the standing clip to the model. One subject is requested throughout the loop, without additional characters or new scene cuts."
+      ]
+    },
+    {
+      "heading": "What Photo Works Best for Wassup in a Minute AI?",
+      "paragraphs": [
+        "Choose one sharp, evenly lit image with an identifiable subject and unobstructed features. A knees-up or full-body photo can provide more information about proportions than a tightly cropped face. Avoid heavy filters, blur and group shots with ambiguous subjects. The source background does not need to match the illustration. Account uploads support JPG, PNG and WEBP up to 5 MB per photo; the guest One-Time Pass form displays its smaller combined upload limit. Use only images, likenesses and other material you own or have permission to process."
+      ]
+    },
+    {
+      "heading": "Video Length, Format and Credits",
+      "paragraphs": [
+        "All four uploaded examples are approximately three and a half seconds long. They remain in their original 1920×1080, 16:9 reference frame, with side bars around the central illustration. NanoAPI's motion-control pricing has a four-second minimum, so the FaceOnTrend quote uses a four-second tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The four references share these prices. A separate $9.99 One-Time Pass covers one 720P generation in the selected version and does not add account Credits. Review the selected reference and resolution before continuing."
+      ]
+    },
+    {
+      "heading": "Share the Wassup Sway With Your Own Edit",
+      "paragraphs": [
+        "Review the actual downloaded video and its audio before posting to TikTok, Reels or Shorts. These references preserve a horizontal frame, so consider that composition when preparing a portrait social post. The soundtrack in a generated result can vary; buying a generation does not provide rights to third-party music. Follow the platform's requirements for AI-generated media and check the rights to your image, likeness and audio separately. Jisoo Addicted Dance and Chipmunks Dance AI offer different dance compositions if you want another format on FaceOnTrend."
+      ]
+    }
+  ],
+  "faqHeading": "Wassup in a Minute AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I upload?",
+      "answer": "Upload one photo for the single illustrated subject. The four available versions are alternative reference clips, not four required photo positions. Choose the reference you want before adding your photo."
+    },
+    {
+      "question": "Can I choose all four Wassup in a Minute references?",
+      "answer": "You can choose any one of the four versions for each generation. The standing cash pose, seated bench pose, leaning figure and purple outfit each use their corresponding reference file. The selected version stays bound to the generated task and any One-Time order."
+    },
+    {
+      "question": "How long are these videos?",
+      "answer": "The uploaded references measure approximately 3.6, 3.6, 3.48 and 3.52 seconds. The quote uses a four-second minimum pricing tier. These are short loops, not ten- or fifteen-second scenes."
+    },
+    {
+      "question": "Is the output vertical?",
+      "answer": "The original references use a horizontal 16:9 frame with side bars around the illustration. FaceOnTrend preserves that framing for these versions. Available resolutions are 480P, 720P and 1080P."
+    },
+    {
+      "question": "How much does a video cost?",
+      "answer": "Each version uses the same four-second pricing tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The separate One-Time Pass is $9.99 for one 720P generation and does not add account Credits."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitive failure returns reserved account Credits. The One-Time Pass uses a separate entitlement workflow that can restore the pass after a confirmed generation failure. A refund to the original payment method is separate and follows the Refund Policy."
+    },
+    {
+      "question": "What happens to my uploaded photo?",
+      "answer": sharedPrivacyGuidance
+    },
+    {
+      "question": "Can I share or commercially use the result?",
+      "answer": sharedRightsGuidance
+    }
+  ]
+},
+  "toc-toc-dance-ai": {
+  "heading": "What Is the Toc Toc Dance AI Trend?",
+  "paragraphs": [
+    "Toc Toc Dance AI brings your own cast into a hopping doorway dance. Upload one to four photos, with each image identifying one dancer. The generation instructions request exactly that number of performers and omit unuploaded reference dancers rather than keeping extra characters. The supplied clip follows the group through an open door and toward the camera, with bouncing steps, raised knees and loose arm movements. Your photos define the cast, and the same subjects should remain recognizable when they appear again during the sequence.",
+    "The configured NanoAPI workflow uses the uploaded reference for the setting, movement order and timing. You do not need to film an entrance, recruit a cast or write choreography instructions. Choose 480P, 720P or 1080P, review the Credit quote and complete the photo permissions. The reference is approximately 11.54 seconds long and uses a twelve-second pricing tier in a vertical 9:16 frame. Check the finished cast, outfits and hands before sharing, because AI output can vary. Jisoo Addicted Dance, Chipmunks Dance AI and Hop Hop Hop AI offer other dance formats on FaceOnTrend."
+  ],
+  "aliases": [
+    "Toc Toc dance",
+    "Toc Toc door dance",
+    "Toc Toc trend",
+    "Toc Toc entrance dance",
+    "Jean Phil dance"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Toc Toc Dance AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One to Four Photos",
+          "paragraph": "Choose one clear, authorized image per intended dancer. Upload the photos in cast order: Image 1 identifies Dancer 1, Image 2 identifies Dancer 2, and so on. One uploaded photo requests one dancer only; you do not need to fill the remaining positions."
+        },
+        {
+          "heading": "2. Choose Your Resolution and Generate",
+          "paragraph": "Choose 480P, 720P or 1080P for the doorway dance, review the matching Credit quote and complete the authorization checks. Generate with account Credits or the available 720P One-Time Pass. The motion reference and cast instructions are already configured."
+        },
+        {
+          "heading": "3. Watch the Dance and Download",
+          "paragraph": "Review the complete doorway sequence and check that only your intended cast appears. Look for extra figures, merged subjects and changes in appearance before downloading and sharing. The clip length is separate from generation time, which depends on the provider and queue."
+        }
+      ]
+    },
+    {
+      "heading": "What Happens in the Toc Toc Door Dance?",
+      "paragraphs": [
+        "The reference begins at an open doorway and follows a group hopping and stepping into the room. Each intended dancer is assigned to one uploaded image, while the scene instructions follow the rhythm, entry sequence, camera framing and later appearances from the reference. The doorway and room remain the setting for this template. When fewer than four photos are supplied, the prompt omits the unuploaded performers rather than filling the original group with extra people."
+      ]
+    },
+    {
+      "heading": "Your Photos Set the Number of Toc Toc Dancers",
+      "paragraphs": [
+        "The server builds the dance-cast instructions from the number of uploaded photos. One photo requests one dancer, two photos request two, and up to four photos request four. Each subject should remain distinct throughout the doorway sequence. The instructions explicitly omit unuploaded reference performers, crowd extras and filler characters; they also prohibit duplicating one subject to fill the original group. Photo order defines the cast order. Generation can still vary, so inspect the actual output for extra figures, appearance drift or merged subjects before posting."
+      ]
+    },
+    {
+      "heading": "What Photo Works Best for Toc Toc Dance AI?",
+      "paragraphs": [
+        "Use a sharp image of one clearly identifiable subject in each photo, with even lighting and unobstructed features. A knees-up or fuller view provides more information about clothing and moving legs than a face-only crop. Avoid heavy filters, severe blur and group shots with ambiguous subjects. Different uploaded photos can have different backgrounds: the doorway reference supplies the scene. Account uploads support JPG, PNG and WEBP up to 5 MB per photo. The guest One-Time Pass form has a smaller combined upload limit shared across all selected photos. Use only images and likenesses you own or have permission to process."
+      ]
+    },
+    {
+      "heading": "Toc Toc Dance Video Length, Resolution and Pricing",
+      "paragraphs": [
+        "The uploaded demonstration and motion reference measure approximately 11.541 seconds, and FaceOnTrend uses the twelve-second tier for pricing. Account generation costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. All tiers use a vertical 9:16 frame. Uploading up to four subject photos does not change the selected resolution price. The separate $9.99 One-Time Pass covers one 720P generation with no duration surcharge; it does not add account Credits. Review the selected resolution and quote before continuing."
+      ]
+    },
+    {
+      "heading": "Share Your Toc Toc Dance on TikTok, Reels or Shorts",
+      "paragraphs": [
+        "The portrait frame is suited to vertical feeds. Review the downloaded video and its audio before posting, and follow the platform's requirements for AI-generated content. The supplied reference contains an audio track, but FaceOnTrend does not promise an identical soundtrack or a separate silent download for this template. If you add music in a social app, check its permitted uses separately. Buying a generation does not provide rights to another person's likeness or copyrighted audio. The configured reference workflow handles the scene; it does not establish an affiliation with the original dancers, creators or social platforms."
+      ]
+    }
+  ],
+  "faqHeading": "Toc Toc Dance AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos can I upload for Toc Toc Dance AI?",
+      "answer": "Upload one to four photos, with one intended dancer per image. Photo order defines Dancer 1 through Dancer 4. The server builds the prompt from the actual number of uploaded photos."
+    },
+    {
+      "question": "Will the other reference dancers appear if I upload only one photo?",
+      "answer": "The generation instructions request only your one uploaded subject. They explicitly omit all unuploaded reference dancers and prohibit filler characters or duplicated subjects. Review the generated result before sharing, since model output can vary."
+    },
+    {
+      "question": "How long is the Toc Toc Dance video?",
+      "answer": "The uploaded example and reference are approximately 11.541 seconds long. FaceOnTrend uses a twelve-second generation tier in a vertical 9:16 frame. This page uses the doorway dance reference."
+    },
+    {
+      "question": "How much does a Toc Toc Dance video cost?",
+      "answer": "The twelve-second tier costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. Uploading one to four photos does not add a charge. The separate 720P One-Time Pass costs $9.99."
+    },
+    {
+      "question": "Can I buy one Toc Toc video without an account?",
+      "answer": "When available, the $9.99 One-Time Pass covers one 720P generation. It does not add account Credits or charge extra for video length. The order and result stay linked to the purchasing browser session. Buying and using account Credits requires sign-in."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitive failure returns reserved account Credits. The separate One-Time Pass workflow can restore the entitlement after a confirmed generation failure. A refund to the original payment method is separate and follows the Refund Policy."
+    },
+    {
+      "question": "What happens to my uploaded photo?",
+      "answer": sharedPrivacyGuidance
+    },
+    {
+      "question": "Can I share or commercially use the dance video?",
+      "answer": sharedRightsGuidance
+    }
+  ]
+},
+  "closing-door-prank-ai": {
+  "heading": "What Is the Closing Door Prank AI Trend?",
+  "paragraphs": [
+    "Closing Door Prank AI turns a photo into a hallway comedy. The runner approaches an open doorway, the door holder starts closing it, and the surprise becomes part of the scene. FaceOnTrend's uploaded reference continues beyond the doorway moment into family reactions and closer views of the main subject. This version uses the complete reference, about twenty seconds long, rather than a shorter nine-second edit. One photo identifies the runner throughout the sequence, while the supporting people keep their reference roles.",
+    "You do not need to film a physical prank, arrange a hallway or write instructions for each shot. Upload a clear, authorized image and choose 480P, 720P or 1080P for a vertical 9:16 result. The configured NanoAPI workflow supplies the motion reference and scene instructions. Review the quoted Credits cost before generating, or use the available 720P One-Time Pass. Check the finished movement, expressions and interactions before sharing, because AI output can vary. For other everyday comedy scenes on FaceOnTrend, explore First Time at a Fancy Restaurant, First Time in a Fancy Cafe and Window Peeper."
+  ],
+  "aliases": [
+    "Fake Closing Door Prank",
+    "Close the Door Prank",
+    "Door Closing Prank",
+    "Fake Shutting Door Prank"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Closing Door Prank AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Runner's Photo",
+          "paragraph": "Choose one clear JPG, PNG or WEBP image of the main subject. A front-facing image with useful clothing and body context can help the model keep their appearance recognizable during the movement. The uploaded photo represents the runner, not the person holding the door."
+        },
+        {
+          "heading": "2. Choose a Resolution and Generate",
+          "paragraph": "Select 480P, 720P or 1080P for this twenty-second version. Review the displayed Credits quote and complete the photo permissions. The reference and prompt are already configured, so you do not need a separate editing app or an account on another AI website."
+        },
+        {
+          "heading": "3. Review the Whole Clip and Download",
+          "paragraph": "Watch both the doorway scene and the later reactions before downloading. Check that the same subject remains recognizable across the changes in framing. The twenty-second output length does not describe queue or processing time; those depend on the model provider and current demand."
+        }
+      ]
+    },
+    {
+      "heading": "What Happens in This Closing Door Prank Video?",
+      "paragraphs": [
+        "The first part follows the main subject moving from the corridor toward the door and arriving on the camera side. The later part includes reactions, interactions with the supporting people and close-up shots. Those later shots are part of the reference you are using on FaceOnTrend. The model is instructed to follow the supplied sequence, maintain the runner's appearance across shots and keep the interaction playful. Generated door movement, contact, hands and body positions can still vary, so review the final result carefully."
+      ]
+    },
+    {
+      "heading": "One Photo for the Runner, With the Reference Cast Around Them",
+      "paragraphs": [
+        "This template has one upload slot. Your image identifies the running subject, while the person at the door and the other supporting people remain part of the reference scene. It does not offer a separate couple mode, a second role upload or a background upload. Choose the image of the person or subject you intend to see throughout the full clip. If you want a different format with two uploaded roles, the End of Watch and Jisoo Addicted Dance pages explain their own photo positions and requirements."
+      ]
+    },
+    {
+      "heading": "What Photo Works Best for the Closing Door Prank?",
+      "paragraphs": [
+        "Use a sharp image with one clearly identifiable subject, even lighting and unobstructed features. A wider view can provide more clothing and body information than an extreme face crop, which matters when the subject moves through the doorway. Avoid heavy filters, blur and group photos that make the intended runner ambiguous. The uploaded background does not need to match the hallway: the reference supplies the setting and shot sequence. Account uploads support JPG, PNG and WEBP up to 5 MB per photo; the guest One-Time Pass form displays its smaller combined upload limit. Use only material and likenesses you have permission to process."
+      ]
+    },
+    {
+      "heading": "Closing Door Prank Video Length, Resolution and Pricing",
+      "paragraphs": [
+        "The supplied demonstration and motion reference measure approximately 19.967 seconds, so FaceOnTrend uses a twenty-second generation tier. The output frame is vertical 9:16. The shared pricing table charges 133 Credits at 480P, 333 Credits at 720P or 933 Credits at 1080P. A separate $9.99 One-Time Pass covers one 720P generation without adding Credits to an account. The pass does not charge extra for this template's length. Both purchase methods are one-time payments rather than recurring subscriptions. The reference contains an audio track, but generated sound and motion are not guaranteed to be an exact copy."
+      ]
+    },
+    {
+      "heading": "A Generated Doorway Prank Without Staging a Real One",
+      "paragraphs": [
+        "The scene is made from a still image and a motion reference. There is no need to ask someone to run into a moving door for your source photo. The configured instructions avoid door impact, injury and additional dangerous actions. Review the result as an AI-generated scene, including how the subject moves and how other people interact with them. When posting to TikTok, Reels or Shorts, follow the platform's rules for AI-generated content and check the rights to the photo, likeness and any soundtrack. Buying a video does not grant permission to use another person's image or third-party audio."
+      ]
+    }
+  ],
+  "faqHeading": "Closing Door Prank AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos does this Closing Door Prank template use?",
+      "answer": "Upload one photo for the runner. The door holder and supporting people keep their roles in the supplied reference. This version does not have a second role or background upload."
+    },
+    {
+      "question": "Is this the nine-second Closing Door Prank version?",
+      "answer": "No. The uploaded FaceOnTrend reference and demonstration are approximately 19.967 seconds long. This page uses the complete twenty-second version, including the later reactions and close-ups."
+    },
+    {
+      "question": "Do I need to film a prank or write a prompt?",
+      "answer": "No. Upload an authorized photo of the subject. The configured reference guides the setting and movement, and FaceOnTrend sends the scene prompt through its existing NanoAPI workflow."
+    },
+    {
+      "question": "Which resolutions and Credit prices are available?",
+      "answer": "The twenty-second template costs 133 Credits at 480P, 333 Credits at 720P or 933 Credits at 1080P. All tiers use a vertical 9:16 frame, and the selected quote is shown before generation."
+    },
+    {
+      "question": "Can I buy one video without an account?",
+      "answer": "When available, the $9.99 One-Time Pass covers one 720P generation. It does not add account Credits or charge extra for this template's duration. The order and result remain linked to the purchasing browser session."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitive failure returns reserved account Credits. The One-Time Pass has a separate entitlement workflow that can restore the pass after a confirmed generation failure. A refund to the original payment method is separate and follows the Refund Policy."
+    },
+    {
+      "question": "What happens to my uploaded photo?",
+      "answer": sharedPrivacyGuidance
+    },
+    {
+      "question": "Can I share or commercially use the result?",
+      "answer": sharedRightsGuidance
+    }
+  ]
+},
+  "bicep-heart-ai": {
+  "heading": "What Is the Bicep Heart AI Trend?",
+  "paragraphs": [
+    "Bicep Heart AI turns one uploaded photo into a short flex-and-heart performance. The subject faces the camera, lifts an arm and brings the other hand into a heart-shaped gesture beside the shoulder. FaceOnTrend uses a supplied motion reference to guide the pose, timing and framing. Your photo provides the subject, so you do not need to record the movement yourself or type a scene prompt. This version follows a roughly seven-second reference and produces a vertical 9:16 video.",
+    "Choose a clear photo with useful upper-body detail, select 480P, 720P or 1080P, and review the generation cost before continuing. The format is designed around one subject rather than two people sharing a pose. AI-generated fingers and arm positions can vary, so review the finished clip before publishing. For a different short performance, explore Money Flex AI, Jisoo Addicted Dance or Hop Hop Hop AI on FaceOnTrend. Each uses the same account wallet, while the One-Time Pass remains a separate single-video purchase."
+  ],
+  "aliases": [
+    "Bicep Heart trend",
+    "Have You Ever Heard of a Bicep Heart",
+    "Flex heart AI video",
+    "Arm heart pose"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Bicep Heart AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One Photo",
+          "paragraph": "Choose one authorized JPG, PNG or WEBP image. Keep the intended subject easy to identify, with clear lighting and some upper-body context. You do not need to make the heart gesture in the photo; the motion reference supplies the action. Avoid group photos where it is unclear which subject should perform."
+        },
+        {
+          "heading": "2. Choose a Resolution and Generate",
+          "paragraph": "Select 480P, 720P or 1080P for the seven-second video. The generator shows the matching Credits quote before submission. Complete the photo authorization checks and use account Credits, or choose the available 720P One-Time Pass. You stay within FaceOnTrend for the generation and purchase steps."
+        },
+        {
+          "heading": "3. Review and Download Your Video",
+          "paragraph": "When the result is ready, review the subject's appearance and the arm-and-hand movement, then download the video. Output length is separate from processing time: queue conditions and the model provider determine how long generation takes. Check your rights to the photos, likeness and any audio before sharing."
+        }
+      ]
+    },
+    {
+      "heading": "Create the Bicep Heart Pose From Your Photo",
+      "paragraphs": [
+        "The reference controls the scene rather than asking you to choreograph a new performance. A neutral, unobstructed source image gives the model useful information about the subject's features, clothing and body proportions. A cropped portrait may provide less information for the moving arms than a wider shot. You can choose the output resolution, but this template keeps the same seven-second scene and vertical framing across the available tiers. Uploading a larger file does not automatically change the selected output resolution."
+      ]
+    },
+    {
+      "heading": "What Happens in the Bicep Heart Video?",
+      "paragraphs": [
+        "The clip moves from a relaxed camera-facing stance into the flex, then finishes by holding the heart gesture. A mostly fixed viewpoint keeps attention on the performer. The generation instructions follow that sequence and ask for consistent appearance throughout the shot. Fine details such as fingertips, sleeve edges and the exact heart outline are not guaranteed to reproduce perfectly. Inspect the complete result rather than assuming that every frame will match the example."
+      ]
+    },
+    {
+      "heading": "What Photo Works Best for Bicep Heart AI?",
+      "paragraphs": [
+        "Use a sharp image with one clear subject and even lighting. Including the shoulders, clothing and upper body can help preserve their appearance during the movement. Avoid severe motion blur, heavy beauty filters, objects covering important features and very dark backgrounds that hide the subject's outline. The source photo does not need to share the example's room or camera setup. Account uploads accept JPG, PNG or WEBP files up to 5 MB per photo; the guest One-Time Pass form displays its smaller combined upload limit. Always use material you own or have permission to process."
+      ]
+    },
+    {
+      "heading": "Bicep Heart Video Specifications and Pricing",
+      "paragraphs": [
+        "This FaceOnTrend template uses one photo and the configured NanoAPI reference workflow. The reference measures about 7.007 seconds, and the generation quote uses a seven-second tier. Account generation costs 47 Credits at 480P, 117 Credits at 720P or 327 Credits at 1080P. The separate $9.99 One-Time Pass covers one 720P generation; it does not add Credits to an account. Prices and purchase availability are shown before checkout. Neither method is a recurring subscription. The reference contains audio, but generated audio and motion can vary."
+      ]
+    },
+    {
+      "heading": "Share a Bicep Heart Video on TikTok, Reels or Shorts",
+      "paragraphs": [
+        "The vertical 9:16 output suits a portrait feed without requiring a separate editing layout. Review the downloaded video before posting, including any captions visible in the scene and any generated audio. A finished AI video is not evidence of a real filmed performance. If you plan to use it in advertising or another commercial project, check the rights to the depicted subject, source image and soundtrack separately. Buying a generation does not supply third-party music or likeness permissions. For another pose or movement, use the related FaceOnTrend pages below rather than sending your photo to a separate website."
+      ]
+    }
+  ],
+  "faqHeading": "Bicep Heart AI Video FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need for Bicep Heart AI?",
+      "answer": "Upload one photo containing the subject you want to use. This template has one upload slot and does not require a second performer or a separate background image."
+    },
+    {
+      "question": "Do I need to pose or film myself first?",
+      "answer": "No. The supplied reference guides the movement. Upload a clear, authorized photo with useful upper-body context; you do not need to record a performance or enter a custom prompt."
+    },
+    {
+      "question": "How long is the Bicep Heart video?",
+      "answer": "The uploaded example and reference measure about 7.007 seconds. FaceOnTrend uses a seven-second generation tier in a vertical 9:16 frame. Processing time depends on the model provider and queue."
+    },
+    {
+      "question": "Which resolutions and Credit prices are available?",
+      "answer": "The seven-second template costs 47 Credits at 480P, 117 Credits at 720P or 327 Credits at 1080P. The generator shows the selected resolution and quote before you submit."
+    },
+    {
+      "question": "Can I buy one Bicep Heart video without an account?",
+      "answer": "When available, the $9.99 One-Time Pass covers one 720P video without adding account Credits. The paid order and result are accessed through the same browser session. Account Credit purchases and wallet generation require sign-in."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitive failure returns reserved account Credits. The One-Time Pass uses a separate entitlement workflow: a confirmed generation failure can restore the pass for another attempt. A refund to the original payment method is separate and follows the Refund Policy."
+    },
+    {
+      "question": "What happens to my uploaded photo?",
+      "answer": sharedPrivacyGuidance
+    },
+    {
+      "question": "Can I use the Bicep Heart video commercially?",
+      "answer": sharedRightsGuidance
+    }
+  ]
+},
   "money-flex-ai": {
     heading: "What Is the Money Flex AI Trend?",
     paragraphs: [

@@ -1,3 +1,4 @@
+import { referencePricingId } from "./referenceVersionIds.ts";
 import { siteProfile } from "./siteProfile.ts";
 import {
   calculateCreditsRequired,
@@ -97,6 +98,35 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "burning-bridges-ai": {
+    durationSeconds: [29],
+    creditsByResolution: { "480P": 193, "720P": 483, "1080P": 1353 },
+  },
+  "epic-dunk-ai": {
+    durationSeconds: [6],
+    creditsByResolution: { "480P": 40, "720P": 100, "1080P": 280 },
+  },
+  "my-ride-is-here-ai": {
+    durationSeconds: [6, 12],
+    creditsByResolution: { "480P": 40, "720P": 100, "1080P": 280 },
+    creditsByDuration: { 6: { "480P": 40, "720P": 100, "1080P": 280 }, 12: { "480P": 80, "720P": 200, "1080P": 560 } },
+  },
+  "wassup-in-a-minute-ai": {
+    durationSeconds: [4],
+    creditsByResolution: { "480P": 27, "720P": 67, "1080P": 187 },
+  },
+  "toc-toc-dance-ai": {
+    durationSeconds: [12],
+    creditsByResolution: { "480P": 80, "720P": 200, "1080P": 560 },
+  },
+  "closing-door-prank-ai": {
+    durationSeconds: [20],
+    creditsByResolution: { "480P": 133, "720P": 333, "1080P": 933 },
+  },
+  "bicep-heart-ai": {
+    durationSeconds: [7],
+    creditsByResolution: { "480P": 47, "720P": 117, "1080P": 327 },
+  },
   "money-flex-ai": {
     durationSeconds: [15],
     creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 },
@@ -206,7 +236,7 @@ export function getTemplateGenerationCredits(
   duration: DurationSeconds,
   resolution: ResolutionId
 ): number | null {
-  const tier = templateId ? RESOLUTION_CREDIT_TIERS[templateId] : undefined;
+  const tier = templateId ? RESOLUTION_CREDIT_TIERS[referencePricingId(templateId)!] : undefined;
   if (tier) {
     if (!tier.durationSeconds.includes(duration)) return null;
     const map = tier.creditsByDuration?.[duration] ?? tier.creditsByResolution;
@@ -237,7 +267,7 @@ export function getTemplateResolutionPricing(
   templateId: string | null | undefined,
   duration?: DurationSeconds
 ): ResolutionPrice[] | null {
-  const tier = templateId ? RESOLUTION_CREDIT_TIERS[templateId] : undefined;
+  const tier = templateId ? RESOLUTION_CREDIT_TIERS[referencePricingId(templateId)!] : undefined;
   if (!tier) return null;
   const map = duration !== undefined && tier.creditsByDuration?.[duration]
     ? tier.creditsByDuration[duration]
@@ -249,7 +279,7 @@ export function getTemplateResolutionPricing(
 export function getTemplateResolutionPricingByDuration(
   templateId: string | null | undefined
 ): Partial<Record<DurationSeconds, ResolutionPrice[]>> | null {
-  const tier = templateId ? RESOLUTION_CREDIT_TIERS[templateId] : undefined;
+  const tier = templateId ? RESOLUTION_CREDIT_TIERS[referencePricingId(templateId)!] : undefined;
   if (!tier || !tier.creditsByDuration) return null;
   return Object.fromEntries(
     Object.entries(tier.creditsByDuration)

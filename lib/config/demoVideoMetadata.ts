@@ -3,6 +3,17 @@
  * Chipmunks was re-audited after its show object was restored on 2026-11-05.
  */
 const DEMO_DURATION_SECONDS: Readonly<Record<string, number>> = {
+  "/api/show/burningbridges.mp4": 28.833,
+  "/api/show/EpicDunk.mp4": 6.24,
+  "/api/show/myrideisherecrash.mp4": 5.64,
+  "/api/show/myrideisherecar.mp4": 11.56,
+  "/api/show/WassupinaMinute1.mp4": 3.6,
+  "/api/show/WassupinaMinute2.mp4": 3.6,
+  "/api/show/WassupinaMinute3.mp4": 3.48,
+  "/api/show/WassupinaMinute4.mp4": 3.52,
+  "/api/show/toctoc.mp4": 11.541,
+  "/api/show/Closingdoorprank.mp4": 19.967,
+  "/api/show/BicepHeartAI.mp4": 7.007,
   "/api/show/MoneyFlex.mp4": 15.046,
   "/api/show/FirstTimeataFancyRestaurant.mp4": 13.605,
   "/api/show/hophophop.mp4": 8.264,

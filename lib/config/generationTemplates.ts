@@ -1,3 +1,4 @@
+import { WASSUP_REFERENCE_IDS } from "./referenceVersionIds.ts";
 // Exact model and Prompt snapshots from the seven original projects. No accounts, prices or credentials.
 import type { VideoTemplate } from "./video";
 
@@ -28,7 +29,8 @@ export type TemplateDisplayDefinition = {
   showFile?: string;
 };
 
-export type RegisteredVideoTemplate = VideoTemplate & { display: TemplateDisplayDefinition };
+export type ReferenceVersion = { id: string; label: string; reference?: string; prompt?: string; showFile: string; posterUrl: string; duration: number; measuredSeconds: number };
+export type RegisteredVideoTemplate = VideoTemplate & { display: TemplateDisplayDefinition; referenceVersions?: readonly ReferenceVersion[] };
 
 export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   {
@@ -784,4 +786,407 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     minPhotos: 1,
     maxPhotos: 1,
   },
+{
+  "id": "bicep-heart-ai",
+  "display": {
+    "order": 22,
+    "publishedAt": "2026-11-07T14:27:51+08:00",
+    "updatedAt": "2026-11-07T14:27:51+08:00",
+    "title": "Bicep Heart AI",
+    "pageTitle": "Bicep Heart AI Video Generator",
+    "seoTitle": "Bicep Heart AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Bicep Heart AI video from one photo. Follow the flex-and-heart pose in a 7-second vertical clip, with 480P, 720P and 1080P options.",
+    "heroDescription": "Turn one photo into the Bicep Heart trend. Let your subject flex an arm and form a heart in a short vertical video—no filming or prompt writing needed.",
+    "shortTitle": "BH",
+    "category": "Flex and heart trend",
+    "description": "One photo, a playful arm flex and a heart-shaped gesture beside the shoulder.",
+    "collection": "Comedy",
+    "tone": "rose",
+    "posterUrl": "/posters/bicep-heart-ai.webp",
+    "showFile": "BicepHeartAI.mp4"
+  },
+  "title": {
+    "en": "Bicep Heart",
+    "es": "Bicep Heart",
+    "de": "Bicep Heart",
+    "it": "Bicep Heart"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Bicep Heart video featuring the subject from @Image1 as the single main performer in @Video1. Follow the reference sequence: face the camera, bring one hand toward the opposite shoulder, raise and bend the other arm into a flex, then curve the free hand toward the bent wrist so the arm and hand form a small heart beside the shoulder. Hold the heart pose and give a relaxed, playful look toward the camera. Follow the reference room, camera framing, gesture order and timing. Keep the uploaded subject's recognizable appearance, outfit or markings and anatomy consistent throughout. For an animal, pet or illustrated character, preserve its species and adapt the gesture naturally to its own limbs without turning it into a human. Do not introduce extra performers, unrelated scenes or additional text overlays.",
+  "durationSeconds": [
+    7
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "7": "BicepHeartAI/BicepHeartAIreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+  {
+    "id": "closing-door-prank-ai",
+    "display": {
+      "order": 23,
+      "publishedAt": "2026-11-07T14:36:32+08:00",
+      "updatedAt": "2026-11-07T14:36:32+08:00",
+      "title": "Closing Door Prank AI",
+      "pageTitle": "Closing Door Prank AI Video Generator",
+      "seoTitle": "Closing Door Prank AI Video Generator | FaceOnTrend",
+      "seoDescription": "Create a Closing Door Prank AI video from one photo. Follow the hallway run and family reaction in a 20-second clip at 480P, 720P or 1080P.",
+      "heroDescription": "Turn one photo into a Closing Door Prank video. Follow the hallway run, last-second doorway surprise and family reactions without filming the prank yourself.",
+      "shortTitle": "CD",
+      "category": "Doorway prank",
+      "description": "A hallway run, a closing-door surprise and a playful family reaction from one photo.",
+      "collection": "Comedy",
+      "tone": "amber",
+      "posterUrl": "/posters/closing-door-prank-ai.webp",
+      "showFile": "Closingdoorprank.mp4"
+    },
+    "title": {
+      "en": "Closing Door Prank",
+      "es": "Closing Door Prank",
+      "de": "Closing Door Prank",
+      "it": "Closing Door Prank"
+    },
+    "model": "wan3.0-video",
+    "provider": "nanoapi",
+    "prompt": "Create a new playful Closing Door Prank video with the subject from @Image1 as the runner in @Video1. Follow the uploaded reference's complete sequence: the main subject starts down the hallway, moves toward the open door as the door holder begins closing it, comes through to the camera side, and reacts with the family. Continue through the reference's later reaction and close-up shots with the same main subject. The door holder and other supporting people keep their own reference roles and appearances. Follow the reference room, camera changes, movement order and timing. Keep the uploaded subject's recognizable appearance, clothing or markings and body proportions consistent across all shots. For a pet, animal or illustrated character, preserve its species and adapt the movement to its natural anatomy rather than giving it human limbs. Keep the scene playful, with no door impact, injury or added dangerous actions. Do not add extra people, unrelated scenes or new text overlays.",
+    "durationSeconds": [
+      20
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "20": "Closingdoorprank/Closingdoorprankreference.mp4"
+    },
+    "trustedReferenceUrlPrefixes": [],
+    "generationMode": "reference-edit",
+    "minPhotos": 1,
+    "maxPhotos": 1
+  },
+  {
+    "id": "toc-toc-dance-ai",
+    "display": {
+      "order": 24,
+      "publishedAt": "2026-11-07T15:03:17+08:00",
+      "updatedAt": "2026-11-07T15:03:17+08:00",
+      "title": "Toc Toc Dance AI",
+      "pageTitle": "Toc Toc Dance AI Video Generator",
+      "seoTitle": "Toc Toc Dance AI Video Generator | FaceOnTrend",
+      "seoDescription": "Create a Toc Toc Dance AI video from 1–4 photos. Make the door-entrance dance with only your uploaded cast, around 12 seconds long, at 480P–1080P.",
+      "heroDescription": "Bring your own cast into the Toc Toc door dance. Upload 1–4 photos and generate a video featuring only those subjects.",
+      "shortTitle": "TT",
+      "category": "Door entrance dance",
+      "description": "One to four uploaded subjects form the complete cast in your Toc Toc doorway dance.",
+      "collection": "Dance & music",
+      "tone": "violet",
+      "posterUrl": "/posters/toc-toc-dance-ai.webp",
+      "showFile": "toctoc.mp4"
+    },
+    "title": {
+      "en": "Toc Toc Dance",
+      "es": "Toc Toc Dance",
+      "de": "Toc Toc Dance",
+      "it": "Toc Toc Dance"
+    },
+    "model": "wan3.0-video",
+    "provider": "nanoapi",
+    "prompt": "Create a new Toc Toc dance video using the uploaded subjects as the complete dance cast. Follow @Video1 for the dance rhythm, bouncing steps, alternating knee lifts, hand gestures, environment, camera movement and shot sequence. Preserve each uploaded subject's recognizable appearance, clothing or markings and body proportions throughout. A pet, animal or illustrated character keeps its species and natural anatomy. Keep the scene coherent with only the supplied cast, and do not add new text overlays.",
+    "durationSeconds": [
+      12
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "9:16"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "12": "toctoc/toctocreference.mp4"
+    },
+    "trustedReferenceUrlPrefixes": [],
+    "generationMode": "reference-edit",
+    "minPhotos": 1,
+    "maxPhotos": 4
+  },
+  {
+    "id": "wassup-in-a-minute-ai",
+    "display": {
+      "order": 25,
+      "publishedAt": "2026-11-07T15:35:24+08:00",
+      "updatedAt": "2026-11-07T15:35:24+08:00",
+      "title": "Wassup in a Minute AI",
+      "pageTitle": "Wassup in a Minute AI Video Generator",
+      "seoTitle": "Wassup in a Minute AI Video Generator | FaceOnTrend",
+      "seoDescription": "Create a Wassup in a Minute AI video from one photo. Pick one of four anime-sway references, with 480P–1080P and a 4-second pricing tier.",
+      "heroDescription": "Bring your photo into a Wassup in a Minute anime sway. Pick one of four illustrated references and generate your own short character loop.",
+      "shortTitle": "WM",
+      "category": "Anime sway",
+      "description": "One uploaded subject becomes an illustrated sway in one of four short reference versions.",
+      "collection": "Dance & music",
+      "tone": "blue",
+      "posterUrl": "/posters/wassup-in-a-minute-ai-1.webp",
+      "showFile": "WassupinaMinute1.mp4",
+      "previewHasSidebars": true
+    },
+    "title": {
+      "en": "Wassup in a Minute",
+      "es": "Wassup in a Minute",
+      "de": "Wassup in a Minute",
+      "it": "Wassup in a Minute"
+    },
+    "model": "wan3.0-video",
+    "provider": "nanoapi",
+    "prompt": "Create a new Wassup in a Minute anime-style sway video with the subject from @Image1 as the sole illustrated character in @Video1. Render the uploaded subject's recognizable features in the reference's drawing style, with consistent hair, face shape or equivalent distinguishing features. Follow the selected reference's exact standing, seated or leaning pose, clothing design, props, framing, background and gentle side-to-side rocking movement. Keep the entire illustrated subject coherent throughout the short loop. A pet, animal or fictional character retains its species and natural anatomy, interpreted in the selected illustration style. Show only one character. Do not add extra figures, text, logos, new cuts or unrelated scenery.",
+    "durationSeconds": [
+      4
+    ],
+    "resolutions": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "aspectRatios": [
+      "16:9"
+    ],
+    "audio": true,
+    "promptExtend": false,
+    "referenceByDuration": {
+      "4": "WassupinaMinute/WassupinaMinutereference1.mp4"
+    },
+    "trustedReferenceUrlPrefixes": [],
+    "generationMode": "reference-edit",
+    "minPhotos": 1,
+    "maxPhotos": 1,
+    "referenceVersions": [
+      {
+        "id": WASSUP_REFERENCE_IDS[0],
+        "label": "Version 1 · Standing · cash pose",
+        "reference": "WassupinaMinute/WassupinaMinutereference1.mp4",
+        "showFile": "WassupinaMinute1.mp4",
+        "posterUrl": "/posters/wassup-in-a-minute-ai-1.webp",
+        "duration": 4,
+        "measuredSeconds": 3.6
+      },
+      {
+        "id": WASSUP_REFERENCE_IDS[1],
+        "label": "Version 2 · Seated · bench pose",
+        "reference": "WassupinaMinute/WassupinaMinutereference2.mp4",
+        "showFile": "WassupinaMinute2.mp4",
+        "posterUrl": "/posters/wassup-in-a-minute-ai-2.webp",
+        "duration": 4,
+        "measuredSeconds": 3.6
+      },
+      {
+        "id": WASSUP_REFERENCE_IDS[2],
+        "label": "Version 3 · Leaning · side sway",
+        "reference": "WassupinaMinute/WassupinaMinutereference3.mp4",
+        "showFile": "WassupinaMinute3.mp4",
+        "posterUrl": "/posters/wassup-in-a-minute-ai-3.webp",
+        "duration": 4,
+        "measuredSeconds": 3.48
+      },
+      {
+        "id": WASSUP_REFERENCE_IDS[3],
+        "label": "Version 4 · Purple outfit · single-leg pose",
+        "reference": "WassupinaMinute/WassupinaMinutereference4.mp4",
+        "showFile": "WassupinaMinute4.mp4",
+        "posterUrl": "/posters/wassup-in-a-minute-ai-4.webp",
+        "duration": 4,
+        "measuredSeconds": 3.52
+      }
+    ]
+  },
+{
+  "id": "my-ride-is-here-ai",
+  "display": {
+    "order": 26,
+    "publishedAt": "2026-11-07T17:18:33+08:00",
+    "updatedAt": "2026-11-07T17:18:33+08:00",
+    "title": "My Ride Is Here AI",
+    "pageTitle": "My Ride Is Here AI Video Generator",
+    "seoTitle": "My Ride Is Here AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create the My Ride Is Here broom trend from one photo. Choose a 6-second crash or 12-second traffic-stop scene, generated with NanoAPI Seedance 2.5.",
+    "heroDescription": "Turn one photo into a flying-broom scene. Choose a playful street crash or a traffic stop followed by a magical getaway.",
+    "shortTitle": "Broom",
+    "category": "Flying broom trend",
+    "description": "One photo becomes a broom rider in a street-crash or traffic-stop scene.",
+    "collection": "Comedy",
+    "tone": "violet",
+    "posterUrl": "/posters/my-ride-is-here-crash.webp",
+    "showFile": "myrideisherecrash.mp4",
+    "previewHasSidebars": true
+  },
+  "title": {
+    "en": "My Ride Is Here",
+    "es": "My Ride Is Here",
+    "de": "My Ride Is Here",
+    "it": "My Ride Is Here"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "nanoApiModel": "seedance-2.5",
+  "prompt": "Use the subject from @Image1 as the broom rider throughout the scene, retaining their recognizable appearance. The uploaded photo defines the rider; the script below defines the setting, action and camera. Generate a new video from the photo and this prompt only.\n\nFlying Broomstick Illusion on Street\nA man appears to fly along a suburban road riding a broomstick before crashing humorously into a roadside billboard. The video is a comical visual effect stunt filmed in a vertical smartphone format.\n\nFormat: 9:16, 6 s, 1 shots, Single continuous take without cuts\nLook: Live-action smartphone video, realistic VFX compositing, natural suburban lighting.\nLighting: Soft evening dusk daylight with warm sunset glow on the horizon.\nCamera: Handheld smartphone eye-level shot panning to follow the moving subject.\nMood: Humorous, playful, surreal.\nAudio: Not analyzed (uploaded videos are read from frames) / Not analyzed (uploaded videos are read from frames) / Not analyzed (uploaded videos are read from frames)\n\nMaster prompt (Any model):\nA man wearing a black cap, black t-shirt, and blue jeans floats swiftly above the asphalt down a suburban street riding a straw broomstick. The handheld camera follows him from the side of the road, panning as he glides closer, looks and points at the camera playfully. He veers off toward the sidewalk and humorously crashes head-on into a coffee advertisement billboard. Natural dusk lighting, suburban neighborhood houses and trees in the background, realistic phone video style.\n\nShot by shot:\n1. 0:00 to 0:06, wide shot: Full shot, handheld phone recording of an adult man in a black t-shirt, blue jeans, and backwards cap levitating horizontally across an asphalt residential road, riding a straw broom like a witch. Dusk sky in background. The camera pans tracking him as he points at the camera, then accidentally crashes into a wooden billboard sign on the sidewalk.\n\nNegative prompt: CGI artifacts, unrealistic blur, studio lighting, distorted limbs, bad physics, low quality.",
+  "durationSeconds": [
+    6
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {},
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "image-scene",
+  "minPhotos": 1,
+  "maxPhotos": 1,
+  "referenceVersions": [
+    {
+      "id": "my-ride-is-here-ai",
+      "label": "Crash · 6 seconds",
+      "showFile": "myrideisherecrash.mp4",
+      "posterUrl": "/posters/my-ride-is-here-crash.webp",
+      "duration": 6,
+      "measuredSeconds": 5.64,
+      "prompt": "Use the subject from @Image1 as the broom rider throughout the scene, retaining their recognizable appearance. The uploaded photo defines the rider; the script below defines the setting, action and camera. Generate a new video from the photo and this prompt only.\n\nFlying Broomstick Illusion on Street\nA man appears to fly along a suburban road riding a broomstick before crashing humorously into a roadside billboard. The video is a comical visual effect stunt filmed in a vertical smartphone format.\n\nFormat: 9:16, 6 s, 1 shots, Single continuous take without cuts\nLook: Live-action smartphone video, realistic VFX compositing, natural suburban lighting.\nLighting: Soft evening dusk daylight with warm sunset glow on the horizon.\nCamera: Handheld smartphone eye-level shot panning to follow the moving subject.\nMood: Humorous, playful, surreal.\nAudio: Not analyzed (uploaded videos are read from frames) / Not analyzed (uploaded videos are read from frames) / Not analyzed (uploaded videos are read from frames)\n\nMaster prompt (Any model):\nA man wearing a black cap, black t-shirt, and blue jeans floats swiftly above the asphalt down a suburban street riding a straw broomstick. The handheld camera follows him from the side of the road, panning as he glides closer, looks and points at the camera playfully. He veers off toward the sidewalk and humorously crashes head-on into a coffee advertisement billboard. Natural dusk lighting, suburban neighborhood houses and trees in the background, realistic phone video style.\n\nShot by shot:\n1. 0:00 to 0:06, wide shot: Full shot, handheld phone recording of an adult man in a black t-shirt, blue jeans, and backwards cap levitating horizontally across an asphalt residential road, riding a straw broom like a witch. Dusk sky in background. The camera pans tracking him as he points at the camera, then accidentally crashes into a wooden billboard sign on the sidewalk.\n\nNegative prompt: CGI artifacts, unrealistic blur, studio lighting, distorted limbs, bad physics, low quality."
+    },
+    {
+      "id": "my-ride-is-here-ai-car",
+      "label": "Car / Traffic Stop · 12 seconds",
+      "showFile": "myrideisherecar.mp4",
+      "posterUrl": "/posters/my-ride-is-here-car.webp",
+      "duration": 12,
+      "measuredSeconds": 11.56,
+      "prompt": "Use the subject from @Image1 as the broom rider throughout the scene, retaining their recognizable appearance. The uploaded photo defines the rider; the script below defines the setting, action and camera. Generate a new video from the photo and this prompt only.\n\nWitch Flying Broom Traffic Stop\nA woman dressed as an elf or witch hovers on a wooden broom while being questioned by a police officer, then flies off down an empty street.\n\nFormat: 9:16, 12 s, 2 shots, Slow, two continuous shots with one cut.\nLook: Live action amateur phone video, realistic fantasy composite, overcast daylight.\nLighting: Flat, diffuse natural daylight under an overcast sky.\nCamera: POV handheld smartphone shot filmed through a car side window, then panning forward through windshield.\nMood: Humorous, surreal, whimsical.\nAudio: Not analyzed (uploaded videos are read from frames) / Not analyzed (uploaded videos are read from frames) / Not analyzed (uploaded videos are read from frames)\n\nMaster prompt (Any model):\nHandheld POV phone footage shot from inside a car at a suburban intersection under an overcast sky. A young woman with long blonde hair wearing a green fantasy off-the-shoulder dress levitates in mid-air astride a wooden broomstick. Next to her, a male police officer in a dark navy uniform talks to her and inspects her documents. She suddenly accelerates and flies away down the open asphalt street, vanishing into the distance as seen through the car windshield.\n\nShot by shot:\n1. 0:00 to 0:09, medium shot: Handheld POV shot through a car window. A young woman with long blonde hair, dressed in a green fairy corset dress, hovers mid-air astride a wooden broom. She interacts with an African American police officer in uniform standing beside her on an asphalt intersection, under overcast daylight, amateur viral video style.\n2. 0:09 to 0:12, wide shot: POV looking through a car windshield down an empty suburban asphalt street. A small figure of a woman riding a broomstick flies away into the distant sky under a grey cloudy sky, urban street buildings on sides, realistic lighting, viral phone footage style.\n\nNegative prompt: CGI artifacts, unrealistic blur, studio lighting, saturated bright colors, warped hands, distorted facial features, text, watermark."
+    }
+  ]
+},
+{
+  "id": "epic-dunk-ai",
+  "display": {
+    "order": 27,
+    "publishedAt": "2026-11-07T17:26:21+08:00",
+    "updatedAt": "2026-11-07T17:26:21+08:00",
+    "title": "Epic Dunk AI",
+    "pageTitle": "AI Dunk Video Generator",
+    "seoTitle": "Epic Dunk AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create an AI dunk video from one photo. Follow the Epic Dunk drive, jump and one-handed slam in an approximately 6-second clip at 480P, 720P or 1080P.",
+    "heroDescription": "Put your photo on the court. Follow the drive, take-off and one-handed slam in the Epic Dunk basketball trend.",
+    "shortTitle": "Dunk",
+    "category": "Basketball dunk trend",
+    "description": "One photo, a drive toward the basket and a one-handed slam dunk.",
+    "collection": "Comedy",
+    "tone": "amber",
+    "posterUrl": "/posters/epic-dunk-ai.webp",
+    "showFile": "EpicDunk.mp4",
+    "previewHasSidebars": true
+  },
+  "title": {
+    "en": "Epic Dunk",
+    "es": "Epic Dunk",
+    "de": "Epic Dunk",
+    "it": "Epic Dunk"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create an Epic Dunk basketball video featuring the subject from @Image1 as the single main ball handler in @Video1. Follow the reference sequence: dribble quickly toward the basket, gather the ball, leap toward the rim and finish with a one-handed slam dunk. Follow the reference court, spectators, camera tracking, jump timing and rim framing. Keep the uploaded subject's recognizable features, hairstyle, clothing or markings, body proportions and anatomy consistent throughout. Do not inherit the reference player's face or outfit when they differ from the uploaded subject. For an animal, pet or illustrated character, preserve its species and adapt the movement naturally to its own limbs. Keep the ball, hoop and contact coherent. Do not add extra main performers, unrelated actions, text overlays, logos or watermarks.",
+  "durationSeconds": [
+    6
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "6": "EpicDunk/EpicDunkreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "burning-bridges-ai",
+  "display": {
+    "order": 28,
+    "publishedAt": "2026-11-07T17:46:26+08:00",
+    "updatedAt": "2026-11-07T17:46:26+08:00",
+    "title": "Burning Bridges AI",
+    "pageTitle": "Burning Bridges AI Video Generator",
+    "seoTitle": "Burning Bridges AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Burning Bridges AI performance from 1\u20135 photos. Follow the ensemble choreography with a new cast and AI extras in a roughly 29-second video.",
+    "heroDescription": "Your photos, a new cast and a full ensemble performance. Follow the reference moves with AI-generated extras and none of the original characters.",
+    "shortTitle": "Bridges",
+    "category": "Ensemble performance",
+    "description": "One to five photos join a new AI cast for a choreographed ensemble scene.",
+    "collection": "Dance & music",
+    "tone": "violet",
+    "posterUrl": "/posters/burning-bridges-ai.webp",
+    "showFile": "burningbridges.mp4"
+  },
+  "title": {
+    "en": "Burning Bridges",
+    "es": "Burning Bridges",
+    "de": "Burning Bridges",
+    "it": "Burning Bridges"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Burning Bridges ensemble performance using @Video1 only as guidance for choreography, gestures, camera movement, pacing, room layout and approximate total cast size. None of the original video characters, faces, superhero identities, recognizable costumes, masks or insignia may appear. Use the uploaded subjects with their own recognizable features, clothing or markings, body proportions and species-appropriate anatomy. Uploaded pets, animals and fictional characters must keep their own species and appearance. Fill the remaining cast with distinct AI-created background performers unrelated to the source characters. Do not restrict the ensemble to only the uploaded subjects, clone uploaded subjects, or leave missing cast positions empty. Keep approximately the reference ensemble size, including background extras, and maintain each identity consistently across shots. Follow the reference performance and camera rather than reproducing its original cast. Do not add text overlays, watermarks, unrelated scenes or extra cuts.",
+  "durationSeconds": [
+    29
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "29": "burningbridges/burningbridgesreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 5
+},
 ];

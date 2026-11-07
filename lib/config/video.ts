@@ -1,4 +1,5 @@
 import { siteProfile } from "./siteProfile.ts";
+import { findReferenceVersion } from "./referenceVersions.ts";
 import { generationTemplates } from "./generationTemplates.ts";
 
 export const R2_VIDEO_BUCKET = "vidoro-assets";
@@ -137,9 +138,12 @@ export function getDemoVideoUrls(config: {
 }
 
 export function getTemplate(id: string | null | undefined): VideoTemplate | undefined {
-  return videoConfig.templates.find(
-    (template) => template.id === id && template.display.publicPage !== false
-  );
+  const template = videoConfig.templates.find(item => item.id === id && item.display.publicPage !== false);
+  if (template) return template;
+  const resolved = findReferenceVersion(id);
+  if (!resolved) return undefined;
+  const { parent, version } = resolved;
+  return { ...parent, id: version.id, title: Object.fromEntries(Object.entries(parent.title).map(([lang, name]) => [lang, `${name} (${version.label})`])) as VideoTemplate["title"], prompt: version.prompt ?? parent.prompt, durationSeconds: [version.duration], referenceByDuration: version.reference ? { [version.duration]: version.reference } : {} };
 }
 
 export function getActiveTemplate(): VideoTemplate | undefined {

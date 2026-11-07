@@ -43,6 +43,7 @@ export function GeneratorTool({
   oneTimeLockResolution,
   oneTimePrice,
   creditPackReference,
+  onBusyChange,
 }: {
   lang: Lang;
   generationEnabled: boolean;
@@ -71,6 +72,7 @@ export function GeneratorTool({
   oneTimePrice?: { amountCents: number; currency: string };
   /** Server-computed credit-pack reference for the USD equivalence estimate. */
   creditPackReference?: { packLabel: string; priceUsd: number; packCredits: number };
+  onBusyChange?: (busy: boolean) => void;
 }) {
   const t = getDict(lang);
   const supportedAspects: { id: AspectRatio; enabled: boolean }[] = [
@@ -142,6 +144,11 @@ export function GeneratorTool({
     pickFile(selected[0]);
     if (selected.length > 1) {
       pickFile2(selected[1]);
+    } else if ((templateId === "toc-toc-dance-ai" || templateId === "burning-bridges-ai")) {
+      // A new one-photo selection must not retain a dancer from a previous batch.
+      if (fileUrl2) URL.revokeObjectURL(fileUrl2);
+      setFile2(null);
+      setFileUrl2(null);
     }
     setAdditionalFiles(selected.slice(2));
   }
@@ -459,6 +466,7 @@ export function GeneratorTool({
   }
 
   const busy = phase === "submitting" || phase === "running";
+  useEffect(() => { onBusyChange?.(busy); }, [busy, onBusyChange]);
 
   return (
     <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>

@@ -14,9 +14,9 @@ import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } fr
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 21);
+  assert.equal(generationTemplates.length, 28);
   assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
-  assert.equal(templateCatalog.length, 20);
+  assert.equal(templateCatalog.length, 27);
   for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -50,6 +50,13 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
+    ["burning-bridges-ai", "Burning Bridges AI Video Generator | FaceOnTrend"],
+    ["epic-dunk-ai", "Epic Dunk AI Video Generator | FaceOnTrend"],
+    ["my-ride-is-here-ai", "My Ride Is Here AI Video Generator | FaceOnTrend"],
+    ["wassup-in-a-minute-ai", "Wassup in a Minute AI Video Generator | FaceOnTrend"],
+    ["toc-toc-dance-ai", "Toc Toc Dance AI Video Generator | FaceOnTrend"],
+    ["closing-door-prank-ai", "Closing Door Prank AI Video Generator | FaceOnTrend"],
+    ["bicep-heart-ai", "Bicep Heart AI Video Generator | FaceOnTrend"],
     ["money-flex-ai", "Money Flex AI Video Generator | FaceOnTrend"],
     ["first-time-at-a-fancy-restaurant-ai", "First Time at a Fancy Restaurant AI Video | FaceOnTrend"],
     ["hop-hop-hop-ai", "Hop Hop Hop AI Video Generator | FaceOnTrend"],
@@ -71,7 +78,7 @@ test("all public template pages expose distinct SEO copy", () => {
     ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
     ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
   ]);
-  assert.equal(templateCatalog.length, 20);
+  assert.equal(templateCatalog.length, 27);
   assert.equal(new Set(templateCatalog.map(template => template.seoTitle)).size, templateCatalog.length);
   for (const template of templateCatalog) {
     assert.ok(template.seoTitle.length <= 60, `${template.slug} exceeds the 60-character title limit`);
@@ -110,7 +117,7 @@ test("each template has unique editorial copy and its FAQ set", () => {
     const wordCount = introduction.trim().split(/\s+/).length;
     assert.ok(wordCount >= 150 && wordCount <= 250, `${template.slug} introduction has ${wordCount} words`);
     const deepDiveSlugs = new Set(["halloween-dance-ai", "dime-dime-baby-ai"]);
-    const expandedFaqSlugs = new Set(["money-flex-ai", "first-time-at-a-fancy-restaurant-ai", "hop-hop-hop-ai", "2027-new-year-ai-trend", "58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
+    const expandedFaqSlugs = new Set(["burning-bridges-ai", "epic-dunk-ai", "my-ride-is-here-ai", "wassup-in-a-minute-ai", "toc-toc-dance-ai", "closing-door-prank-ai", "bicep-heart-ai", "money-flex-ai", "first-time-at-a-fancy-restaurant-ai", "hop-hop-hop-ai", "2027-new-year-ai-trend", "58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
     if (deepDiveSlugs.has(template.slug)) {
       assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
     } else if (expandedFaqSlugs.has(template.slug)) {
@@ -284,7 +291,7 @@ test("every registered final prompt supports non-human subjects without changing
     }
     // These NanoAPI prompts only map uploaded subjects to roles in the
     // reference video; they add no scene or species-transformation instructions.
-    if (["2027-new-year-ai-trend", "chipmunks-dance-ai", "end-of-watch-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.id)) continue;
+    if (["my-ride-is-here-ai", "2027-new-year-ai-trend", "chipmunks-dance-ai", "end-of-watch-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.id)) continue;
     assert.match(
       template.prompt,
       /pet|animal|cartoon character|fictional character/i,

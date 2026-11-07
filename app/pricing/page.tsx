@@ -28,8 +28,10 @@ export default function PricingPage() {
     .map((template) => ({
       id: template.id,
       name: template.display.title,
+      aspectRatio: template.aspectRatios[0],
+      versions: template.referenceVersions?.map(version => ({ id: version.id, label: version.label, duration: version.duration })),
       durations: template.durationSeconds.filter((duration) => {
-        try { requireOneTimeTemplate(template.id, duration, "720P", "9:16"); return true; }
+        try { requireOneTimeTemplate(template.id, duration, "720P", template.aspectRatios[0]); return true; }
         catch { return false; }
       }),
     }))
