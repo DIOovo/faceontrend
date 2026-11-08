@@ -1386,4 +1386,54 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 1
 },
+{
+  "id": "shoulder-carry-ai",
+  "display": {
+    "order": 33,
+    "publishedAt": "2026-11-08T16:41:46+08:00",
+    "updatedAt": "2026-11-08T16:41:46+08:00",
+    "title": "Shoulder Carry AI",
+    "pageTitle": "Shoulder Carry AI Video Generator",
+    "seoTitle": "Shoulder Carry AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Shoulder Carry AI video from two photos. Make the I’m the One shoulder flip with clear carrier and rider roles at 480P, 720P or 1080P.",
+    "heroDescription": "Two photos. One shoulder-carry illusion. Bring yourself and a partner into the I’m the One flip without filming the lift.",
+    "shortTitle": "Carry",
+    "category": "Shoulder carry duo",
+    "description": "Two photos follow the carrier-and-rider shoulder flip, with each subject keeping their own role.",
+    "collection": "Dance & music",
+    "tone": "rose",
+    "posterUrl": "/posters/shoulder-carry-ai.webp",
+    "showFile": "Imtheoneshow1.mp4",
+    "previewHasSidebars": true
+  },
+  "title": {
+    "en": "Shoulder Carry",
+    "es": "Shoulder Carry",
+    "de": "Shoulder Carry",
+    "it": "Shoulder Carry"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new shoulder carry performance using @Video1 only for the movement, staging, camera, scene and timing. @Image1 is the carrier standing underneath in the opening frame. @Image2 is the rider seated on the carrier's shoulders in the opening frame. Keep each uploaded subject assigned to that role throughout the shoulder flip: the rider swings down in front while the carrier bends, creating the reference's two-person body illusion. Preserve each subject's own recognizable features, hairstyle, clothing or markings, proportions and visual style during the movement. Do not use the original performers' identities or outfits unless independently present in an uploaded photo. Show exactly these two subjects with coherent bodies, hands and limbs, no duplicate people and no unrelated extras. For uploaded pets, animals or illustrated characters, preserve their own species, anatomy and markings and adapt the movement naturally without turning them into unrelated people. Follow the reference's supported movement and landing without adding injury, a fall or a different stunt. Do not add unrelated scenes, text, captions, logos or watermarks.",
+  "durationSeconds": [
+    9
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "9": "Imtheone/Imtheonereference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
 ];

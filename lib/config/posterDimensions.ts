@@ -168,6 +168,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 1920,
     "height": 1080
   },
+  "/posters/shoulder-carry-ai-2.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/shoulder-carry-ai-3.webp": {
+    "width": 720,
+    "height": 1280
+  },
+  "/posters/shoulder-carry-ai.webp": {
+    "width": 1920,
+    "height": 1080
+  },
   "/posters/tiny-desk-ai.webp": {
     "width": 720,
     "height": 1280

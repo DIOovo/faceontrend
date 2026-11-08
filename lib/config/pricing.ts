@@ -98,6 +98,10 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "shoulder-carry-ai": {
+    durationSeconds: [9],
+    creditsByResolution: { "480P": 60, "720P": 150, "1080P": 420 },
+  },
   "vossi-bop-ai": {
     durationSeconds: [21],
     creditsByResolution: { "480P": 140, "720P": 350, "1080P": 980 },

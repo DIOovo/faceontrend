@@ -199,7 +199,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 32);
+  assert.equal(nanoTemplates.length, 33);
   for (const template of nanoTemplates) {
     if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
@@ -237,7 +237,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -650,4 +650,18 @@ test("Vossi Bop uses one photo, its 21-second bridge reference and matching cred
   assert.throws(()=>buildNanoApiRequestBody({...input,imageUrls:[...input.imageUrls,input.imageUrls[0]]}),/PHOTO_COUNT_UNSUPPORTED/);
   assert.deepEqual((["480P","720P","1080P"]as const).map(r=>getTemplateGenerationCredits(t.id,21,r)),[140,350,980]);
   assert.equal(getTemplateGenerationCredits(t.id,9,'720P'),null);
+});
+
+test("Shoulder Carry requires both ordered roles and uses the nine-second price tier", () => {
+  const t=generationTemplates.find(x=>x.id==='shoulder-carry-ai')!;
+  assert.equal(t.provider,'nanoapi');assert.equal(t.minPhotos,2);assert.equal(t.maxPhotos,2);
+  assert.deepEqual(t.aspectRatios,['9:16']);assert.deepEqual(t.durationSeconds,[9]);
+  assert.equal(t.referenceByDuration[9],'Imtheone/Imtheonereference.mp4');
+  const prompt=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},[1,2]);
+  assert.equal(prompt,t.prompt);assert.match(prompt!,/@Image1 is the carrier/);assert.match(prompt!,/@Image2 is the rider/);assert.doesNotMatch(prompt!,/replace|swap|face.?swap/i);
+  const input={imageUrls:['https://example.invalid/carrier.webp','https://example.invalid/rider.webp'],videoUrl:'https://example.invalid/reference.mp4',resolution:'720P',minImages:2,maxImages:2,prompt};
+  const body=buildNanoApiRequestBody(input);assert.deepEqual(body.image_urls,input.imageUrls);assert.equal(body.prompt,prompt);
+  for(const urls of [input.imageUrls.slice(0,1),[...input.imageUrls,input.imageUrls[0]]])assert.throws(()=>buildNanoApiRequestBody({...input,imageUrls:urls}),/PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P","720P","1080P"]as const).map(r=>getTemplateGenerationCredits(t.id,9,r)),[60,150,420]);
+  assert.equal(getTemplateGenerationCredits(t.id,6,'720P'),null);
 });

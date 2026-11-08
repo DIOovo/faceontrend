@@ -29,6 +29,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "shoulder-carry-ai": { first: "Image 1 (carrier)", second: "Image 2 (rider)" },
   "hop-hop-hop-ai": { first: "Image 1 (near the camera)", second: "Image 2 (farther back)" },
   "58th-floor-ai": { first: "Image 1 (left)", second: "Image 2 (right)" },
   "end-of-watch-ai": { first: "Image 1", second: "Image 2" },
@@ -41,6 +42,7 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "shoulder-carry-ai": "Both photos are required. Image 1 is the carrier standing underneath; Image 2 is the rider sitting on their shoulders. Roles stay consistent through the flip. Generation follows the 8.64-second vertical reference; pricing uses the 9-second tier. The three examples are previews, not separate generation options.",
   "burning-bridges-ai": "One photo follows the foreground lead’s choreography; the rest of the cast is AI-generated. With multiple photos, positions are not fixed. AI-created extras keep the ensemble close to the reference size. Original reference characters are excluded. The reference is approximately 28.83 seconds; pricing uses the 29-second tier.",
   "vossi-bop-ai": "Your photo defines the solo performer. Generation follows the 21-second, 16:9 reference. The three display examples have different lengths and framing; they are previews, not selectable output-duration options.",
   "fish-cutting-meme-ai": "Upload one clear photo of the single cook. The reference is 6.56 seconds in a 16:9 container with portrait content and side bars; pricing uses the 7-second tier. The additional videos are display examples, not separate generation references.",
@@ -200,7 +202,7 @@ export default async function TemplatePage({
       </header>
       <div className="template-workspace">
         <div className="template-stage">
-        <div className="template-detail__video-wrap" data-frame={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai" || aspectRatio === "16:9") ? "landscape" : "portrait"} data-template-video="hero" data-duration={demoDurationSeconds}>
+        <div className="template-detail__video-wrap" data-frame={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai" || registeredTemplate.id === "shoulder-carry-ai" || aspectRatio === "16:9") ? "landscape" : "portrait"} data-template-video="hero" data-duration={demoDurationSeconds}>
           {template.previewVideoUrl ? (
             <TemplatePreviewVideo
               src={template.demoVideoUrl ?? template.previewVideoUrl}
@@ -214,10 +216,10 @@ export default async function TemplatePage({
           )}
         </div>
           {/* Additional Jisoo demo temporarily hidden; the source video remains available. */}
-          {["fish-cutting-meme-ai", "vossi-bop-ai"].includes(template.slug) && <div className={`template-extra-demos${template.slug === "vossi-bop-ai" ? " template-extra-demos--portrait" : ""}`}>
+          {["fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai"].includes(template.slug) && <div className={`template-extra-demos${template.slug === "vossi-bop-ai" ? " template-extra-demos--portrait" : ""}`}>
             {[2, 3].map(number => <figure key={number}>
               <figcaption>Example {number}</figcaption>
-              <TemplatePreviewVideo src={template.slug === "vossi-bop-ai" ? `/api/show/VossiBopshow${number}.mp4` : `/api/show/FishCutting${number}.mp4`} poster={`/posters/${template.slug}-${number}.webp`} />
+              <TemplatePreviewVideo src={template.slug === "shoulder-carry-ai" ? `/api/show/Imtheoneshow${number}.mp4` : template.slug === "vossi-bop-ai" ? `/api/show/VossiBopshow${number}.mp4` : `/api/show/FishCutting${number}.mp4`} poster={`/posters/${template.slug}-${number}.webp`} />
             </figure>)}
           </div>}
       </div>

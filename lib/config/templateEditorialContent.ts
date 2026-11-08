@@ -23,6 +23,108 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "shoulder-carry-ai": {
+  "heading": "What Is the Shoulder Carry Trend?",
+  "paragraphs": [
+    "Shoulder Carry AI turns two authorized photos into a short partner performance. One subject starts underneath as the carrier, while the other sits above as the rider. The rider moves down in front during the flip, making the final pose look like a single figure built from two people. Also searched as the I’m the One trend, this format depends on the relationship between the two bodies, the opening pose and a coordinated landing. FaceOnTrend uses the uploaded motion reference so you do not need to lift a partner or film a physical attempt.",
+    "Upload the carrier first and the rider second. Both photos are required, and their roles remain fixed throughout generation. The configured source is approximately 8.64 seconds in a vertical 9:16 frame, with a nine-second pricing tier. Three display examples let you review the effect before starting; they are not separate reference or duration choices. Choose 480P, 720P or 1080P and check the price before submitting. Clear outfit and body details help distinguish the pair during the overlapping movement, though AI anatomy and likeness can vary. For other partner routines, explore Jisoo Addicted Dance AI or Hop Hop Hop AI."
+  ],
+  "aliases": [
+    "I’m the One trend",
+    "Cause I’m the One shoulder flip",
+    "Shoulder Carry AI filter",
+    "Shoulder Carry Challenge"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Shoulder Carry AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Carrier and Rider",
+          "paragraph": "Add one clear photo per subject. Image 1 is the carrier standing underneath in the opening pose. Image 2 is the rider seated on their shoulders. Both inputs are required, and their identities stay assigned to those roles through the flip."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Price",
+          "paragraph": "Select 480P, 720P or 1080P. Generation follows the approximately 8.64-second vertical source, with pricing based on the nine-second tier. Review the quote and required photo permissions before starting."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Submit the photos through the existing generation flow. Check both subjects, the overlapping limbs and the final pose when the video is ready, then use the authorized preview and download controls. No physical lift is needed."
+        }
+      ]
+    },
+    {
+      "heading": "Who Is the Carrier and Who Is the Rider?",
+      "paragraphs": [
+        "Image 1 defines the person supporting the pair at the beginning. Image 2 defines the person sitting above, whose body moves down in front. Photo order matters because it determines the roles rather than simply supplying two interchangeable appearances.",
+        "The generation prompt keeps the uploaded subjects recognizable and excludes the reference performers’ identities. Use two distinct, unobstructed images so the model has enough information about each person’s hair, clothing and proportions."
+      ]
+    },
+    {
+      "heading": "Preview the I’m the One Shoulder Flip",
+      "paragraphs": [
+        "The three uploaded examples show the opening carry, movement and landing in different finished clips. Their measured lengths are approximately 8.88, 6.72 and 8.64 seconds. They demonstrate the effect without offering three generation versions.",
+        "All submissions use the single configured vertical reference. Playing another display example does not change the reference, resolution, role assignment or price."
+      ]
+    },
+    {
+      "heading": "Shoulder Carry Video Specifications and Credits",
+      "paragraphs": [
+        "The generation follows an approximately 8.64-second 9:16 reference using NanoAPI Genjutsu 1.0. The nine-second tier costs 60 Credits at 480P, 150 Credits at 720P or 420 Credits at 1080P. The displayed quote and server reservation use the same pricing source.",
+        "The $9.99 One-Time Pass covers one 720P generation through its separate entitlement flow. It does not also spend Credits for that job. Credits generation requires an account, while the guest purchase flow remains available through One-Time Pass."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for the Shoulder Carry Trend?",
+      "paragraphs": [
+        "Use JPG, PNG or WEBP files up to 5 MB each. Choose one subject per photo with even lighting, visible features and enough body or outfit detail to distinguish the carrier from the rider. A face-only close-up provides less guidance for clothing and body shape.",
+        "Avoid heavy filters, hidden faces, crowded group pictures and objects covering the subject. You do not need a real shoulder-carry photograph: the reference supplies the action, while the two uploads guide the appearances."
+      ]
+    },
+    {
+      "heading": "Review Your Partner Video Before Sharing",
+      "paragraphs": [
+        "Check the entire result for merged limbs, identity drift and unstable body contact. The shoulder illusion involves overlapping bodies, so some photos may produce less consistent results. AI generation does not guarantee an exact match to a display example.",
+        "Use photos and likenesses you have permission to process. Check soundtrack rights and the destination platform’s AI disclosure rules before posting. For a different two-person scene, compare First Time in a Fancy Cafe AI or Jisoo Addicted Dance AI."
+      ]
+    }
+  ],
+  "faqHeading": "Shoulder Carry AI FAQ",
+  "faqs": [
+    {
+      "question": "What is the I’m the One shoulder carry trend?",
+      "answer": "It is a two-person visual illusion that starts with a rider on a carrier’s shoulders. During the flip, the rider moves down in front and the final pose combines the two bodies into a playful single-figure effect."
+    },
+    {
+      "question": "How many photos are required?",
+      "answer": "Two separate photos are required. Upload the carrier as Image 1 and the rider as Image 2. One-photo generation is not offered for this template."
+    },
+    {
+      "question": "Do I have to perform the lift myself?",
+      "answer": "No. Upload suitable subject photos; the configured reference guides the carry and flip. You do not need to physically lift anyone or record a stunt."
+    },
+    {
+      "question": "Can I choose between the three example videos?",
+      "answer": "The three videos are display examples only. All generation requests use the single configured approximately 8.64-second vertical reference, not whichever example you last played."
+    },
+    {
+      "question": "What are the output specifications and price?",
+      "answer": "Generation follows the approximately 8.64-second 9:16 reference. The nine-second tier costs 60 / 150 / 420 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one 720P generation separately."
+    },
+    {
+      "question": "Will the result include the original performers or exact soundtrack?",
+      "answer": "The prompt uses the uploaded subjects and does not ask to retain the reference performers’ identities. Exact appearance, motion and soundtrack reproduction are not guaranteed. Check the finished video and any music rights before sharing."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Can I share the result commercially?",
+      "answer": "You must have permission for the uploaded photos, likenesses and any third-party material. Review the finished output, applicable service terms and platform rules. FaceOnTrend does not grant rights to music or other protected content."
+    }
+  ]
+},
   "vossi-bop-ai": {
   "heading": "What Is the Vossi Bop AI Video Trend?",
   "paragraphs": [
