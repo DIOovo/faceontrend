@@ -98,6 +98,14 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "vossi-bop-ai": {
+    durationSeconds: [21],
+    creditsByResolution: { "480P": 140, "720P": 350, "1080P": 980 },
+  },
+  "fish-cutting-meme-ai": {
+    durationSeconds: [7],
+    creditsByResolution: { "480P": 47, "720P": 117, "1080P": 327 },
+  },
   "tiny-desk-ai": {
     durationSeconds: [19],
     creditsByResolution: { "480P": 127, "720P": 317, "1080P": 887 },

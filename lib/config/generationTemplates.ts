@@ -1287,4 +1287,103 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 5
 },
+{
+  "id": "fish-cutting-meme-ai",
+  "display": {
+    "order": 31,
+    "publishedAt": "2026-11-08T14:10:33+08:00",
+    "updatedAt": "2026-11-08T14:10:33+08:00",
+    "title": "Fish Cutting Meme AI",
+    "pageTitle": "Fish Cutting Meme AI Video Generator",
+    "seoTitle": "Fish Cutting Meme AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Fish Cutting Meme AI video from one photo. Follow the giant-fish chopping routine in a short kitchen clip at 480P, 720P or 1080P.",
+    "heroDescription": "Your photo, one giant fish and a very precise kitchen routine. Bring your subject into the Fish Cutting Meme without filming the action yourself.",
+    "shortTitle": "Fish",
+    "category": "Giant fish kitchen meme",
+    "description": "One uploaded subject follows a playful giant-fish chopping routine in the kitchen.",
+    "collection": "Comedy",
+    "tone": "amber",
+    "posterUrl": "/posters/fish-cutting-meme-ai.webp",
+    "showFile": "FishCutting1.mp4",
+    "previewHasSidebars": true
+  },
+  "title": {
+    "en": "Fish Cutting Meme",
+    "es": "Fish Cutting Meme",
+    "de": "Fish Cutting Meme",
+    "it": "Fish Cutting Meme"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Fish Cutting Meme video featuring the subject from @Image1 as the only cook in @Video1. Use the reference for the kitchen, giant fish on the counter, fixed camera, hand movements, comic cutting rhythm and timing. Follow the actual reference hand-chopping action rather than adding a different tool or extra stunt. Preserve the uploaded subject's recognizable features, hairstyle, clothing or markings, body proportions and visual style throughout, with no source performer identity or source outfit unless independently present in the uploaded photo. Uploaded pets, animals and illustrated characters keep their own species and recognizable anatomy; adapt the gestures naturally to their limbs without turning them into unrelated people. Keep the fish, counter, hands and repeated sections coherent. This is a fictional kitchen food-preparation gag: no injury to people or pets, no blood spray or added gore. Do not add extra performers, unrelated scenes, captions, logos or watermarks.",
+  "durationSeconds": [
+    7
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "7": "FishCutting/FishCuttingreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "vossi-bop-ai",
+  "display": {
+    "order": 32,
+    "publishedAt": "2026-11-08T15:33:16+08:00",
+    "updatedAt": "2026-11-08T15:33:16+08:00",
+    "title": "Vossi Bop AI",
+    "pageTitle": "Vossi Bop AI Video Generator",
+    "seoTitle": "Vossi Bop AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Vossi Bop AI video from one photo. Follow the bridge walk, turns and shoulder moves in a 21-second performance at 480P, 720P or 1080P.",
+    "heroDescription": "Your photo takes the lead on the bridge. Follow the Vossi Bop walk, turns and shoulder moves without filming the performance yourself.",
+    "shortTitle": "Vossi",
+    "category": "Bridge rap and dance",
+    "description": "One photo becomes the solo performer in a bridge walk, turn and shoulder-dance routine.",
+    "collection": "Dance & music",
+    "tone": "blue",
+    "posterUrl": "/posters/vossi-bop-ai.webp",
+    "showFile": "VossiBopshow1.mp4"
+  },
+  "title": {
+    "en": "Vossi Bop",
+    "es": "Vossi Bop",
+    "de": "Vossi Bop",
+    "it": "Vossi Bop"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Vossi Bop performance with the subject from @Image1 as the only main performer in @Video1. Use the reference for the bridge setting, walking path, turns toward and away from the camera, shoulder movements, chest-level arm gestures, claps, performance expressions, camera movement and timing. Keep the uploaded subject recognizable from the front, profile and back, including their own hairstyle, clothing or markings, body proportions and visual style. Do not inherit the source performer's face, recognizable outfit or logos unless independently shown in the uploaded photo. Preserve the bridge, skyline, natural light and continuous performance rhythm. An uploaded pet, animal or illustrated character keeps its species and anatomy, with actions adapted naturally to its own limbs. Do not add unrelated people, duplicate performers, extra cuts, dialogue scenes, captions, logos or watermarks.",
+  "durationSeconds": [
+    21
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "21": "VossiBop/VossiBopreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
 ];

@@ -42,6 +42,8 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
   "burning-bridges-ai": "One photo follows the foreground lead’s choreography; the rest of the cast is AI-generated. With multiple photos, positions are not fixed. AI-created extras keep the ensemble close to the reference size. Original reference characters are excluded. The reference is approximately 28.83 seconds; pricing uses the 29-second tier.",
+  "vossi-bop-ai": "Your photo defines the solo performer. Generation follows the 21-second, 16:9 reference. The three display examples have different lengths and framing; they are previews, not selectable output-duration options.",
+  "fish-cutting-meme-ai": "Upload one clear photo of the single cook. The reference is 6.56 seconds in a 16:9 container with portrait content and side bars; pricing uses the 7-second tier. The additional videos are display examples, not separate generation references.",
   "tiny-desk-ai": "Lead is required. Keys, Sax, Back left and Back right are optional fixed band seats. Left and right are from the viewer’s perspective in the band shot. Empty seats use new fictional AI musicians, not the original performers.",
   "dame-hombro-ai": "Upload Image 1 for the lead; Image 2 and Image 3 are optional additional performers. Only uploaded subjects appear. Unuploaded reference performers are omitted, not filled with AI extras.",
   "wassup-in-a-minute-ai": "Upload one photo for the single illustrated subject. Choose one of the four reference versions before uploading. The original clips are around 3.5 seconds, with a 4-second minimum pricing tier. Their original 16:9 frame and side bars are preserved.",
@@ -212,6 +214,12 @@ export default async function TemplatePage({
           )}
         </div>
           {/* Additional Jisoo demo temporarily hidden; the source video remains available. */}
+          {["fish-cutting-meme-ai", "vossi-bop-ai"].includes(template.slug) && <div className={`template-extra-demos${template.slug === "vossi-bop-ai" ? " template-extra-demos--portrait" : ""}`}>
+            {[2, 3].map(number => <figure key={number}>
+              <figcaption>Example {number}</figcaption>
+              <TemplatePreviewVideo src={template.slug === "vossi-bop-ai" ? `/api/show/VossiBopshow${number}.mp4` : `/api/show/FishCutting${number}.mp4`} poster={`/posters/${template.slug}-${number}.webp`} />
+            </figure>)}
+          </div>}
       </div>
       <section className="template-generator" aria-labelledby="template-generator-title">
         <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>

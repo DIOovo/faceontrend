@@ -116,3 +116,12 @@
 @media (max-width: 760px) {
   .template-detail.template-detail .template-detail__facts span { border-left: 0; padding: 3px 12px 3px 0; }
 }
+
+/* Additional Fish Cutting examples use the existing click-to-play player. */
+.template-detail.template-detail .template-extra-demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.template-detail.template-detail .template-extra-demos figure { min-width: 0; margin: 0; }
+.template-detail.template-detail .template-extra-demos figcaption { color: #dce7db; font-size: 11px; margin: 0 0 8px; }
+.template-detail.template-detail .template-extra-demos video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; background: #000; }
+@media (min-width: 761px) { .template-detail.template-detail .template-stage:has(.template-extra-demos) .template-detail__video-wrap { height: auto; min-height: 0; aspect-ratio: 16 / 9; } }
+
+.template-detail.template-detail .template-extra-demos--portrait video { height: 220px; aspect-ratio: auto; }

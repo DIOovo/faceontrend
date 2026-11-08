@@ -23,6 +23,219 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "vossi-bop-ai": {
+  "heading": "What Is the Vossi Bop AI Video Trend?",
+  "paragraphs": [
+    "Vossi Bop AI brings your photo into a solo rap-and-dance performance on a London bridge. The routine combines walking, turns, shoulder movement, claps and arm gestures while the camera follows the performer against the city skyline. FaceOnTrend uses the uploaded performance reference for the scene, motion and timing. Your single photo identifies the main subject throughout the sequence, including front, side and rear views. You do not need to travel to the location, record the choreography yourself or write a scene prompt.",
+    "This FaceOnTrend version follows a twenty-one-second horizontal reference. The page also displays three uploaded examples of different lengths and framing. They help you inspect the style but do not change the source or create extra duration options. Choose 480P, 720P or 1080P, review the Credits quote and complete the required photo permissions before generating. The model is asked to preserve your subject’s recognizable features and appearance rather than the source performer’s identity. Results can still vary, particularly during turns and fast gestures. For more solo or group movement, explore Dame Hombro AI, Jisoo Addicted Dance AI or Toc Toc Dance AI."
+  ],
+  "aliases": [
+    "Vossi Bop AI dance",
+    "Vossi Bop bridge video",
+    "Vossi Bop AI trend"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Vossi Bop AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One Performer Photo",
+          "paragraph": "Use one clear, authorized JPG, PNG or WEBP image up to 5 MB. The subject should be recognizable, well lit and unobstructed. A photo showing hairstyle, clothing and body proportions gives more visual guidance for the turns and walking sequence."
+        },
+        {
+          "heading": "2. Review Resolution and Price",
+          "paragraph": "Choose 480P, 720P or 1080P for the twenty-one-second reference. NanoAPI Genjutsu 1.0 uses the configured source and performance prompt. Review the Credits quote or available 720P One-Time Pass, then complete the authorization statements before submitting."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Inspect the finished subject through the walk, turns and arm gestures. Check identity consistency from every visible angle and review any soundtrack before sharing. Rendering time depends on the provider and queue and is separate from the video duration."
+        }
+      ]
+    },
+    {
+      "heading": "What Happens in the Vossi Bop Bridge Video?",
+      "subsections": [
+        {
+          "heading": "The Walk and Turn",
+          "paragraph": "The solo performer walks along the bridge and turns toward or away from the camera. The source guides the route, framing, skyline and natural light. Your photo guides the subject’s recognizable appearance throughout those changes of angle."
+        },
+        {
+          "heading": "Shoulder and Arm Movements",
+          "paragraph": "Shoulder gestures, chest-level arm movements and claps carry the performance. The prompt asks for coherent hands, stable body proportions and the reference rhythm without introducing a different stunt or unrelated scene."
+        },
+        {
+          "heading": "The Continuing Camera Movement",
+          "paragraph": "The camera follows the performer through the bridge setting rather than presenting a slideshow. Review the transitions between front, side and back views, where the model has less appearance information from a single uploaded image."
+        }
+      ]
+    },
+    {
+      "heading": "Three Examples and One Generation Reference",
+      "paragraphs": [
+        "The homepage card uses the first uploaded example. The detail page displays all three: approximately 21.85 seconds, 22.08 seconds and 9.07 seconds. The first is horizontal, while the other two are portrait clips. These are display examples, not selectable generation versions.",
+        "Every generation on this page uses the configured VossiBopreference clip, which is exactly twenty-one seconds in a 16:9 container. Watching a different example does not change that reference, duration or price. Original uploaded files are kept intact."
+      ]
+    },
+    {
+      "heading": "Vossi Bop Output Specifications and Credits",
+      "paragraphs": [
+        "Motion-control output follows the twenty-one-second, 16:9 reference. Choose 480P, 720P or 1080P. At that tier the cost is 140, 350 or 980 Credits respectively, with the displayed quote and server charge using the same pricing table.",
+        "The $9.99 One-Time Pass covers one generation at 720P through its separate entitlement workflow. It does not also charge Credits for the same job. The shorter example is not a lower-cost nine-second generation option on this page."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for Vossi Bop AI?",
+      "paragraphs": [
+        "Use a sharp image showing one subject with visible features and even lighting. Hair and body proportions matter because the scene includes turns and rear views. Avoid crowded group photos, heavy filters and objects covering the subject. A fuller view gives more clothing guidance than a tight face crop.",
+        "The prompt preserves the uploaded subject’s appearance rather than adding the source performer’s identity or distinctive outfit. Pets and illustrated subjects retain their own species and recognizable anatomy, with gestures adapted to their limbs; complex movements may not reproduce perfectly. Use only photos and likenesses you own or are authorized to use."
+      ]
+    },
+    {
+      "heading": "Review Your AI Performance Before Sharing",
+      "paragraphs": [
+        "Present the result as generated media, not a genuine recording of someone performing on the bridge. Check the soundtrack and any third-party rights before publishing, and follow the destination platform’s AI-labeling requirements. FaceOnTrend does not imply artist, broadcaster or platform endorsement.",
+        "Review the entire video for identity drift, repeated performers, hand artifacts and unstable movement. For a different dance format, compare Hop Hop Hop AI or Chipmunks Dance AI. Each template keeps its own photo requirements, reference, duration and quote."
+      ]
+    }
+  ],
+  "faqHeading": "Vossi Bop AI FAQ",
+  "faqs": [
+    {
+      "question": "What is the Vossi Bop AI video trend?",
+      "answer": "It is a short bridge-performance format combining a solo subject, walking, turns and shoulder-led rap-and-dance gestures. FaceOnTrend follows the uploaded reference with the subject from your photo."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "Upload one photo of the main performer. Use a clear, authorized JPG, PNG or WEBP image up to 5 MB. The scene and movement are already configured."
+    },
+    {
+      "question": "Do the three examples select different generation versions?",
+      "answer": "No. They are display examples of approximately 21.85, 22.08 and 9.07 seconds. All generations on this page use the single configured twenty-one-second reference."
+    },
+    {
+      "question": "How long is the generated video and what is its frame?",
+      "answer": "Generation follows the twenty-one-second reference in its 16:9 frame. The portrait examples do not change the output configuration into a vertical or nine-second option."
+    },
+    {
+      "question": "How much does Vossi Bop AI cost?",
+      "answer": "The twenty-one-second tier costs 140 Credits at 480P, 350 at 720P or 980 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+    },
+    {
+      "question": "Will my result exactly match an example?",
+      "answer": "No exact match is promised. The source guides movement and scene timing, while your photo guides the subject. Check likeness, hairstyle, hands and clothing through the turns before sharing."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Can I post the video on social platforms?",
+      "answer": "Use authorized photos and likenesses, check the finished output and soundtrack rights, and follow platform AI-labeling rules. FaceOnTrend is not affiliated with the artists, platforms or creators associated with the trend."
+    }
+  ]
+},
+  "fish-cutting-meme-ai": {
+  "heading": "What Is the Fish Cutting Meme AI Trend?",
+  "paragraphs": [
+    "The Fish Cutting Meme turns an oversized kitchen task into a short visual joke. A single cook stands behind a counter with a giant fish and works through a repeated chopping motion. The humor comes from the exaggerated precision, scale and rhythm rather than a complicated story. The format is also discussed as the precise entries meme, connecting an orderly cutting sequence with captions about perfect timing. On FaceOnTrend, your uploaded photo identifies the cook, while the configured reference guides the movement, kitchen and camera. No filming or manual animation is required.",
+    "This page uses the material uploaded for FaceOnTrend rather than the reference website’s ten-second version. The configured clip measures approximately 6.56 seconds, with a seven-second pricing tier. It keeps a horizontal 16:9 video container and the portrait action with black side bars inside it. Three display examples show the same type of routine with different subjects, while generation uses one configured reference and one uploaded photo. Choose 480P, 720P or 1080P, review the quote and complete the photo permissions before submitting. Review the finished subject, hands and fish sections before sharing, because AI results can vary. For other short visual jokes, explore Coffee Making AI, My Ride Is Here AI or Bicep Heart AI."
+  ],
+  "aliases": [
+    "Precise entries meme",
+    "Giant fish cutting meme",
+    "How my trading entries be precise",
+    "Fish chopping meme"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Fish Cutting Meme AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One Subject Photo",
+          "paragraph": "Choose a clear, authorized JPG, PNG or WEBP photo up to 5 MB. Use one intended subject with unobstructed features and enough body visible to guide appearance. A person, pet or illustrated character can be the subject, with motion adapted to its anatomy."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Cost",
+          "paragraph": "Select 480P, 720P or 1080P. The kitchen routine and action prompt are already configured through NanoAPI Genjutsu 1.0. Check the Credits quote or available 720P One-Time Pass before proceeding, then complete the required authorization statements."
+        },
+        {
+          "heading": "3. Generate and Review the Kitchen Routine",
+          "paragraph": "Watch the subject, chopping gestures and fish sections throughout the result. The three examples are display clips, not separate selectable generation references. Download the completed video after reviewing it; processing time depends on the provider and queue."
+        }
+      ]
+    },
+    {
+      "heading": "What Happens in the Giant Fish Cutting Video?",
+      "paragraphs": [
+        "The uploaded source places one subject behind a kitchen counter with an oversized fish. The subject repeats a hand-led chopping motion while the camera stays in front of the counter. The prompt follows that actual source action instead of inventing a different tool, stunt or scene.",
+        "Your photo guides the cook’s recognizable appearance, clothing or markings. The reference supplies scene layout, movement and timing. The model is instructed not to retain the original performer’s identity or add unrelated people, captions, logos or extra cuts."
+      ]
+    },
+    {
+      "heading": "Three Examples, One Configured Reference",
+      "paragraphs": [
+        "The page displays FishCutting1, FishCutting2 and FishCutting3 as examples. They range from approximately 6.56 to 6.68 seconds and show different subjects performing a similar kitchen gag. Viewing another example does not silently change the reference used for your generation.",
+        "The configured FishCutting reference matches the first display clip and measures approximately 6.56 seconds. The original R2 files are preserved. The result follows the source framing, including the side bars around its portrait action."
+      ]
+    },
+    {
+      "heading": "Fish Cutting Meme Duration, Resolution and Credits",
+      "paragraphs": [
+        "Motion-control output follows the approximately 6.56-second source. FaceOnTrend uses the seven-second resolution tier: 47 Credits for 480P, 117 for 720P and 327 for 1080P. The displayed quote and server charge use the same pricing table.",
+        "The $9.99 One-Time Pass covers one 720P generation through its separate entitlement workflow. It does not also charge Credits for the same job. Video duration describes the result, not the time the provider needs to render it."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for the Fish Cutting Meme?",
+      "paragraphs": [
+        "Use a sharp image in even light, with one subject facing the camera or in a clear three-quarter view. A fuller body view supplies clothing and proportion details that a tight face crop cannot. Avoid heavy filters, crowded group photos and features hidden behind objects.",
+        "Pets and illustrated subjects should keep their own species, markings and recognizable features. The prompt asks for gestures adapted to their anatomy rather than a new human identity. Review limbs, hand contact, the fish and the counter carefully, especially during fast movement."
+      ]
+    },
+    {
+      "heading": "Share the Joke Without Misrepresenting the Video",
+      "paragraphs": [
+        "Present the result as an AI-created kitchen gag rather than real footage of someone performing it. Check that you have permission to use the uploaded subject and any soundtrack before publishing, and follow the destination platform’s AI-labeling rules.",
+        "The precise entries caption is a meme reference, not trading advice or a promise about financial results. You may add your own caption in an editor if desired; this template does not require or automatically create one. Compare Coffee Making AI for another kitchen scene or Closing Door Prank AI for a different visual joke."
+      ]
+    }
+  ],
+  "faqHeading": "Fish Cutting Meme AI FAQ",
+  "faqs": [
+    {
+      "question": "What is the Fish Cutting Meme?",
+      "answer": "It is a short visual joke about a cook chopping a giant fish with exaggerated precision. FaceOnTrend uses the uploaded kitchen reference and your photo to generate a new version of that routine."
+    },
+    {
+      "question": "How many photos do I upload?",
+      "answer": "Upload one photo of the single cook. Use a clear, authorized JPG, PNG or WEBP image up to 5 MB. You do not need a separate photo of the kitchen or fish."
+    },
+    {
+      "question": "Can I use a pet or illustrated character?",
+      "answer": "The prompt supports uploaded pets, animals and illustrated subjects while preserving their species and recognizable features. Gestures are adapted to their anatomy, and the finished result should be reviewed for errors."
+    },
+    {
+      "question": "Do the three examples change my generation reference?",
+      "answer": "No. The three display clips are examples only. Generation uses the configured FishCuttingreference file and your uploaded photo, regardless of which example you watch."
+    },
+    {
+      "question": "How long is the video and what is its frame?",
+      "answer": "The configured source is approximately 6.56 seconds. It uses a 16:9 container with portrait action and side bars. Generation follows that framing, and pricing uses the seven-second tier."
+    },
+    {
+      "question": "How much does the Fish Cutting Meme cost?",
+      "answer": "The seven-second tier costs 47 Credits at 480P, 117 at 720P or 327 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+    },
+    {
+      "question": "Are Credits returned if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Will the result look exactly like the example?",
+      "answer": "No exact match is guaranteed. The reference guides action and scene timing, while the photo guides your subject. Check identity, limbs, chopping gestures, fish sections and sound before sharing."
+    }
+  ]
+},
   "tiny-desk-ai": {
   "heading": "What Is the Outstanding Tiny Desk AI Trend?",
   "paragraphs": [

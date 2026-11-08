@@ -104,6 +104,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1282
   },
+  "/posters/fish-cutting-meme-ai-2.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/fish-cutting-meme-ai-3.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/fish-cutting-meme-ai.webp": {
+    "width": 1920,
+    "height": 1080
+  },
   "/posters/flamingo-float-ai.webp": {
     "width": 640,
     "height": 1138
@@ -163,6 +175,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/toc-toc-dance-ai.webp": {
     "width": 576,
     "height": 1024
+  },
+  "/posters/vossi-bop-ai-2.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/vossi-bop-ai-3.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/vossi-bop-ai.webp": {
+    "width": 1024,
+    "height": 576
   },
   "/posters/wassup-in-a-minute-ai-1.webp": {
     "width": 1920,
