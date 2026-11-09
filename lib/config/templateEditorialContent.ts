@@ -23,6 +23,217 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "can-i-ride-dance-ai": {
+  "heading": "What Is the Can I Ride Dance AI Trend?",
+  "paragraphs": [
+    "Can I Ride Dance AI brings two subjects into a short, synchronized routine built around bouncing steps, lifted fists, overhead waves and crossed-arm gestures. The format is also searched as the Cadillac dance and Can I Ride TikTok dance. FaceOnTrend uses your uploaded performance reference to guide the movement, spacing and camera while two separate photos identify the dancers. This version follows a nighttime outdoor duet in a vertical frame, with the pair facing the camera and moving together. You can explore the routine without learning the steps or recording a dance yourself.",
+    "Upload the left dancer as Image 1 and the right dancer as Image 2. Both photos are required, and those opening-frame assignments remain consistent through the performance. The configured reference is approximately 9.94 seconds in 9:16, with pricing based on the ten-second tier. Three example videos show the effect before you generate; they are previews rather than separate version choices. Choose 480P, 720P or 1080P, review the quote and complete the photo permissions before submitting. Clear body and clothing details help the model distinguish the pair during quick gestures. For another partner dance, explore Jisoo Addicted Dance AI or Hop Hop Hop AI."
+  ],
+  "aliases": [
+    "Can I Ride TikTok dance",
+    "Cadillac dance",
+    "Can I Ride duo dance",
+    "Can I Ride dance challenge"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Can I Ride Dance AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Two Dancer Photos",
+          "paragraph": "Add one clear photo for each subject. Image 1 follows the left dancer and Image 2 follows the right dancer in the reference’s opening frame. Both inputs are required for this duet."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Quote",
+          "paragraph": "Select 480P, 720P or 1080P. This page uses one approximately 9.94-second vertical reference and the ten-second pricing tier. Complete the required permission statements and review the cost before generating."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Submit through the existing generation flow, then watch the full result when it is ready. Check each dancer’s appearance, movement and hands before using the authorized preview and download controls. No custom prompt is needed."
+        }
+      ]
+    },
+    {
+      "heading": "Left and Right Dancer Photo Order",
+      "paragraphs": [
+        "Image 1 maps to the performer on the viewer’s left in the opening frame. Image 2 maps to the performer on the right. The prompt keeps those assignments tied to the same movement tracks throughout the routine.",
+        "Use separate, distinct photos so both appearances remain readable. Hair, clothing, colors and proportions come from the uploaded subjects rather than the original dancers. The configured prompt requests two performers and excludes unrelated dancers or duplicates."
+      ]
+    },
+    {
+      "heading": "What Happens in the Can I Ride Dance Video?",
+      "paragraphs": [
+        "The reference shows two performers moving together outdoors at night. Their sequence includes rhythmic bounces, raised hands, waves and crossed-arm gestures, with the phone camera keeping the pair in view. The source guides the timing and order of the movements.",
+        "The result is a new generated performance around the uploaded pair. Fast hands, overlapping arms and small hops can vary between runs, so review the entire clip for anatomy, identity consistency and stable foot contact."
+      ]
+    },
+    {
+      "heading": "Preview Three Can I Ride Dance Examples",
+      "paragraphs": [
+        "The homepage card uses the first uploaded example. This detail page displays all three, measured at approximately 10.29, 9.91 and 9.94 seconds. They provide different previews of the effect before you spend Credits or use a One-Time Pass.",
+        "Playing an example does not select a new generation version. Every submission uses the single configured approximately 9.94-second reference, the same left-and-right role assignment and the selected resolution."
+      ]
+    },
+    {
+      "heading": "Can I Ride Dance Specifications and Credits",
+      "paragraphs": [
+        "The generation follows a 9:16 reference through NanoAPI Genjutsu 1.0. Its ten-second pricing tier costs 67 Credits at 480P, 167 Credits at 720P or 467 Credits at 1080P. The generator quote and server reservation use the same shared price source.",
+        "A $9.99 One-Time Pass covers one 720P generation through its separate entitlement flow. It does not also charge Credits for that job. The template’s configured duration applies without an additional duration surcharge to One-Time Pass."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for This Duo Dance?",
+      "paragraphs": [
+        "Use one subject per JPG, PNG or WEBP photo, up to 5 MB each. Choose sharp, well-lit images with unobstructed identifying features and visible clothing. Full or partial body context helps during the arm waves and steps; a face-only crop gives less guidance for the rest of the dancer.",
+        "People, pets, animals and illustrated subjects retain their own appearance and anatomy in the prompt. Movement is adapted to their form. Avoid crowded group photos, heavy filters and objects hiding the subject, and use images you have permission to process."
+      ]
+    },
+    {
+      "heading": "Sound and Sharing Your Can I Ride Video",
+      "paragraphs": [
+        "The dance trend is associated with “Can I Ride” by SIDEPIECE and 95 South. Audio is enabled in this FaceOnTrend format, but exact soundtrack reproduction and beat synchronization are not guaranteed. Listen to the finished video before posting.",
+        "Check photo, likeness and music permissions, and follow the destination platform’s AI disclosure rules. For a different dance sequence, compare Toc Toc Dance AI or Bad Times AI; each page keeps its own photo requirements, source and price."
+      ]
+    }
+  ],
+  "faqHeading": "Can I Ride Dance AI FAQ",
+  "faqs": [
+    {
+      "question": "What is the Can I Ride Dance AI trend?",
+      "answer": "It is a short dance format featuring rhythmic bounces, waves and crossed-arm gestures. This FaceOnTrend version generates a duet using the subjects from two uploaded photos and a configured motion reference."
+    },
+    {
+      "question": "Is Can I Ride also called the Cadillac dance?",
+      "answer": "Yes. Cadillac dance and Can I Ride TikTok dance are related search names for the routine. This page offers the two-photo duet version."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "Two separate photos are required. Upload the opening-frame left dancer as Image 1 and the right dancer as Image 2. This page does not provide separate solo or pet-only generation versions."
+    },
+    {
+      "question": "Can I choose between the three display videos?",
+      "answer": "The three videos are previews only. Every generation uses the single configured approximately 9.94-second 9:16 reference; playing another example does not change the version or price."
+    },
+    {
+      "question": "What are the output specifications and Credits prices?",
+      "answer": "The reference is approximately 9.94 seconds in 9:16. The ten-second tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one 720P generation separately."
+    },
+    {
+      "question": "Does the result include the exact Can I Ride song?",
+      "answer": "Audio is enabled, but exact song reproduction and beat synchronization are not guaranteed. Review the finished audio and any third-party music rights before sharing."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Can I use pet or illustrated character photos?",
+      "answer": "The prompt supports pets, animals and illustrated subjects while preserving their species and anatomy. Two photos are still required for this duet, and movements are adapted to the subjects’ forms. Results can vary."
+    }
+  ]
+},
+  "i-love-the-smiths-ai": {
+  "heading": "What Is the I Love The Smiths AI Trend?",
+  "paragraphs": [
+    "I Love The Smiths AI brings two subjects into an elevator conversation built around headphones, a shared music reference and an unexpected moment of connection. The format echoes the elevator encounter associated with (500) Days of Summer. In this FaceOnTrend version, one uploaded photo guides the listener on the left and another guides the speaker on the right. Their glances, gestures and reactions follow the configured reference while the model creates a new scene around your chosen pair. You do not need access to an elevator, acting footage or a manually written scene prompt.",
+    "Both photo uploads are required. Choose separate, clear images with enough visible hair, clothing and upper-body detail to distinguish the two roles as they turn toward each other. The uploaded reference is approximately 18.76 seconds in a horizontal 16:9 frame; this page uses the nineteen-second pricing tier. You can inspect three example videos before selecting 480P, 720P or 1080P and reviewing the quote. These examples are demonstrations, not additional generation versions. Results can vary in likeness, hand movement, dialogue and timing. For other two-character scenes, compare End of Watch AI or First Time in a Fancy Cafe AI."
+  ],
+  "aliases": [
+    "I Love The Smiths elevator trend",
+    "500 Days of Summer AI elevator scene",
+    "The Smiths elevator meme",
+    "I Love The Smiths AI video"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make an I Love The Smiths AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Listener and Speaker",
+          "paragraph": "Add two separate photos. Image 1 is the listener on the left in the opening frame, wearing headphones. Image 2 is the speaker on the right. Both are required, and each subject keeps the same role throughout the scene."
+        },
+        {
+          "heading": "2. Choose Resolution and Review Credits",
+          "paragraph": "Select 480P, 720P or 1080P and review the price before submitting. This template uses one approximately 18.76-second 16:9 reference and a nineteen-second pricing tier. Complete the photo permission statements for both uploads."
+        },
+        {
+          "heading": "3. Generate, Check and Download",
+          "paragraph": "Generate through the existing photo-to-video flow, then review the complete scene when it is ready. Check both subjects, the headphone gesture and the interaction before using the authorized download controls. No real conversation recording is needed."
+        }
+      ]
+    },
+    {
+      "heading": "Which Photo Plays Each Elevator Role?",
+      "paragraphs": [
+        "Photo order controls the two roles. The listener starts on the viewer’s left, looking ahead with headphones. The speaker starts on the viewer’s right and turns toward the listener. The motion reference supplies the staging and sequence of reactions.",
+        "Use different, readable outfit details to help keep the pair visually distinct. The prompt asks for the uploaded appearances throughout the clip and excludes the reference performers’ identities and distinctive clothing. There is no random role assignment."
+      ]
+    },
+    {
+      "heading": "Preview Three I Love The Smiths Examples",
+      "paragraphs": [
+        "The first example appears on the homepage card, while this page displays all three uploaded examples. Their measured lengths are approximately 19, 17.04 and 19 seconds. Each lets you inspect the scene’s framing, expressions and motion before generating.",
+        "These are preview clips rather than a version selector. Playing a different example does not change the configured reference, role order, duration tier or generation price. The reference remains the same for every submission on this page."
+      ]
+    },
+    {
+      "heading": "Video Length, Resolution and Credits",
+      "paragraphs": [
+        "The source is approximately 18.76 seconds in a landscape 16:9 frame. The nineteen-second tier costs 127 Credits at 480P, 317 Credits at 720P or 887 Credits at 1080P. The page quote and server reservation use the same shared pricing configuration.",
+        "A $9.99 One-Time Pass covers one 720P generation through its independent entitlement flow. It does not also deduct Credits for that job. Account-based Credits generation and guest One-Time Pass purchases retain their existing purchase and recovery behavior."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for the Elevator Scene?",
+      "paragraphs": [
+        "Upload one subject per JPG, PNG or WEBP image, up to 5 MB per file. Use even lighting, visible features and a clear view of the hairstyle and clothing. Upper-body context helps during the headphone and conversation gestures; an extreme face-only crop provides less information.",
+        "Avoid crowded group photos, hidden faces, strong blur and objects covering the subject. The photos do not need to show an elevator or headphones. For pets, animals or illustrated subjects, the prompt retains their own species and visual design while adapting the motion to their anatomy."
+      ]
+    },
+    {
+      "heading": "Sound, Dialogue and the Finished Scene",
+      "paragraphs": [
+        "Audio is enabled for this format. The prompt follows the reference’s conversation rhythm around the short phrase “I love the Smiths” and the listener’s response. Exact wording, vocal performance and synchronization are not guaranteed for every generation.",
+        "Watch and listen to the whole result before sharing. Review any soundtrack and likeness rights, apply platform AI disclosures where required, and check for identity drift or unnatural gestures. This is an independent fan-inspired format, not an official film or band product."
+      ]
+    }
+  ],
+  "faqHeading": "I Love The Smiths AI FAQ",
+  "faqs": [
+    {
+      "question": "What is the I Love The Smiths AI elevator trend?",
+      "answer": "It is a two-character elevator scene centered on headphones, a remark about The Smiths and a surprised reaction. This page generates a new version with the subjects from your two photos."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "Two photos are required. Upload the listener as Image 1 and the speaker as Image 2. Each file should show one clear, authorized subject."
+    },
+    {
+      "question": "Which photo is on the left and which is on the right?",
+      "answer": "In the opening frame, Image 1 is the listener on the viewer’s left wearing headphones. Image 2 is the speaker on the right. These role assignments stay consistent through the scene."
+    },
+    {
+      "question": "Can I choose between the three examples?",
+      "answer": "The three videos are display examples only. Every generation uses the same configured approximately 18.76-second reference; playing another example does not select a different version."
+    },
+    {
+      "question": "What are the video specifications and Credits prices?",
+      "answer": "The reference is approximately 18.76 seconds in 16:9. The nineteen-second tier costs 127 / 317 / 887 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one 720P generation separately."
+    },
+    {
+      "question": "Does the video include the exact original dialogue and song?",
+      "answer": "Audio is enabled, and the prompt follows the reference conversation rhythm. Exact dialogue, soundtrack and synchronization are not guaranteed. Review the result and any third-party music rights before posting."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Is FaceOnTrend affiliated with the film or The Smiths?",
+      "answer": "No. This is an independent fan-inspired AI format. You must have permission to use uploaded photos and likenesses, and check any third-party material and platform rules before sharing or commercial use."
+    }
+  ]
+},
   "shoulder-carry-ai": {
   "heading": "What Is the Shoulder Carry Trend?",
   "paragraphs": [
@@ -1574,9 +1785,19 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   },
   "jme-ai-video": {
     heading: "A portrait-led UK grime performance format",
+    aliases: ["JME Freestyle", "Check One Check Two", "Check 1 Check 2", "checkonechecktwo", "JME rap trend"],
     paragraphs: [
-      "The JME AI Video template turns one subject into the lead of a 14-second, UK grime-inspired music performance. The composition follows a vertical, portrait-led presentation with performance energy, rhythmic body language, and the direct presence associated with short-form music edits. It renders in 480P, 720P, or 1080P at a 9:16 frame with resolution-based credit pricing, making it suited to TikTok, Instagram Reels, YouTube Shorts, music-page posts, artist concepts, and playful character performances. Audio is part of the configured format, although the generated visuals and identity consistency can still vary between runs.",
+      "The JME AI Video template brings the Check One Check Two freestyle trend into a 14-second, UK grime-inspired performance led by the subject in your photo. The composition follows a vertical, portrait-led presentation with performance energy, rhythmic body language, and the direct presence associated with short-form music edits. It renders in 480P, 720P, or 1080P at a 9:16 frame with resolution-based credit pricing, making it suited to TikTok, Instagram Reels, YouTube Shorts, music-page posts, artist concepts, and playful character performances. Audio is part of the configured format, although the generated visuals and identity consistency can still vary between runs.",
       "Upload one clear JPG, PNG, or WEBP image up to 5 MB. Use a well-lit subject with the main facial or identifying features unobstructed. Because the template includes performance movement, a source that shows the subject's appearance beyond a tight face crop can provide more context, but no particular pose guarantees perfect motion. Human portraits, animals, toys, and stylized characters can be interpreted according to their own anatomy and visual design. Compared with the comedy formats, JME focuses less on a punchline and more on attitude, framing, and the feel of a concise grime performance.",
+    ],
+    sections: [
+      {
+        heading: "Check One Check Two and the JME Freestyle Trend",
+        paragraphs: [
+          "Check One Check Two, Check 1 Check 2 and checkonechecktwo are related search names for the JME freestyle meme. The appeal is the direct-to-camera rap performance: rhythmic head movement, expressive gestures and a confident portrait-led delivery. You can explore that performance style here using one authorized photo.",
+          "Make your Check One Check Two-style video by uploading one clear photo, choosing a resolution and reviewing the quote before generating. This FaceOnTrend format runs for 14 seconds, accepts images up to 5 MB and offers 480P, 720P or 1080P. You can work in the browser without writing a custom prompt. Audio and visual results can vary between generations."
+        ],
+      },
     ],
     faqs: [
       { question: "Does FaceOnTrend give me commercial music rights for JME videos?", answer: sharedRightsGuidance },

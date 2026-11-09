@@ -105,7 +105,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "jme-ai-video",
-    "display": { "order": 3, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "JME AI Video", "pageTitle": "JME AI Video Generator", "seoTitle": "JME AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a 14-second JME-style UK grime performance video in 480P, 720P, or 1080P and 9:16, with portrait-led staging and music-video energy.", "shortTitle": "JM", "category": "Music portrait", "description": "A portrait-led AI video format inspired by the JME trend.", "posterUrl": "/posters/jme-ai-show.webp", "collection": "Dance & music", "tone": "cyan", "previewVideoUrl": "https://assets.vidoro.io/jme/jmedemo-1.mp4", "localDemo": { "sourceFile": "jme-ai-video.mp4", "posterSeconds": 1 }, "showFile": "jme-ai-video.mp4" },
+    "display": { "order": 3, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-09T10:11:34+08:00", "title": "JME AI Video", "pageTitle": "JME AI Video Generator", "seoTitle": "JME AI Video Generator | FaceOnTrend", "seoDescription": "Create a JME Freestyle AI video from one photo. Explore the Check One Check Two trend in a 14-second 9:16 clip at 480P, 720P or 1080P.", "shortTitle": "JM", "category": "Music portrait", "description": "A portrait-led AI video format inspired by the JME trend.", "posterUrl": "/posters/jme-ai-show.webp", "collection": "Dance & music", "tone": "cyan", "previewVideoUrl": "https://assets.vidoro.io/jme/jmedemo-1.mp4", "localDemo": { "sourceFile": "jme-ai-video.mp4", "posterSeconds": 1 }, "showFile": "jme-ai-video.mp4" },
     "title": {
       "en": "JME Freestyle",
       "es": "JME Freestyle",
@@ -1430,6 +1430,104 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "promptExtend": false,
   "referenceByDuration": {
     "9": "Imtheone/Imtheonereference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "i-love-the-smiths-ai",
+  "display": {
+    "order": 34,
+    "publishedAt": "2026-11-09T11:05:11+08:00",
+    "updatedAt": "2026-11-09T11:05:11+08:00",
+    "title": "I Love The Smiths AI",
+    "pageTitle": "I Love The Smiths AI Video Generator",
+    "seoTitle": "I Love The Smiths AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create an I Love The Smiths AI elevator video from two photos. Set the listener and speaker roles in a 16:9 scene at 480P, 720P or 1080P.",
+    "heroDescription": "Two photos, headphones and an unexpected connection. Create your own I Love The Smiths elevator encounter with a listener and a speaker.",
+    "shortTitle": "Smiths",
+    "category": "Elevator meet-cute",
+    "description": "Two photos become the listener and speaker in a cinematic elevator encounter.",
+    "collection": "Cinematic",
+    "tone": "amber",
+    "posterUrl": "/posters/i-love-the-smiths-ai.webp",
+    "showFile": "ILoveTheSmithsshow1.mp4"
+  },
+  "title": {
+    "en": "I Love The Smiths",
+    "es": "I Love The Smiths",
+    "de": "I Love The Smiths",
+    "it": "I Love The Smiths"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new I Love The Smiths elevator scene with exactly two main subjects from the uploaded photos. @Image1 is the listener on the viewer's left in the opening frame, wearing headphones and initially looking ahead. @Image2 is the speaker on the viewer's right, who turns toward the listener and smiles. Use @Video1 for the elevator layout, camera framing, head turns, headphone gestures, conversation beats, expressions, departure and scene timing. Keep the uploaded subjects assigned to these roles across the entire scene. Follow the reference conversation rhythm around the short line 'I love the Smiths' and the listener's surprised reaction. Preserve each uploaded subject's own recognizable features, hairstyle, clothing or markings, body proportions and visual style. Never inherit the source performers' identities, recognizable outfits or logos unless independently visible in an uploaded photo. For pets, animals or illustrated characters, retain their species and anatomy and adapt the gestures naturally to their own limbs. Keep the wood-paneled elevator, warm indoor light and coherent two-person interaction. Do not add extra performers, unrelated scenes, text, subtitles, captions, logos or watermarks.",
+  "durationSeconds": [
+    19
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "19": "ILoveTheSmiths/ILoveTheSmithsreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "can-i-ride-dance-ai",
+  "display": {
+    "order": 35,
+    "publishedAt": "2026-11-09T12:46:19+08:00",
+    "updatedAt": "2026-11-09T12:46:19+08:00",
+    "title": "Can I Ride Dance AI",
+    "pageTitle": "Can I Ride Dance AI Video Generator",
+    "seoTitle": "Can I Ride Dance AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Can I Ride Dance AI video from two photos. Follow the duo’s bounces, waves and crossed-arm moves in a 9:16 clip at 480P, 720P or 1080P.",
+    "heroDescription": "Bring yourself and a friend into the Can I Ride dance. Two photos guide the left and right dancers through the bounces, waves and crossed-arm routine.",
+    "shortTitle": "Ride",
+    "category": "Can I Ride duo dance",
+    "description": "Two photos become the left and right dancers in a short, synchronized Can I Ride routine.",
+    "collection": "Dance & music",
+    "tone": "rose",
+    "posterUrl": "/posters/can-i-ride-dance-ai.webp",
+    "showFile": "CanIRideDanceshow1.mp4"
+  },
+  "title": {
+    "en": "Can I Ride Dance",
+    "es": "Can I Ride Dance",
+    "de": "Can I Ride Dance",
+    "it": "Can I Ride Dance"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Can I Ride duo dance video with exactly two uploaded subjects. @Image1 is the dancer on the viewer's left in the opening frame of @Video1. @Image2 is the dancer on the viewer's right. Keep each subject assigned to the same source movement track throughout the performance. Use @Video1 for the sequence and timing of the waist-level bounces, raised fists, overhead waves, crossed arms, knee lifts, hops and other movements actually shown. Preserve the reference's nighttime outdoor setting, fixed phone camera, framing and spacing. Preserve each uploaded subject's own recognizable features, hairstyle, outfit or markings, body proportions and visual style. Do not inherit the original dancers' identities or clothing unless independently visible in the uploaded photos. For pets, animals or illustrated characters, retain their species and anatomy and adapt the gestures naturally to their own limbs. Keep both subjects distinct with stable ground contact and coherent hands, feet and shadows. Do not add unrelated dancers, duplicate bodies, extra limbs, new scenes, cuts, captions, logos or watermarks.",
+  "durationSeconds": [
+    10
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "CanIRideDance/CanIRideDanceshowreference.mp4"
   },
   "trustedReferenceUrlPrefixes": [],
   "generationMode": "reference-edit",

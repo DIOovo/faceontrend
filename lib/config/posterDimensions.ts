@@ -36,6 +36,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 1280,
     "height": 720
   },
+  "/posters/can-i-ride-dance-ai-2.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/can-i-ride-dance-ai-3.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/can-i-ride-dance-ai.webp": {
+    "width": 720,
+    "height": 1280
+  },
   "/posters/chipmunks-center.webp": {
     "width": 160,
     "height": 160
@@ -135,6 +147,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/hop-hop-hop-ai.webp": {
     "width": 576,
     "height": 1024
+  },
+  "/posters/i-love-the-smiths-ai-2.webp": {
+    "width": 1024,
+    "height": 576
+  },
+  "/posters/i-love-the-smiths-ai-3.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/i-love-the-smiths-ai.webp": {
+    "width": 1920,
+    "height": 1080
   },
   "/posters/jisoo-addicted-dance-7822c2bc.webp": {
     "width": 640,

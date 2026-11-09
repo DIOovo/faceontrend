@@ -3,6 +3,12 @@
  * Chipmunks was re-audited after its show object was restored on 2026-11-05.
  */
 const DEMO_DURATION_SECONDS: Readonly<Record<string, number>> = {
+  "/api/show/CanIRideDanceshow1.mp4": 10.286,
+  "/api/show/CanIRideDanceshow2.mp4": 9.913,
+  "/api/show/CanIRideDanceshow3.mp4": 9.938,
+  "/api/show/ILoveTheSmithsshow1.mp4": 19,
+  "/api/show/ILoveTheSmithsshow2.mp4": 17.042,
+  "/api/show/ILoveTheSmithsshow3.mp4": 19,
   "/api/show/Imtheoneshow1.mp4": 8.88,
   "/api/show/Imtheoneshow2.mp4": 6.72,
   "/api/show/Imtheoneshow3.mp4": 8.636,

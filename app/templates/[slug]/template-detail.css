@@ -125,3 +125,6 @@
 @media (min-width: 761px) { .template-detail.template-detail .template-stage:has(.template-extra-demos) .template-detail__video-wrap { height: auto; min-height: 0; aspect-ratio: 16 / 9; } }
 
 .template-detail.template-detail .template-extra-demos--portrait video { height: 220px; aspect-ratio: auto; }
+
+/* Portrait reference with several portrait examples. */
+.template-detail.template-detail .template-stage:has(.template-extra-demos--portrait) .template-detail__video-wrap[data-frame="portrait"] { height: auto; min-height: 0; aspect-ratio: 9 / 16; max-width: 340px; margin-inline: auto; }

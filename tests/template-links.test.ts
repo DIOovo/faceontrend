@@ -17,7 +17,7 @@ test("related links follow the catalog collection and circular display order", (
   }
   assert.deepEqual(getRelatedTemplates("unknown-template"), []);
   const cinematic = templateCatalog.find(item => item.collection === "Cinematic")!;
-  assert.equal(getRelatedTemplates(cinematic.slug).length, 4);
+  assert.equal(getRelatedTemplates(cinematic.slug).length, 5);
   assert.ok(new Set(templateCatalog.map(item => getRelatedTemplates(item.slug).map(peer => peer.slug).join(","))).size > 5);
 });
 
