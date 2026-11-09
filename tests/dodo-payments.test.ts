@@ -42,6 +42,10 @@ test("official SDK creates a fixed-price one-time test checkout without DB or li
   const body = requests[1].body as Record<string, unknown>;
   assert.deepEqual(body.product_cart, [{ product_id: "pdt_test", quantity: 1 }]);
   assert.equal(body.return_url, "https://example-preview.vercel.app/pricing?dodo_test=returned");
+  assert.equal(body.minimal_address, true);
+  assert.deepEqual(body.feature_flags, { single_page: true, allow_currency_selection: true, allow_discount_code: false, allow_phone_number_collection: false, require_phone_number: false });
+  assert.equal(body.allowed_payment_method_types, undefined);
+  assert.equal(body.customer, undefined);
   assert.equal(body.currency, undefined);
   assert.equal(body.amount, undefined);
 });

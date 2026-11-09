@@ -1,3 +1,4 @@
+import { getVerifiedAuthUser } from "@/lib/auth";
 import { selectedPaymentProvider, paymentProductSnapshot } from "@/lib/payments/paymentProvider";
 import { createDodoLiveCheckout, verifyDodoLiveProduct } from "@/lib/payments/providers/dodoLive";
 import crypto from "node:crypto";
@@ -53,7 +54,13 @@ export async function POST(req: NextRequest) {
     return fail("ORDER_CREATE_FAILED", 500);
   }
   try {
-    const checkout = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: buyerIdentity, productKey: product.productKey, oneTime: true, returnUrl: `${site.url}/one-time/claim?order=${orderId}` }) : await createWaffoCheckout({
+    // Email is only a checkout convenience. Guests and auth outages remain allowed;
+    // order ownership stays tied to the existing anonymous purchase session.
+    const hasAuthCookie = req.cookies.getAll().some(cookie => /^(?:__Secure-)?neon-auth\./.test(cookie.name));
+    const buyerEmail = provider === "dodo" && hasAuthCookie
+      ? (await getVerifiedAuthUser().catch(() => null))?.email
+      : undefined;
+    const checkout = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: buyerIdentity, productKey: product.productKey, oneTime: true, buyerEmail, returnUrl: `${site.url}/one-time/claim?order=${orderId}` }) : await createWaffoCheckout({
       productId: product.productId, currency: product.currency, buyerIdentity,
       successUrl: `${site.url}/one-time/claim?order=${orderId}`,
       metadata: { purchase_mode: "one_time", product_key: product.productKey, waffo_product_id: product.productId, order_id: orderId, site_id: site.id, waffo_store_id: process.env.WAFFO_STORE_ID?.trim() || "" },

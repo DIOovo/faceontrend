@@ -1,3 +1,4 @@
+import DodoPayments from "dodopayments";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -38,6 +39,11 @@ test("live checkout validates all four USD products and delegates FX without amo
     assert.equal(result.sessionId, "cs_check");
     assert.deepEqual(body.product_cart, [{ product_id: p.productId, quantity: 1 }]);
     assert.equal(body.billing_currency, undefined);
+    assert.deepEqual(body.feature_flags, { single_page: true, allow_currency_selection: true, allow_discount_code: false, allow_phone_number_collection: false, require_phone_number: false });
+    assert.equal(body.minimal_address, true);
+    assert.equal(body.allowed_payment_method_types, undefined);
+    assert.equal(body.billing_address, undefined);
+    assert.equal(body.customer, undefined);
     assert.equal(body.amount, undefined);
     await assert.rejects(verifyDodoLiveProduct(p.productId, p.amountCents + 1, fake as unknown as Parameters<typeof verifyDodoLiveProduct>[2]), /MISMATCH/);
   }
@@ -82,4 +88,39 @@ test("real Postgres functions fulfill/reverse each provider-owned order once, in
     const result = (await db.query<{ payment_status: string; entitlement_status: string }>("select payment_status,entitlement_status from faceontrend.one_time_orders where id=$1", [passId])).rows[0];
     assert.equal(result.payment_status, "refunded"); assert.equal(result.entitlement_status, "revoked");
   } finally { await db.close(); }
+});
+
+
+test("official SDK serializes single-page checkout and server-provided email without changing order ownership", async () => {
+  for (const [key, p] of Object.entries(DODO_LIVE_PRODUCTS)) {
+    for (const buyerEmail of [undefined, "buyer@example.test"]) {
+      let sent: Record<string, unknown> = {};
+      let idempotency = "";
+      const client = new DodoPayments({ bearerToken: "mock-key", environment: "live_mode", maxRetries: 0, fetch: async (url, init) => {
+        if (String(url).includes("/products/")) return Response.json({ product_id: p.productId, is_recurring: false, price: { type: "one_time_price", currency: "USD", price: p.amountCents } });
+        sent = JSON.parse(String(init?.body));
+        idempotency = new Headers(init?.headers).get("idempotency-key") || "";
+        return Response.json({ session_id: "cs_mock", checkout_url: "https://checkout.dodopayments.com/session/cs_mock" });
+      } });
+      await createDodoLiveCheckout({ productId: p.productId, amountCents: p.amountCents, orderId: order.id, owner: "original-owner", productKey: key, oneTime: key === "generate-once", returnUrl: "https://faceontrend.com/pricing", buyerEmail }, client);
+      assert.deepEqual(sent.customer, buyerEmail ? { email: buyerEmail } : undefined);
+      assert.equal((sent.metadata as Record<string,string>).owner_id, "original-owner");
+      assert.equal((sent.metadata as Record<string,string>).base_amount_cents, String(p.amountCents));
+      assert.equal(sent.billing_currency, undefined);assert.equal(sent.allowed_payment_method_types, undefined);
+      assert.equal(sent.minimal_address, true);
+      assert.equal((sent.feature_flags as Record<string,boolean>).single_page, true);
+      assert.equal((sent.feature_flags as Record<string,boolean>).require_phone_number, false);
+      assert.equal(idempotency, `faceontrend:dodo:checkout:${order.id}`);
+    }
+  }
+});
+
+test("single-page API rejection is propagated without a silent checkout fallback", async () => {
+  let creates = 0;
+  const client = new DodoPayments({ bearerToken: "mock-key", environment: "live_mode", maxRetries: 0, fetch: async url => {
+    if (String(url).includes("/products/")) return Response.json({ product_id: product.productId, is_recurring: false, price: { type: "one_time_price", currency: "USD", price: product.amountCents } });
+    creates++;return Response.json({ message: "single_page not available", code: "VALIDATION_ERROR" }, { status: 422 });
+  } });
+  await assert.rejects(createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId: order.id, owner: order.owner, productKey: "starter", oneTime: false, returnUrl: "https://faceontrend.com/pricing" }, client), (err: unknown) => (err as {status?:number}).status === 422);
+  assert.equal(creates, 1);
 });

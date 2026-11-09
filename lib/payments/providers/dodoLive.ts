@@ -1,3 +1,4 @@
+import { dodoCheckoutOptions } from "./dodoCheckoutOptions.ts";
 import DodoPayments from "dodopayments";
 import { DODO_LIVE_PRODUCTS } from "../paymentProvider.ts";
 
@@ -12,12 +13,12 @@ export async function verifyDodoLiveProduct(productId: string, amountCents: numb
   const p = await client.products.retrieve(productId);
   if (p.product_id !== productId || p.is_recurring || p.price.type !== "one_time_price" || p.price.currency !== "USD" || p.price.price !== amountCents || p.price.pay_what_you_want || p.price.discount || p.price.discount_bps) throw new Error("DODO_PRODUCT_MISMATCH");
 }
-export async function createDodoLiveCheckout(input: { productId: string; amountCents: number; orderId: string; owner: string; productKey: string; oneTime: boolean; returnUrl: string }, client = dodoLiveClient()) {
+export async function createDodoLiveCheckout(input: { productId: string; amountCents: number; orderId: string; owner: string; productKey: string; oneTime: boolean; returnUrl: string; buyerEmail?: string }, client = dodoLiveClient()) {
   await verifyDodoLiveProduct(input.productId, input.amountCents, client);
   const result = await client.checkoutSessions.create({
     product_cart: [{ product_id: input.productId, quantity: 1 }],
     return_url: input.returnUrl,
-    feature_flags: { allow_currency_selection: true, allow_discount_code: false },
+    ...dodoCheckoutOptions(input.buyerEmail),
     metadata: { site_id: "faceontrend", payment_provider: "dodo", order_id: input.orderId, owner_id: input.owner, product_key: input.productKey, purchase_mode: input.oneTime ? "one_time" : "credits", base_currency: "USD", base_amount_cents: String(input.amountCents) },
   }, { headers: { "idempotency-key": `faceontrend:dodo:checkout:${input.orderId}` } });
   const url = new URL(result.checkout_url ?? "");

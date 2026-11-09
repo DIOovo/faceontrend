@@ -1,3 +1,4 @@
+import { dodoCheckoutOptions } from "./dodoCheckoutOptions.ts";
 import { timingSafeEqual } from "node:crypto";
 import DodoPayments from "dodopayments";
 
@@ -57,6 +58,7 @@ export async function createDodoTestCheckout(
   const result = await client.checkoutSessions.create({
     product_cart: [{ product_id: productId, quantity: 1 }],
     return_url: returnUrl,
+    ...dodoCheckoutOptions(),
     metadata: { ...metadata, site_id: "faceontrend", purchase_mode: "one_time_test", fulfillment: "disabled" },
   });
   const url = new URL(result.checkout_url || "");

@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
 
   const base = site.url.replace(/\/$/, "");
   try {
-    const result = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: user.id, productKey: product.planId, oneTime: false, returnUrl: `${base}/pricing?checkout=success&order=${orderId}` }) : await createWaffoCheckout({
+    const result = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: user.id, productKey: product.planId, oneTime: false, buyerEmail: user.email, returnUrl: `${base}/pricing?checkout=success&order=${orderId}` }) : await createWaffoCheckout({
       productId: product.productId,
       currency: product.currency,
       buyerIdentity: user.id,
