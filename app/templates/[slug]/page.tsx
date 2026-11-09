@@ -158,6 +158,14 @@ export default async function TemplatePage({
   const demoDurationSeconds = getDemoDurationSeconds(template.demoVideoUrl ?? template.previewVideoUrl);
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
+  const examplePrefixes: Record<string, string> = {
+    "fish-cutting-meme-ai": "FishCutting", "vossi-bop-ai": "VossiBopshow",
+    "shoulder-carry-ai": "Imtheoneshow", "i-love-the-smiths-ai": "ILoveTheSmithsshow",
+    "can-i-ride-dance-ai": "CanIRideDanceshow", "schooling-seniors-ai": "schoolingseniorsshow",
+    "manchester-united-locker-room-ai": "ManchesterUnitedLockerRoomshow",
+  };
+  const examplePrefix = examplePrefixes[template.slug];
+
 
   const generatorProps = {
     lang: "en" as const,
@@ -210,6 +218,15 @@ export default async function TemplatePage({
       </header>
       <div className="template-workspace">
         <div className="template-stage">
+        {examplePrefix ? <div className="template-example-gallery" aria-label="Example videos">
+          {[1, 2, 3].map(number => <figure key={number}>
+            <figcaption>Example {number}</figcaption>
+            <div data-template-video={number === 1 ? "hero" : undefined} data-duration={getDemoDurationSeconds(`/api/show/${examplePrefix}${number}.mp4`)}>
+              <TemplatePreviewVideo src={`/api/show/${examplePrefix}${number}.mp4`} poster={`/posters/${template.slug}${number === 1 ? "" : `-${number}`}.webp`} />
+            </div>
+          </figure>)}
+        </div> : <>
+
         <div className="template-detail__video-wrap" data-frame={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai" || registeredTemplate.id === "shoulder-carry-ai" || aspectRatio === "16:9") ? "landscape" : "portrait"} data-template-video="hero" data-duration={demoDurationSeconds}>
           {template.previewVideoUrl ? (
             <TemplatePreviewVideo
@@ -223,13 +240,7 @@ export default async function TemplatePage({
             </div>
           )}
         </div>
-          {/* Additional Jisoo demo temporarily hidden; the source video remains available. */}
-          {["fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai"].includes(template.slug) && <div className={`template-extra-demos${["vossi-bop-ai", "can-i-ride-dance-ai", "manchester-united-locker-room-ai"].includes(template.slug) ? " template-extra-demos--portrait" : ""}`}>
-            {[2, 3].map(number => <figure key={number}>
-              <figcaption>Example {number}</figcaption>
-              <TemplatePreviewVideo src={template.slug === "schooling-seniors-ai" ? `/api/show/schoolingseniorsshow${number}.mp4` : template.slug === "manchester-united-locker-room-ai" ? `/api/show/ManchesterUnitedLockerRoomshow${number}.mp4` : template.slug === "can-i-ride-dance-ai" ? `/api/show/CanIRideDanceshow${number}.mp4` : template.slug === "i-love-the-smiths-ai" ? `/api/show/ILoveTheSmithsshow${number}.mp4` : template.slug === "shoulder-carry-ai" ? `/api/show/Imtheoneshow${number}.mp4` : template.slug === "vossi-bop-ai" ? `/api/show/VossiBopshow${number}.mp4` : `/api/show/FishCutting${number}.mp4`} poster={`/posters/${template.slug}-${number}.webp`} />
-            </figure>)}
-          </div>}
+        </>}
       </div>
       <section className="template-generator" aria-labelledby="template-generator-title">
         <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>

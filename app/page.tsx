@@ -1,3 +1,4 @@
+import { GeneratorChoiceFaq } from "@/components/content/GeneratorChoiceFaq";
 import { HOME_SHARE_IMAGE } from "@/lib/seo/pageShareImages";
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
@@ -76,6 +77,8 @@ export default function HomePage() {
       </section>
 
       <HomeGeneratorContent oneTimePrice={oneTime ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100) : undefined} />
+
+      <GeneratorChoiceFaq />
 
       <footer className="site-footer">
         <span>Good ideas deserve a first take.</span>

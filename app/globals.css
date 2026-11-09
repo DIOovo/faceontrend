@@ -665,3 +665,9 @@ body:has(.home-shell--paper) { background: #eae9e4; }
   .video-guide__topic-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .video-guide > section { margin-top: 30px; padding-top: 30px; }
 }
+
+/* Shared generator-selection FAQ; keep its text readable on the paper theme. */
+.generator-choice-faq { width: min(100% - 40px, 1024px); margin: 36px auto; padding: 28px 0; border-top: 1px solid #c7cdc2; color: #26332e; }
+.generator-choice-faq h2 { max-width: 38ch; margin: 0 0 12px; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.25; letter-spacing: -.025em; }
+.generator-choice-faq p { max-width: 78ch; margin: 0; font-size: 14px; line-height: 1.85; color: #59645c; }
+.home-shell .generator-choice-faq { width: 100%; }
