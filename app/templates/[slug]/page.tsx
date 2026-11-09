@@ -217,6 +217,15 @@ export default async function TemplatePage({
 
       </header>
       <div className="template-workspace">
+      <section className="template-generator" aria-labelledby="template-generator-title">
+        <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>
+          <p className="detail-category">FaceOnTrend generator</p>
+          <h2 id="template-generator-title">Create with this template</h2>
+          <p className="template-generator__guidance">{uploadGuidance}</p>
+
+        </div>
+        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds }))}/> : <GeneratorTool {...generatorProps}/>}
+      </section>
         <div className="template-stage">
         {examplePrefix ? <div className="template-example-gallery" aria-label="Example videos">
           {[1, 2, 3].map(number => <figure key={number}>
@@ -242,15 +251,6 @@ export default async function TemplatePage({
         </div>
         </>}
       </div>
-      <section className="template-generator" aria-labelledby="template-generator-title">
-        <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>
-          <p className="detail-category">FaceOnTrend generator</p>
-          <h2 id="template-generator-title">Create with this template</h2>
-          <p className="template-generator__guidance">{uploadGuidance}</p>
-
-        </div>
-        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds }))}/> : <GeneratorTool {...generatorProps}/>}
-      </section>
       </div>
       {editorialContent ? <TemplateEditorialContent content={editorialContent} currentSlug={template.slug} /> : null}
       <RelatedTemplates slug={template.slug} />

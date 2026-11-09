@@ -526,6 +526,7 @@ export function GeneratorTool({
         </div>
       ) : (
         <div className="generator-form flex flex-col gap-5">
+          <div className="generator-uploads">
           {(chipmunks || hombro || tinyDesk || lockerRoom) ? <RolePhotoUploads roles={lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
@@ -655,6 +656,8 @@ export function GeneratorTool({
             </div>
           )}
 
+          </div>
+          <div className="generator-permissions">
           <div className="generator-consents">
             <p className="mb-2 text-sm font-semibold text-zinc-200">{t.toolConsentTitle}</p>
             <div className="flex flex-col gap-2">
@@ -686,6 +689,8 @@ export function GeneratorTool({
             </p>
           </div>
 
+          </div>
+          <div className="generator-settings">
           <div className="grid gap-3 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 sm:grid-cols-2">
             <label className="text-sm font-semibold text-zinc-200">
               {t.toolDurationLabel}
@@ -865,6 +870,7 @@ export function GeneratorTool({
               </Link>
             </p>
           )}
+          </div>
         </div>
       )}
     </section>

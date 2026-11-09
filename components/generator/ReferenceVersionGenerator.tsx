@@ -20,7 +20,7 @@ export function ReferenceVersionGenerator({ versions, ...generatorProps }: Omit<
   }, () => versions[0].id);
   const selected = versions.find(item => item.id === selectedId) ?? versions[0];
   return <div className="space-y-4">
-    <div className="rounded-2xl border border-zinc-700 bg-zinc-900/60 p-4">
+    <div className="generator-version-selector rounded-2xl border border-zinc-700 bg-zinc-900/60 p-4">
       <label className="block text-sm font-semibold text-zinc-200">{promptOnly ? "Scene version" : "Reference version"}
         <select aria-label="Reference version" value={selected.id} disabled={busy} onChange={(event) => {
           sessionStorage.setItem(storageKey, event.target.value);
@@ -30,10 +30,12 @@ export function ReferenceVersionGenerator({ versions, ...generatorProps }: Omit<
         </select>
       </label>
       <p className="mt-3 text-xs leading-relaxed text-zinc-400">{promptOnly ? `Choose your scene before adding a photo. Output: ${selected.duration}s · 9:16. The example is a preview only; generation uses your photo and the selected scene prompt, with no reference video.` : `Choose your reference before adding a photo. The original ${selected.measuredSeconds}s clip keeps its 16:9 frame and side bars. Pricing uses the 4-second minimum.`}</p>
-      <div className="mt-3 overflow-hidden rounded-xl [&_video]:aspect-video [&_video]:w-full">
-        <TemplatePreviewVideo key={selected.id} src={selected.src} poster={selected.poster}/>
-      </div>
+
     </div>
     <GeneratorTool key={selected.id} {...generatorProps} templateId={selected.id} duration={selected.duration} supportedDurations={[selected.duration]} onBusyChange={setBusy}/>
+      <figure className="generator-version-preview">
+        <figcaption>{selected.label}</figcaption>
+        <TemplatePreviewVideo key={selected.id} src={selected.src} poster={selected.poster}/>
+      </figure>
   </div>;
 }
