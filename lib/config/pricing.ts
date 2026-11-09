@@ -98,6 +98,8 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "schooling-seniors-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
+  "manchester-united-locker-room-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "can-i-ride-dance-ai": {
     durationSeconds: [10],
     creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 },

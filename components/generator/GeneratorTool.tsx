@@ -81,6 +81,7 @@ export function GeneratorTool({
     { id: "16:9", enabled: aspectRatio === "16:9" },
   ];
   const [file, setFile] = useState<File | null>(null);
+  const lockerRoom = templateId === "manchester-united-locker-room-ai";
   const tinyDesk = templateId === "tiny-desk-ai";
   const hombro = templateId === "dame-hombro-ai";
   const chipmunks = templateId === "chipmunks-dance-ai";
@@ -371,7 +372,9 @@ export function GeneratorTool({
       setErrorMsg(t.toolBusy);
       return;
     }
-    if (tinyDesk) {
+    if (lockerRoom) {
+      if (roleFiles.slice(0, 3).some(item => !item)) return setErrorMsg("Upload the seated, standing and entering person photos.");
+    } else if (tinyDesk) {
       if (!roleFiles[0]) return setErrorMsg("Please upload the Lead photo. All four band seats are optional.");
     } else if (hombro) {
       if (!roleFiles[0]) return setErrorMsg("Please upload Image 1. Image 2 and Image 3 are optional.");
@@ -393,11 +396,11 @@ export function GeneratorTool({
 
     try {
       const fd = new FormData();
-      const primaryFile = (chipmunks || hombro || tinyDesk) ? roleFiles[0] : file ?? file2;
+      const primaryFile = (chipmunks || hombro || tinyDesk || lockerRoom) ? roleFiles[0] : file ?? file2;
       if (!primaryFile) return setErrorMsg(t.toolErrorNoFile);
       fd.set("photo", primaryFile);
-      if (chipmunks || hombro || tinyDesk) {
-        roleFiles.slice(1, tinyDesk ? 5 : hombro ? 3 : 4).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
+      if (chipmunks || hombro || tinyDesk || lockerRoom) {
+        roleFiles.slice(1, tinyDesk ? 5 : (hombro || lockerRoom) ? 3 : 4).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
         fd.set("photoSlots", (hombro ? roleFiles.slice(0, 3).filter(Boolean).map((_, i) => i + 1) : roleFiles.flatMap((item, index) => item ? [index + 1] : [])).join(","));
       } else {
       if (file && file2) fd.append("additionalPhotos", file2);
@@ -523,7 +526,7 @@ export function GeneratorTool({
         </div>
       ) : (
         <div className="generator-form flex flex-col gap-5">
-          {(chipmunks || hombro || tinyDesk) ? <RolePhotoUploads roles={tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
+          {(chipmunks || hombro || tinyDesk || lockerRoom) ? <RolePhotoUploads roles={lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
           }} /> : maxPhotos === 2 ? (

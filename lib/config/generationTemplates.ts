@@ -1534,4 +1534,102 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 2,
   "maxPhotos": 2
 },
+{
+  "id": "schooling-seniors-ai",
+  "display": {
+    "order": 36,
+    "publishedAt": "2026-11-09T21:06:18+08:00",
+    "updatedAt": "2026-11-09T21:06:18+08:00",
+    "title": "Schooling Seniors AI",
+    "pageTitle": "Schooling Seniors AI Video Generator",
+    "seoTitle": "Schooling Seniors AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Schooling Seniors AI freestyle video from your photos. Follow the car park handover and direct-to-camera performance at 480P, 720P or 1080P.",
+    "heroDescription": "Step into the Schooling Seniors freestyle. Your photo leads the late-night car park performance; add a second photo for the opening partner.",
+    "shortTitle": "Seniors",
+    "category": "Car park freestyle",
+    "description": "A late-night freestyle handover with your subject stepping up to the camera.",
+    "collection": "Dance & music",
+    "tone": "slate",
+    "posterUrl": "/posters/schooling-seniors-ai.webp",
+    "showFile": "schoolingseniorsshow1.mp4"
+  },
+  "title": {
+    "en": "Schooling Seniors",
+    "es": "Schooling Seniors",
+    "de": "Schooling Seniors",
+    "it": "Schooling Seniors"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Schooling Seniors car park freestyle. @Image1 is the lead performer who approaches the camera and delivers the main verse. Use @Video1 for the opening handover, head movements, hand gestures, handheld framing and timing. Keep the uploaded lead recognizable throughout. Preserve each uploaded subject's own appearance, clothing or markings, species and anatomy. Pets, animals and illustrated characters retain their own form with naturally adapted movement. No original source identities, duplicate bodies, unrelated scenes, captions, logos or watermarks.",
+  "durationSeconds": [
+    10
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "schoolingseniors/schoolingseniorsreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 2
+},
+{
+  "id": "manchester-united-locker-room-ai",
+  "display": {
+    "order": 37,
+    "publishedAt": "2026-11-09T21:06:18+08:00",
+    "updatedAt": "2026-11-09T21:06:18+08:00",
+    "title": "Manchester United Locker Room AI",
+    "pageTitle": "Manchester United Locker Room AI Video Generator",
+    "seoTitle": "Manchester United Locker Room AI Video | FaceOnTrend",
+    "seoDescription": "Create a Manchester United Locker Room AI video from three photos. Assign the seated, standing and entering roles in a short football dressing-room scene.",
+    "heroDescription": "Put your three subjects into a football locker-room encounter. One sits, one stands and the third comes through the door, following the reference scene.",
+    "shortTitle": "Locker",
+    "category": "Football locker room scene",
+    "description": "Three subjects take the seated, standing and entering roles in a football dressing-room encounter.",
+    "collection": "Comedy",
+    "tone": "slate",
+    "posterUrl": "/posters/manchester-united-locker-room-ai.webp",
+    "showFile": "ManchesterUnitedLockerRoomshow1.mp4"
+  },
+  "title": {
+    "en": "Manchester United Locker Room",
+    "es": "Manchester United Locker Room",
+    "de": "Manchester United Locker Room",
+    "it": "Manchester United Locker Room"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new football locker-room scene using the three uploaded subjects. @Image1 is the seated person on the bench. @Image2 is the person already standing in the room. @Image3 is the person entering through the door. These are permanent role assignments across all camera movements and shots. Follow @Video1 for each role's own gestures, reactions, entrances, body paths, camera movement, room layout and timing. Preserve each uploaded subject's own recognizable features, hairstyle, clothing or markings and proportions. Do not inherit the source performers' identities or recognizable outfits unless independently present in the uploaded photos. For pets, animals and illustrated characters, preserve their species and anatomy and adapt actions naturally. Keep exactly these three main subjects distinct. No unrelated cast, duplicate people, merged identities, new scenes, text, captions, logos or watermarks.",
+  "durationSeconds": [
+    10
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "ManchesterUnitedLockerRoom/ManchesterUnitedLockerRoomshowreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 3,
+  "maxPhotos": 3
+},
 ];

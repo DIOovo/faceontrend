@@ -23,6 +23,207 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"manchester-united-locker-room-ai": {
+  "heading": "What Is the Manchester United Locker Room AI Format?",
+  "paragraphs": [
+    "Manchester United Locker Room AI turns your uploaded subjects into the cast of a short reference-led performance. Put your three subjects into a football locker-room encounter. One sits, one stands and the third comes through the door, following the reference scene. The source guides the camera, scene timing and movement while the uploaded photos guide the subjects’ own appearances. You can explore the format directly in the browser without filming the scene yourself or writing a custom prompt. The goal is a recognizable, coherent sequence around the cast you choose, with consistent clothing, features and body proportions as the action develops.",
+    "Upload all three photos: Image 1 is the seated person, Image 2 is the person already standing, and Image 3 is the person who enters through the door. Roles remain fixed throughout. The reference is approximately 9.1 seconds in 9:16; pricing uses the 10-second tier. Choose 480P, 720P or 1080P and review the displayed Credits quote before starting. Use separate, clear JPG, PNG or WEBP photos up to 5 MB each, with unobstructed features and visible clothing or body context. Both likeness and motion can vary during AI generation, so inspect the full result before sharing. The three uploaded examples are previews rather than additional reference choices. For another character-driven format, explore End of Watch AI or JME AI Video."
+  ],
+  "aliases": [
+    "Manchester United Locker Room AI video",
+    "Manchester United Locker Room meme",
+    "Manchester United Locker Room scene"
+  ],
+  "sections": [
+    { "heading": "What Happens in the Locker Room Scene?", "paragraphs": ["The scene begins beside a bench and hanging football shirts. One subject stays seated while a second is already standing in the room. A third comes through the door, creating a three-way encounter that the handheld camera follows. The prompt binds each uploaded image to that specific role, including when someone moves out of view and returns.", "Use your three photos to choose the cast rather than relying on the people in the source. Check the complete result for consistent appearances, coherent gestures and a clear entrance. This is a fictional fan-inspired scene, not footage of a real club event."] },
+    {
+      "heading": "How to Make a Manchester United Locker Room AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Role Photos",
+          "paragraph": "Upload all three photos: Image 1 is the seated person, Image 2 is the person already standing, and Image 3 is the person who enters through the door. Roles remain fixed throughout. The reference is approximately 9.1 seconds in 9:16; pricing uses the 10-second tier."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Price",
+          "paragraph": "Select 480P, 720P or 1080P, review the quote and complete the required photo permissions. The page uses the shared server-owned pricing rules."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Submit your photos, wait for the task result and review the complete scene. Use the authorized preview and download controls when the video is ready."
+        }
+      ]
+    },
+    {
+      "heading": "Keep the Roles Consistent",
+      "paragraphs": [
+        "Upload all three photos: Image 1 is the seated person, Image 2 is the person already standing, and Image 3 is the person who enters through the door. Roles remain fixed throughout. The reference is approximately 9.1 seconds in 9:16; pricing uses the 10-second tier.",
+        "The prompt excludes the original source performers’ identities. Your subjects retain their own features, clothes or markings. Pets, animals and illustrated characters keep their species and anatomy with naturally adapted gestures."
+      ]
+    },
+    {
+      "heading": "Preview Three Example Videos",
+      "paragraphs": [
+        "The homepage card uses show1. This page displays all three examples, measured at 9.1, 8.682, 9.1 seconds. Playing a preview does not change the source or generation settings."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Credits",
+      "paragraphs": [
+        "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately.",
+        "The One-Time Pass and Credits wallet retain independent payment and entitlement flows. The same job does not also consume Credits when generated through One-Time Pass."
+      ]
+    },
+    {
+      "heading": "Photo Tips for Better Results",
+      "paragraphs": [
+        "Use sharp, well-lit JPG, PNG or WEBP images up to 5 MB, one subject per file. Visible hair, clothing and body context help guide the movement.",
+        "Avoid hidden faces, strong blur, crowded group photos and heavy filters. Use images you have permission to process. A tightly cropped face supplies less guidance for body and clothing details."
+      ]
+    },
+    {
+      "heading": "Review Your Scene Before Sharing",
+      "paragraphs": [
+        "Audio is enabled, but exact words, voice, soundtrack and synchronization are not guaranteed. Review the result and music rights before posting.",
+        "Check subject consistency, gestures, camera movement and the full interaction before sharing. Follow photo, likeness and music permissions and the destination platform’s AI disclosure rules."
+      ]
+    }
+  ],
+  "faqHeading": "Manchester United Locker Room AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos are required?",
+      "answer": "Three photos are required: seated person first, standing person second, entering person third."
+    },
+    {
+      "question": "Which photo controls each role?",
+      "answer": "Upload all three photos: Image 1 is the seated person, Image 2 is the person already standing, and Image 3 is the person who enters through the door. Roles remain fixed throughout. The reference is approximately 9.1 seconds in 9:16; pricing uses the 10-second tier."
+    },
+    {
+      "question": "Can I select a different example as the reference?",
+      "answer": "No. The three examples are display previews. Every generation uses the single configured reference."
+    },
+    {
+      "question": "What are the video specifications and prices?",
+      "answer": "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately."
+    },
+    {
+      "question": "What photos work best?",
+      "answer": "Use sharp, well-lit JPG, PNG or WEBP images up to 5 MB, one subject per file. Visible hair, clothing and body context help guide the movement."
+    },
+    {
+      "question": "Is the original dialogue or soundtrack guaranteed?",
+      "answer": "Audio is enabled, but exact words, voice, soundtrack and synchronization are not guaranteed. Review the result and music rights before posting."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases reserved Credits through the existing failure flow. One-Time Pass uses its separate recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Is this an official production?",
+      "answer": "No. This is an independent AI-generated format. Use authorized photos and likenesses and follow platform disclosure rules. FaceOnTrend does not grant rights to any club, artist, music or other third-party material."
+    }
+  ]
+},
+"schooling-seniors-ai": {
+  "heading": "What Is the Schooling Seniors AI Format?",
+  "paragraphs": [
+    "Schooling Seniors AI turns your uploaded subjects into the cast of a short reference-led performance. Step into the Schooling Seniors freestyle. Your photo leads the late-night car park performance; add a second photo for the opening partner. The source guides the camera, scene timing and movement while the uploaded photos guide the subjects’ own appearances. You can explore the format directly in the browser without filming the scene yourself or writing a custom prompt. The goal is a recognizable, coherent sequence around the cast you choose, with consistent clothing, features and body proportions as the action develops.",
+    "Image 1 is the lead who approaches the camera. Image 2 is the optional opening partner. Without Image 2, that role is a new fictional AI extra. The reference is approximately 9.47 seconds, preformatted to 16:9 with side padding; pricing uses the 10-second tier. Choose 480P, 720P or 1080P and review the displayed Credits quote before starting. Use separate, clear JPG, PNG or WEBP photos up to 5 MB each, with unobstructed features and visible clothing or body context. Both likeness and motion can vary during AI generation, so inspect the full result before sharing. The three uploaded examples are previews rather than additional reference choices. For another character-driven format, explore End of Watch AI or JME AI Video."
+  ],
+  "aliases": [
+    "Schooling Seniors AI video",
+    "Schooling Seniors meme",
+    "Schooling Seniors scene"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Schooling Seniors AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Role Photos",
+          "paragraph": "Image 1 is the lead who approaches the camera. Image 2 is the optional opening partner. Without Image 2, that role is a new fictional AI extra. The reference is approximately 9.47 seconds, preformatted to 16:9 with side padding; pricing uses the 10-second tier."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Price",
+          "paragraph": "Select 480P, 720P or 1080P, review the quote and complete the required photo permissions. The page uses the shared server-owned pricing rules."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Submit your photos, wait for the task result and review the complete scene. Use the authorized preview and download controls when the video is ready."
+        }
+      ]
+    },
+    {
+      "heading": "Keep the Roles Consistent",
+      "paragraphs": [
+        "Image 1 is the lead who approaches the camera. Image 2 is the optional opening partner. Without Image 2, that role is a new fictional AI extra. The reference is approximately 9.47 seconds, preformatted to 16:9 with side padding; pricing uses the 10-second tier.",
+        "The prompt excludes the original source performers’ identities. Your subjects retain their own features, clothes or markings. Pets, animals and illustrated characters keep their species and anatomy with naturally adapted gestures."
+      ]
+    },
+    {
+      "heading": "Preview Three Example Videos",
+      "paragraphs": [
+        "The homepage card uses show1. This page displays all three examples, measured at 9.467, 9.774, 9.08 seconds. Playing a preview does not change the source or generation settings."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Credits",
+      "paragraphs": [
+        "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately.",
+        "The One-Time Pass and Credits wallet retain independent payment and entitlement flows. The same job does not also consume Credits when generated through One-Time Pass."
+      ]
+    },
+    {
+      "heading": "Photo Tips for Better Results",
+      "paragraphs": [
+        "Use sharp, well-lit JPG, PNG or WEBP images up to 5 MB, one subject per file. Visible hair, clothing and body context help guide the movement.",
+        "Avoid hidden faces, strong blur, crowded group photos and heavy filters. Use images you have permission to process. A tightly cropped face supplies less guidance for body and clothing details."
+      ]
+    },
+    {
+      "heading": "Review Your Scene Before Sharing",
+      "paragraphs": [
+        "Audio is enabled, but exact words, voice, soundtrack and synchronization are not guaranteed. Review the result and music rights before posting.",
+        "Check subject consistency, gestures, camera movement and the full interaction before sharing. Follow photo, likeness and music permissions and the destination platform’s AI disclosure rules."
+      ]
+    }
+  ],
+  "faqHeading": "Schooling Seniors AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos are required?",
+      "answer": "One lead photo is required; the opening-partner photo is optional. Without it, the prompt requests a new fictional AI extra."
+    },
+    {
+      "question": "Which photo controls each role?",
+      "answer": "Image 1 is the lead who approaches the camera. Image 2 is the optional opening partner. Without Image 2, that role is a new fictional AI extra. The reference is approximately 9.47 seconds, preformatted to 16:9 with side padding; pricing uses the 10-second tier."
+    },
+    {
+      "question": "Can I select a different example as the reference?",
+      "answer": "No. The three examples are display previews. Every generation uses the single configured reference."
+    },
+    {
+      "question": "What are the video specifications and prices?",
+      "answer": "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately."
+    },
+    {
+      "question": "What photos work best?",
+      "answer": "Use sharp, well-lit JPG, PNG or WEBP images up to 5 MB, one subject per file. Visible hair, clothing and body context help guide the movement."
+    },
+    {
+      "question": "Is the original dialogue or soundtrack guaranteed?",
+      "answer": "Audio is enabled, but exact words, voice, soundtrack and synchronization are not guaranteed. Review the result and music rights before posting."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases reserved Credits through the existing failure flow. One-Time Pass uses its separate recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Is this an official production?",
+      "answer": "No. This is an independent AI-generated format. Use authorized photos and likenesses and follow platform disclosure rules. FaceOnTrend does not grant rights to any club, artist, music or other third-party material."
+    }
+  ]
+},
   "can-i-ride-dance-ai": {
   "heading": "What Is the Can I Ride Dance AI Trend?",
   "paragraphs": [

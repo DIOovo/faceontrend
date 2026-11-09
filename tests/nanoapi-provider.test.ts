@@ -199,7 +199,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 35);
+  assert.equal(nanoTemplates.length, 37);
   for (const template of nanoTemplates) {
     if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
@@ -237,7 +237,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -692,4 +692,22 @@ test("Can I Ride binds both opening-frame dancers to its ten-second reference ti
   for(const imageUrls of [input.imageUrls.slice(0,1),[...input.imageUrls,input.imageUrls[0]]])assert.throws(()=>buildNanoApiRequestBody({...input,imageUrls}),/PHOTO_COUNT_UNSUPPORTED/);
   assert.deepEqual((["480P","720P","1080P"]as const).map(r=>getTemplateGenerationCredits(t.id,10,r)),[67,167,467]);
   assert.equal(getTemplateGenerationCredits(t.id,15,'720P'),null);
+});
+
+test("locker room uses exactly three ordered roles and the verified reference", () => {
+  const t=generationTemplates.find(x=>x.id==='manchester-united-locker-room-ai')!;
+  assert.equal(t.minPhotos,3);assert.equal(t.maxPhotos,3);assert.deepEqual(t.aspectRatios,['9:16']);
+  assert.equal(t.referenceByDuration[10],'ManchesterUnitedLockerRoom/ManchesterUnitedLockerRoomshowreference.mp4');
+  const prompt=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},[1,2,3]);
+  assert.match(prompt!,/@Image1 is the seated/);assert.match(prompt!,/@Image2 is the person already standing/);assert.match(prompt!,/@Image3 is the person entering/);
+  const input={imageUrls:['https://input.invalid/seated.png','https://input.invalid/standing.png','https://input.invalid/entering.png'],videoUrl:'https://input.invalid/reference.mp4',resolution:'720P',minImages:3,maxImages:3,prompt};
+  assert.deepEqual(buildNanoApiRequestBody(input).image_urls,input.imageUrls);
+  for(const imageUrls of [input.imageUrls.slice(0,2),[...input.imageUrls,input.imageUrls[0]]])assert.throws(()=>buildNanoApiRequestBody({...input,imageUrls}),/PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual((["480P","720P","1080P"]as const).map(r=>getTemplateGenerationCredits(t.id,10,r)),[67,167,467]);
+});
+test("Schooling Seniors uses an optional opening partner and the preformatted reference",()=>{
+ const t=generationTemplates.find(x=>x.id==='schooling-seniors-ai')!;assert.equal(t.minPhotos,1);assert.equal(t.maxPhotos,2);assert.deepEqual(t.aspectRatios,['16:9']);
+ assert.equal(t.referenceByDuration[10],'schoolingseniors/schoolingseniorsreference.mp4');
+ const solo=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},[1]);assert.match(solo!,/fictional AI extra/);assert.doesNotMatch(solo!,/@Image2/);
+ const duo=nanoApiPromptForTemplate({id:t.id,wan3Prompt:t.prompt},[1,2]);assert.match(duo!,/@Image2 is the opening partner/);
 });

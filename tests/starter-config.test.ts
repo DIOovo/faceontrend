@@ -19,11 +19,11 @@ test("the generated configuration layer and localized content files exist", asyn
 test("FaceOnTrend exposes the available server-owned generation configurations", () => {
   assert.equal(videoConfigurationReady(), true);
   const availableTemplates = videoConfig.templates.filter((template) => template.display.publicPage !== false);
-  assert.equal(availableTemplates.length, 34);
+  assert.equal(availableTemplates.length, 36);
   assert.deepEqual(availableTemplates.map((template) => template.id), [
     "damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai",
     "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai",
-    "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai",
+    "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai",
   ]);
   assert.equal(videoConfig.templates.filter((template) => template.display.publicPage).length, 5);
   assert.equal(videoConfig.templates.find((template) => template.id === "window-peeper-ai")?.generationMode, "reference-edit");

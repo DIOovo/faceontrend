@@ -176,6 +176,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 640,
     "height": 476
   },
+  "/posters/manchester-united-locker-room-ai-2.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/manchester-united-locker-room-ai-3.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/manchester-united-locker-room-ai.webp": {
+    "width": 576,
+    "height": 1024
+  },
   "/posters/millionaire-ai.webp": {
     "width": 640,
     "height": 1138
@@ -191,6 +203,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/my-ride-is-here-crash.webp": {
     "width": 1920,
     "height": 1080
+  },
+  "/posters/schooling-seniors-ai-2.webp": {
+    "width": 576,
+    "height": 576
+  },
+  "/posters/schooling-seniors-ai-3.webp": {
+    "width": 1920,
+    "height": 1080
+  },
+  "/posters/schooling-seniors-ai.webp": {
+    "width": 576,
+    "height": 576
   },
   "/posters/shoulder-carry-ai-2.webp": {
     "width": 1920,
