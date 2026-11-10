@@ -1,4 +1,5 @@
 "use client";
+import { trackEventOnce } from "@/lib/analytics/templateEvents";
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -49,6 +50,7 @@ export function CheckoutReturnNotice({ lang }: { lang: Lang }) {
         if (res.ok) {
           const data = (await res.json().catch(() => ({}))) as { status?: string };
           if (data.status === "paid") {
+            trackEventOnce("purchase_completed", orderId, { purchase_mode: "credits" });
             setPhase("paid");
             notifyAccountState({ type: "CREDITS_CHANGED", source: "checkout-return" });
             return;

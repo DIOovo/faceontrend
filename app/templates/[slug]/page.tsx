@@ -185,7 +185,6 @@ export default async function TemplatePage({
     } : undefined,
     resolutionPricing: resolutionPricing ?? undefined,
     resolutionPricingByDuration: resolutionPricingByDuration ?? undefined,
-    oneTimeLockResolution: resolutionPricing ? "720P" as const : undefined,
     oneTimePrice: oneTime ? { amountCents: oneTime.amountCents, currency: oneTime.currency } : undefined,
     creditPackReference: getCreditPackReference(),
   };
@@ -230,7 +229,7 @@ export default async function TemplatePage({
         {examplePrefix ? <div className="template-example-gallery" aria-label="Example videos">
           {[1, 2, 3].map(number => <figure key={number}>
             <figcaption>Example {number}</figcaption>
-            <div data-template-video={number === 1 ? "hero" : undefined} data-duration={getDemoDurationSeconds(`/api/show/${examplePrefix}${number}.mp4`)}>
+            <div data-template-video={number === 1 ? "hero" : `example-${number}`} data-duration={getDemoDurationSeconds(`/api/show/${examplePrefix}${number}.mp4`)}>
               <TemplatePreviewVideo src={`/api/show/${examplePrefix}${number}.mp4`} poster={`/posters/${template.slug}${number === 1 ? "" : `-${number}`}.webp`} />
             </div>
           </figure>)}

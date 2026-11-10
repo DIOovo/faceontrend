@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
 import { PGlite } from "@electric-sql/pglite";
+import { generationTemplates } from "../lib/config/generationTemplates.ts";
 import { requireGuestModeration, requireOneTimeTemplate, validateGuestFiles } from "../lib/one-time/validation.ts";
 
 test("active templates with configured technical specs are purchasable", () => {
@@ -15,10 +16,22 @@ test("active templates with configured technical specs are purchasable", () => {
   // One-Time readiness no longer forwards prompt text to the provider.
   assert.equal(requireOneTimeTemplate("damon-salvatore-ai",10,"720P","9:16").id,"damon-salvatore-ai");
   assert.equal(requireOneTimeTemplate("jme-ai-video",14,"720P","9:16").id,"jme-ai-video");
-  assert.throws(() => requireOneTimeTemplate("coffee-making-ai",15,"480P","9:16"),/ONE_TIME_720P_ONLY/);
-  assert.throws(() => requireOneTimeTemplate("coffee-making-ai",15,"1080P","9:16"),/ONE_TIME_720P_ONLY/);
-  for (const [duration,resolution,aspect] of [[15,"720P","9:16"],[14,"480P","9:16"],[14,"720P","16:9"]] as const) {
-    assert.throws(() => requireOneTimeTemplate("window-peeper-ai",duration,resolution,aspect),/TEMPLATE_NOT_READY|ONE_TIME_720P_ONLY/);
+  assert.equal(requireOneTimeTemplate("coffee-making-ai",15,"480P","9:16").id,"coffee-making-ai");
+  assert.equal(requireOneTimeTemplate("coffee-making-ai",15,"1080P","9:16").id,"coffee-making-ai");
+  for (const [duration,resolution,aspect] of [[15,"720P","9:16"],[14,"4K","9:16"],[14,"720P","16:9"]] as const) {
+    assert.throws(() => requireOneTimeTemplate("window-peeper-ai",duration,resolution,aspect),/TEMPLATE_NOT_READY/);
+  }
+});
+
+test("One-Time supports every public template's configured resolution and duration", () => {
+  for (const template of generationTemplates.filter(item => item.display.publicPage !== false)) {
+    for (const duration of template.durationSeconds) {
+      for (const resolution of template.resolutions) {
+        for (const aspect of template.aspectRatios) {
+          assert.equal(requireOneTimeTemplate(template.id, duration, resolution, aspect).id, template.id);
+        }
+      }
+    }
   }
 });
 

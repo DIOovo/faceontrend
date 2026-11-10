@@ -1,4 +1,6 @@
 "use client";
+import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
+import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
 import { TINY_DESK_PHOTO_ROLES } from "@/lib/config/tinyDeskPhotoRoles";
 
 import { useEffect, useRef, useState } from "react";
@@ -41,7 +43,6 @@ export function GeneratorTool({
   durationVerified = true,
   resolutionPricing,
   resolutionPricingByDuration,
-  oneTimeLockResolution,
   oneTimePrice,
   creditPackReference,
   onBusyChange,
@@ -67,8 +68,6 @@ export function GeneratorTool({
   resolutionPricing?: readonly { id: ResolutionId; label: string; credits: number }[];
   /** Duration-specific tier prices for multi-duration templates; overrides resolutionPricing per selection. */
   resolutionPricingByDuration?: Partial<Record<DurationSeconds, readonly { id: ResolutionId; label: string; credits: number }[]>>;
-  /** When set, the One-Time Pass only covers this resolution; other tiers are Credits-only. */
-  oneTimeLockResolution?: ResolutionId;
   /** Server-owned display price; the checkout route revalidates remote parity. */
   oneTimePrice?: { amountCents: number; currency: string };
   /** Server-computed credit-pack reference for the USD equivalence estimate. */
@@ -106,6 +105,7 @@ export function GeneratorTool({
   const animTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const pollFailureCount = useRef(0);
 
+  const [fishCaption, setFishCaption] = useFishCaption(templateId === "fish-cutting-meme-ai");
   const secondPhotoOptional = maxPhotos === 2 && minPhotos < maxPhotos;
   const secondPhotoLabel = `${photoLabels?.second ?? "Image 2"}${secondPhotoOptional ? " (optional)" : ""}`;
   const durationOptions = supportedDurations?.length ? supportedDurations : [duration];
@@ -113,7 +113,6 @@ export function GeneratorTool({
   const activePricing = resolutionPricingByDuration?.[selectedDuration] ?? resolutionPricing;
   const tierCost = activePricing?.find((item) => item.id === selectedResolution)?.credits;
   const cost = tierCost ?? getGenerationCredits(selectedDuration);
-  const oneTimeLocked = Boolean(oneTimeLockResolution && selectedResolution !== oneTimeLockResolution);
   const oneTimePriceLabel = oneTimePrice
     ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTimePrice.currency }).format(oneTimePrice.amountCents / 100)
     : null;
@@ -173,6 +172,7 @@ export function GeneratorTool({
   }
 
   function mapError(code: string): string {
+    if (code === "INVALID_CAPTION") return "Enter a subject of up to 40 letters, numbers, spaces, hyphens or apostrophes and choose he or she.";
     if (code === "TEMPLATE_NOT_READY" || code === "REFERENCE_UNAVAILABLE") return "This template is not available for purchase right now. Please choose another template.";
     if (code === "NO_FILE") return t.toolErrorNoFile;
     if (code === "NOT_ENOUGH_PHOTOS") return `Please upload ${minPhotos} photos in subject order.`;
@@ -188,7 +188,6 @@ export function GeneratorTool({
     if (code.startsWith("SEEAPI_") || code === "PROVIDER_SPEC_NOT_SUPPORTED") return "This template specification is not supported by the selected video provider.";
     if (code === "GENERATION_NOT_AVAILABLE") return t.toolComingSoonNote;
     if (code === "SPEC_NOT_AVAILABLE") return t.toolSpecUnavailable;
-    if (code === "ONE_TIME_720P_ONLY") return "One-Time Pass is available for 720P only. Select 720P or use Credits.";
     if (code === "IMAGE_NOT_ALLOWED") return t.toolErrorNsfw;
     if (code === "IMAGE_MODERATION_UNAVAILABLE") return t.toolErrorModeration;
     if (code === "MODERATION_UNAVAILABLE") return t.toolErrorPromptModeration;
@@ -263,9 +262,11 @@ export function GeneratorTool({
           stopTimers();
           clearJobKeys();
           setProgress(100);
+          trackEventOnce("generation_completed", jobId, { template: templateId, purchase_mode: "credits" });
           setResult(s.result);
           setPhase("done");
         } else if (s.status === "failed") {
+          trackEventOnce("generation_failed", jobId, { template: templateId, purchase_mode: "credits" });
           stopTimers();
           clearJobKeys();
           setPhase("error");
@@ -306,9 +307,11 @@ export function GeneratorTool({
       if (s.status === "succeeded") {
         clearJobKeys();
         setProgress(100);
+        trackEventOnce("generation_completed", jobId, { template: templateId, purchase_mode: "credits" });
         setResult(s.result);
         setPhase("done");
       } else if (s.status === "failed") {
+        trackEventOnce("generation_failed", jobId, { template: templateId, purchase_mode: "credits" });
         clearJobKeys();
         setPhase("error");
         setErrorMsg(s.refunded ? t.toolErrorFailed : t.toolErrorGeneric);
@@ -396,6 +399,7 @@ export function GeneratorTool({
 
     try {
       const fd = new FormData();
+      if (templateId === "fish-cutting-meme-ai") appendFishCaption(fd, fishCaption);
       const primaryFile = (chipmunks || hombro || tinyDesk || lockerRoom) ? roleFiles[0] : file ?? file2;
       if (!primaryFile) return setErrorMsg(t.toolErrorNoFile);
       fd.set("photo", primaryFile);
@@ -448,6 +452,7 @@ export function GeneratorTool({
         return;
       }
       if (data.unlimited === true) setDevUnlimited(true);
+      trackEventOnce("generation_started", String(data.jobId), { template: templateId, purchase_mode: "credits", resolution: selectedResolution, duration: selectedDuration });
       updateBalance(data.balance);
       globalThis.sessionStorage?.setItem(`${storagePrefix}:job`, data.jobId);
       setPhase("running");
@@ -461,7 +466,6 @@ export function GeneratorTool({
 
   async function checkoutOneTime() {
     if (!oneTimePurchaseAvailable) return setErrorMsg("One-time purchase is temporarily unavailable.");
-    if (oneTimeLocked) return setErrorMsg(mapError("ONE_TIME_720P_ONLY"));
     if (busy) return setErrorMsg(t.toolBusy);
     setErrorMsg(null); setPhase("submitting");
     try {
@@ -470,7 +474,7 @@ export function GeneratorTool({
         body: JSON.stringify({ templateId, duration: selectedDuration, resolution: selectedResolution, aspectRatio: aspect }),
       });
       const body = await response.json().catch(() => ({}));
-      if (response.ok && typeof body.url === "string") { window.location.href = body.url; return; }
+      if (response.ok && typeof body.url === "string") { trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: selectedResolution, duration: selectedDuration }); window.location.href = body.url; return; }
       setPhase("error"); setErrorMsg(mapError(String(body.error || "UNKNOWN")));
     } catch { setPhase("error"); setErrorMsg(t.toolErrorGeneric); }
   }
@@ -807,6 +811,7 @@ export function GeneratorTool({
             </>
           )}
 
+          {templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
               <p className="font-bold text-zinc-100">Generate Once</p>
@@ -818,12 +823,8 @@ export function GeneratorTool({
                 </Link>
                 .
               </p>
-              <button data-template-event="template_one_time_click" type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || oneTimeLocked || busy} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
-              {oneTimePurchaseAvailable && oneTimeLocked && (
-                <p className="mt-2 text-[11px] leading-relaxed text-amber-300">
-                  {mapError("ONE_TIME_720P_ONLY")}
-                </p>
-              )}
+              <button data-template-event="template_one_time_click" type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || busy} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
+
             </div>
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
               <p className="font-bold text-zinc-100">Use Credits</p>

@@ -109,7 +109,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
           "--row": Math.abs(offset) % 2 === 1 ? -1 : 1,
         } as CSSProperties;
         return <article key={template.slug} className="film-wall__card" style={style}
-          data-center={isCenter} data-playing={playing} data-distant={column > 1}>
+          data-analytics-template={template.slug} data-center={isCenter} data-playing={playing} data-distant={column > 1}>
           <button type="button" className="film-wall__media" onClick={() => select(template)}
             tabIndex={column > 1 ? -1 : 0} aria-pressed={playing}
             aria-label={`${playing ? "Pause" : "Preview"} ${template.title}`}>

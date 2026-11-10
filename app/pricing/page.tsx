@@ -31,8 +31,9 @@ export default function PricingPage() {
       name: template.display.title,
       aspectRatio: template.aspectRatios[0],
       versions: template.referenceVersions?.map(version => ({ id: version.id, label: version.label, duration: version.duration })),
+      resolutions: template.resolutions,
       durations: template.durationSeconds.filter((duration) => {
-        try { requireOneTimeTemplate(template.id, duration, "720P", template.aspectRatios[0]); return true; }
+        try { return template.resolutions.some(resolution => Boolean(requireOneTimeTemplate(template.id, duration, resolution, template.aspectRatios[0]))); }
         catch { return false; }
       }),
     }))
@@ -52,7 +53,7 @@ export default function PricingPage() {
           <h2 className="text-xl font-bold">Generate Once</h2>
           <p className="mt-2 text-sm text-zinc-400">No account required. Choose a template and pay first. Once payment is confirmed, upload your authorized photos, generate, then preview and download in this browser. No delivery email is required.</p>
           {oneTime && <p className="mt-3 text-2xl font-black text-lime-400">{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)}</p>}
-          {oneTime && <p className="mt-2 text-sm text-zinc-400">The One-Time Pass is available for each template&apos;s 720P tier only.</p>}
+          {oneTime && <p className="mt-2 text-sm text-zinc-400">One generation with any available template, supported resolution and duration. No resolution or duration surcharge.</p>}
           {oneTimeReady ? <div className="mt-4 flex flex-wrap gap-4"><OneTimePurchase templates={oneTimeTemplates} priceLabel={oneTime ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100) : ""} /><Link href="/one-time/orders" className="inline-block rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold text-zinc-200">View guest orders</Link></div> : <p className="mt-3 text-sm text-amber-300">One-time checkout is temporarily unavailable.</p>}
           <p className="mt-4 text-xs leading-6 text-zinc-400">Unused One-Time Passes may be submitted for refund review within 7 days of purchase. <Link href="/refund" className="font-semibold text-lime-400 underline underline-offset-2 hover:text-lime-300">Refund Policy</Link> · <a href={`mailto:${site.supportEmail}?subject=FaceOnTrend%20Refund%20Request`} className="font-semibold text-lime-400 underline underline-offset-2 hover:text-lime-300">Contact support</a></p>
         </section>

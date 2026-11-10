@@ -1,3 +1,4 @@
+import { parseFishCaption, withFishCaption } from "../generation/fishCaption";
 import crypto from "crypto";
 import { getActiveTemplate, getTemplate, type VideoTemplate } from "../config/templates";
 import {
@@ -58,6 +59,9 @@ const store = getJobStore();
 export interface CreateGenerationInput {
   userId: string;
   templateId: string | null;
+  fishCaptionEnabled?: unknown;
+  fishCaptionSubject?: unknown;
+  fishCaptionPronoun?: unknown;
   duration: number | string | null;
   resolution: string | null;
   aspectRatio: string | null;
@@ -74,10 +78,12 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
   if (!input.photo) throw new AppError("NO_FILE");
   if (!input.idempotencyKey) throw new AppError("MISSING_IDEMPOTENCY_KEY");
 
-  const template: VideoTemplate | undefined = input.templateId
+  let template: VideoTemplate | undefined = input.templateId
     ? getTemplate(input.templateId)
     : getActiveTemplate();
   if (!template) throw new AppError("TEMPLATE_INACTIVE");
+  try { template = withFishCaption(template, parseFishCaption(template.id, input.fishCaptionEnabled, input.fishCaptionSubject, input.fishCaptionPronoun)); }
+  catch (error) { throw new AppError(error instanceof Error ? error.message : "INVALID_CAPTION"); }
   const photos = [input.photo, ...(input.additionalPhotos ?? [])];
   if (photos.length < template.minPhotos) throw new AppError("NOT_ENOUGH_PHOTOS");
   if (photos.length > template.maxPhotos) throw new AppError("TOO_MANY_PHOTOS");

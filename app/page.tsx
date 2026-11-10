@@ -67,7 +67,7 @@ export default function HomePage() {
         <Link className="hero-credit" href="/pricing">
           <span className="hero-credit__label">One wallet. Every template.<ArrowUpRight size={16} /></span>
           <span className="hero-credit__price">From <span>{lowestTierCredits}</span> credits per format</span>
-          {oneTime && <span className="hero-credit__one-time">Or <strong>{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)} per 720P video</strong> · One-Time Pass</span>}
+          {oneTime && <span className="hero-credit__one-time">Or <strong>{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)} per video</strong> · One-Time Pass</span>}
           <span className="hero-credit__note">Credit costs depend on video duration and resolution: 480P, 720P, or 1080P. The exact cost is shown before you generate.</span>
         </Link>
       </section>

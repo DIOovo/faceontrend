@@ -1,4 +1,6 @@
 "use client";
+import { FishCaptionOptions, useFishCaption, appendFishCaption } from "@/components/generator/FishCaptionOptions";
+import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
 import { TINY_DESK_PHOTO_ROLES } from "@/lib/config/tinyDeskPhotoRoles";
 
 import Link from "next/link";
@@ -19,6 +21,7 @@ type Status = {
   templateId?: string;
   minPhotos?: number;
   maxPhotos?: number;
+  jobId?: string;
   jobStatus?: string | null;
   result?: { videoUrl: string; downloadUrl: string } | null;
   error?: string;
@@ -35,6 +38,7 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null, null]);
   const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
   const [consent, setConsent] = useState<boolean[]>(en.toolConsentItems.map(() => false));
+  const [fishCaption, setFishCaption] = useFishCaption(status.templateId === "fish-cutting-meme-ai");
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
   const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
   const roleAware58thFloor = status.templateId === "58th-floor-ai";
@@ -46,7 +50,8 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
     ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : files.map((file, index) => ({ file, slot: index + 1 }));
 
-  const startGeneration = useCallback(async (legacyEmail?: string, upload?: FormData) => {
+  const startGeneration = useCallback(async (legacyEmail?: string, upload?: FormData, source: "user" | "automatic" = "user") => {
+    if (source === "user") trackTemplateEvent("generate_click", { purchase_mode: "one_time" });
     setBusy(true);
     setMessage("");
     const response = await fetch(`/api/one-time/orders/${encodeURIComponent(orderId)}`, {
@@ -57,7 +62,9 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
     const body = await response?.json().catch(() => ({})) as { error?: string } | undefined;
     if (!response?.ok) {
       setMessage(
-        body?.error === "INVALID_EMAIL"
+        body?.error === "INVALID_CAPTION"
+          ? "Enter a subject of up to 40 letters, numbers, spaces, hyphens or apostrophes and choose he or she."
+          : body?.error === "INVALID_EMAIL"
           ? "Enter a valid email address."
           : body?.error === "FILE_TOO_LARGE"
             ? "Choose smaller photos. The combined upload must be 4 MiB or less."
@@ -91,6 +98,13 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
       const response = await fetch(`/api/one-time/orders/${encodeURIComponent(orderId)}`, { cache: "no-store" }).catch(() => null);
       if (!active || !response) return;
       const next = await response.json().catch(() => ({})) as Status;
+      if (response.ok) {
+        const props = { purchase_mode: "one_time", product: "generate-once", template: next.templateId ?? "" };
+        if (next.paymentStatus === "paid") trackEventOnce("purchase_completed", orderId, props);
+        if (next.jobId && ["queued", "processing", "succeeded"].includes(next.jobStatus ?? "")) trackEventOnce("generation_started", next.jobId, props);
+        if (next.jobId && next.result && next.jobStatus === "succeeded") trackEventOnce("generation_completed", next.jobId, props);
+        if (next.jobId && next.jobStatus === "failed") trackEventOnce("generation_failed", next.jobId, props);
+      }
       setStatus(next);
       if (!["completed", "delivered", "generation_failed", "action_required", "expired"].includes(next.workflowStatus || "")) {
         timer = setTimeout(poll, 2500);
@@ -103,7 +117,7 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   useEffect(() => {
     if (!status.uploadAfterPayment && status.deliveryMode === "browser" && status.workflowStatus === "awaiting_submission" && !autoStarted.current) {
       autoStarted.current = true;
-      void startGeneration();
+      void startGeneration(undefined, undefined, "automatic");
     }
   }, [startGeneration, status.deliveryMode, status.workflowStatus, status.uploadAfterPayment]);
 
@@ -115,6 +129,7 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
     if (selectedFiles.reduce((sum, item) => sum + item.file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
     if (!consent.every(Boolean)) return setMessage("Confirm all authorization statements before generating.");
     const form = new FormData();
+    if (status.templateId === "fish-cutting-meme-ai") appendFishCaption(form, fishCaption);
     form.set("photo", selectedFiles[0].file);
     selectedFiles.slice(1).forEach((item) => form.append("additionalPhotos", item.file));
     form.set("photoSlots", selectedFiles.map((item) => item.slot).join(","));
@@ -130,8 +145,8 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
     return <div className="space-y-4"><p className="text-sm text-zinc-300">This earlier order uses the original email-delivery flow. Enter the delivery email to continue.</p><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm" placeholder="you@example.com"/><button type="button" disabled={busy} onClick={() => void startGeneration(email)} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Starting…" : "Start video generation"}</button>{message&&<p role="alert" className="text-sm text-red-300">{message}</p>}</div>;
   }
 
-  if (status.result) return <div className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
-  if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div className="space-y-4">
+  if (status.result) return <div data-one-time-template={status.templateId} className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a data-analytics-download="one_time" href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
+  if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div data-one-time-template={status.templateId} className="space-y-4">
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Upload your photos to use this pass.</p>
     {(chipmunks || tinyDesk) ? <RolePhotoUploads roles={tinyDesk ? TINY_DESK_PHOTO_ROLES : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
@@ -148,6 +163,7 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
     </label>}
     {roleAwareJisoo && <p className="text-xs text-zinc-400">Upload either dancer or both. At least one photo is required; an empty dancer role is left unchanged.</p>}
     <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
+    {status.templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
     {en.toolConsentItems.map((item, index) => <label key={item} className="flex items-start gap-2 text-xs leading-5 text-zinc-400"><input type="checkbox" checked={consent[index]} disabled={busy} onChange={(event) => setConsent((current) => current.map((value, i) => i === index ? event.target.checked : value))} className="mt-1 accent-lime-400"/><span>{item}</span></label>)}
     <button type="button" disabled={busy || !selectedFiles.length || !consent.every(Boolean)} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
     {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}

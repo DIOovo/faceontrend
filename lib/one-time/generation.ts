@@ -1,3 +1,4 @@
+import { withFishCaption } from "../generation/fishCaption";
 import "server-only";
 import { getTemplate } from "../config/templates";
 import { getProvider, VideoProviderConfigurationError } from "../providers";
@@ -16,6 +17,7 @@ async function submitClaimedGeneration(
   jobId: string,
   created: boolean,
   provider?: VideoProvider,
+  caption: string | null = null,
 ) {
   const order = await getOneTimeOrder(orderId);
   if (!order) throw new Error("ORDER_NOT_FOUND");
@@ -28,7 +30,8 @@ async function submitClaimedGeneration(
   // redirect this task's polling or recovery to a different platform.
   await store.update(job.id, { provider: provider.name });
 
-  const template = getTemplate(order.templateId);
+  const configured = getTemplate(order.templateId);
+  const template = configured ? withFishCaption(configured, caption) : undefined;
   const { refs: photoRefs, slots: photoSlots } = decodePhotoStorageBundle(order.photoStorageRef);
   const photos = await Promise.all(photoRefs.map((ref) => getObject(ref)));
   const photo = photos[0];
@@ -82,7 +85,7 @@ async function submitClaimedGeneration(
   return (await store.get(job.id)) ?? job;
 }
 
-export async function startOneTimeGeneration(orderId: string, sessionHash: string, validatedPhotoRef?: string) {
+export async function startOneTimeGeneration(orderId: string, sessionHash: string, validatedPhotoRef?: string, caption: string | null = null) {
   const order = await getOwnedOneTimeOrder(orderId, sessionHash);
   if (!order || order.deliveryMode !== "browser") throw new Error("ORDER_NOT_FOUND");
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
@@ -110,7 +113,7 @@ export async function startOneTimeGeneration(orderId: string, sessionHash: strin
     throw error;
   }
   if (!claimed.created && validatedPhotoRef) await Promise.all(decodePhotoStorageRefs(validatedPhotoRef).map((ref) => deleteObject(ref).catch(() => {})));
-  return submitClaimedGeneration(orderId, claimed.jobId, claimed.created, provider);
+  return submitClaimedGeneration(orderId, claimed.jobId, claimed.created, provider, caption);
 }
 
 export async function startLegacyEmailOneTimeGeneration(orderId: string, sessionHash: string, rawEmail: string) {

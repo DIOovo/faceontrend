@@ -1,4 +1,5 @@
 "use client";
+import { trackTemplateEvent } from "@/lib/analytics/templateEvents";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -20,6 +21,7 @@ export function BuyButton({ productKey, label, purchasesEnabled, lang }: Props) 
   async function buy() {
     if (!purchasesEnabled) return;
     if (state === "loading") return;
+    trackTemplateEvent("purchase_click", { product: productKey, purchase_mode: "credits", location: "/pricing" });
     setState("loading");
     setMessage("");
     try {
@@ -31,6 +33,7 @@ export function BuyButton({ productKey, label, purchasesEnabled, lang }: Props) 
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && typeof data.url === "string") {
+        trackTemplateEvent("checkout_created", { product: productKey, purchase_mode: "credits", location: "/pricing" });
         window.location.href = data.url;
         return;
       }

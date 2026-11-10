@@ -54,7 +54,7 @@ function TemplateCard({ template, active, eager, onActiveChange }: {
 
   return (
     <Link className="template-card"
-      data-active={active} href={`/templates/${template.slug}`}
+      data-analytics-template={template.slug} data-active={active} href={`/templates/${template.slug}`}
       onMouseEnter={startPreview} onMouseLeave={() => onActiveChange(null)}
       onFocus={startPreview} onBlur={() => onActiveChange(null)}
       aria-label={`Open ${template.title} template`}>

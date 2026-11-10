@@ -48,7 +48,7 @@ test("Chipmunks selects the matching reference and quote for both durations", ()
     assert.equal(paid.maxPhotos, 4);
   }
   assert.equal(getTemplateGenerationCredits(config.id, 15, "720P"), null);
-  assert.throws(() => requireOneTimeTemplate(config.id, 10, "1080P", "9:16"), /ONE_TIME_720P_ONLY/);
+  assert.equal(requireOneTimeTemplate(config.id, 10, "1080P", "9:16").id, config.id);
 });
 
 test("paid uploads require three dancers while the fourth background is optional", () => {

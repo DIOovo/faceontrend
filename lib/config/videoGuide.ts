@@ -3,7 +3,7 @@ import type { VisibleFaq } from "../seo/faqStructuredData.ts";
 export const VIDEO_GUIDE_FAQS: readonly VisibleFaq[] = [
   {
     question: "Do I need an account, and where will I find my video?",
-    answer: "Sign in to generate with wallet Credits and access videos through your account history. The available One-Time Pass checkout supports a single 720P generation without an account. After payment, follow that guest order's upload and authorization steps. Guest access depends on the browser session: download the completed video and keep a local copy before clearing site data. An order number alone is not a substitute for the browser's access credentials.",
+    answer: "Sign in to generate with wallet Credits and access videos through your account history. The available One-Time Pass checkout supports a single generation at any supported resolution without an account. After payment, follow that guest order's upload and authorization steps. Guest access depends on the browser session: download the completed video and keep a local copy before clearing site data. An order number alone is not a substitute for the browser's access credentials.",
   },
   {
     question: "What happens to Credits or my One-Time Pass if generation fails?",

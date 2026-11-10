@@ -57,6 +57,9 @@ export async function POST(req: NextRequest) {
         .split(",")
         .filter(Boolean)
         .map(Number),
+      fishCaptionEnabled: form.get("fishCaption"),
+      fishCaptionSubject: form.get("fishCaptionSubject"),
+      fishCaptionPronoun: form.get("fishCaptionPronoun"),
       simulateFail: form.get("simulateFail") === "true",
       idempotencyKey: req.headers.get("Idempotency-Key"),
     });

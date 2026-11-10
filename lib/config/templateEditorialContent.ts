@@ -69,7 +69,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Video Specifications and Credits",
       "paragraphs": [
-        "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately.",
+        "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately.",
         "The One-Time Pass and Credits wallet retain independent payment and entitlement flows. The same job does not also consume Credits when generated through One-Time Pass."
       ]
     },
@@ -104,7 +104,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the video specifications and prices?",
-      "answer": "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately."
+      "answer": "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately."
     },
     {
       "question": "What photos work best?",
@@ -169,7 +169,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Video Specifications and Credits",
       "paragraphs": [
-        "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately.",
+        "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately.",
         "The One-Time Pass and Credits wallet retain independent payment and entitlement flows. The same job does not also consume Credits when generated through One-Time Pass."
       ]
     },
@@ -204,7 +204,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the video specifications and prices?",
-      "answer": "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one 720P generation separately."
+      "answer": "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately."
     },
     {
       "question": "What photos work best?",
@@ -279,7 +279,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Can I Ride Dance Specifications and Credits",
       "paragraphs": [
         "The generation follows a 9:16 reference through NanoAPI Genjutsu 1.0. Its ten-second pricing tier costs 67 Credits at 480P, 167 Credits at 720P or 467 Credits at 1080P. The generator quote and server reservation use the same shared price source.",
-        "A $9.99 One-Time Pass covers one 720P generation through its separate entitlement flow. It does not also charge Credits for that job. The template’s configured duration applies without an additional duration surcharge to One-Time Pass."
+        "A $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement flow. It does not also charge Credits for that job. The template’s configured duration applies without an additional duration surcharge to One-Time Pass."
       ]
     },
     {
@@ -317,7 +317,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the output specifications and Credits prices?",
-      "answer": "The reference is approximately 9.94 seconds in 9:16. The ten-second tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one 720P generation separately."
+      "answer": "The reference is approximately 9.94 seconds in 9:16. The ten-second tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at any supported resolution separately."
     },
     {
       "question": "Does the result include the exact Can I Ride song?",
@@ -336,12 +336,13 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   "i-love-the-smiths-ai": {
   "heading": "What Is the I Love The Smiths AI Trend?",
   "paragraphs": [
-    "I Love The Smiths AI brings two subjects into an elevator conversation built around headphones, a shared music reference and an unexpected moment of connection. The format echoes the elevator encounter associated with (500) Days of Summer. In this FaceOnTrend version, one uploaded photo guides the listener on the left and another guides the speaker on the right. Their glances, gestures and reactions follow the configured reference while the model creates a new scene around your chosen pair. You do not need access to an elevator, acting footage or a manually written scene prompt.",
+    "I Love The Smiths AI brings two subjects into an elevator conversation built around headphones, a shared music reference and an unexpected moment of connection. Also known as the 500 Days Elevator trend, the format echoes the elevator encounter associated with (500) Days of Summer. In this FaceOnTrend version, one uploaded photo guides the listener on the left and another guides the speaker on the right. Their glances, gestures and reactions follow the configured reference while the model creates a new scene around your chosen pair. You do not need access to an elevator, acting footage or a manually written scene prompt.",
     "Both photo uploads are required. Choose separate, clear images with enough visible hair, clothing and upper-body detail to distinguish the two roles as they turn toward each other. The uploaded reference is approximately 18.76 seconds in a horizontal 16:9 frame; this page uses the nineteen-second pricing tier. You can inspect three example videos before selecting 480P, 720P or 1080P and reviewing the quote. These examples are demonstrations, not additional generation versions. Results can vary in likeness, hand movement, dialogue and timing. For other two-character scenes, compare End of Watch AI or First Time in a Fancy Cafe AI."
   ],
   "aliases": [
     "I Love The Smiths elevator trend",
     "500 Days of Summer AI elevator scene",
+    "500 Days Elevator",
     "The Smiths elevator meme",
     "I Love The Smiths AI video"
   ],
@@ -381,7 +382,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Length, Resolution and Credits",
       "paragraphs": [
         "The source is approximately 18.76 seconds in a landscape 16:9 frame. The nineteen-second tier costs 127 Credits at 480P, 317 Credits at 720P or 887 Credits at 1080P. The page quote and server reservation use the same shared pricing configuration.",
-        "A $9.99 One-Time Pass covers one 720P generation through its independent entitlement flow. It does not also deduct Credits for that job. Account-based Credits generation and guest One-Time Pass purchases retain their existing purchase and recovery behavior."
+        "A $9.99 One-Time Pass covers one generation at any supported resolution through its independent entitlement flow. It does not also deduct Credits for that job. Account-based Credits generation and guest One-Time Pass purchases retain their existing purchase and recovery behavior."
       ]
     },
     {
@@ -419,7 +420,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the video specifications and Credits prices?",
-      "answer": "The reference is approximately 18.76 seconds in 16:9. The nineteen-second tier costs 127 / 317 / 887 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one 720P generation separately."
+      "answer": "The reference is approximately 18.76 seconds in 16:9. The nineteen-second tier costs 127 / 317 / 887 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at any supported resolution separately."
     },
     {
       "question": "Does the video include the exact original dialogue and song?",
@@ -483,7 +484,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Shoulder Carry Video Specifications and Credits",
       "paragraphs": [
         "The generation follows an approximately 8.64-second 9:16 reference using NanoAPI Genjutsu 1.0. The nine-second tier costs 60 Credits at 480P, 150 Credits at 720P or 420 Credits at 1080P. The displayed quote and server reservation use the same pricing source.",
-        "The $9.99 One-Time Pass covers one 720P generation through its separate entitlement flow. It does not also spend Credits for that job. Credits generation requires an account, while the guest purchase flow remains available through One-Time Pass."
+        "The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement flow. It does not also spend Credits for that job. Credits generation requires an account, while the guest purchase flow remains available through One-Time Pass."
       ]
     },
     {
@@ -521,7 +522,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the output specifications and price?",
-      "answer": "Generation follows the approximately 8.64-second 9:16 reference. The nine-second tier costs 60 / 150 / 420 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one 720P generation separately."
+      "answer": "Generation follows the approximately 8.64-second 9:16 reference. The nine-second tier costs 60 / 150 / 420 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at any supported resolution separately."
     },
     {
       "question": "Will the result include the original performers or exact soundtrack?",
@@ -558,7 +559,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Review Resolution and Price",
-          "paragraph": "Choose 480P, 720P or 1080P for the twenty-one-second reference. NanoAPI Genjutsu 1.0 uses the configured source and performance prompt. Review the Credits quote or available 720P One-Time Pass, then complete the authorization statements before submitting."
+          "paragraph": "Choose 480P, 720P or 1080P for the twenty-one-second reference. NanoAPI Genjutsu 1.0 uses the configured source and performance prompt. Review the Credits quote or available One-Time Pass, then complete the authorization statements before submitting."
         },
         {
           "heading": "3. Generate, Review and Download",
@@ -594,7 +595,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Vossi Bop Output Specifications and Credits",
       "paragraphs": [
         "Motion-control output follows the twenty-one-second, 16:9 reference. Choose 480P, 720P or 1080P. At that tier the cost is 140, 350 or 980 Credits respectively, with the displayed quote and server charge using the same pricing table.",
-        "The $9.99 One-Time Pass covers one generation at 720P through its separate entitlement workflow. It does not also charge Credits for the same job. The shorter example is not a lower-cost nine-second generation option on this page."
+        "The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. It does not also charge Credits for the same job. The shorter example is not a lower-cost nine-second generation option on this page."
       ]
     },
     {
@@ -632,7 +633,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does Vossi Bop AI cost?",
-      "answer": "The twenty-one-second tier costs 140 Credits at 480P, 350 at 720P or 980 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+      "answer": "The twenty-one-second tier costs 140 Credits at 480P, 350 at 720P or 980 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
     },
     {
       "question": "Will my result exactly match an example?",
@@ -670,7 +671,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Choose Resolution and Review the Cost",
-          "paragraph": "Select 480P, 720P or 1080P. The kitchen routine and action prompt are already configured through NanoAPI Genjutsu 1.0. Check the Credits quote or available 720P One-Time Pass before proceeding, then complete the required authorization statements."
+          "paragraph": "Select 480P, 720P or 1080P. The kitchen routine and action prompt are already configured through NanoAPI Genjutsu 1.0. Check the Credits quote or available One-Time Pass before proceeding, then complete the required authorization statements."
         },
         {
           "heading": "3. Generate and Review the Kitchen Routine",
@@ -682,7 +683,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "What Happens in the Giant Fish Cutting Video?",
       "paragraphs": [
         "The uploaded source places one subject behind a kitchen counter with an oversized fish. The subject repeats a hand-led chopping motion while the camera stays in front of the counter. The prompt follows that actual source action instead of inventing a different tool, stunt or scene.",
-        "Your photo guides the cook’s recognizable appearance, clothing or markings. The reference supplies scene layout, movement and timing. The model is instructed not to retain the original performer’s identity or add unrelated people, captions, logos or extra cuts."
+        "Your photo guides the cook’s recognizable appearance, clothing or markings. The reference supplies scene layout, movement and timing. The model is instructed not to retain the original performer’s identity or add unrelated people, logos or extra cuts. Captions are off by default; the optional POV text setting asks the AI to include your chosen dinner caption."
       ]
     },
     {
@@ -696,7 +697,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Fish Cutting Meme Duration, Resolution and Credits",
       "paragraphs": [
         "Motion-control output follows the approximately 6.56-second source. FaceOnTrend uses the seven-second resolution tier: 47 Credits for 480P, 117 for 720P and 327 for 1080P. The displayed quote and server charge use the same pricing table.",
-        "The $9.99 One-Time Pass covers one 720P generation through its separate entitlement workflow. It does not also charge Credits for the same job. Video duration describes the result, not the time the provider needs to render it."
+        "The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. It does not also charge Credits for the same job. Video duration describes the result, not the time the provider needs to render it."
       ]
     },
     {
@@ -710,7 +711,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Share the Joke Without Misrepresenting the Video",
       "paragraphs": [
         "Present the result as an AI-created kitchen gag rather than real footage of someone performing it. Check that you have permission to use the uploaded subject and any soundtrack before publishing, and follow the destination platform’s AI-labeling rules.",
-        "The precise entries caption is a meme reference, not trading advice or a promise about financial results. You may add your own caption in an editor if desired; this template does not require or automatically create one. Compare Coffee Making AI for another kitchen scene or Closing Door Prank AI for a different visual joke."
+        "The precise entries caption is a meme reference, not trading advice or a promise about financial results. You can optionally enable POV text, enter a subject and choose he’d or she’d for “POV: [subject] said he’d/she’d handle dinner.” Leave the setting off to generate without added text. AI-generated spelling and placement can vary. Compare Coffee Making AI for another kitchen scene or Closing Door Prank AI for a different visual joke."
       ]
     }
   ],
@@ -738,7 +739,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does the Fish Cutting Meme cost?",
-      "answer": "The seven-second tier costs 47 Credits at 480P, 117 at 720P or 327 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+      "answer": "The seven-second tier costs 47 Credits at 480P, 117 at 720P or 327 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
     },
     {
       "question": "Are Credits returned if generation fails?",
@@ -771,7 +772,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Choose Resolution and Review the Quote",
-          "paragraph": "Choose 480P, 720P or 1080P for the nineteen-second tier. The reference and scene instructions are configured already. Review the Credits cost or available 720P One-Time Pass and confirm all photo authorizations before generating."
+          "paragraph": "Choose 480P, 720P or 1080P for the nineteen-second tier. The reference and scene instructions are configured already. Review the Credits cost or available One-Time Pass and confirm all photo authorizations before generating."
         },
         {
           "heading": "3. Review and Download the Band Performance",
@@ -807,7 +808,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Tiny Desk Output Specifications and Credits",
       "paragraphs": [
         "The uploaded performance measures approximately 19.06 seconds and uses a vertical 9:16 frame. Motion-control generation follows that reference; FaceOnTrend quotes the nineteen-second tier. Photo count does not add a surcharge to that resolution tier.",
-        "The tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The $9.99 One-Time Pass covers one selected template generation at 720P through its separate entitlement workflow. The quote shown before submission comes from the same server-owned pricing table used for charging."
+        "The tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The $9.99 One-Time Pass covers one selected template generation at any supported resolution through its separate entitlement workflow. The quote shown before submission comes from the same server-owned pricing table used for charging."
       ]
     },
     {
@@ -849,7 +850,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Does adding more band photos cost more?",
-      "answer": "No photo-count surcharge is added. The nineteen-second tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The available $9.99 One-Time Pass covers one 720P generation."
+      "answer": "No photo-count surcharge is added. The nineteen-second tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution."
     },
     {
       "question": "What happens if generation fails?",
@@ -882,7 +883,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Review Resolution and Cost",
-          "paragraph": "Choose 480P, 720P or 1080P and review the displayed Credits quote. The reference and shoulder-dance instructions are already configured. Complete the photo permissions before generating, or use the available 720P One-Time Pass through its normal purchase flow."
+          "paragraph": "Choose 480P, 720P or 1080P and review the displayed Credits quote. The reference and shoulder-dance instructions are already configured. Complete the photo permissions before generating, or use the available One-Time Pass through its normal purchase flow."
         },
         {
           "heading": "3. Generate and Check the Cast",
@@ -908,7 +909,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Dame Hombro Duration, Framing and Credits",
       "paragraphs": [
         "The uploaded reference is approximately 15.04 seconds long, with a 560×752 portrait frame. Motion-control generation follows that reference framing rather than promising a different crop. FaceOnTrend quotes the fifteen-second tier, separately from processing time.",
-        "The tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. Photo count does not change that resolution quote. The $9.99 One-Time Pass covers one generation at 720P through its separate entitlement workflow. Review the quote shown before submitting."
+        "The tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. Photo count does not change that resolution quote. The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. Review the quote shown before submitting."
       ]
     },
     {
@@ -950,7 +951,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does Dame Hombro cost?",
-      "answer": "The fifteen-second tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+      "answer": "The fifteen-second tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
     },
     {
       "question": "Are Credits returned if generation fails?",
@@ -983,7 +984,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Review Your Cast and Output Settings",
-          "paragraph": "One uploaded subject performs the foreground lead choreography. With multiple subjects, the model chooses their positions without a fixed photo-to-position mapping. AI-created extras complete the ensemble in either case. Choose a resolution and review the Credits quote or available 720P One-Time Pass."
+          "paragraph": "One uploaded subject performs the foreground lead choreography. With multiple subjects, the model chooses their positions without a fixed photo-to-position mapping. AI-created extras complete the ensemble in either case. Choose a resolution and review the Credits quote or available One-Time Pass."
         },
         {
           "heading": "3. Generate and Review the Performance",
@@ -1009,7 +1010,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Burning Bridges Duration, Resolution and Credits",
       "paragraphs": [
         "This uploaded source measures approximately 28.83 seconds and keeps its 16:9 frame. Motion-control generation follows the source length, while FaceOnTrend uses the twenty-nine-second pricing tier. Output length is separate from processing time, which depends on the provider queue.",
-        "At this tier, 480P costs 193 Credits, 720P costs 483 Credits and 1080P costs 1353 Credits. The $9.99 One-Time Pass covers one generation at 720P through its separate entitlement workflow, without a duration surcharge. The selected quote is shown before submission."
+        "At this tier, 480P costs 193 Credits, 720P costs 483 Credits and 1080P costs 1353 Credits. The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow, without a duration surcharge. The selected quote is shown before submission."
       ]
     },
     {
@@ -1051,7 +1052,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What does Burning Bridges cost?",
-      "answer": "The twenty-nine-second tier costs 193 Credits at 480P, 483 at 720P or 1353 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+      "answer": "The twenty-nine-second tier costs 193 Credits at 480P, 483 at 720P or 1353 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
     },
     {
       "question": "Does the reference control the cast identities?",
@@ -1085,7 +1086,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Choose the Output Resolution",
-          "paragraph": "Select 480P, 720P or 1080P. Review the Credits quote or choose the available 720P One-Time Pass, then complete the required authorization checks. The reference and action prompt are already configured; no prompt writing or extra reference upload is required."
+          "paragraph": "Select 480P, 720P or 1080P. Review the Credits quote or choose the available One-Time Pass, then complete the required authorization checks. The reference and action prompt are already configured; no prompt writing or extra reference upload is required."
         },
         {
           "heading": "3. Generate, Review and Download",
@@ -1114,7 +1115,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Epic Dunk Output Specifications and Credits",
       "paragraphs": [
         "The reference measures approximately 6.24 seconds. NanoAPI motion-control output follows the reference rather than an independently chosen runtime; FaceOnTrend prices this format at the six-second tier. The source retains its original 16:9 video frame and black side areas around the portrait action.",
-        "At that tier, 480P costs 40 Credits, 720P costs 100 Credits and 1080P costs 280 Credits. The server uses the same quote shown in the generator. The $9.99 One-Time Pass covers one 720P generation through its separate entitlement workflow. Resolution changes do not add new story scenes."
+        "At that tier, 480P costs 40 Credits, 720P costs 100 Credits and 1080P costs 280 Credits. The server uses the same quote shown in the generator. The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. Resolution changes do not add new story scenes."
       ]
     },
     {
@@ -1158,7 +1159,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What does this AI dunk video cost?",
-      "answer": "The six-second tier costs 40 Credits at 480P, 100 at 720P or 280 at 1080P. The available $9.99 One-Time Pass covers one 720P generation separately from the Credits wallet."
+      "answer": "The six-second tier costs 40 Credits at 480P, 100 at 720P or 280 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
     },
     {
       "question": "Will the result look exactly like the example?",
@@ -1198,7 +1199,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Review Duration, Resolution and Price",
-          "paragraph": "Crash uses a six-second script; Car / Traffic Stop uses a twelve-second script. Select 480P, 720P or 1080P and review the quote. The 720P One-Time Pass is also available at its fixed price, without a duration surcharge. Complete the photo permissions before submitting."
+          "paragraph": "Crash uses a six-second script; Car / Traffic Stop uses a twelve-second script. Select 480P, 720P or 1080P and review the quote. The One-Time Pass is also available at its fixed price, without a duration surcharge. Complete the photo permissions before submitting."
         },
         {
           "heading": "3. Generate, Review and Download",
@@ -1230,7 +1231,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "My Ride Is Here Output Options and Credits",
       "paragraphs": [
         "Crash costs 40 Credits at 480P, 100 at 720P or 280 at 1080P for its six-second output. Car / Traffic Stop costs 80 Credits at 480P, 200 at 720P or 560 at 1080P for twelve seconds. The displayed quote and server charge use the same pricing table.",
-        "The $9.99 One-Time Pass generates one selected version at 720P without a duration surcharge. Credits are a shared wallet used across formats. Neither option guarantees that a generated result will match every detail of the sample or that a social post will reach a particular audience."
+        "The $9.99 One-Time Pass generates one selected version at any supported resolution without a duration surcharge. Credits are a shared wallet used across formats. Neither option guarantees that a generated result will match every detail of the sample or that a social post will reach a particular audience."
       ]
     },
     {
@@ -1272,7 +1273,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I use a One-Time Pass for either version?",
-      "answer": "Yes. The $9.99 One-Time Pass covers one selected version at 720P with no duration surcharge. Choose the scene you want before purchasing; the selected version stays attached to the order."
+      "answer": "Yes. The $9.99 One-Time Pass covers one selected version at any supported resolution with no duration surcharge. Choose the scene you want before purchasing; the selected version stays attached to the order."
     },
     {
       "question": "Will my result match the example exactly?",
@@ -1307,7 +1308,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Choose a Resolution and Generate",
-          "paragraph": "Select 480P, 720P or 1080P, review the quote and complete the authorization checks. Generate with account Credits or the available 720P One-Time Pass. The scene prompt and reference are already configured through FaceOnTrend's NanoAPI workflow."
+          "paragraph": "Select 480P, 720P or 1080P, review the quote and complete the authorization checks. Generate with account Credits or the available One-Time Pass. The scene prompt and reference are already configured through FaceOnTrend's NanoAPI workflow."
         },
         {
           "heading": "3. Preview and Download Your Character Loop",
@@ -1351,7 +1352,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Video Length, Format and Credits",
       "paragraphs": [
-        "All four uploaded examples are approximately three and a half seconds long. They remain in their original 1920×1080, 16:9 reference frame, with side bars around the central illustration. NanoAPI's motion-control pricing has a four-second minimum, so the FaceOnTrend quote uses a four-second tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The four references share these prices. A separate $9.99 One-Time Pass covers one 720P generation in the selected version and does not add account Credits. Review the selected reference and resolution before continuing."
+        "All four uploaded examples are approximately three and a half seconds long. They remain in their original 1920×1080, 16:9 reference frame, with side bars around the central illustration. NanoAPI's motion-control pricing has a four-second minimum, so the FaceOnTrend quote uses a four-second tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The four references share these prices. A separate $9.99 One-Time Pass covers one generation at any supported resolution in the selected version and does not add account Credits. Review the selected reference and resolution before continuing."
       ]
     },
     {
@@ -1381,7 +1382,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does a video cost?",
-      "answer": "Each version uses the same four-second pricing tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The separate One-Time Pass is $9.99 for one 720P generation and does not add account Credits."
+      "answer": "Each version uses the same four-second pricing tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The separate One-Time Pass is $9.99 for one generation at any supported resolution and does not add account Credits."
     },
     {
       "question": "What happens if generation fails?",
@@ -1420,7 +1421,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Choose Your Resolution and Generate",
-          "paragraph": "Choose 480P, 720P or 1080P for the doorway dance, review the matching Credit quote and complete the authorization checks. Generate with account Credits or the available 720P One-Time Pass. The motion reference and cast instructions are already configured."
+          "paragraph": "Choose 480P, 720P or 1080P for the doorway dance, review the matching Credit quote and complete the authorization checks. Generate with account Credits or the available One-Time Pass. The motion reference and cast instructions are already configured."
         },
         {
           "heading": "3. Watch the Dance and Download",
@@ -1449,7 +1450,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Toc Toc Dance Video Length, Resolution and Pricing",
       "paragraphs": [
-        "The uploaded demonstration and motion reference measure approximately 11.541 seconds, and FaceOnTrend uses the twelve-second tier for pricing. Account generation costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. All tiers use a vertical 9:16 frame. Uploading up to four subject photos does not change the selected resolution price. The separate $9.99 One-Time Pass covers one 720P generation with no duration surcharge; it does not add account Credits. Review the selected resolution and quote before continuing."
+        "The uploaded demonstration and motion reference measure approximately 11.541 seconds, and FaceOnTrend uses the twelve-second tier for pricing. Account generation costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. All tiers use a vertical 9:16 frame. Uploading up to four subject photos does not change the selected resolution price. The separate $9.99 One-Time Pass covers one generation at any supported resolution with no duration surcharge; it does not add account Credits. Review the selected resolution and quote before continuing."
       ]
     },
     {
@@ -1475,11 +1476,11 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does a Toc Toc Dance video cost?",
-      "answer": "The twelve-second tier costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. Uploading one to four photos does not add a charge. The separate 720P One-Time Pass costs $9.99."
+      "answer": "The twelve-second tier costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. Uploading one to four photos does not add a charge. The separate One-Time Pass costs $9.99."
     },
     {
       "question": "Can I buy one Toc Toc video without an account?",
-      "answer": "When available, the $9.99 One-Time Pass covers one 720P generation. It does not add account Credits or charge extra for video length. The order and result stay linked to the purchasing browser session. Buying and using account Credits requires sign-in."
+      "answer": "When available, the $9.99 One-Time Pass covers one generation at any supported resolution. It does not add account Credits or charge extra for video length. The order and result stay linked to the purchasing browser session. Buying and using account Credits requires sign-in."
     },
     {
       "question": "What happens if generation fails?",
@@ -1499,7 +1500,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   "heading": "What Is the Closing Door Prank AI Trend?",
   "paragraphs": [
     "Closing Door Prank AI turns a photo into a hallway comedy. The runner approaches an open doorway, the door holder starts closing it, and the surprise becomes part of the scene. FaceOnTrend's uploaded reference continues beyond the doorway moment into family reactions and closer views of the main subject. This version uses the complete reference, about twenty seconds long, rather than a shorter nine-second edit. One photo identifies the runner throughout the sequence, while the supporting people keep their reference roles.",
-    "You do not need to film a physical prank, arrange a hallway or write instructions for each shot. Upload a clear, authorized image and choose 480P, 720P or 1080P for a vertical 9:16 result. The configured NanoAPI workflow supplies the motion reference and scene instructions. Review the quoted Credits cost before generating, or use the available 720P One-Time Pass. Check the finished movement, expressions and interactions before sharing, because AI output can vary. For other everyday comedy scenes on FaceOnTrend, explore First Time at a Fancy Restaurant, First Time in a Fancy Cafe and Window Peeper."
+    "You do not need to film a physical prank, arrange a hallway or write instructions for each shot. Upload a clear, authorized image and choose 480P, 720P or 1080P for a vertical 9:16 result. The configured NanoAPI workflow supplies the motion reference and scene instructions. Review the quoted Credits cost before generating, or use the available One-Time Pass. Check the finished movement, expressions and interactions before sharing, because AI output can vary. For other everyday comedy scenes on FaceOnTrend, explore First Time at a Fancy Restaurant, First Time in a Fancy Cafe and Window Peeper."
   ],
   "aliases": [
     "Fake Closing Door Prank",
@@ -1546,7 +1547,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Closing Door Prank Video Length, Resolution and Pricing",
       "paragraphs": [
-        "The supplied demonstration and motion reference measure approximately 19.967 seconds, so FaceOnTrend uses a twenty-second generation tier. The output frame is vertical 9:16. The shared pricing table charges 133 Credits at 480P, 333 Credits at 720P or 933 Credits at 1080P. A separate $9.99 One-Time Pass covers one 720P generation without adding Credits to an account. The pass does not charge extra for this template's length. Both purchase methods are one-time payments rather than recurring subscriptions. The reference contains an audio track, but generated sound and motion are not guaranteed to be an exact copy."
+        "The supplied demonstration and motion reference measure approximately 19.967 seconds, so FaceOnTrend uses a twenty-second generation tier. The output frame is vertical 9:16. The shared pricing table charges 133 Credits at 480P, 333 Credits at 720P or 933 Credits at 1080P. A separate $9.99 One-Time Pass covers one generation at any supported resolution without adding Credits to an account. The pass does not charge extra for this template's length. Both purchase methods are one-time payments rather than recurring subscriptions. The reference contains an audio track, but generated sound and motion are not guaranteed to be an exact copy."
       ]
     },
     {
@@ -1576,7 +1577,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I buy one video without an account?",
-      "answer": "When available, the $9.99 One-Time Pass covers one 720P generation. It does not add account Credits or charge extra for this template's duration. The order and result remain linked to the purchasing browser session."
+      "answer": "When available, the $9.99 One-Time Pass covers one generation at any supported resolution. It does not add account Credits or charge extra for this template's duration. The order and result remain linked to the purchasing browser session."
     },
     {
       "question": "What happens if generation fails?",
@@ -1614,7 +1615,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Choose a Resolution and Generate",
-          "paragraph": "Select 480P, 720P or 1080P for the seven-second video. The generator shows the matching Credits quote before submission. Complete the photo authorization checks and use account Credits, or choose the available 720P One-Time Pass. You stay within FaceOnTrend for the generation and purchase steps."
+          "paragraph": "Select 480P, 720P or 1080P for the seven-second video. The generator shows the matching Credits quote before submission. Complete the photo authorization checks and use account Credits, or choose the available One-Time Pass. You stay within FaceOnTrend for the generation and purchase steps."
         },
         {
           "heading": "3. Review and Download Your Video",
@@ -1643,7 +1644,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Bicep Heart Video Specifications and Pricing",
       "paragraphs": [
-        "This FaceOnTrend template uses one photo and the configured NanoAPI reference workflow. The reference measures about 7.007 seconds, and the generation quote uses a seven-second tier. Account generation costs 47 Credits at 480P, 117 Credits at 720P or 327 Credits at 1080P. The separate $9.99 One-Time Pass covers one 720P generation; it does not add Credits to an account. Prices and purchase availability are shown before checkout. Neither method is a recurring subscription. The reference contains audio, but generated audio and motion can vary."
+        "This FaceOnTrend template uses one photo and the configured NanoAPI reference workflow. The reference measures about 7.007 seconds, and the generation quote uses a seven-second tier. Account generation costs 47 Credits at 480P, 117 Credits at 720P or 327 Credits at 1080P. The separate $9.99 One-Time Pass covers one generation at any supported resolution; it does not add Credits to an account. Prices and purchase availability are shown before checkout. Neither method is a recurring subscription. The reference contains audio, but generated audio and motion can vary."
       ]
     },
     {
@@ -1673,7 +1674,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I buy one Bicep Heart video without an account?",
-      "answer": "When available, the $9.99 One-Time Pass covers one 720P video without adding account Credits. The paid order and result are accessed through the same browser session. Account Credit purchases and wallet generation require sign-in."
+      "answer": "When available, the $9.99 One-Time Pass covers one video at any supported resolution without adding account Credits. The paid order and result are accessed through the same browser session. Account Credit purchases and wallet generation require sign-in."
     },
     {
       "question": "What happens if generation fails?",
@@ -1699,7 +1700,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     sections: [
       { heading: "How to Make a Money Flex AI Video", subsections: [
         { heading: "1. Upload One Photo", paragraph: "Choose one sharp, authorized photo of the subject. Keep defining features visible and include some clothing and upper-body context when possible. No cash, special outfit or room setup is required in the uploaded image." },
-        { heading: "2. Choose a Resolution and Generate", paragraph: "Select 480P, 720P or 1080P for the 15-second output, check the quote and complete the required permissions. Use account Credits or the available 720P One-Time Pass flow. The scene prompt and motion reference are already configured." },
+        { heading: "2. Choose a Resolution and Generate", paragraph: "Select 480P, 720P or 1080P for the 15-second output, check the quote and complete the required permissions. Use account Credits or the available One-Time Pass flow. The scene prompt and motion reference are already configured." },
         { heading: "3. Preview and Download", paragraph: "Review the subject, cash gestures and final fan of bills when generation finishes. Download the completed video and check your permissions before posting it. Output length is separate from generation time, which depends on the provider and queue." },
       ] },
       { heading: "What Happens in the Money Flex Video?", subsections: [
@@ -1710,14 +1711,14 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       ] },
       { heading: "Create the All My Money Is Cash Meme From Your Photo", paragraphs: ["This template recreates the recognizable cash-display sequence through FaceOnTrend's existing NanoAPI reference workflow. It is a visual joke built around oversized bundles and confident gestures. You do not need a separate CapCut template or a second AI website. Millionaire AI offers a different wealth-themed scene, while First Time at a Fancy Restaurant uses an awkward everyday misunderstanding rather than a cash performance."] },
       { heading: "What Photo Works Best for Money Flex AI?", paragraphs: ["Use a clear JPG, PNG or WEBP image with one recognizable subject, good lighting and unobstructed features. A waist-up or fuller photo gives the model more information about clothing and body appearance than a tight face crop. Avoid heavy filters, blur and group photos where the intended subject is ambiguous. You do not need to hold money in your photo.", "Account uploads allow up to 5 MB per photo; the guest purchase flow has a smaller combined limit shown in its upload form. Photos are processed through the existing safety and generation services. AI output may change small details, so choose your input carefully and inspect the result before sharing it."] },
-      { heading: "Money Flex AI Video Length, Resolution and Credits", paragraphs: ["The output follows the approximately 15-second reference in a portrait 9:16 frame. Choose 480P for 100 Credits, 720P for 250 Credits or 1080P for 700 Credits. These are FaceOnTrend's shared duration-and-resolution tiers. The measured example video is approximately 15.046 seconds, and the quote uses the 15-second generation tier.", "Credits and the available 720P One-Time Pass are separate purchase flows. Review the selected quote or checkout amount before generation. Credit costs depend on the selected output length and resolution, and eligible templates use the same account wallet."] },
+      { heading: "Money Flex AI Video Length, Resolution and Credits", paragraphs: ["The output follows the approximately 15-second reference in a portrait 9:16 frame. Choose 480P for 100 Credits, 720P for 250 Credits or 1080P for 700 Credits. These are FaceOnTrend's shared duration-and-resolution tiers. The measured example video is approximately 15.046 seconds, and the quote uses the 15-second generation tier.", "Credits and the available One-Time Pass are separate purchase flows. Review the selected quote or checkout amount before generation. Credit costs depend on the selected output length and resolution, and eligible templates use the same account wallet."] },
     ],
     faqHeading: "Money Flex AI FAQ",
     faqs: [
       { question: "What is the Money Flex AI trend?", answer: "It is a photo-to-video meme featuring a performer showing a chain of cash bundles, tossing it toward the camera, opening a bundle and holding a fan of bills. It is also called the All My Money Is Cash trend." },
       { question: "How many photos do I need?", answer: "One photo. The uploaded subject is the single main performer throughout the cash-display sequence. This template has one photo upload position." },
       { question: "How long is the Money Flex video?", answer: "The generated clip follows an approximately 15-second reference in 9:16, with 480P, 720P or 1080P options. The example measures about 15.046 seconds. Processing time depends on the provider and queue; no fixed completion time is promised." },
-      { question: "How many Credits does Money Flex AI cost?", answer: "A 15-second video costs 100 Credits at 480P, 250 Credits at 720P or 700 Credits at 1080P. The generator displays the selected amount before submission. The available 720P One-Time Pass is a separate purchase option." },
+      { question: "How many Credits does Money Flex AI cost?", answer: "A 15-second video costs 100 Credits at 480P, 250 Credits at 720P or 700 Credits at 1080P. The generator displays the selected amount before submission. The available One-Time Pass is a separate purchase option." },
       { question: "Do I need a prompt, cash props or a CapCut template?", answer: "No. The scene prompt and motion reference are already configured. Upload one authorized photo and select your resolution; you do not need to film yourself, supply money props or use another editing app." },
       { question: "What happens if generation fails?", answer: "A confirmed failed Credits generation returns the reserved Credits to your balance. A failed One-Time Pass task follows the existing entitlement retry or support process. A refund to the original payment method is separate and follows the Refund Policy." },
       { question: "What happens to my uploaded photo?", answer: sharedPrivacyGuidance },
@@ -1765,7 +1766,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         heading: "Fancy Restaurant Video Length and Credits",
         paragraphs: [
           "The reference video measures approximately 12.885 seconds. The template uses a rounded 13-second generation and pricing tier: 87 Credits at 480P, 217 Credits at 720P or 607 Credits at 1080P. The output follows the reference timing, so the finished length is approximately 13 seconds. The separate example video measures about 13.605 seconds and does not determine the charge.",
-          "Account Credits and the available 720P One-Time Pass use separate purchase flows. Check the selected quote or checkout amount before generating. A confirmed failed Credits generation returns the reserved Credits; a card-payment refund follows the separate Refund Policy.",
+          "Account Credits and the available One-Time Pass use separate purchase flows. Check the selected quote or checkout amount before generating. A confirmed failed Credits generation returns the reserved Credits; a card-payment refund follows the separate Refund Policy.",
         ],
       },
     ],
@@ -1776,7 +1777,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "Do I need a second photo for the mirror reflection?", answer: "No. The reflection belongs to the same guest supplied by the single uploaded photo. This template has one photo upload position." },
       { question: "How is this different from First Time in a Fancy Cafe?", answer: "The cafe template follows a seating misunderstanding and supports an optional second guest. This restaurant template follows one guest trying to use a hanging tap at a washbasin. It does not use the cafe's table or bench roles." },
       { question: "How long is the generated restaurant video?", answer: "The reference is about 12.885 seconds, and the generation quote uses a rounded 13-second tier. The displayed example is about 13.605 seconds. All output options use a vertical 9:16 frame." },
-      { question: "How many Credits does this template cost?", answer: "The 13-second tier costs 87 Credits at 480P, 217 Credits at 720P or 607 Credits at 1080P. The generator displays the selected amount before submission. A 720P One-Time Pass is a separate purchase option." },
+      { question: "How many Credits does this template cost?", answer: "The 13-second tier costs 87 Credits at 480P, 217 Credits at 720P or 607 Credits at 1080P. The generator displays the selected amount before submission. A One-Time Pass is a separate purchase option." },
       { question: "Do I need a prompt or video editing skills?", answer: "No prompt entry or manual reference editing is required. The scene instructions and reference are configured on FaceOnTrend. Generation can vary in appearance, movement and reflections, so preview the completed clip before sharing." },
       { question: "Can I use someone else's photo and publish the result?", answer: sharedRightsGuidance },
     ],
@@ -1791,12 +1792,12 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     sections: [
       { heading: "How to Make a Hop Hop Hop AI Video", subsections: [
         { heading: "1. Upload Two Photos and Assign the Roles", paragraph: "Choose one authorized photo for each performer. Image 1 follows the person nearest the camera in the opening frame. Image 2 follows the person farther back. Use a separate image for each slot so the intended roles are clear." },
-        { heading: "2. Select Your Resolution and Generate", paragraph: "Choose 480P, 720P or 1080P for the eight-second clip. Check the displayed price, complete the photo authorization checks and generate with account Credits or the available 720P One-Time Pass flow." },
+        { heading: "2. Select Your Resolution and Generate", paragraph: "Choose 480P, 720P or 1080P for the eight-second clip. Check the displayed price, complete the photo authorization checks and generate with account Credits or the available One-Time Pass flow." },
         { heading: "3. Review and Download Your Video", paragraph: "Preview the full result when generation finishes. Check both subjects, the palm gesture and the position swap before downloading or publishing. Processing time depends on the provider and queue; eight seconds describes the finished clip, not the waiting time." },
       ] },
       { heading: "What Happens in the Hop Hop Hop Dance Video?", paragraphs: ["The supplied example begins with one performer in the foreground and a partner behind them. The hops and palm gesture create a playful forced-perspective squish. A change in positions lets the other person perform the foreground gesture. Your uploaded subjects keep their assigned roles through this exchange. The reference guides the room, movement and timing, while AI generation can introduce variations; an exact frame-for-frame match is not guaranteed."] },
       { heading: "Create the Squished or Get Squashed Trend With a Friend", paragraphs: ["Image 1 and Image 2 identify performers, not permanent screen positions. The subject assigned to the foreground role remains the same subject when that performer moves back, and the second subject remains assigned to the partner who comes forward. For a different rhythm or a larger cast, compare Halloween Dance and Chipmunks Dance AI before choosing your format."] },
-      { heading: "Hop Hop Hop AI Output Options and Credits", paragraphs: ["The generated video is eight seconds in a portrait 9:16 frame. It costs 53 Credits at 480P, 133 Credits at 720P or 373 Credits at 1080P. These are the shared duration-and-resolution tiers used by FaceOnTrend, rather than the prices on a separate trend website. The 720P One-Time Pass is a separate purchase option; review the checkout amount and selected template before payment. The example video's measured duration is approximately 8.264 seconds and is separate from the eight-second generation quote."] },
+      { heading: "Hop Hop Hop AI Output Options and Credits", paragraphs: ["The generated video is eight seconds in a portrait 9:16 frame. It costs 53 Credits at 480P, 133 Credits at 720P or 373 Credits at 1080P. These are the shared duration-and-resolution tiers used by FaceOnTrend, rather than the prices on a separate trend website. The One-Time Pass is a separate purchase option; review the checkout amount and selected template before payment. The example video's measured duration is approximately 8.264 seconds and is separate from the eight-second generation quote."] },
       { heading: "What Photos Work Best for the Hop Hop Hop AI Generator?", paragraphs: ["Use JPG, PNG or WEBP files, with one clear subject in each. Account uploads allow up to 5 MB per photo; the guest flow has a smaller combined upload limit shown in its form. Good light and visible clothing or body context help describe the subjects beyond a face close-up. Avoid heavy filters, blur, masks and group photos that make the intended subject ambiguous. You do not need to photograph either person hopping or standing in the reference room."] },
     ],
     faqHeading: "Hop Hop Hop AI FAQ",
@@ -1804,7 +1805,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "How many photos do I need for Hop Hop Hop AI?", answer: "This FaceOnTrend template requires two separate photos, one for each performer. Upload them to Image 1 and Image 2. The two-photo requirement is shown before you generate." },
       { question: "Who performs the palm squish first?", answer: "Image 1 follows the performer nearest the camera in the reference video's opening frame. Image 2 follows the performer farther back. These role assignments remain consistent when the performers exchange positions." },
       { question: "How long is the video and what resolutions are available?", answer: "Generation produces an eight-second 9:16 video at 480P, 720P or 1080P. The displayed reference example measures about 8.264 seconds. Output duration does not describe generation time." },
-      { question: "How many Credits does a Hop Hop Hop video cost?", answer: "The eight-second video costs 53 Credits at 480P, 133 Credits at 720P or 373 Credits at 1080P. The generator shows the selected quote before submission. A 720P One-Time Pass uses its own purchase flow instead of deducting account Credits." },
+      { question: "How many Credits does a Hop Hop Hop video cost?", answer: "The eight-second video costs 53 Credits at 480P, 133 Credits at 720P or 373 Credits at 1080P. The generator shows the selected quote before submission. A One-Time Pass uses its own purchase flow instead of deducting account Credits." },
       { question: "Do I need a prompt or a CapCut template?", answer: "No. The motion reference and short scene prompt are already configured on FaceOnTrend. Upload your photos, assign the roles and choose a resolution; there is no need to visit a separate AI video site or enter a prompt." },
       { question: "Will a face-only selfie preserve the whole outfit and body?", answer: "A face-only image gives the model limited information about clothing and body appearance. A sharp waist-up or fuller photo can provide more context. AI results can still vary in features, clothing and movement; review the complete clip before sharing." },
       { question: "What happens if generation fails?", answer: "A confirmed failed Credits generation returns the reserved Credits to your balance. A failed One-Time Pass task follows the existing entitlement retry or support process. A card-payment refund is separate and follows the Refund Policy; a result you dislike is not automatically a confirmed generation failure." },
@@ -1821,7 +1822,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     sections: [
       { heading: "How to Make a 2027 New Year AI Video", subsections: [
         { heading: "1. Upload One Photo", paragraph: "Choose a clear image of one subject you have permission to use. Keep defining features visible. Your photo provides the subject; the template supplies the mountain setting and celebration." },
-        { heading: "2. Choose Your Resolution and Generate", paragraph: "Select 480P, 720P or 1080P for the four-second output. Review the quote and complete the authorization checks. Use account Credits or the available 720P One-Time Pass flow." },
+        { heading: "2. Choose Your Resolution and Generate", paragraph: "Select 480P, 720P or 1080P for the four-second output. Review the quote and complete the authorization checks. Use account Credits or the available One-Time Pass flow." },
         { heading: "3. Preview and Download", paragraph: "Once generation finishes, review the subject, movement and 2027 lettering, then download your video. Save a local copy of guest-order videos before clearing browser data." },
       ] },
       { heading: "Climb Giant 2027 Numbers Above the Mountains", paragraphs: ["The four-second script has two shots: a close view of the subject climbing during the first two seconds, followed by a dramatic pull-out to reveal the full 2027 structure on the summit. The uploaded photo identifies the same main subject through both shots."] },
@@ -1831,7 +1832,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     faqs: [
       { question: "How many photos do I need?", answer: "One photo. The subject from that image appears throughout the two mountain shots. This template has one upload position." },
       { question: "How long is the generated video?", answer: "The output is four seconds in a vertical 9:16 frame. Available resolutions are 480P, 720P and 1080P. Output duration is separate from processing time, which depends on the provider and queue." },
-      { question: "How many Credits does the video cost?", answer: "A four-second video costs 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The generator displays the selected quote before submission. The 720P One-Time Pass is a separate purchase flow." },
+      { question: "How many Credits does the video cost?", answer: "A four-second video costs 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The generator displays the selected quote before submission. The One-Time Pass is a separate purchase flow." },
       { question: "Which AI model does this template use?", answer: "This template calls Seedance 2.5 through NanoAPI using your uploaded photo and the configured scene prompt. It does not use the Genjutsu motion-control request used by other FaceOnTrend templates." },
       { question: "Do I need a CapCut template or a prompt?", answer: "No. You can generate this mountain scene directly on FaceOnTrend. The prompt is already configured, so no separate editing app or prompt entry is required." },
       { question: "Will the result exactly match the scene description?", answer: "No exact match is guaranteed. AI-generated lettering, gestures, clothing and camera movement may vary. Preview the full result before sharing it." },
@@ -1849,7 +1850,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     sections: [
       { heading: "How to Make a 58th Floor AI Video", subsections: [
         { heading: "1. Upload Two Photos", paragraph: "Add Image 1 for the opening left-side performer and Image 2 for the opening right-side performer. Positions are from the viewer's perspective. Use a separate photo for each subject." },
-        { heading: "2. Choose Your Resolution and Generate", paragraph: "Choose 480P, 720P or 1080P for the 15-second performance. Review the quote, complete the authorization checks and generate through the available Credits or 720P One-Time Pass flow." },
+        { heading: "2. Choose Your Resolution and Generate", paragraph: "Choose 480P, 720P or 1080P for the 15-second performance. Review the quote, complete the authorization checks and generate through the available Credits or One-Time Pass flow." },
         { heading: "3. Preview and Download", paragraph: "When generation completes, watch the result and download your video. Save a local copy of a guest-order video before clearing your browser's site data." },
       ] },
       { heading: "Two Photos, Two Roles in the Teal Studio", paragraphs: ["The starting left and right positions define Image 1 and Image 2. The motion reference guides the studio performance, gestures and camera cuts; the photos provide the subjects. A close-up does not change which photo belongs to which role."] },
@@ -1877,7 +1878,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     sections: [
       { heading: "How to Make the Flamingo Float AI Trend With Your Photo", subsections: [
         { heading: "1. Upload One Photo", paragraph: "Choose a clear photo of one subject you have permission to use. Keep defining features visible and include some clothing or body context when possible. Upload JPG, PNG, or WEBP within the limits shown in your purchase flow." },
-        { heading: "2. Choose Your Resolution", paragraph: "The output duration is 8 seconds. Select 480P, 720P, or 1080P and review the quote shown in the generator. You can use account credits or the available 720P One-Time Pass purchase flow." },
+        { heading: "2. Choose Your Resolution", paragraph: "The output duration is 8 seconds. Select 480P, 720P, or 1080P and review the quote shown in the generator. You can use account credits or the available One-Time Pass purchase flow." },
         { heading: "3. Generate, Preview and Download", paragraph: "Complete the authorization checks and start generation through your selected flow. When the result is ready, preview it and download the video. Keep a local copy of guest-order videos before clearing your browser's site data." },
       ] },
       { heading: "What Happens in the Flamingo Infinity-Pool Video?", paragraphs: ["The scene centers on a subject reclining on a bright pink flamingo inflatable in a rooftop pool. Tall buildings fill the background while the water and wider camera view give the clip a relaxed, cinematic feeling. The reference guides the action and setting; you do not need to write a prompt or manually edit a video timeline."] },
@@ -1888,7 +1889,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "Is this the Hey Bro or Thank You Bro flamingo trend?", answer: "Those names are associated with the pink flamingo infinity-pool video format. FaceOnTrend offers its own 8-second, reference-led version from one photo. Watch this page’s demo for the scene used here; exact dialogue, voice matching, and perfect scene reproduction are not promised." },
       { question: "How many photos do I need?", answer: "One photo is required. This template has one upload position and does not need a second subject or a separate background image." },
       { question: "How long is the Flamingo Float AI video?", answer: "The template creates an 8-second vertical video in a 9:16 frame. Processing time is separate from video length and depends on the queue and provider availability." },
-      { question: "How much does it cost?", answer: "The 8-second video costs 53 Credits at 480P, 133 Credits at 720P, or 373 Credits at 1080P. The exact quote appears before generation. The available One-Time Pass uses the site's separate 720P purchase flow." },
+      { question: "How much does it cost?", answer: "The 8-second video costs 53 Credits at 480P, 133 Credits at 720P, or 373 Credits at 1080P. The exact quote appears before generation. The available One-Time Pass uses the site's separate purchase flow." },
       { question: "Do I need a photo taken at a pool?", answer: "No. Your photo supplies the subject, while the prepared reference guides the pink flamingo float, rooftop pool, skyline, and motion." },
       { question: "Do I need to write an AI prompt?", answer: "No. The scene and reference instructions are already included. Upload your photo, choose an available resolution, and follow the generation flow." },
       { question: "Can I share the generated video?", answer: sharedRightsGuidance },
@@ -1906,7 +1907,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { heading: "How to Make a Chipmunks Dance AI Video", subsections: [
         { heading: "1. Choose Center, Left and Right", paragraph: "Upload three separate, clear photos in the labeled positions. Use the first frame and the small role portraits as your guide. Left and Right refer to your view of the screen, not the dancers' own left and right." },
         { heading: "2. Add a Background If You Want", paragraph: "Background is optional. Upload a setting you have permission to use, or leave it empty to follow the reference environment. A clear scene with room for three dancers gives the model useful spatial guidance." },
-        { heading: "3. Choose 10 or 20 Seconds and Generate", paragraph: "Select the duration and resolution. The matching reference and credit quote update together. Complete the authorization checks, then use account credits or the available 720P One-Time Pass flow." },
+        { heading: "3. Choose 10 or 20 Seconds and Generate", paragraph: "Select the duration and resolution. The matching reference and credit quote update together. Complete the authorization checks, then use account credits or the available One-Time Pass flow." },
         { heading: "4. Preview and Download", paragraph: "When generation finishes, preview the result and check all three subjects through the turns and overlapping movements. Download your completed video using the available controls." },
       ] },
       { heading: "What Photos Work Best for the Chipmunks Dance?", paragraphs: ["Use one recognizable subject per dancer photo, with a sharp face, visible clothing, and even lighting. A fuller body view can provide useful outfit and proportion details for the dance. Avoid group shots, heavy blur, and features hidden by objects. Upload JPG, PNG, or WEBP files within the limits shown in your purchase flow. All photos, including the optional background, undergo the existing safety checks."] },
@@ -1918,7 +1919,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "Which dancer is Center, Left or Right?", answer: "Use the first frame of the reference video as seen on your screen. Center is the opening middle dancer, Left is the opening left dancer, and Right is the opening right dancer. The role portraits beside the upload labels show the assignments." },
       { question: "Can I choose the video length?", answer: "Yes. Choose 10 seconds or 20 seconds. Each option uses its own matching reference clip; the 20-second option is not simply a loop of the 10-second result." },
       { question: "Can I use my own background?", answer: "Yes. Upload an image in the optional Background position. It guides the setting while your three dancer photos guide the subjects. Without a background upload, the reference environment is used. Exact scene reproduction is not guaranteed." },
-      { question: "How much does a Chipmunks Dance video cost?", answer: "For 10 seconds, the costs are 67 / 167 / 467 Credits at 480P / 720P / 1080P. For 20 seconds, they are 133 / 333 / 933 Credits. The generator shows your selected quote before submission. One-Time Pass uses the site's separate 720P purchase flow." },
+      { question: "How much does a Chipmunks Dance video cost?", answer: "For 10 seconds, the costs are 67 / 167 / 467 Credits at 480P / 720P / 1080P. For 20 seconds, they are 133 / 333 / 933 Credits. The generator shows your selected quote before submission. One-Time Pass uses the site's separate purchase flow." },
       { question: "Do I need to write a prompt?", answer: "No. The template already contains the three role assignments, choreography guidance, and optional background instructions. Select your photos and settings in the browser." },
       { question: "Can I share or use the generated video commercially?", answer: sharedRightsGuidance },
       { question: "What happens to my photos and background image?", answer: sharedPrivacyGuidance },
@@ -1954,7 +1955,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "How many photos do I need?", answer: "Upload two photos. Image 1 performs the bald character’s actions, and Image 2 is the other character. The small role portraits beside the upload labels show which is which." },
       { question: "How long is the End of Watch video?", answer: "This FaceOnTrend template uses a 9-second output tier. The reference file is approximately 9.4 seconds; NanoAPI follows the reference length, so the finished video may be close to 9.4 seconds. Output duration is separate from processing time; completion time depends on the queue and provider availability." },
       { question: "Do I need to write an End of Watch AI prompt?", answer: "No. The template includes its own instructions and reference video. You upload two photos and choose the available output settings." },
-      { question: "How much does End of Watch AI cost?", answer: "The 9-second output tier costs 60 Credits at 480P, 150 Credits at 720P, or 420 Credits at 1080P. The generator shows the exact quote before submission. The available One-Time Pass uses the shared 720P purchase flow." },
+      { question: "How much does End of Watch AI cost?", answer: "The 9-second output tier costs 60 Credits at 480P, 150 Credits at 720P, or 420 Credits at 1080P. The generator shows the exact quote before submission. The available One-Time Pass uses the shared purchase flow." },
       { question: "Is this an official End of Watch filter?", answer: "No. FaceOnTrend is an independent AI video service. This template is not an official film, TikTok, or CapCut product and does not imply an affiliation or endorsement." },
       { question: "Can I use someone else's photo or share the result?", answer: sharedRightsGuidance },
       { question: "What happens to my uploaded photo?", answer: sharedPrivacyGuidance },
@@ -2175,7 +2176,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "Which photo becomes Character A?", answer: "The first image you upload (Image 1) defines Character A on the left, and the second image (Image 2) defines Character B on the right. The positions stay fixed for the whole video, so upload your files in the left-to-right order you want to see on screen." },
       { question: "Can I pair a human with a pet?", answer: "Yes. Any two subjects you are authorized to use can share the scene, including two people, a person and a pet, or two illustrated characters. Each subject keeps its own species and appearance: a dog stays a dog and a cat stays a cat." },
       { question: "How do I choose between 480P, 720P, and 1080P?", answer: "All three resolutions produce the same 15-second, 9:16 kitchen scene. The credit price changes: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact price for your selection is shown in the generator before you generate." },
-      { question: "Why is the One-Time Pass only available at 720P?", answer: "The One-Time Pass entitlement is configured for the 720P tier only. To choose 480P or 1080P, use the Credits path with a signed-in account." },
+      { question: "Which resolutions does the One-Time Pass support?", answer: "The One-Time Pass covers one generation with any available template and its supported resolution and duration, including 480P, 720P or 1080P where offered. The price does not increase with resolution or duration." },
       { question: "What is the difference between Credits and the One-Time Pass?", answer: "Credits belong to your signed-in account, are shared across every format, and are returned automatically when a generation definitively fails. The One-Time Pass is a single-use entitlement that needs no account; a failed generation restores the pass for a retry instead of refunding automatically, and payment refunds follow the Refund Policy." },
     ],
   },

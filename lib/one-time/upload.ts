@@ -1,3 +1,4 @@
+import { parseFishCaption, withFishCaption } from "../generation/fishCaption";
 import crypto from "node:crypto";
 import { requireGuestModeration, validateGuestFiles } from "./validation";
 import { getOwnedOneTimeOrder, consumeAnonymousUploadLimit } from "./store";
@@ -19,7 +20,8 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
   if (order.entitlementStatus !== "available") throw new Error("ENTITLEMENT_NOT_AVAILABLE");
   const config = await requirePurchasableTemplate(order.templateId, order.durationSeconds, order.resolution, order.aspectRatio);
-  const template = getTemplate(config.id)!;
+  const caption = parseFishCaption(config.id, form.get("fishCaption"), form.get("fishCaptionSubject"), form.get("fishCaptionPronoun"));
+  const template = withFishCaption(getTemplate(config.id)!, caption);
   const values = [form.get("photo"), ...form.getAll("additionalPhotos")];
   if (values.some((value) => !(value instanceof File))) throw new Error("NO_FILE");
   const files = values as File[];
@@ -71,5 +73,5 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   }
   // Once claimed, provider ambiguity is handled by the existing action-required
   // mechanism. Do not delete an input that may already be in use by the provider.
-  return startOneTimeGeneration(orderId, sessionHash, encodePhotoStorageRefsWithSlots(refs, photoSlots));
+  return startOneTimeGeneration(orderId, sessionHash, encodePhotoStorageRefsWithSlots(refs, photoSlots), caption);
 }

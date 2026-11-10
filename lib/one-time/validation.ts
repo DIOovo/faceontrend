@@ -12,9 +12,6 @@ export function requireOneTimeTemplate(templateId: string, duration: number, res
     throw new Error("TEMPLATE_NOT_READY");
   }
   if (requiresReferenceVideo(template.generationMode) && !template.referenceByDuration[duration]) throw new Error("TEMPLATE_NOT_READY");
-  // The fixed-price Pass only covers a template's standard tier. Tiered
-  // templates sell their other resolutions through Credits only.
-  if (template.provider === "nanoapi" && resolution !== "720P") throw new Error("ONE_TIME_720P_ONLY");
   return template;
 }
 
