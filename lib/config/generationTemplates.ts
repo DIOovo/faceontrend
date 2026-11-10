@@ -1632,4 +1632,103 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 3,
   "maxPhotos": 3
 },
+{
+  "id": "the-office-car-ai",
+  "display": {
+    "order": 38,
+    "publishedAt": "2026-11-10T00:00:02+08:00",
+    "updatedAt": "2026-11-10T00:03:46+08:00",
+    "title": "The Office Car AI",
+    "pageTitle": "The Office Car AI Video Generator",
+    "seoTitle": "The Office Car AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create The Office Car AI video from three photos. Assign the driver, front passenger and back-seat passenger in an awkward snack-reaching comedy scene.",
+    "heroDescription": "Three photos, one bag of chips and an awkward reach. Create a car comedy scene with your own driver, front passenger and back-seat passenger.",
+    "shortTitle": "Car",
+    "category": "Car snack comedy",
+    "description": "Three subjects take the driver, front passenger and back-seat roles in an awkward snack mix-up.",
+    "collection": "Comedy",
+    "tone": "amber",
+    "posterUrl": "/posters/the-office-car-ai.webp",
+    "showFile": "TheOfficeCarAI.mp4"
+  },
+  "title": {
+    "en": "The Office Car",
+    "es": "The Office Car",
+    "de": "The Office Car",
+    "it": "The Office Car"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new fully clothed, non-explicit car comedy scene using exactly three uploaded subjects. @Image1 is the driver at the steering wheel, shown on the viewer's right in the opening frame. @Image2 is the front passenger on the viewer's left. @Image3 is the passenger in the back seat. Keep these role assignments consistent throughout the scene. Use @Video1 for the fixed dashboard camera, car interior, snack bag, reaching action, brief awkward misunderstanding, startled looks and reaction timing. The driver tries to reach for chips, makes a mistaken reach toward the front passenger's lap and reacts to the mix-up. Keep the moment a brief non-sexual comedy beat, with no explicit contact, intimate close-up, nudity, injury or sexualized behavior. Preserve the uploaded subjects' own recognizable features, hairstyles, clothing or markings, proportions and visual styles, not the original actors' identities or recognizable outfits. Pets, animals and illustrated characters retain their own species and anatomy with naturally adapted gestures. Keep hands, seat positions and the snack bag coherent. No extra cast, duplicate bodies, unrelated scenes, captions, logos or watermarks.",
+  "durationSeconds": [
+    15
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "15": "TheOfficeCarAI/TheOfficeCarAI.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 3,
+  "maxPhotos": 3
+},
+{
+  "id": "shut-up-stormzy-ai",
+  "display": {
+    "order": 39,
+    "publishedAt": "2026-11-10T14:52:42+08:00",
+    "updatedAt": "2026-11-10T14:52:42+08:00",
+    "title": "Shut Up Stormzy AI",
+    "pageTitle": "Shut Up Stormzy AI Video Generator",
+    "seoTitle": "Shut Up Stormzy AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Shut Up Stormzy AI video from one photo. Lead an outdoor freestyle scene with AI extras in a 26-second clip at 480P, 720P or 1080P.",
+    "heroDescription": "Your photo takes the lead. Recreate the Shut Up freestyle energy with expressive hand movements, a park backdrop and a lively AI crowd.",
+    "shortTitle": "Shut Up",
+    "category": "Outdoor freestyle",
+    "description": "One photo becomes the lead in a park freestyle performance with a new AI crowd.",
+    "collection": "Dance & music",
+    "tone": "blue",
+    "posterUrl": "/posters/shut-up-stormzy-ai.webp",
+    "showFile": "shutupshow1.mp4",
+    "previewHasSidebars": true
+  },
+  "title": {
+    "en": "Shut Up Stormzy",
+    "es": "Shut Up Stormzy",
+    "de": "Shut Up Stormzy",
+    "it": "Shut Up Stormzy"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Shut Up freestyle performance with the subject from @Image1 as the single foreground lead in @Video1. Use the reference only for the outdoor park setting, direct-to-camera delivery, claps, hand gestures, upper-body movement, facial-expression rhythm, camera framing and continuous scene timing. Preserve the uploaded subject's own recognizable features, hairstyle, clothing or markings, body proportions and visual style throughout. Do not inherit the reference lead's face, wig, recognizable outfit or logos unless independently visible in the uploaded photo. Keep a lively group behind the lead, with approximate crowd size and movement taken from the reference, but generate entirely new fictional background extras unrelated to any reference performer. The uploaded subject stays clearly in front and is never duplicated into the crowd. For a pet, animal or illustrated character, preserve its species and anatomy and adapt gestures naturally to its own limbs. Keep coherent daylight, greenery, hands, body positions and performance continuity. Follow the configured reference framing, including its existing letterboxing; do not stretch or distort the subject. Do not add unrelated scenes, extra cuts, captions, logos or watermarks.",
+  "durationSeconds": [
+    26
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "26": "shutup/shutupshowreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
 ];

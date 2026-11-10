@@ -23,6 +23,208 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"shut-up-stormzy-ai": {
+  "heading": "What Is the Shut Up Stormzy AI Trend?",
+  "paragraphs": [
+    "Shut Up Stormzy AI puts your chosen subject at the front of an outdoor freestyle scene. The format draws on the direct-to-camera energy associated with the Shut Up performance: a lead delivers expressive hand movements and claps while a lively group reacts behind them. On FaceOnTrend, one uploaded photo defines the lead. The reference guides the park setting, body language, framing and timing, while new fictional AI extras form the background crowd. You do not need to film a performance, gather friends or write a generation prompt.",
+    "Upload a clear, authorized photo with visible facial features and some upper-body or full-body context. The configured reference measures approximately 26.08 seconds inside a portrait 9:16 container with horizontal imagery and black letterboxing; generation uses the twenty-six-second tier and follows that framing. Choose 480P, 720P or 1080P before submitting. The three example videos show different subjects and runtimes, but they do not select different generation versions. Preview the examples, review the displayed cost and check the complete result before downloading. For another performance style, explore Vossi Bop AI or JME AI Video."
+  ],
+  "aliases": [
+    "Shut Up AI",
+    "Stormzy Shut Up AI",
+    "Shut Up freestyle AI video",
+    "Stormzy freestyle trend"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Shut Up Stormzy AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Lead Photo",
+          "paragraph": "Choose one JPG, PNG or WEBP photo up to 5 MB. Keep the subject unobstructed and include clothing or body context where possible. Your photo defines the foreground lead; you do not need separate crowd photos."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Price",
+          "paragraph": "Select 480P, 720P or 1080P for the configured 26-second scene. Review the Credits quote or the $9.99 One-Time Pass. Confirm the photo permissions before generating; the pass and Credits use separate purchase workflows."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "The reference supplies the movement and scene timing. Once generation completes, inspect the lead, hands, background extras and audio before downloading. Processing time depends on the provider and queue; no fixed completion time is promised."
+        }
+      ]
+    },
+    {
+      "heading": "Bring Your Photo Into an Outdoor Freestyle Scene",
+      "paragraphs": [
+        "The uploaded subject stays in the foreground through the claps, gestures and performance beats. The model is instructed to preserve that subject’s own appearance and clothing or markings, rather than inherit the reference performer’s identity or outfit.",
+        "The background group is part of the visual atmosphere. Its approximate size and energy follow the reference, but the extras are newly generated fictional people, not the original crowd. Their appearance and reactions can vary."
+      ]
+    },
+    {
+      "heading": "Watch Three Shut Up Stormzy AI Examples",
+      "paragraphs": [
+        "The homepage card uses show1. The detail page presents all three shows in the same example-gallery layout, so you can compare different subjects without switching to an external site.",
+        "Show1 is approximately 9.79 seconds, show2 is 26.08 seconds and show3 is 9.8 seconds. These are preview runtimes. A new generation uses the configured 26-second reference, not the runtime of whichever example you watch."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for Shut Up Stormzy AI?",
+      "paragraphs": [
+        "Use even lighting, a sharp image and one clear subject. A face-only crop can leave the model without enough clothing and body context for the hand movements. Avoid heavy blur or objects covering important features.",
+        "A person, pet, animal or illustrated character can guide the lead. Non-human subjects should keep their own species and anatomy, with gestures adapted naturally. AI likeness, hands and motion can vary, so inspect the full video before sharing."
+      ]
+    },
+    {
+      "heading": "Shut Up Stormzy AI Output and Pricing",
+      "paragraphs": [
+        "The 26-second tier costs 173 Credits at 480P, 433 Credits at 720P or 1213 Credits at 1080P. The selected quote is shown before generation and uses the shared account wallet.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also deduct Credits for that job. Guest buyers should keep the browser session and save their downloaded video."
+      ]
+    },
+    {
+      "heading": "Explore More Freestyle and Music Formats",
+      "paragraphs": [
+        "Try Vossi Bop AI for a bridge performance or JME AI Video for another direct-to-camera freestyle format. Tiny Desk AI offers a different music-scene setup with multiple photo roles. Each page shows its own photo requirements, reference-led behavior and price before purchase."
+      ]
+    }
+  ],
+  "faqHeading": "Shut Up Stormzy AI FAQ",
+  "faqs": [
+    {
+      "question": "Was FaceOnTrend the first website to launch this template?",
+      "answer": "Yes. Based on our launch research, FaceOnTrend was the first website to launch a dedicated Shut Up Stormzy AI generator. You can watch the examples, upload your photo and create the format directly on FaceOnTrend."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "Upload one clear, authorized photo for the foreground lead. No separate crowd photos are required. The background performers are new fictional AI extras, not the original reference cast."
+    },
+    {
+      "question": "How long is the generated video?",
+      "answer": "Generation uses the 26-second tier and the approximately 26.08-second reference. The shorter first and third example videos are display previews, not additional output-duration choices."
+    },
+    {
+      "question": "What resolution and framing are available?",
+      "answer": "Choose 480P, 720P or 1080P. The reference has a 9:16 portrait container with horizontal imagery and black letterboxing. The motion-control workflow follows the configured reference framing rather than promising a new full-height crop."
+    },
+    {
+      "question": "How much does Shut Up Stormzy AI cost?",
+      "answer": "The 26-second tier costs 173 / 433 / 1213 Credits at 480P / 720P / 1080P. Alternatively, the $9.99 One-Time Pass covers one generation at any supported resolution. The pass does not also charge wallet Credits."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Sign in to generate with your Credits wallet. The available One-Time Pass supports guest checkout without an account. Keep the same browser session to access your guest order and save the completed video locally."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task returns its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and retry workflow. Payment refunds are handled under the Refund Policy, not automatically promised for every unsatisfactory result."
+    },
+    {
+      "question": "Is this an official Stormzy video or a guarantee of identical results?",
+      "answer": "No. This is an independent AI-generated format and is not affiliated with Stormzy or a record label. Your uploaded subject guides the lead, and AI motion, likeness, background extras and sound can vary. Use authorized photos and check any music or other third-party rights before publishing."
+    }
+  ]
+},
+"the-office-car-ai": {
+  "heading": "What Is The Office Car AI Meme?",
+  "paragraphs": [
+    "The Office Car AI turns three photos into a short car comedy about a snack reach going wrong. The driver reaches across for a bag of chips, mistakes where the snack is and creates an awkward moment with the front passenger. The person in the back seat completes the scene through their snack handling and reaction. A fixed dashboard view makes the mix-up easy to follow as the cast exchange surprised looks. The uploaded reference supplies the movement and timing while your photos guide the three subjects’ appearances.",
+    "Upload one separate image for each seat: driver first, front passenger second and back-seat passenger third. All three photos are required and keep those roles throughout the scene. The configured source is approximately 14.87 seconds in a vertical 9:16 frame, using the fifteen-second pricing tier. Choose 480P, 720P or 1080P and review the displayed price before submitting. You can create the scene in your browser without filming inside a car or writing a custom prompt. Clear, distinct photos help keep the cast recognizable during the quick reactions, though AI gestures, likeness and timing can vary. For another awkward encounter, explore First Time in a Fancy Cafe AI or Manchester United Locker Room AI."
+  ],
+  "aliases": [
+    "The Office car chips meme",
+    "Awkward car snack AI video",
+    "Three-person car comedy"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make The Office Car AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Three Role Photos",
+          "paragraph": "Three separate photos are required. Image 1 is the driver, Image 2 is the front passenger, and Image 3 is the back-seat passenger."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Price",
+          "paragraph": "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution independently."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Complete the photo permission statements and submit the scene. Watch the complete result, check the role assignments and reactions, then use the authorized preview and download controls when it is ready."
+        }
+      ]
+    },
+    {
+      "heading": "Driver, Front Passenger and Back-Seat Roles",
+      "paragraphs": [
+        "Image 1 follows the driver at the steering wheel, shown on the viewer’s right in the opening frame. Image 2 follows the front passenger on the left. Image 3 follows the back-seat passenger. Roles remain fixed throughout.",
+        "Use distinct images with clearly visible features and clothing so each subject remains recognizable. The prompt follows the source staging without inheriting the original actors’ identities or distinctive outfits."
+      ]
+    },
+    {
+      "heading": "What Happens in the Car Scene?",
+      "paragraphs": [
+        "The comedy comes from a simple misunderstanding: the driver wants a snack, reaches in the wrong place and notices the passenger’s response. The rear passenger and bag of chips help set up the joke. The scene remains a brief, fully clothed awkward encounter without explicit or sexualized detail.",
+        "The reference guides the dashboard viewpoint, hand movement, snack handling and reaction timing. The prompt keeps the three subjects in their assigned seats and asks for coherent hands, bodies and props. Results can vary during fast gestures."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Credits",
+      "paragraphs": [
+        "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution independently.",
+        "The displayed quote and server reservation use the same shared pricing rules. One-Time Pass does not also deduct Credits for the same job."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best?",
+      "paragraphs": [
+        "Use one clear subject per JPG, PNG or WEBP file, up to 5 MB each. Even lighting, unobstructed features and visible hair, clothing and upper-body details give more context than an extreme face crop.",
+        "Pets, animals and illustrated subjects retain their own species and anatomy in the prompt, with gestures adapted to their form. Avoid crowded group photos, heavy filters and objects covering the subject."
+      ]
+    },
+    {
+      "heading": "Review the Finished Comedy Before Sharing",
+      "paragraphs": [
+        "The prompt uses your uploaded subjects rather than the original actors’ identities. Audio is enabled, but exact dialogue, soundtrack and synchronization are not guaranteed. Review the finished video before sharing.",
+        "Use authorized photos and likenesses and check music and other third-party rights. Keep the scene fully clothed and non-explicit, follow platform AI disclosure rules and present the result as generated media. FaceOnTrend is independent and not affiliated with the television production."
+      ]
+    }
+  ],
+  "faqHeading": "The Office Car AI FAQ",
+  "faqs": [
+    {
+      "question": "Was FaceOnTrend the first website to launch The Office Car AI template?",
+      "answer": "Based on our research, FaceOnTrend was the first website to launch a dedicated generator for The Office Car AI template. You can preview the scene, upload the driver, front passenger and back-seat passenger photos, and review the resolution and price before generating."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "Three separate photos are required. Image 1 is the driver, Image 2 is the front passenger, and Image 3 is the back-seat passenger."
+    },
+    {
+      "question": "Which seat does each photo control?",
+      "answer": "Image 1 follows the driver at the steering wheel, shown on the viewer’s right in the opening frame. Image 2 follows the front passenger on the left. Image 3 follows the back-seat passenger. Roles remain fixed throughout."
+    },
+    {
+      "question": "What are the video specifications and prices?",
+      "answer": "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution independently."
+    },
+    {
+      "question": "Is FaceOnTrend the best AI template generator for this car scene?",
+      "answer": "FaceOnTrend is built to make this template straightforward: preview the scene, upload three clearly labeled roles, compare resolution prices and generate in the browser. The best fit depends on the example, photo requirements and output you want."
+    },
+    {
+      "question": "Does the finished scene keep the original actors or exact audio?",
+      "answer": "The prompt uses your uploaded subjects rather than the original actors’ identities. Audio is enabled, but exact dialogue, soundtrack and synchronization are not guaranteed. Review the finished video before sharing."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Can I share the result?",
+      "answer": "Use authorized photos and likenesses and check music and other third-party rights. Keep the scene fully clothed and non-explicit, follow platform AI disclosure rules and present the result as generated media. FaceOnTrend is independent and not affiliated with the television production."
+    }
+  ]
+},
 "manchester-united-locker-room-ai": {
   "heading": "What Is the Manchester United Locker Room AI Format?",
   "paragraphs": [

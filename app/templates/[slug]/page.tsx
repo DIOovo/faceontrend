@@ -45,6 +45,8 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "shut-up-stormzy-ai": "Upload one clear photo of the foreground lead. The reference is approximately 26.08 seconds in a 9:16 container with horizontal content and letterboxing; generation uses the 26-second tier. Background performers are new fictional AI extras. The three shows are display examples, not selectable durations.",
+  "the-office-car-ai": "Upload three photos in role order: Image 1 is the driver, Image 2 is the front passenger, and Image 3 is the back-seat passenger. All three are required. The source is approximately 14.87 seconds in 9:16; pricing uses the 15-second tier.",
   "schooling-seniors-ai": "Image 1 is the lead who approaches the camera. Image 2 is the optional opening partner. Without Image 2, that role is a new fictional AI extra. The reference is approximately 9.47 seconds, preformatted to 16:9 with side padding; pricing uses the 10-second tier.",
   "manchester-united-locker-room-ai": "Upload all three photos: Image 1 is the seated person, Image 2 is the person already standing, and Image 3 is the person who enters through the door. Roles remain fixed throughout. The reference is approximately 9.1 seconds in 9:16; pricing uses the 10-second tier.",
 
@@ -159,6 +161,7 @@ export default async function TemplatePage({
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
   const examplePrefixes: Record<string, string> = {
+    "shut-up-stormzy-ai": "shutupshow",
     "fish-cutting-meme-ai": "FishCutting", "vossi-bop-ai": "VossiBopshow",
     "shoulder-carry-ai": "Imtheoneshow", "i-love-the-smiths-ai": "ILoveTheSmithsshow",
     "can-i-ride-dance-ai": "CanIRideDanceshow", "schooling-seniors-ai": "schoolingseniorsshow",

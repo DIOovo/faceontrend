@@ -228,6 +228,22 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 1920,
     "height": 1080
   },
+  "/posters/shut-up-stormzy-ai-2.webp": {
+    "width": 576,
+    "height": 1022
+  },
+  "/posters/shut-up-stormzy-ai-3.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/shut-up-stormzy-ai.webp": {
+    "width": 640,
+    "height": 360
+  },
+  "/posters/the-office-car-ai.webp": {
+    "width": 576,
+    "height": 1024
+  },
   "/posters/tiny-desk-ai.webp": {
     "width": 720,
     "height": 1280
