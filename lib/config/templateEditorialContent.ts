@@ -23,6 +23,575 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"dancing-dog-pool-party-ai": {
+  "heading": "What Is the Dancing Dog Pool Party AI Trend?",
+  "paragraphs": [
+    "Dancing Dog Pool Party AI turns one pet photo into a playful nighttime dance beside a glowing backyard pool. The main pet approaches the camera, performs upright steps and paw gestures, turns toward the water and continues the routine while two puppies watch nearby. Pink goggles, floaties and a coordinated pool-party outfit give the scene its comic holiday-at-the-pool look. On FaceOnTrend, your uploaded photo defines the lead pet while the reference supplies the setting, camera movement and performance timing. You do not need a real pool, swim accessories or a recording of your pet dancing.",
+    "Choose one clear, authorized photo with visible facial features, fur or markings and some body context. The supplied show and reference both measure approximately 13.4 seconds in a portrait 9:16 frame, and pricing uses the thirteen-second tier. Select 480P, 720P or 1080P and review the quote before submitting. The background puppies and party guests are fictional AI extras rather than additional uploaded subjects. AI likeness, paws, accessories, motion and sound can vary, so watch the complete result before downloading or sharing. A sharp photo helps the model keep your pet recognizable as it turns and changes pose."
+  ],
+  "aliases": [
+    "Dog Pool Party AI",
+    "Dancing dog pool party",
+    "Pet pool-party dance AI",
+    "Pink goggles dog dance"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Dancing Dog Pool Party AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Pet Photo",
+          "paragraph": "Choose one clear JPG, PNG or WEBP photo up to 5 MB. Show one intended pet with unobstructed features, even lighting and some body context where possible."
+        },
+        {
+          "heading": "2. Select Resolution and Check the Quote",
+          "paragraph": "The template uses a 13-second pricing tier in 9:16. Select 480P, 720P or 1080P, review the Credits or One-Time Pass option and confirm the photo permissions."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "The reference guides the poolside routine and the prompt requests pink accessories for your pet. Inspect the complete result, then download through the existing account or guest-order workflow."
+        }
+      ]
+    },
+    {
+      "heading": "Your Pet Leads the Pool Party",
+      "paragraphs": [
+        "The uploaded photo guides the main dancer’s recognizable breed, species, face, ears, fur and markings. The model is instructed not to inherit the reference pug’s identity or turn another animal into an unrelated human.",
+        "The watching puppies and guests are newly generated background extras. They do not require additional photo uploads, and the lead pet should not be duplicated into those background roles."
+      ]
+    },
+    {
+      "heading": "Pink Accessories and a Nighttime Poolside Routine",
+      "paragraphs": [
+        "The generation prompt requests pink goggles, floaties and a pool-party outfit adapted to the pet’s anatomy. Those accessories do not need to appear in the uploaded photo.",
+        "The reference supplies the approach to the camera, steps, paw gestures, turn and dance timing. The pool, lights and background remain part of the scene; no separate background upload or filming setup is required."
+      ]
+    },
+    {
+      "heading": "What Pet Photos Work Best?",
+      "paragraphs": [
+        "Use daylight or bright indoor lighting so the face, eyes, ears and markings remain clear. A wider or full-body view gives more information about build, fur and proportions than a face-only crop.",
+        "Avoid heavy blur, stickers over important features or several animals competing for attention in one image. Dogs, cats and other pets can guide the main subject, but movement and accessories may vary with their anatomy."
+      ]
+    },
+    {
+      "heading": "Video Length, Resolution and Pricing",
+      "paragraphs": [
+        "The source media measures approximately 13.4 seconds. The shared 13-second tier costs 87 Credits at 480P, 217 Credits at 720P or 607 Credits at 1080P. The exact selected quote appears before generation.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also deduct Credits. For more playful animal-friendly formats, explore Christmas Pajama Dance AI, Flamingo Float AI or Fish Cutting Meme AI."
+      ]
+    }
+  ],
+  "faqHeading": "Dancing Dog Pool Party AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "Upload one photo of the main pet. The watching puppies and guests are fictional AI extras; no separate background photos are required."
+    },
+    {
+      "question": "Does it work with cats or other pets?",
+      "answer": "The prompt preserves the uploaded animal’s own species and recognizable features. Cats and other pets can guide the lead, with movements and accessories adapted to their anatomy. Results can vary."
+    },
+    {
+      "question": "Does my pet need to wear goggles or floaties in the photo?",
+      "answer": "No. The prompt requests pink goggles, floaties and a pool-party outfit. Use a clear photo of your pet; generated accessory shape and fit can vary."
+    },
+    {
+      "question": "How long is the video and what is its format?",
+      "answer": "The source is approximately 13.4 seconds in vertical 9:16. Pricing uses the 13-second tier, with 480P, 720P and 1080P options."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "The costs are 87 / 217 / 607 Credits at 480P / 720P / 1080P. Alternatively, the $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Can I buy one video without signing in?",
+      "answer": "The available One-Time Pass supports guest checkout. Credits generation requires sign-in. Keep the same browser session for guest orders and save the completed video locally."
+    },
+    {
+      "question": "Will the dance and audio match the reference exactly?",
+      "answer": "No exact match is guaranteed. The reference guides the scene and timing, but likeness, paws, accessories, background extras, motion and audio can vary. Review the finished file and any music rights before publishing."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task returns its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    }
+  ]
+},
+"christmas-pajama-dance-ai": {
+  "heading": "What Is the Christmas Pajama Dance AI Trend?",
+  "paragraphs": [
+    "Christmas Pajama Dance AI brings two uploaded subjects into a cheerful holiday routine in matching festive pajamas. The dancers perform side by side, with coordinated steps, knee lifts and arm gestures framed by a bright home and Christmas decorations. On FaceOnTrend, your first photo identifies the dancer on the viewer’s left and your second photo identifies the dancer on the right. The reference guides the movement and timing, while your photos guide the cast’s recognizable appearance. You do not need to own matching sleepwear, decorate a room or film the choreography before starting.",
+    "Upload two separate, clear photos of subjects you are authorized to depict. Both dancer positions are required. Full-body or wider photos can give the model useful context for the legs, posture and pajama fit; tightly cropped faces leave more of that appearance to inference. The supplied reference is fifteen seconds long in a vertical 9:16 frame. Choose 480P, 720P or 1080P and review the quote before generating. Three show videos demonstrate the format with different subjects, but they are previews rather than separate generation versions. AI likeness, clothing, hands, feet and sound can vary, so review the complete result before sharing."
+  ],
+  "aliases": [
+    "Christmas pajama dance",
+    "Holiday pajama dance AI",
+    "Deck the Halls dance AI",
+    "Matching Christmas pajamas AI video"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Christmas Pajama Dance AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Two Dancers",
+          "paragraph": "Add a clear JPG, PNG or WEBP photo for each role, up to 5 MB each. Image 1 is the left dancer and Image 2 the right dancer, based on the opening frame. Both are required."
+        },
+        {
+          "heading": "2. Choose Resolution and Review the Price",
+          "paragraph": "Select 480P, 720P or 1080P for the configured 15-second portrait video. Review the Credits quote or One-Time Pass option, then complete the photo authorization checks."
+        },
+        {
+          "heading": "3. Generate Your Holiday Dance",
+          "paragraph": "The prompt asks the model to dress both subjects in coordinated festive pajamas and follow the reference routine. Once the result is ready, inspect both dancers and download through the account or guest-order workflow."
+        }
+      ]
+    },
+    {
+      "heading": "Matching Pajamas Without a Matching Photoshoot",
+      "paragraphs": [
+        "Your two photos do not need to be taken together, and the subjects do not need to be wearing matching pajamas. The generation prompt requests coordinated holiday sleepwear with light fabric and red-and-green details.",
+        "The uploaded photos still guide recognizable faces or features, hairstyles, body proportions and visual style. AI clothing and likeness may vary, so inspect the pajamas and both subjects throughout the clip."
+      ]
+    },
+    {
+      "heading": "Two Dancers, One Coordinated Routine",
+      "paragraphs": [
+        "The left and right assignments stay attached to the same subjects through the steps, knee lifts and arm movements. The model is instructed not to duplicate a dancer or add extra performers.",
+        "People, pets, animals or illustrated characters can guide the pair. Non-human subjects should retain their own species and anatomy, with gestures and pajamas adapted to their bodies rather than becoming unrelated humans."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for the Holiday Dance?",
+      "paragraphs": [
+        "Use sharp images with one intended subject per photo, even lighting and unobstructed features. Full-body or wider framing is helpful for the choreography and outfit fit. Avoid heavy blur or objects hiding important features.",
+        "The scene and choreography already come from the configured reference. You do not need a separate background upload, a Christmas-tree photo or your own dance recording. Review all photo permissions before submitting."
+      ]
+    },
+    {
+      "heading": "Watch Three Christmas Pajama Dance Examples",
+      "paragraphs": [
+        "The homepage uses show1. This page presents all three examples in equal-sized cards so you can compare the routine with different appearances.",
+        "Show1 and show2 are 15 seconds; show3 is approximately 15.37 seconds. Those are display runtimes. New generations use the configured 15-second, 9:16 reference tier."
+      ]
+    },
+    {
+      "heading": "Christmas Pajama Dance Output and Pricing",
+      "paragraphs": [
+        "The 15-second tier costs 100 Credits at 480P, 250 Credits at 720P or 700 Credits at 1080P. The selected quote is displayed before generation and uses the shared account wallet.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without a resolution or duration surcharge. It does not also spend Credits. For more partner formats, explore Dito Ang Tingin AI or Jisoo Addicted Dance AI."
+      ]
+    }
+  ],
+  "faqHeading": "Christmas Pajama Dance AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "Two photos are required. The first defines the left dancer and the second the right dancer, based on the opening frame. This template does not offer a solo mode."
+    },
+    {
+      "question": "Do we need to wear matching pajamas in the photos?",
+      "answer": "No. The prompt asks the AI to add matching festive pajamas. Clear photos with visible body context help, but clothing appearance and fit can vary."
+    },
+    {
+      "question": "Can I use photos of pets or characters?",
+      "answer": "Yes, with appropriate rights and permissions. The prompt preserves each subject’s own species and anatomy, adapting the dance gestures and pajamas naturally."
+    },
+    {
+      "question": "How long is the video and what resolutions are available?",
+      "answer": "Generation uses a 15-second, 9:16 reference. Choose 480P, 720P or 1080P. The longer third show is a display example, not another output-duration option."
+    },
+    {
+      "question": "How much does Christmas Pajama Dance AI cost?",
+      "answer": "The costs are 100 / 250 / 700 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Can I generate without an account?",
+      "answer": "The available One-Time Pass supports guest checkout. Credits generation requires sign-in. Keep the same browser session for guest orders and save your downloaded result."
+    },
+    {
+      "question": "Will the dance and song exactly match the reference?",
+      "answer": "Exact choreography, audio and timing are not guaranteed. The reference guides the performance, but AI results can vary. Review both dancers, clothing, motion and sound before publishing, and check any third-party music rights."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task returns its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    }
+  ]
+},
+"drake-hotline-bling-ai": {
+  "heading": "What Is the Drake Hotline Bling AI Video Template?",
+  "paragraphs": [
+    "Drake Hotline Bling AI brings two uploaded subjects into a light-box dance sequence built around expressive gestures, poses and changing room colors. The reference alternates between an opening performer and a second featured character rather than showing a continuous duet. On FaceOnTrend, you assign your first photo to Main position and your second photo to Supporting position. The selected subjects keep those roles through the camera cuts, while the reference supplies the dance movement, room geometry and timing. You do not need to film a routine, arrange a glowing studio or write a generation prompt.",
+    "Upload two separate, authorized photos with clear features and some clothing or body context. Both positions are required. The configured reference measures approximately 18.04 seconds in a 16:9 frame, so generation uses the eighteen-second tier. Choose 480P, 720P or 1080P and review the displayed cost before starting. Three example videos show different subjects and framing, but they are previews of the format rather than selectable generation versions. Your photos should guide the cast’s appearance instead of inheriting the reference characters. AI likeness, hands, dance motion and audio can vary, so review the complete result before downloading or posting."
+  ],
+  "aliases": [
+    "Hotline Bling AI dance",
+    "Drake dance AI video",
+    "Hotline Bling light-box dance",
+    "Hotline Bling two-photo AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Hotline Bling AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Main and Supporting Photos",
+          "paragraph": "Choose two clear JPG, PNG or WEBP photos up to 5 MB each. Main position identifies the opening performer; Supporting position identifies the alternate performer in the other dance shots."
+        },
+        {
+          "heading": "2. Select Resolution and Review the Quote",
+          "paragraph": "The configured scene uses the 18-second, 16:9 tier. Choose 480P, 720P or 1080P and review the Credits or One-Time Pass option before confirming photo permissions."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Watch both subjects through the cuts and changing room colors. Check the expressions, hands, movements and audio before downloading. Processing time depends on the provider and queue."
+        }
+      ]
+    },
+    {
+      "heading": "Two Positions, Consistent Roles",
+      "paragraphs": [
+        "Main position follows the opening performer and the shots where that role returns. Supporting position follows the alternate character’s shots. The prompt keeps this assignment through the entire reference sequence.",
+        "The template does not force both subjects to appear together in every shot. It follows the reference’s alternating composition and asks the model to preserve each uploaded subject’s own features, clothing or markings and visual style."
+      ]
+    },
+    {
+      "heading": "Dance Through the Changing Light-Box Rooms",
+      "paragraphs": [
+        "The reference supplies the geometric room, colored lighting, gestures, steps and edit rhythm. Your photos identify the cast, so no matching studio, background photo or manual choreography recording is required.",
+        "An uploaded person stays human, while pets, animals or illustrated characters retain their own species and anatomy with adapted movement. The model is instructed not to inherit the source cartoon identities or add duplicate performers."
+      ]
+    },
+    {
+      "heading": "Watch Three Hotline Bling Examples",
+      "paragraphs": [
+        "The homepage card uses show1. The detail page displays all three examples in equal-sized cards so you can compare different appearances and camera compositions.",
+        "Show1 measures approximately 18.07 seconds, show2 18.04 seconds and show3 17.88 seconds. These previews have different framing; a new generation follows the configured 18-second, 16:9 reference."
+      ]
+    },
+    {
+      "heading": "Hotline Bling AI Output and Pricing",
+      "paragraphs": [
+        "The 18-second tier costs 120 Credits at 480P, 300 Credits at 720P or 840 Credits at 1080P. The displayed quote and server charge use the shared pricing configuration.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also spend Credits. For more dance formats, explore No Scrubs AI, Jisoo Addicted Dance AI or Dito Ang Tingin AI."
+      ]
+    }
+  ],
+  "faqHeading": "Drake Hotline Bling AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos are required?",
+      "answer": "Two photos are required. Use the first for Main position and the second for Supporting position. Upload one intended subject per photo."
+    },
+    {
+      "question": "Which reference character does each position follow?",
+      "answer": "Main position follows the opening performer and their returning shots. Supporting position follows the alternate performer in the intervening shots. The prompt retains those roles across the cuts."
+    },
+    {
+      "question": "Will both subjects appear together in every shot?",
+      "answer": "No. The template follows the reference’s alternating dance shots rather than forcing a duet into every frame."
+    },
+    {
+      "question": "What output settings are available?",
+      "answer": "The configured reference is approximately 18.04 seconds in 16:9. Generation uses an 18-second tier with 480P, 720P or 1080P output."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "An 18-second generation costs 120 / 300 / 840 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Can I generate without an account?",
+      "answer": "The available One-Time Pass supports guest checkout. Credits generation requires sign-in. Keep the same browser session to access guest orders and save the completed video locally."
+    },
+    {
+      "question": "Is this an official Drake video or a guaranteed exact copy?",
+      "answer": "No. This is an independent AI-generated format, not an official artist production. Likeness, gestures, lighting and sound can vary. Use authorized photos and check any third-party music or likeness rights before publishing."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task returns its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    }
+  ]
+},
+"no-scrubs-ai": {
+  "heading": "What Is the No Scrubs AI Video Trend?",
+  "paragraphs": [
+    "No Scrubs AI turns three uploaded subjects into a coordinated performance on a futuristic silver set. The format combines trio choreography with solo close-ups, expressive finger gestures, entrances and changing camera angles. FaceOnTrend uses your photos to define the performers rather than asking you to film the routine. Assign one subject to Center, one to Left and one to Right, then let the configured reference guide the movement and scene timing. Those positions refer to the viewer’s perspective in the group shots and remain attached to the same subjects when the camera cuts closer.",
+    "Upload three separate, clear photos with visible clothing and body context where possible. All three roles are required. The supplied reference is approximately 21.9 seconds long, so the generator uses a twenty-two-second tier rather than the shorter options offered elsewhere. Choose 480P, 720P or 1080P and review the displayed quote before starting. Three show videos let you compare example subjects and gestures; they are previews rather than alternative generation versions. AI likeness, hands, choreography and sound can vary, so watch the full result before downloading or sharing."
+  ],
+  "aliases": [
+    "No Scrubs trio AI",
+    "No Scrubs silver set AI video",
+    "No Scrubs dance AI",
+    "TLC-inspired No Scrubs AI video"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a No Scrubs AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Three Performers",
+          "paragraph": "Add one photo for Center, one for Left and one for Right. Use authorized JPG, PNG or WEBP images up to 5 MB each, with unobstructed features and some visible body context."
+        },
+        {
+          "heading": "2. Choose Your Resolution",
+          "paragraph": "Select 480P, 720P or 1080P for the configured 22-second routine. Review the Credits quote or One-Time Pass option and complete the photo authorization checks."
+        },
+        {
+          "heading": "3. Generate, Review and Download",
+          "paragraph": "Check the trio, close-ups and transitions in the finished result. Download through the existing account or guest-order workflow. Processing time depends on the provider and queue."
+        }
+      ]
+    },
+    {
+      "heading": "Center, Left and Right Stay With Your Cast",
+      "paragraphs": [
+        "Center is the lead in the trio formation. Left and Right refer to the positions seen by the viewer in the group shots, not the subjects’ own left and right. The prompt keeps those assignments through solo shots and camera changes.",
+        "Each subject should retain their uploaded appearance and clothing or markings. The model is instructed not to inherit the source performers’ identities, team uniforms or logos. Non-human characters keep their own anatomy with adapted gestures."
+      ]
+    },
+    {
+      "heading": "The Silver Set and Coordinated Routine",
+      "paragraphs": [
+        "The reference supplies the metallic environment, entrances, choreography, finger gestures and editing rhythm. Your uploaded subjects supply the cast, so you do not need a futuristic studio or matching outfits in your source photos.",
+        "Playback controls and interface graphics embedded in the reference are not requested as part of the scene. AI reconstruction is variable, so inspect hands, geometry and transitions before sharing."
+      ]
+    },
+    {
+      "heading": "Watch Three No Scrubs Examples",
+      "paragraphs": [
+        "The homepage card uses show1 and this page displays all three examples in equal-sized cards. Their different subjects illustrate how the same general routine can look with a new cast.",
+        "The show runtimes are approximately 21.9, 15.72 and 21.37 seconds. Watching a shorter example does not select a shorter output: generation follows the configured 22-second reference tier."
+      ]
+    },
+    {
+      "heading": "No Scrubs AI Pricing and Output",
+      "paragraphs": [
+        "The configured output is 22 seconds in 16:9. A generation costs 147 Credits at 480P, 367 Credits at 720P or 1027 Credits at 1080P. The shared quote is shown before submission.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution and does not also deduct Credits. For more group formats, explore Chipmunks Dance AI, Tiny Desk AI or Dito Ang Tingin AI."
+      ]
+    }
+  ],
+  "faqHeading": "No Scrubs AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "Three photos are required: Center, Left and Right. Upload one intended subject per photo and keep the same role order."
+    },
+    {
+      "question": "Are Left and Right based on the viewer?",
+      "answer": "Yes. They refer to the positions visible to the viewer in the trio group shots. The prompt keeps those subjects consistent through the close-ups."
+    },
+    {
+      "question": "Can I choose a different background?",
+      "answer": "This template uses the configured silver-set reference. It does not include a separate background upload or scene selector."
+    },
+    {
+      "question": "How long is the generated video?",
+      "answer": "The approximately 21.9-second reference uses the 22-second tier in 16:9. The three show videos are previews, not duration options."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "The costs are 147 / 367 / 1027 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Sign in to generate with Credits. The available One-Time Pass supports guest checkout; keep the same browser session and save your downloaded result."
+    },
+    {
+      "question": "Is this an official TLC video or an exact reproduction?",
+      "answer": "No. This is an independent AI-generated format. Likeness, choreography, hands and audio can vary. Upload authorized photos and check any third-party music or likeness rights before publishing."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task returns its reserved Credits. One-Time Pass uses its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    }
+  ]
+},
+"dito-ang-tingin-ai": {
+  "heading": "What Is the Dito Ang Tingin AI Template?",
+  "paragraphs": [
+    "Dito Ang Tingin AI brings two uploaded subjects into a playful partner-reveal scene. The foreground performer starts alone, gestures toward the camera and briefly covers the lens with a hand. When the view opens again, a partner leans into the frame from behind and joins the expressions and pointing movements. The restaurant setting and close portrait composition make the interaction feel casual and immediate. FaceOnTrend uses your photos to define the two main subjects while the reference guides the movement and reveal timing. You do not need to record your own performance or assemble a scene prompt.",
+    "Upload two separate, authorized photos in role order: Image 1 is the seated foreground lead, and Image 2 is the partner behind them. The uploaded reference and display video both measure approximately 14.19 seconds in a 9:16 frame; generation uses the fourteen-second tier. Choose 480P, 720P or 1080P and review the quote before starting. Clear photos with visible upper-body context help the model interpret clothing, hands and the leaning pose. AI likeness, gestures and sound can vary, so inspect the completed video before downloading or sharing."
+  ],
+  "aliases": [
+    "Dito Ang Tingin partner reveal",
+    "Dito Ang Tingin couple AI video",
+    "Hand-cover partner reveal AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Dito Ang Tingin AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Two Subject Photos",
+          "paragraph": "Choose one JPG, PNG or WEBP photo for each role, up to 5 MB per image. Image 1 defines the foreground lead; Image 2 defines the partner who appears behind them. Both photos are required."
+        },
+        {
+          "heading": "2. Choose Your Resolution",
+          "paragraph": "The scene uses the 14-second tier in 9:16. Select 480P, 720P or 1080P, review the Credits quote or One-Time Pass option, and complete the photo authorization checks."
+        },
+        {
+          "heading": "3. Generate and Review the Reveal",
+          "paragraph": "Watch the hand-cover transition, partner entrance and gestures in the finished result. Once available, download the video from the existing account or guest-order workflow. Processing time depends on the provider and queue."
+        }
+      ]
+    },
+    {
+      "heading": "One Photo for Each Role",
+      "paragraphs": [
+        "The foreground subject remains the lead before and after the reveal. The second photo belongs to the partner who leans into view behind the lead, rather than another copy of the foreground subject.",
+        "The model is instructed to preserve each uploaded subject’s own appearance and clothing or markings, not the source performers’ identities or recognizable outfits. Background diners remain unobtrusive fictional AI extras."
+      ]
+    },
+    {
+      "heading": "Follow the Hand-Cover Reveal",
+      "paragraphs": [
+        "The reference guides the opening solo gestures, reach toward the lens and coordinated partner moment. The second subject should join at the reveal rather than appear at the start.",
+        "The fixed portrait framing keeps the interaction close to the camera. Hands, expressions, movement and audio are generated and may differ from the example, so check the complete clip before posting."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best?",
+      "paragraphs": [
+        "Use clear, evenly lit images with one identifiable subject in each photo. Include hair, clothing and some body context where possible. Avoid heavy blur, covered features and extreme face-only crops.",
+        "People, pets, animals or illustrated characters can guide the cast. Non-human subjects should retain their own anatomy, with gestures adapted naturally. Use only photos and likenesses you are authorized to upload."
+      ]
+    },
+    {
+      "heading": "Dito Ang Tingin Output and Pricing",
+      "paragraphs": [
+        "The 14-second tier costs 93 Credits at 480P, 233 Credits at 720P or 653 Credits at 1080P. The selected quote is displayed before generation. All account-based formats share the existing Credits wallet.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also spend Credits. For another two-person scene, explore Ain’t You My Gangsta B AI or I Love The Smiths AI."
+      ]
+    }
+  ],
+  "faqHeading": "Dito Ang Tingin AI FAQ",
+  "faqs": [
+    {
+      "question": "What happens in the Dito Ang Tingin video?",
+      "answer": "The foreground lead starts alone, covers the lens with a hand and reveals a partner behind them. Both then follow the reference’s expressions and pointing gestures."
+    },
+    {
+      "question": "How many photos do I upload?",
+      "answer": "Two photos are required. Image 1 is the foreground lead; Image 2 is the partner who joins behind them. Upload one intended subject per photo."
+    },
+    {
+      "question": "When does the partner appear?",
+      "answer": "The prompt follows the reference reveal timing, so the partner is instructed to join after the hand-cover moment rather than appear from the opening frame. AI timing can vary."
+    },
+    {
+      "question": "What are the output settings?",
+      "answer": "The template uses a 14-second, 9:16 tier with 480P, 720P and 1080P options. The reference measures approximately 14.19 seconds."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "A generation costs 93 / 233 / 653 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass is an alternative for one generation at any supported resolution."
+    },
+    {
+      "question": "Can I create it without an account?",
+      "answer": "The available One-Time Pass supports guest checkout. Credits generation requires sign-in. Keep the same browser session for guest orders and save the completed video locally."
+    },
+    {
+      "question": "Will the result match the example exactly?",
+      "answer": "No exact match is guaranteed. Your photos guide the cast and the reference guides movement and framing, but likeness, hands, expressions, audio and transition timing may vary."
+    },
+    {
+      "question": "What happens after a failed generation?",
+      "answer": "A definitively failed Credits task returns its reserved Credits through the existing failure flow. One-Time Pass uses its separate entitlement and retry workflow; payment refunds follow the Refund Policy."
+    }
+  ]
+},
+"aint-you-my-gangsta-b-ai": {
+  "heading": "What Is the Ain’t You My Gangsta B Trend?",
+  "paragraphs": [
+    "Ain’t You My Gangsta B turns a short question-and-answer exchange into a playful two-person video. The asker delivers the questions with a serious expression while the second subject supplies the punchline: enthusiastic agreement in the Yes version or repeated refusal in the No version. FaceOnTrend lets you choose between those two moods and upload a separate photo for each role. You do not need to record a conversation, arrange a location or write a performance prompt. The selected reference guides the scene, gestures and response timing.",
+    "Upload two clear, authorized photos in order: Image 1 is the asker and Image 2 is the answerer. Both references are portrait 9:16 clips of approximately 10.2 seconds, and generation uses the ten-second pricing tier. The Yes version follows an outdoor boat scene; No follows an indoor exchange. Choose 480P, 720P or 1080P and review the quote before generating. Three show videos are available as examples, but the Yes and No choices determine the actual reference submitted. AI expressions, likeness, motion and sound can vary, so watch the complete result before sharing."
+  ],
+  "aliases": [
+    "Aint You My Gangsta",
+    "Ain’t You My Gangsta B Yes",
+    "Ain’t You My Gangsta B No",
+    "Ain’t You My Gangsta couple trend"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make an Ain’t You My Gangsta B AI Video",
+      "subsections": [
+        {
+          "heading": "1. Choose Yes or No",
+          "paragraph": "Select the response before adding photos. Yes follows affirmative nods and enthusiastic answers; No follows head shakes and refusal. Each choice uses its own reference and response instructions."
+        },
+        {
+          "heading": "2. Upload the Asker and Answerer",
+          "paragraph": "Add two separate JPG, PNG or WEBP images up to 5 MB each. Image 1 defines the asker and Image 2 the answerer. Use clear features and some visible clothing or body context."
+        },
+        {
+          "heading": "3. Generate and Download",
+          "paragraph": "Choose a supported resolution, review the displayed cost and confirm the photo permissions. Once generation completes, review both subjects, response timing and audio, then download the result."
+        }
+      ]
+    },
+    {
+      "heading": "Yes or No: Pick Your Response",
+      "paragraphs": [
+        "The Yes scene follows the outdoor sunset and boat reference. The uploaded pair keep their assigned roles while the answerer responds positively.",
+        "The No scene follows the indoor reference, with head shakes and a different reaction from the asker. Changing the choice changes both the reference and the corresponding generation instructions."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best?",
+      "paragraphs": [
+        "Choose evenly lit photos with one identifiable subject in each image. Avoid blur, covered features and extreme face-only crops that leave little clothing or body context. Upload only subjects you are authorized to depict.",
+        "The model is instructed to preserve the uploaded subjects rather than the reference cast. Non-human subjects retain their species and anatomy, with gestures adapted naturally. Generated mouths, hands and expressions can vary."
+      ]
+    },
+    {
+      "heading": "Output and Pricing",
+      "paragraphs": [
+        "Both versions use a 10-second, 9:16 output tier. The costs are 67 Credits at 480P, 167 at 720P or 467 at 1080P. The selected version does not add a surcharge.",
+        "The $9.99 One-Time Pass covers one selected version at any supported resolution and does not also spend wallet Credits. For another two-person scene, explore I Love The Smiths AI or End of Watch AI."
+      ]
+    }
+  ],
+  "faqHeading": "Ain’t You My Gangsta B AI FAQ",
+  "faqs": [
+    {
+      "question": "What is Ain’t You My Gangsta B?",
+      "answer": "It is a call-and-response meme in which an asker delivers questions and the answerer agrees or refuses. This page offers separate Yes and No reference versions."
+    },
+    {
+      "question": "How many photos are required?",
+      "answer": "Two photos are required. Image 1 is the asker; Image 2 is the answerer. Keep the order consistent in both versions."
+    },
+    {
+      "question": "What changes when I select No?",
+      "answer": "The generator uses the indoor No reference and negative-response instructions instead of the outdoor Yes scene. The duration and resolution prices stay the same."
+    },
+    {
+      "question": "How long is the video?",
+      "answer": "Both versions use the 10-second tier in a 9:16 frame. The references measure approximately 10.215 seconds for Yes and 10.238 seconds for No."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "A generation costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one version at any supported resolution."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "Sign in for Credits. The available One-Time Pass supports guest checkout; keep the same browser session to access your order and download your result."
+    },
+    {
+      "question": "Will the sound and expressions be identical?",
+      "answer": "Exact dialogue, audio and lip-sync are not guaranteed. The selected reference guides timing and actions, but AI results can vary. Review the complete result before posting."
+    },
+    {
+      "question": "What if generation fails?",
+      "answer": "A definitively failed Credits task releases its reserved Credits. One-Time Pass uses its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    }
+  ]
+},
 "shut-up-stormzy-ai": {
   "heading": "What Is the Shut Up Stormzy AI Trend?",
   "paragraphs": [

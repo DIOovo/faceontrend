@@ -22,14 +22,14 @@ export function ReferenceVersionGenerator({ versions, ...generatorProps }: Omit<
   return <div className="space-y-4">
     <div className="generator-version-selector rounded-2xl border border-zinc-700 bg-zinc-900/60 p-4">
       <label className="block text-sm font-semibold text-zinc-200">{promptOnly ? "Scene version" : "Reference version"}
-        <select aria-label="Reference version" value={selected.id} disabled={busy} onChange={(event) => {
+        <select data-template-change="template_reference_change" aria-label="Reference version" value={selected.id} disabled={busy} onChange={(event) => {
           sessionStorage.setItem(storageKey, event.target.value);
           window.dispatchEvent(new Event("reference-version-change"));
         }} className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-100">
           {versions.map(version => <option key={version.id} value={version.id}>{version.label}</option>)}
         </select>
       </label>
-      <p className="mt-3 text-xs leading-relaxed text-zinc-400">{promptOnly ? `Choose your scene before adding a photo. Output: ${selected.duration}s · 9:16. The example is a preview only; generation uses your photo and the selected scene prompt, with no reference video.` : `Choose your reference before adding a photo. The original ${selected.measuredSeconds}s clip keeps its 16:9 frame and side bars. Pricing uses the 4-second minimum.`}</p>
+      <p className="mt-3 text-xs leading-relaxed text-zinc-400">{promptOnly ? `Choose your scene before adding a photo. Output: ${selected.duration}s · 9:16. The example is a preview only; generation uses your photo and the selected scene prompt, with no reference video.` : `Choose your reference before adding a photo. ${generatorProps.templateId === "aint-you-my-gangsta-b-ai" ? `Choose Yes or No. Image 1 asks; Image 2 answers. Output: 10s · 9:16. Reference: ${selected.measuredSeconds}s.` : `The original ${selected.measuredSeconds}s clip keeps its 16:9 frame and side bars. Pricing uses the 4-second minimum.`}`}</p>
 
     </div>
     <GeneratorTool key={selected.id} {...generatorProps} templateId={selected.id} duration={selected.duration} supportedDurations={[selected.duration]} onBusyChange={setBusy}/>

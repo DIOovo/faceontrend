@@ -12,6 +12,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 640,
     "height": 1138
   },
+  "/posters/aint-you-my-gangsta-b-ai-2.webp": {
+    "width": 640,
+    "height": 1138
+  },
+  "/posters/aint-you-my-gangsta-b-ai-3.webp": {
+    "width": 640,
+    "height": 1138
+  },
+  "/posters/aint-you-my-gangsta-b-ai.webp": {
+    "width": 640,
+    "height": 1138
+  },
   "/posters/bad-times-ai.webp": {
     "width": 640,
     "height": 1138
@@ -64,6 +76,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 160,
     "height": 160
   },
+  "/posters/christmas-pajama-dance-ai-2.webp": {
+    "width": 640,
+    "height": 1138
+  },
+  "/posters/christmas-pajama-dance-ai-3.webp": {
+    "width": 640,
+    "height": 1138
+  },
+  "/posters/christmas-pajama-dance-ai.webp": {
+    "width": 640,
+    "height": 1138
+  },
   "/posters/closing-door-prank-ai.webp": {
     "width": 720,
     "height": 1280
@@ -84,6 +108,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1280
   },
+  "/posters/dancing-dog-pool-party-ai.webp": {
+    "width": 576,
+    "height": 1024
+  },
   "/posters/dime-dime-baby-ai-v2.webp": {
     "width": 640,
     "height": 1138
@@ -91,6 +119,22 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/dime-dime-baby-ai.webp": {
     "width": 640,
     "height": 1138
+  },
+  "/posters/dito-ang-tingin-ai.webp": {
+    "width": 576,
+    "height": 1024
+  },
+  "/posters/drake-hotline-bling-ai-2.webp": {
+    "width": 640,
+    "height": 360
+  },
+  "/posters/drake-hotline-bling-ai-3.webp": {
+    "width": 640,
+    "height": 360
+  },
+  "/posters/drake-hotline-bling-ai.webp": {
+    "width": 474,
+    "height": 1028
   },
   "/posters/end-of-watch-ai.webp": {
     "width": 640,
@@ -203,6 +247,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/my-ride-is-here-crash.webp": {
     "width": 1920,
     "height": 1080
+  },
+  "/posters/no-scrubs-ai-2.webp": {
+    "width": 640,
+    "height": 484
+  },
+  "/posters/no-scrubs-ai-3.webp": {
+    "width": 640,
+    "height": 480
+  },
+  "/posters/no-scrubs-ai.webp": {
+    "width": 640,
+    "height": 476
   },
   "/posters/schooling-seniors-ai-2.webp": {
     "width": 576,

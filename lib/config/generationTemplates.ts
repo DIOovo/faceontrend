@@ -1731,4 +1731,320 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 1
 },
+{
+  "id": "aint-you-my-gangsta-b-ai",
+  "display": {
+    "order": 40,
+    "publishedAt": "2026-11-11T11:09:22+08:00",
+    "updatedAt": "2026-11-11T11:09:22+08:00",
+    "title": "Ain’t You My Gangsta B AI",
+    "pageTitle": "Ain’t You My Gangsta B AI Video Generator",
+    "seoTitle": "Ain’t You My Gangsta B AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create an Ain’t You My Gangsta B AI video from two photos. Choose Yes or No, assign the asker and answerer, and generate a 10-second 9:16 scene.",
+    "heroDescription": "Two photos. One question. Your choice of Yes or No. Bring your pair into the Ain’t You My Gangsta B call-and-response trend.",
+    "shortTitle": "Gangsta B",
+    "category": "Call-and-response meme",
+    "description": "Two photos become the asker and answerer in a Yes or No lip-sync scene.",
+    "collection": "Comedy",
+    "tone": "blue",
+    "posterUrl": "/posters/aint-you-my-gangsta-b-ai.webp",
+    "showFile": "Ain’tYouMyGangstaBshow1.mp4"
+  },
+  "title": {
+    "en": "Ain’t You My Gangsta B",
+    "es": "Ain’t You My Gangsta B",
+    "de": "Ain’t You My Gangsta B",
+    "it": "Ain’t You My Gangsta B"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Ain't You My Gangsta B two-subject call-and-response scene. @Image1 is the foreground asker who mouths the questions; @Image2 is the person behind or beside them who gives the answers. Keep these roles consistent. Use @Video1 for scene layout, camera framing, gestures, head movements, expressions, conversation rhythm and timing. Preserve both uploaded subjects' own recognizable features, hair, clothing or markings, proportions and visual styles, not the reference cast's identities or outfits. Pets, animals or illustrated characters retain their species and anatomy with naturally adapted gestures. Keep exactly these two main subjects, without duplicated people or unrelated cast. No added captions, logos, watermarks or unrelated scenes. Follow the Yes reference: the answering subject agrees enthusiastically with the same nods and affirmative response beats as @Video1. Preserve the outdoor sunset and boat setting of this version.",
+  "durationSeconds": [
+    10
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "Ain’tYouMyGangstaB/Ain’tYouMyGangstaBreferenceyes.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2,
+  "referenceVersions": [
+    {
+      "id": "aint-you-my-gangsta-b-ai",
+      "label": "Yes",
+      "reference": "Ain’tYouMyGangstaB/Ain’tYouMyGangstaBreferenceyes.mp4",
+      "prompt": "Create a new Ain't You My Gangsta B two-subject call-and-response scene. @Image1 is the foreground asker who mouths the questions; @Image2 is the person behind or beside them who gives the answers. Keep these roles consistent. Use @Video1 for scene layout, camera framing, gestures, head movements, expressions, conversation rhythm and timing. Preserve both uploaded subjects' own recognizable features, hair, clothing or markings, proportions and visual styles, not the reference cast's identities or outfits. Pets, animals or illustrated characters retain their species and anatomy with naturally adapted gestures. Keep exactly these two main subjects, without duplicated people or unrelated cast. No added captions, logos, watermarks or unrelated scenes. Follow the Yes reference: the answering subject agrees enthusiastically with the same nods and affirmative response beats as @Video1. Preserve the outdoor sunset and boat setting of this version.",
+      "showFile": "Ain’tYouMyGangstaBshow3.mp4",
+      "posterUrl": "/posters/aint-you-my-gangsta-b-ai-3.webp",
+      "duration": 10,
+      "measuredSeconds": 10.215
+    },
+    {
+      "id": "aint-you-my-gangsta-b-ai-no",
+      "label": "No",
+      "reference": "Ain’tYouMyGangstaB/Ain’tYouMyGangstaBreferenceno.mp4",
+      "prompt": "Create a new Ain't You My Gangsta B two-subject call-and-response scene. @Image1 is the foreground asker who mouths the questions; @Image2 is the person behind or beside them who gives the answers. Keep these roles consistent. Use @Video1 for scene layout, camera framing, gestures, head movements, expressions, conversation rhythm and timing. Preserve both uploaded subjects' own recognizable features, hair, clothing or markings, proportions and visual styles, not the reference cast's identities or outfits. Pets, animals or illustrated characters retain their species and anatomy with naturally adapted gestures. Keep exactly these two main subjects, without duplicated people or unrelated cast. No added captions, logos, watermarks or unrelated scenes. Follow the No reference: the answering subject shakes their head and declines at the same response beats as @Video1, while the asker reacts. Preserve this version's indoor room and handheld camera style. Do not turn the negative answers into affirmative nods.",
+      "showFile": "Ain’tYouMyGangstaBshow2.mp4",
+      "posterUrl": "/posters/aint-you-my-gangsta-b-ai-2.webp",
+      "duration": 10,
+      "measuredSeconds": 10.238
+    }
+  ]
+},
+{
+  "id": "dito-ang-tingin-ai",
+  "display": {
+    "order": 41,
+    "publishedAt": "2026-11-11T11:26:44+08:00",
+    "updatedAt": "2026-11-11T11:26:44+08:00",
+    "title": "Dito Ang Tingin AI",
+    "pageTitle": "Dito Ang Tingin AI Video Generator",
+    "seoTitle": "Dito Ang Tingin AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Dito Ang Tingin AI video from two photos. Recreate the hand-cover reveal and partner gestures in a 14-second 9:16 clip at 480P, 720P or 1080P.",
+    "heroDescription": "Two photos, a hand over the lens and a partner reveal. Bring your pair into the Dito Ang Tingin scene without filming the performance.",
+    "shortTitle": "Tingin",
+    "category": "Partner reveal",
+    "description": "Two photos become the foreground performer and the partner leaning into a playful café scene.",
+    "collection": "Dance & music",
+    "tone": "rose",
+    "posterUrl": "/posters/dito-ang-tingin-ai.webp",
+    "showFile": "DitoAngTinginshow.mp4"
+  },
+  "title": {
+    "en": "Dito Ang Tingin",
+    "es": "Dito Ang Tingin",
+    "de": "Dito Ang Tingin",
+    "it": "Dito Ang Tingin"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Dito Ang Tingin two-subject performance using @Image1 as the seated foreground lead and @Image2 as the partner behind them who leans into view. Keep these role assignments consistent throughout. Use @Video1 only for the restaurant setting, fixed portrait camera, opening solo gestures, hand covering the lens, partner reveal, coordinated expressions, pointing gestures and scene timing. Preserve both uploaded subjects' own recognizable features, hairstyles, clothing or markings, body proportions and visual styles rather than the source performers' identities or recognizable outfits. The partner joins at the reference's reveal moment, not earlier or in an unrelated scene. Keep hands and arm positions coherent as the lead reaches toward the lens and both subjects perform together. Pets, animals and illustrated characters retain their species and anatomy with gestures adapted naturally to their own limbs. Any background diners are newly generated fictional extras unrelated to source people; keep them unobtrusive. Do not duplicate either uploaded subject or add extra main performers, unrelated cuts, captions, logos or watermarks.",
+  "durationSeconds": [
+    14
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "14": "DitoAngTinginshow/DitoAngTinginreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "no-scrubs-ai",
+  "display": {
+    "order": 42,
+    "publishedAt": "2026-11-11T12:14:09+08:00",
+    "updatedAt": "2026-11-11T12:14:09+08:00",
+    "title": "No Scrubs AI",
+    "pageTitle": "No Scrubs AI Video Generator",
+    "seoTitle": "No Scrubs AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a No Scrubs AI video from three photos. Assign Center, Left and Right, then recreate a silver-set trio performance at 480P, 720P or 1080P.",
+    "heroDescription": "Your trio. The silver set. The No Scrubs routine. Upload three photos and turn your group into the performers without filming the choreography.",
+    "shortTitle": "No Scrubs",
+    "category": "Silver-set trio",
+    "description": "Three uploaded subjects perform coordinated choreography and close-up gestures on a futuristic silver set.",
+    "collection": "Dance & music",
+    "tone": "slate",
+    "posterUrl": "/posters/no-scrubs-ai.webp",
+    "showFile": "NoScrubsshow1.mp4"
+  },
+  "title": {
+    "en": "No Scrubs",
+    "es": "No Scrubs",
+    "de": "No Scrubs",
+    "it": "No Scrubs"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new No Scrubs three-subject music-video-style performance. @Image1 is the center lead, @Image2 is the performer on the viewer's left in the group shots, and @Image3 is the performer on the viewer's right. Preserve these assignments across all group shots, solo close-ups, entrances, finger gestures, turns and overhead views. Use @Video1 only for the futuristic silver set, camera cuts, choreography, movement timing and scene composition. Preserve each uploaded subject's own recognizable features, hair, clothing or markings, body proportions and visual style rather than source faces, basketball uniforms, team logos or recognizable outfits. Pets, animals and illustrated characters retain their species and anatomy, with naturally adapted gestures. Keep exactly three main performers without duplicates or unrelated additional cast. Maintain coherent hands, limbs and silver-set geometry throughout the edits. Do not reproduce playback controls, countdowns, volume icons, interface graphics, captions, logos or watermarks embedded in the reference. Do not add unrelated scenes or extra cuts.",
+  "durationSeconds": [
+    22
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "22": "NoScrubs/NoScrubsshowreference16x9.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 3,
+  "maxPhotos": 3
+},
+{
+  "id": "drake-hotline-bling-ai",
+  "display": {
+    "order": 43,
+    "publishedAt": "2026-11-11T14:54:47+08:00",
+    "updatedAt": "2026-11-11T14:54:47+08:00",
+    "title": "Drake Hotline Bling AI",
+    "pageTitle": "Drake Hotline Bling AI Video Generator",
+    "seoTitle": "Drake Hotline Bling AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Drake Hotline Bling AI video from two photos. Assign Main and Supporting positions for an 18-second light-box dance at 480P, 720P or 1080P.",
+    "heroDescription": "Two photos step into the light-box room. Give the Main and Supporting positions their own look and follow the Hotline Bling dance through changing colors and cuts.",
+    "shortTitle": "Hotline",
+    "category": "Light-box dance",
+    "description": "Two uploaded subjects take the Main and Supporting roles in an alternating light-box dance sequence.",
+    "collection": "Dance & music",
+    "tone": "violet",
+    "posterUrl": "/posters/drake-hotline-bling-ai.webp",
+    "showFile": "hotlineblingshow1.mp4"
+  },
+  "title": {
+    "en": "Drake Hotline Bling",
+    "es": "Drake Hotline Bling",
+    "de": "Drake Hotline Bling",
+    "it": "Drake Hotline Bling"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Hotline Bling-inspired dance sequence with two distinct uploaded subjects. @Image1 is the Main position: the performer featured in the opening light-box room and its returning shots. @Image2 is the Supporting position: the alternate performer featured in the intervening close-ups and dance shots. Use @Video1 only for the light-box architecture, changing room colors, dance gestures, steps, poses, camera framing, cuts and timing. Keep the two subjects assigned to their respective reference roles across every shot. Follow the reference's alternating appearances; do not force both subjects into every frame. Preserve each uploaded subject's own recognizable features, hairstyle, clothing or markings, proportions and visual style, rather than the source cartoon characters' identities, anatomy, colors or outfits. A human stays human; pets, animals and illustrated characters retain their own species and anatomy, with naturally adapted dance gestures. Maintain coherent limbs, room geometry, lighting and identity across the color and camera changes. No extra cast, duplicate subjects, unrelated scenes, captions, logos or watermarks.",
+  "durationSeconds": [
+    18
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "18": "hotlinebling/hotlineblingshowreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "christmas-pajama-dance-ai",
+  "display": {
+    "order": 44,
+    "publishedAt": "2026-11-11T15:14:54+08:00",
+    "updatedAt": "2026-11-11T15:14:54+08:00",
+    "title": "Christmas Pajama Dance AI",
+    "pageTitle": "Christmas Pajama Dance AI Video Generator",
+    "seoTitle": "Christmas Pajama Dance AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Christmas Pajama Dance AI video from two photos. Dress your pair in festive pajamas for a 15-second 9:16 routine at 480P, 720P or 1080P.",
+    "heroDescription": "Your pair, festive pajamas and a Christmas dance. Upload two photos and bring your dancers into the holiday routine without filming it yourself.",
+    "shortTitle": "Pajamas",
+    "category": "Holiday partner dance",
+    "description": "Two uploaded subjects perform a coordinated holiday routine in matching festive pajamas.",
+    "collection": "Dance & music",
+    "tone": "rose",
+    "posterUrl": "/posters/christmas-pajama-dance-ai.webp",
+    "showFile": "ChristmasPajamaDanceshow1.mp4"
+  },
+  "title": {
+    "en": "Christmas Pajama Dance",
+    "es": "Christmas Pajama Dance",
+    "de": "Christmas Pajama Dance",
+    "it": "Christmas Pajama Dance"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Christmas Pajama Dance with exactly two distinct uploaded subjects. @Image1 is the dancer on the viewer's left in the opening frame; @Image2 is the dancer on the viewer's right. Keep their role assignments and identities consistent throughout the routine. Use @Video1 only for the full-body portrait camera, bright holiday home, Christmas decorations, coordinated steps, knee lifts, arm gestures, partner rhythm, expressions and scene timing. Preserve each uploaded subject's own recognizable face or features, hairstyle, body proportions, species and visual style. Dress both subjects in matching festive pajamas with a light base and red-and-green holiday details inspired by the reference. Do not inherit the source dancers' identities. People stay human; pets, animals and illustrated characters retain their species and anatomy, with naturally adapted gestures and pajamas that fit their own bodies. Keep exactly these two dancers, full bodies and coherent hands and feet, without duplicate subjects or extra background performers. Keep the reference's consistent camera and scene continuity. Do not add unrelated cuts, captions, logos or watermarks.",
+  "durationSeconds": [
+    15
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "15": "ChristmasPajamaDance/ChristmasPajamaDanceshowreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "dancing-dog-pool-party-ai",
+  "display": {
+    "order": 45,
+    "publishedAt": "2026-11-11T15:57:32+08:00",
+    "updatedAt": "2026-11-11T15:57:32+08:00",
+    "title": "Dancing Dog Pool Party AI",
+    "pageTitle": "Dancing Dog Pool Party AI Video Generator",
+    "seoTitle": "Dancing Dog Pool Party AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Dancing Dog Pool Party AI video from one pet photo. Recreate the nighttime poolside routine with pink goggles and floaties at 480P, 720P or 1080P.",
+    "heroDescription": "One pet photo. Pink goggles. Pool-party energy. Make your pet the lead dancer beside the glowing pool without filming a routine yourself.",
+    "shortTitle": "Pool Party",
+    "category": "Pet pool-party dance",
+    "description": "One pet photo becomes the lead in a playful nighttime poolside dance with pink swim accessories.",
+    "collection": "Dance & music",
+    "tone": "rose",
+    "posterUrl": "/posters/dancing-dog-pool-party-ai.webp",
+    "showFile": "DogPoolPartyshow.mp4"
+  },
+  "title": {
+    "en": "Dancing Dog Pool Party",
+    "es": "Dancing Dog Pool Party",
+    "de": "Dancing Dog Pool Party",
+    "it": "Dancing Dog Pool Party"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new playful Dancing Dog Pool Party video with the subject from @Image1 as the single main dancer. Use @Video1 only for the nighttime backyard pool, glowing water, string lights, camera movement, opening approach, stepping and paw gestures, turn, playful side-to-side movement and scene timing. Preserve the uploaded pet's own recognizable breed, species, face, ears, fur or markings, body proportions and visual style rather than inheriting the reference pug's identity. Give the main pet pink swimming goggles, arm floaties and a playful pink pool-party outfit fitted naturally to its own anatomy. Adapt the reference's upright dance movements safely and naturally to the uploaded animal's limbs; do not turn it into an unrelated human. Keep the two watching puppies and background party guests as new fictional AI extras unrelated to the source cast. Do not duplicate the uploaded pet into the background. Keep coherent paws, goggles, floaties, water and ground contact. Do not add unrelated cuts, captions, logos or watermarks. Keep the scene lighthearted and non-explicit.",
+  "durationSeconds": [
+    13
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "13": "DogPoolParty/DogPoolPartyreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
 ];

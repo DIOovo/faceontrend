@@ -98,6 +98,12 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "dancing-dog-pool-party-ai": { durationSeconds: [13], creditsByResolution: { "480P": 87, "720P": 217, "1080P": 607 } },
+  "christmas-pajama-dance-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
+  "drake-hotline-bling-ai": { durationSeconds: [18], creditsByResolution: { "480P": 120, "720P": 300, "1080P": 840 } },
+  "no-scrubs-ai": { durationSeconds: [22], creditsByResolution: { "480P": 147, "720P": 367, "1080P": 1027 } },
+  "dito-ang-tingin-ai": { durationSeconds: [14], creditsByResolution: { "480P": 93, "720P": 233, "1080P": 653 } },
+  "aint-you-my-gangsta-b-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "shut-up-stormzy-ai": { durationSeconds: [26], creditsByResolution: { "480P": 173, "720P": 433, "1080P": 1213 } },
   "the-office-car-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
   "schooling-seniors-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
