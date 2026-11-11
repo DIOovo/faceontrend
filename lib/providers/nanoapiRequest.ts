@@ -16,6 +16,7 @@ export function nanoApiPromptForTemplate(
   if (template.id === "dito-ang-tingin-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "drake-hotline-bling-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "christmas-pajama-dance-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "celebrity-red-carpet-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "dancing-dog-pool-party-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.nanoApiModel === "seedance-2.5") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "wassup-in-a-minute-ai" || findReferenceVersion(template.id)?.parent.id === "wassup-in-a-minute-ai") return template.wan3Prompt?.trim() || undefined;

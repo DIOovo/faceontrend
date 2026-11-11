@@ -76,6 +76,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === "celebrity-red-carpet-ai") return "Upload one photo of a person or pet. This subject is the star exiting the car and the subject of the fan-held portraits. The result uses the 10-second 9:16 format at 480P / 720P / 1080P.";
   if (template.id === "dancing-dog-pool-party-ai") return "Upload one clear photo of the main pet. The watching puppies and guests are new fictional AI extras. The reference is approximately 13.4 seconds in 9:16; pricing uses the 13-second tier at 480P / 720P / 1080P.";
   if (template.id === "christmas-pajama-dance-ai") return "Upload two photos. Image 1 is the left dancer and Image 2 is the right dancer, viewed from the opening frame. Both are required. The reference is 15 seconds in 9:16; choose 480P / 720P / 1080P. The prompt adds matching festive pajamas.";
   if (template.id === "drake-hotline-bling-ai") return "Upload two photos: Main position for the opening performer, Supporting position for the alternate performer. Roles stay consistent through the reference cuts. The approximately 18.04-second reference uses an 18-second, 16:9 tier at 480P / 720P / 1080P.";

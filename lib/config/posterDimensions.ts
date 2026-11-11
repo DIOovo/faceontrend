@@ -60,6 +60,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1280
   },
+  "/posters/celebrity-red-carpet-ai.webp": {
+    "width": 576,
+    "height": 1024
+  },
   "/posters/chipmunks-center.webp": {
     "width": 160,
     "height": 160

@@ -23,6 +23,101 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"celebrity-red-carpet-ai": {
+  "heading": "What Is the Celebrity Red Carpet AI Trend?",
+  "paragraphs": [
+    "Celebrity Red Carpet AI turns one photo into a glamorous arrival outside a nighttime premiere. A car door opens, your chosen subject steps onto the carpet and camera flashes light up the crowd. Fans behind the barriers hold printed portraits of the arriving star, so the scene feels like a personal celebrity moment. On FaceOnTrend, that star can be a person or a pet. The uploaded photo guides the lead identity while the reference supplies the entrance, movement, setting and camera progression. You do not need to film a real event, arrange an audience or dress your pet for a photo shoot.",
+    "The important detail is consistency: the subject leaving the car and the portraits held by fans should depict the same person or animal. The prompt explicitly requests matching faces, species and recognizable features in foreground prints and background pictures. Supporting spectators and security remain fictional extras rather than more copies of your subject. Upload one clear, authorized photo, choose 480P, 720P or 1080P and check the displayed quote. The supplied video is approximately ten seconds in vertical 9:16. AI likeness, printed portraits, clothing and hands can vary, so review the finished video before sharing it."
+  ],
+  "aliases": [
+    "Celebrity red carpet AI",
+    "AI red carpet entrance",
+    "Pet celebrity red carpet",
+    "Dog red carpet AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Celebrity Red Carpet AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Star",
+          "paragraph": "Add one clear JPG, PNG or WEBP photo up to 5 MB. Choose a person or pet you are authorized to depict, with visible facial features and some body context."
+        },
+        {
+          "heading": "2. Select Resolution and Generate",
+          "paragraph": "Choose 480P, 720P or 1080P for the ten-second 9:16 scene. Review the Credits quote or One-Time Pass option and confirm the photo permissions."
+        },
+        {
+          "heading": "3. Check the Portraits and Download",
+          "paragraph": "Review the car entrance, lead identity and fan-held pictures throughout the result. Download through the existing account or guest-order flow."
+        }
+      ]
+    },
+    {
+      "heading": "One Star, Matching Fan Portraits",
+      "paragraphs": [
+        "The generation prompt assigns your uploaded subject to the star exiting the vehicle. Every fan-held portrait is instructed to depict that same subject, including close-up prints near the camera.",
+        "A dog upload should produce that dog in the arrival and printed portraits; a person upload should produce that person instead. The original reference animal should not remain in the portraits. Printed-image accuracy is requested rather than guaranteed, so inspect small background pictures as well as the lead."
+      ]
+    },
+    {
+      "heading": "A Red-Carpet Entrance for People and Pets",
+      "paragraphs": [
+        "Use your own portrait, an authorized friend’s photo or a clear pet photo. The prompt preserves the subject’s own species and recognizable features while adapting formal clothing and movement to the scene.",
+        "Photographers, fans and security are fictional supporting characters. No separate crowd photos, outfit selector or background upload are required."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best?",
+      "paragraphs": [
+        "Choose even lighting, sharp details and unobstructed eyes. Wider photos give the model more information about build, fur and proportions than tightly cropped faces.",
+        "Avoid multiple competing subjects, strong filters and heavy blur. For pets, make the ears, muzzle and markings easy to see. Review AI-generated hands, paws and accessories before publishing."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Pricing",
+      "paragraphs": [
+        "The supplied show and reference measure approximately 10.05 seconds in 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without also deducting Credits. Explore Flamingo Float AI or Dancing Dog Pool Party AI for other playful scenes."
+      ]
+    }
+  ],
+  "faqHeading": "Celebrity Red Carpet AI FAQ",
+  "faqs": [
+    {
+      "question": "Can I use a person or a pet?",
+      "answer": "Yes. Upload one clear photo of your chosen person or pet. That subject is assigned to the star leaving the car."
+    },
+    {
+      "question": "Will the fans hold pictures of my uploaded subject?",
+      "answer": "The prompt explicitly requests the same uploaded subject in every printed fan portrait, with matching face, species and features. AI can still make mistakes in small pictures, so check the result."
+    },
+    {
+      "question": "Do I need to upload photos of the crowd?",
+      "answer": "No. Fans, photographers and security are fictional AI extras. One photo defines the arriving star."
+    },
+    {
+      "question": "How long is the video?",
+      "answer": "The reference is approximately 10.05 seconds in vertical 9:16. Pricing uses the ten-second tier, with 480P, 720P and 1080P available."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "Choose 67 / 167 / 467 Credits at 480P / 720P / 1080P, or a $9.99 One-Time Pass for one generation at any supported resolution."
+    },
+    {
+      "question": "Can I buy without an account?",
+      "answer": "Guest checkout is available for One-Time Pass. Credits generation requires sign-in. Keep the same browser session for guest orders."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task returns its reserved Credits through the existing failure flow. One-Time Pass follows its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for red-carpet videos?",
+      "answer": "FaceOnTrend provides a dedicated one-photo workflow, a visible example and resolution-based quotes. It specifically prompts matching fan portraits for your chosen person or pet; review the result because AI likeness and detail can vary."
+    }
+  ]
+},
 "dancing-dog-pool-party-ai": {
   "heading": "What Is the Dancing Dog Pool Party AI Trend?",
   "paragraphs": [

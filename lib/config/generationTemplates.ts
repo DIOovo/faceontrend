@@ -2047,4 +2047,53 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 1
 },
+{
+  "id": "celebrity-red-carpet-ai",
+  "display": {
+    "order": 46,
+    "publishedAt": "2026-11-11T19:51:29+08:00",
+    "updatedAt": "2026-11-11T19:51:29+08:00",
+    "title": "Celebrity Red Carpet AI",
+    "pageTitle": "Celebrity Red Carpet AI Video Generator",
+    "seoTitle": "Celebrity Red Carpet AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Celebrity Red Carpet AI video from one person or pet photo. Step out of a car as fans hold matching portraits, in 9:16 at 480P, 720P or 1080P.",
+    "heroDescription": "Make your person or pet the star of a red-carpet arrival, with camera flashes and fans holding portraits of the same subject.",
+    "shortTitle": "Red Carpet",
+    "category": "Red-carpet arrival",
+    "description": "One person or pet steps out of the car to a crowd holding their matching portraits.",
+    "collection": "Cinematic",
+    "tone": "amber",
+    "posterUrl": "/posters/celebrity-red-carpet-ai.webp",
+    "showFile": "dogCelebrityRedCarpetshow.mp4"
+  },
+  "title": {
+    "en": "Celebrity Red Carpet",
+    "es": "Celebrity Red Carpet",
+    "de": "Celebrity Red Carpet",
+    "it": "Celebrity Red Carpet"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a cinematic Celebrity Red Carpet arrival video starring the single subject from @Image1 exiting the car. Use @Video1 only for the action timing, car-door opening, red-carpet walk, paparazzi flashes, crowd arrangement, camera movement and shot progression. @Image1 may depict a person or a pet: preserve the uploaded subject's own identity, face, hair or fur, breed, species, markings and recognizable proportions throughout. A pet remains that same recognizable animal, with formal clothing and upright actions adapted naturally to its anatomy. The uploaded subject is the star emerging from the car, never a spectator or bodyguard. Every printed portrait, photograph, poster or fan sign depicting a subject must show this exact same uploaded star with matching facial features and species, including foreground close-up prints and background fan-held photos. These are flat printed portraits of the star, not additional living copies. Do not retain the original reference dog's identity in the star or any fan portrait when another subject is uploaded. Keep supporting spectators, photographers and security as new fictional AI extras, distinct from the star; never duplicate the star into the live crowd. Keep the entrance, walk and any fan interaction coherent across shots. Maintain cinematic nighttime lighting, formal red-carpet atmosphere and realistic flashes. Do not introduce real event branding, celebrity cameos, captions, logos or watermarks.",
+  "durationSeconds": [
+    10
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "dogCelebrityRedCarpet/dogCelebrityRedCarpetshowreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
 ];
