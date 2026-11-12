@@ -1637,15 +1637,15 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "display": {
     "order": 38,
     "publishedAt": "2026-11-10T00:00:02+08:00",
-    "updatedAt": "2026-11-10T00:03:46+08:00",
-    "title": "The Office Car AI",
-    "pageTitle": "The Office Car AI Video Generator",
-    "seoTitle": "The Office Car AI Video Generator | FaceOnTrend",
-    "seoDescription": "Create The Office Car AI video from three photos. Assign the driver, front passenger and back-seat passenger in an awkward snack-reaching comedy scene.",
-    "heroDescription": "Three photos, one bag of chips and an awkward reach. Create a car comedy scene with your own driver, front passenger and back-seat passenger.",
-    "shortTitle": "Car",
+    "updatedAt": "2026-11-12T16:52:06+08:00",
+    "title": "Careless Whisper Car AI",
+    "pageTitle": "Careless Whisper Car AI Video Generator",
+    "seoTitle": "Careless Whisper Car AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Careless Whisper Car AI video from three photos. Cast the driver, front passenger and back-seat snack thief in a 15-second car staring contest.",
+    "heroDescription": "Three friends, a disappearing bag of chips and one awkward stare. Cast your own Careless Whisper Car scene from three photos.",
+    "shortTitle": "Careless Whisper",
     "category": "Car snack comedy",
-    "description": "Three subjects take the driver, front passenger and back-seat roles in an awkward snack mix-up.",
+    "description": "Three photos become the driver, front passenger and back-seat snack thief in the Careless Whisper Car meme.",
     "collection": "Comedy",
     "tone": "amber",
     "posterUrl": "/posters/the-office-car-ai.webp",
@@ -2095,5 +2095,103 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "generationMode": "reference-edit",
   "minPhotos": 1,
   "maxPhotos": 1
+},
+{
+  "id": "hey-boo-come-slide-with-me-ai",
+  "display": {
+    "order": 47,
+    "publishedAt": "2026-11-12T11:08:25+08:00",
+    "updatedAt": "2026-11-12T11:08:25+08:00",
+    "title": "Hey Boo Come Slide With Me AI",
+    "pageTitle": "Hey Boo Come Slide With Me AI Video Generator",
+    "seoTitle": "Hey Boo Come Slide With Me AI Video | FaceOnTrend",
+    "seoDescription": "Create a Hey Boo Come Slide With Me AI video from two photos. Make a couple or two pets the ballroom dancers in a 28-second 9:16 clip at 480P to 1080P.",
+    "heroDescription": "Bring your boo to the ballroom. Upload two photos and create the hand-in-hand slide with your chosen people or pets.",
+    "shortTitle": "Hey Boo Slide",
+    "category": "Couple line dance",
+    "description": "Two photos lead a hand-in-hand ballroom slide with denim styling and a line of dancers behind.",
+    "collection": "Dance & music",
+    "tone": "blue",
+    "posterUrl": "/posters/hey-boo-come-slide-with-me-ai.webp",
+    "showFile": "HeyBooComeSlideWithMeshow.mp4"
+  },
+  "title": {
+    "en": "Hey Boo Come Slide With Me",
+    "es": "Hey Boo Come Slide With Me",
+    "de": "Hey Boo Come Slide With Me",
+    "it": "Hey Boo Come Slide With Me"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Generate a Hey Boo Come Slide With Me ballroom dance using @Image1 for the LEFT foreground dancer and @Image2 for the RIGHT foreground dancer, as viewed in the opening frame. Use @Video1 only for choreography, timing, hand-in-hand side steps, backward steps, smooth slides, gentle hip sways, turns, any affectionate closing gesture, camera progression, ballroom layout, warm chandelier lighting and ensemble formation. Preserve each uploaded subject's own recognizable identity, face, hair or fur, species, markings and proportions consistently across medium and wide shots. People and pets are supported; adapt upright dancing and hand or paw contact naturally to each subject's anatomy. Keep the two uploaded identities distinct, never merge them or exchange their positions. Neither original foreground performer should remain. Dress the leads in coordinated denim-inspired dancewear adapted naturally to their bodies, without source logos. Fill the background line with new fictional AI dancers following the reference formation and approximate crowd size; do not duplicate the uploaded leads into the crowd. Keep coherent limbs, natural floor contact and stable identities during turns and wider shots. Retain the celebratory ballroom mood without readable backdrop text, captions, logos or watermarks.",
+  "durationSeconds": [
+    28
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "28": "HeyBooComeSlideWithMe/HeyBooComeSlideWithMeshowreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "husband-emporium-ai",
+  "display": {
+    "order": 48,
+    "publishedAt": "2026-11-12T19:42:54+08:00",
+    "updatedAt": "2026-11-12T19:42:54+08:00",
+    "title": "Husband Emporium AI",
+    "pageTitle": "Husband Emporium AI Video Generator",
+    "seoTitle": "Husband Emporium AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Husband Emporium AI video with 1–6 photos. Choose six optional roles in a retro husband-store comedy, with AI extras filling any empty positions.",
+    "heroDescription": "Cast your own retro husband store. Pick any of six roles, upload at least one photo and let fictional AI characters fill the rest.",
+    "shortTitle": "Husband Store",
+    "category": "Retro store comedy",
+    "description": "Cast six optional roles in a pastel retro husband-store ad, with fictional AI characters in empty positions.",
+    "collection": "Comedy",
+    "tone": "rose",
+    "posterUrl": "/posters/husband-emporium-ai.webp",
+    "showFile": "husbandshow.mp4"
+  },
+  "title": {
+    "en": "Husband Emporium",
+    "es": "Husband Emporium",
+    "de": "Husband Emporium",
+    "it": "Husband Emporium"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a playful Husband Emporium retro store commercial. Use @Video1 only for the pastel pink and turquoise store, gold display pedestals, camera progression, character actions, costumes and scene timing. Uploaded photos define only their assigned roles. Keep each uploaded identity recognizable across every shot where that role appears, preserving face, hair or fur, species, markings and proportions. People, pets, animals and illustrated characters retain their own species and anatomy; adapt costumes and gestures naturally to the chosen subject. Do not reuse the original reference identities in any role. Keep every unuploaded role present as a new fictional AI character, not as an original actor or another uploaded subject. Keep the shopper, gym model, fisherman, leather-jacket model, white-suit model and salesman distinct. Follow the reference flexing, fish handling, sales presentation and any disappearing gesture coherently. Do not add unrelated scenes, captions, watermarks or brand logos. Generated audio and dialogue may vary.",
+  "durationSeconds": [
+    22
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "22": "husband/husbandreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 6
 },
 ];

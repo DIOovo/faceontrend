@@ -2,6 +2,7 @@
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "@/components/generator/FishCaptionOptions";
 import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
 import { NO_SCRUBS_PHOTO_ROLES } from "@/lib/config/noScrubsPhotoRoles";
+import { HUSBAND_PHOTO_ROLES } from "@/lib/config/husbandPhotoRoles";
 import { TINY_DESK_PHOTO_ROLES } from "@/lib/config/tinyDeskPhotoRoles";
 
 import Link from "next/link";
@@ -36,19 +37,20 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   const [pollRevision, setPollRevision] = useState(0);
   const autoStarted = useRef(false);
   const [files, setFiles] = useState<File[]>([]);
-  const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null, null]);
+  const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null, null, null]);
   const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
   const [consent, setConsent] = useState<boolean[]>(en.toolConsentItems.map(() => false));
   const [fishCaption, setFishCaption] = useFishCaption(status.templateId === "fish-cutting-meme-ai");
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
   const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
-  const roleAwarePajama = status.templateId === "christmas-pajama-dance-ai";
+  const roleAwarePajama = status.templateId === "christmas-pajama-dance-ai" || status.templateId === "hey-boo-come-slide-with-me-ai";
   const roleAwareHotline = status.templateId === "drake-hotline-bling-ai";
   const roleAware58thFloor = status.templateId === "58th-floor-ai";
+  const husband = status.templateId === "husband-emporium-ai";
   const tinyDesk = status.templateId === "tiny-desk-ai";
   const noScrubs = status.templateId === "no-scrubs-ai";
   const chipmunks = status.templateId === "chipmunks-dance-ai";
-  const selectedFiles = chipmunks || tinyDesk || noScrubs
+  const selectedFiles = husband || chipmunks || tinyDesk || noScrubs
     ? roleFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama
     ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
@@ -152,7 +154,7 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   if (status.result) return <div data-one-time-template={status.templateId} className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a data-analytics-download="one_time" href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
   if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div data-one-time-template={status.templateId} className="space-y-4">
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Upload your photos to use this pass.</p>
-    {(chipmunks || tinyDesk || noScrubs) ? <RolePhotoUploads roles={noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
+    {(husband || chipmunks || tinyDesk || noScrubs) ? <RolePhotoUploads roles={husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
     }} /> : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama ? <div className="grid gap-4 sm:grid-cols-2">
       {(roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">

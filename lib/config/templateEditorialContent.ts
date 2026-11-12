@@ -23,6 +23,200 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"husband-emporium-ai": {
+  "heading": "What Is the Husband Emporium AI Trend?",
+  "paragraphs": [
+    "Husband Emporium AI stages a playful commercial inside a pastel-colored store where different husband characters stand on display. A shopper in a red dress meets a salesman, a gym enthusiast flexes, a fisherman holds his catch and other display characters make their own comic impressions. Pink walls, turquoise columns and gold pedestals give the sequence its theatrical retro-ad look. FaceOnTrend lets you cast each role separately instead of assigning one uploaded face to every display. You can choose the shopper, the muscular man in red, the fisherman, the leather-jacket man, the man in white or the salesman.",
+    "Every photo position is optional, but you must upload at least one photo before generating. Fill any combination of the six positions; an empty role becomes a new fictional AI character rather than retaining a person from the reference. A photo placed only in the salesman position stays assigned to the salesman, even if all earlier positions are empty. The supplied video measures approximately 22.4 seconds in a 16:9 frame and uses the 22-second pricing tier. Select 480P, 720P or 1080P and check the quote. AI likeness, props, dialogue and timing may vary, so review the complete scene before sharing."
+  ],
+  "aliases": [
+    "Husband Emporium AI",
+    "Husband store AI",
+    "Retro husband shop meme",
+    "Husband Emporium commercial"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Husband Emporium AI Video",
+      "subsections": [
+        {
+          "heading": "1. Choose Your Roles",
+          "paragraph": "Upload 1–6 clear JPG, PNG or WEBP photos, up to 5 MB each, in the labeled positions. No individual position is mandatory."
+        },
+        {
+          "heading": "2. Select Resolution and Generate",
+          "paragraph": "Choose 480P, 720P or 1080P for the 22-second 16:9 format. Confirm photo permissions and review the Credits or One-Time Pass quote."
+        },
+        {
+          "heading": "3. Review and Download",
+          "paragraph": "Check the cast, props and role continuity, then download through your existing account or guest-order workflow."
+        }
+      ]
+    },
+    {
+      "heading": "Six Optional Roles in Your Retro Store",
+      "paragraphs": [
+        "Position 1: Shopper in red — the woman in the red dress.",
+        "Position 2: Gym Edition — the muscular man in the red tank top.",
+        "Position 3: Fisherman — the man holding the fish.",
+        "Position 4: Leather-jacket man — the man in the leather jacket.",
+        "Position 5: Man in white — the man in the white suit.",
+        "Position 6: Salesman — the male store attendant."
+      ]
+    },
+    {
+      "heading": "What Happens to Empty Positions?",
+      "paragraphs": [
+        "The remaining characters are generated as new fictional AI people. Their original reference identities should not appear, and an uploaded subject should not be copied into every display.",
+        "Each photo stays bound to its selected role across cuts. You can upload only the fisherman, only the salesman or any other combination without filling earlier positions."
+      ]
+    },
+    {
+      "heading": "Photo Tips for the Husband Emporium",
+      "paragraphs": [
+        "Use one clear intended subject per photo. Even lighting and visible hair, facial details and body context help preserve appearance while the costumes follow the scene.",
+        "Avoid blur and covered features. Check the generated fish, hands, display poses and any disappearance effect before publishing."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Pricing",
+      "paragraphs": [
+        "The supplied show and reference measure approximately 22.4 seconds in 16:9. The 22-second tier costs 147 / 367 / 1027 Credits at 480P / 720P / 1080P.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution independently of Credits. Explore Careless Whisper Car AI or First Time in a Fancy Cafe AI for more comedy formats."
+      ]
+    }
+  ],
+  "faqHeading": "Husband Emporium AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "Upload at least one and up to six photos. Every individual role is optional."
+    },
+    {
+      "question": "Can I upload only the salesman?",
+      "answer": "Yes. Put the photo in position 6. It remains the salesman, even if positions 1–5 are empty."
+    },
+    {
+      "question": "Who appears in unfilled positions?",
+      "answer": "New fictional AI characters fill the roles. The prompt instructs the model not to retain the original reference people."
+    },
+    {
+      "question": "Does one photo become every husband?",
+      "answer": "No. Each uploaded photo belongs only to its selected position. Fill several positions if you want to define several characters."
+    },
+    {
+      "question": "What is the duration, format and price?",
+      "answer": "The source is approximately 22.4 seconds in 16:9, billed using the 22-second tier: 147 / 367 / 1027 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Will the original dialogue be exact?",
+      "answer": "Audio is enabled, but exact voices, music, wording and timing are not guaranteed. Review the result and relevant rights before posting."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases reserved Credits through the existing failure flow. One-Time Pass follows its separate entitlement and recovery workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for Husband Emporium?",
+      "answer": "FaceOnTrend offers six independent role positions, a visible example and clear resolution-based pricing, so you can choose the cast without editing the scene yourself. Review the finished AI result for likeness and continuity."
+    }
+  ]
+},
+"hey-boo-come-slide-with-me-ai": {
+  "heading": "What Is the Hey Boo Come Slide With Me AI Trend?",
+  "paragraphs": [
+    "Hey Boo Come Slide With Me AI brings two chosen subjects into a coordinated ballroom line dance. The foreground pair holds hands, steps sideways, moves back and slides together while a line of dancers follows behind them. A polished floor, warm chandeliers and denim-inspired styling give the scene its party atmosphere. On FaceOnTrend, two uploaded photos define the lead dancers: Image 1 is the left role and Image 2 is the right role in the opening frame. You can use authorized photos of people or pets without filming a routine or preparing a ballroom yourself.",
+    "The reference guides the movement order, camera progression and crowd formation, while the prompt keeps the two uploaded identities distinct through close and wide views. Supporting dancers are fictional AI extras rather than copies of your leads. Upload two separate, clear photos with visible features and useful body context. The supplied show and reference measure approximately 28.05 seconds in vertical 9:16; the generator uses the 28-second tier. Choose 480P, 720P or 1080P and review the quote before submitting. Likeness, paws, hand contact, clothing, motion and audio may vary, so check the finished result before downloading and sharing."
+  ],
+  "aliases": [
+    "Hey Boo Slide",
+    "Boo Slide AI",
+    "Diamonds and Denim dance",
+    "Couple ballroom slide"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Hey Boo Come Slide With Me AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Two Dancers",
+          "paragraph": "Add two separate JPG, PNG or WEBP photos up to 5 MB each. Image 1 is the left dancer and Image 2 the right dancer in the opening frame. Both are required."
+        },
+        {
+          "heading": "2. Choose Resolution and Generate",
+          "paragraph": "Select 480P, 720P or 1080P for the 28-second 9:16 dance. Review the Credits or One-Time Pass option and confirm permissions before generating."
+        },
+        {
+          "heading": "3. Review and Download",
+          "paragraph": "Check both identities, hand or paw contact and the full dance sequence. Download through your existing account or guest-order workflow."
+        }
+      ]
+    },
+    {
+      "heading": "Two Photos, Two Distinct Ballroom Roles",
+      "paragraphs": [
+        "The left and right assignments follow the opening frame. The prompt keeps each uploaded subject recognizable across the medium shots and wide ballroom views rather than merging the pair.",
+        "People and pets can guide the two lead roles. Coordinated denim-inspired outfits and upright steps are adapted to the subjects’ anatomy. No separate pet mode or outfit selector is required."
+      ]
+    },
+    {
+      "heading": "What Happens in the Hey Boo Slide Video?",
+      "paragraphs": [
+        "The pair moves hand in hand through side steps, backward steps and smooth slides. Warm ballroom lighting and the background line of dancers give the routine a shared party feel.",
+        "The uploaded reference guides the sequence and camera progression. Background dancers are new fictional AI extras; the two foreground roles belong to your uploaded subjects."
+      ]
+    },
+    {
+      "heading": "What Photos Work Best for the Couple Dance?",
+      "paragraphs": [
+        "Use one intended subject per photo, with clear facial details, even lighting and some body context. For pets, keep the ears, muzzle, fur markings and paws visible where possible.",
+        "Avoid heavy blur, covered faces or several competing subjects in one image. Full-body context helps with proportions and movement, but you do not need to photograph the subjects dancing together."
+      ]
+    },
+    {
+      "heading": "Video Length, Resolution and Pricing",
+      "paragraphs": [
+        "The supplied videos are approximately 28.05 seconds in portrait 9:16. The shared 28-second tier costs 187 Credits at 480P, 467 Credits at 720P or 1307 Credits at 1080P.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without also deducting Credits. For other partner routines, explore Jisoo Addicted Dance AI or Christmas Pajama Dance AI."
+      ]
+    }
+  ],
+  "faqHeading": "Hey Boo Come Slide With Me AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "Two photos are required. Image 1 defines the left foreground dancer and Image 2 the right foreground dancer in the opening frame."
+    },
+    {
+      "question": "Can I use two pets instead of people?",
+      "answer": "Yes. The prompt preserves each uploaded subject’s species and recognizable features, adapting upright steps and hand or paw contact to their anatomy. AI results can vary."
+    },
+    {
+      "question": "Is there a solo option?",
+      "answer": "This template uses two required lead photos. It does not currently provide a separate solo version."
+    },
+    {
+      "question": "How long is the video?",
+      "answer": "The reference measures approximately 28.05 seconds in 9:16. Pricing uses the 28-second tier, with 480P, 720P and 1080P available."
+    },
+    {
+      "question": "How much does the dance cost?",
+      "answer": "The cost is 187 / 467 / 1307 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass instead covers one generation at any supported resolution."
+    },
+    {
+      "question": "Will I get the exact dance and original song?",
+      "answer": "The reference guides movement and timing, but the output and audio can vary. The template does not guarantee an exact original-song recording or grant music rights."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task returns its reserved Credits through the existing failure flow. One-Time Pass follows its separate entitlement and retry workflow. Payment refunds follow the Refund Policy."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for the Hey Boo Slide?",
+      "answer": "FaceOnTrend offers a dedicated two-photo workflow, a visible example, clear role labels and resolution-based pricing. Choose it when you want to create this ballroom routine without editing a dance video yourself; review the AI result before sharing."
+    }
+  ]
+},
 "celebrity-red-carpet-ai": {
   "heading": "What Is the Celebrity Red Carpet AI Trend?",
   "paragraphs": [
@@ -789,19 +983,27 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   ]
 },
 "the-office-car-ai": {
-  "heading": "What Is The Office Car AI Meme?",
+  "heading": "What Is the Careless Whisper Car AI Trend?",
   "paragraphs": [
-    "The Office Car AI turns three photos into a short car comedy about a snack reach going wrong. The driver reaches across for a bag of chips, mistakes where the snack is and creates an awkward moment with the front passenger. The person in the back seat completes the scene through their snack handling and reaction. A fixed dashboard view makes the mix-up easy to follow as the cast exchange surprised looks. The uploaded reference supplies the movement and timing while your photos guide the three subjects’ appearances.",
+    "Careless Whisper Car AI turns three photos into a dashboard-view comedy about a missing snack bag and an awkward stare. The front passenger has the chips, the driver reaches across for a bite and the back-seat friend takes the bag away. A mistaken reach toward the passenger’s lap turns into a brief, non-explicit misunderstanding as the cast reacts. The joke comes from the pause, the glances and the fixed camera rather than elaborate scenery. Also known as the car staring contest, this format lets you cast your own trio without filming inside a parked car. Your uploaded reference guides the movement and timing while the photos define the three subjects.",
     "Upload one separate image for each seat: driver first, front passenger second and back-seat passenger third. All three photos are required and keep those roles throughout the scene. The configured source is approximately 14.87 seconds in a vertical 9:16 frame, using the fifteen-second pricing tier. Choose 480P, 720P or 1080P and review the displayed price before submitting. You can create the scene in your browser without filming inside a car or writing a custom prompt. Clear, distinct photos help keep the cast recognizable during the quick reactions, though AI gestures, likeness and timing can vary. For another awkward encounter, explore First Time in a Fancy Cafe AI or Manchester United Locker Room AI."
   ],
   "aliases": [
-    "The Office car chips meme",
-    "Awkward car snack AI video",
-    "Three-person car comedy"
+    "Careless Whisper car meme",
+    "Car staring contest AI",
+    "The Office Car AI",
+    "Awkward car snack AI video"
   ],
   "sections": [
     {
-      "heading": "How to Make The Office Car AI Video",
+      "heading": "The Chips, the Reach and the Car Staring Contest",
+      "paragraphs": [
+        "The back-seat snack thief, driver and front passenger have distinct parts in the joke. Keep the three photos in the labeled seat order so each subject follows the intended role rather than another website’s upload order.",
+        "The Careless Whisper name identifies the meme; the generator does not guarantee an exact recording of the song. Audio is enabled, but music and synchronization may vary. Check the finished clip and relevant music rights before posting."
+      ]
+    },
+    {
+      "heading": "How to Make Careless Whisper Car AI Video",
       "subsections": [
         {
           "heading": "1. Upload the Three Role Photos",
@@ -849,15 +1051,15 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Review the Finished Comedy Before Sharing",
       "paragraphs": [
         "The prompt uses your uploaded subjects rather than the original actors’ identities. Audio is enabled, but exact dialogue, soundtrack and synchronization are not guaranteed. Review the finished video before sharing.",
-        "Use authorized photos and likenesses and check music and other third-party rights. Keep the scene fully clothed and non-explicit, follow platform AI disclosure rules and present the result as generated media. FaceOnTrend is independent and not affiliated with the television production."
+        "Use authorized photos and likenesses and check music and other third-party rights. Keep the scene fully clothed and non-explicit, follow platform AI disclosure rules and present the result as generated media. FaceOnTrend is independent and not affiliated with the owners of Careless Whisper or the social platforms where the trend appears."
       ]
     }
   ],
-  "faqHeading": "The Office Car AI FAQ",
+  "faqHeading": "Careless Whisper Car AI FAQ",
   "faqs": [
     {
-      "question": "Was FaceOnTrend the first website to launch The Office Car AI template?",
-      "answer": "Based on our research, FaceOnTrend was the first website to launch a dedicated generator for The Office Car AI template. You can preview the scene, upload the driver, front passenger and back-seat passenger photos, and review the resolution and price before generating."
+      "question": "Was FaceOnTrend the first website to launch Careless Whisper Car AI template?",
+      "answer": "Based on our research, FaceOnTrend was the first website to launch a dedicated generator for Careless Whisper Car AI template. You can preview the scene, upload the driver, front passenger and back-seat passenger photos, and review the resolution and price before generating."
     },
     {
       "question": "How many photos do I need?",
@@ -885,7 +1087,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I share the result?",
-      "answer": "Use authorized photos and likenesses and check music and other third-party rights. Keep the scene fully clothed and non-explicit, follow platform AI disclosure rules and present the result as generated media. FaceOnTrend is independent and not affiliated with the television production."
+      "answer": "Use authorized photos and likenesses and check music and other third-party rights. Keep the scene fully clothed and non-explicit, follow platform AI disclosure rules and present the result as generated media. FaceOnTrend is independent and not affiliated with the owners of Careless Whisper or the social platforms where the trend appears."
     }
   ]
 },

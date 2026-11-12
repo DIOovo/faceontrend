@@ -29,6 +29,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "hey-boo-come-slide-with-me-ai": { first: "Left dancer", second: "Right dancer" },
   "christmas-pajama-dance-ai": { first: "Left dancer", second: "Right dancer" },
   "drake-hotline-bling-ai": { first: "Main position", second: "Supporting position" },
   "schooling-seniors-ai": { first: "Lead performer", second: "Opening partner" },
@@ -76,6 +77,8 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === "husband-emporium-ai") return "Upload 1–6 photos in any of the six optional role positions. Empty roles become new fictional AI characters. The reference is approximately 22.4 seconds in 16:9, using the 22-second tier at 480P / 720P / 1080P.";
+  if (template.id === "hey-boo-come-slide-with-me-ai") return "Upload two photos. Image 1 is the left dancer and Image 2 the right dancer in the opening frame. Both are required. Generate the 28-second 9:16 dance at 480P / 720P / 1080P.";
   if (template.id === "celebrity-red-carpet-ai") return "Upload one photo of a person or pet. This subject is the star exiting the car and the subject of the fan-held portraits. The result uses the 10-second 9:16 format at 480P / 720P / 1080P.";
   if (template.id === "dancing-dog-pool-party-ai") return "Upload one clear photo of the main pet. The watching puppies and guests are new fictional AI extras. The reference is approximately 13.4 seconds in 9:16; pricing uses the 13-second tier at 480P / 720P / 1080P.";
   if (template.id === "christmas-pajama-dance-ai") return "Upload two photos. Image 1 is the left dancer and Image 2 is the right dancer, viewed from the opening frame. Both are required. The reference is 15 seconds in 9:16; choose 480P / 720P / 1080P. The prompt adds matching festive pajamas.";

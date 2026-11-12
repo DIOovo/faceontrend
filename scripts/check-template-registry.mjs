@@ -49,8 +49,8 @@ for (const template of generationTemplates) {
   }
 
   if (!allowedModes.has(template.generationMode)) fail(id, "unsupported generationMode");
-  if (!Number.isInteger(template.maxPhotos) || template.maxPhotos < 1 || template.maxPhotos > 5) {
-    fail(id, "maxPhotos must be between 1 and 5");
+  if (!Number.isInteger(template.maxPhotos) || template.maxPhotos < 1 || template.maxPhotos > 6) {
+    fail(id, "maxPhotos must be between 1 and 6");
   }
   const minPhotos = template.minPhotos ?? 1;
   if (!Number.isInteger(minPhotos) || minPhotos < 1 || minPhotos > template.maxPhotos) {

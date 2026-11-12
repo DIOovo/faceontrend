@@ -16,6 +16,7 @@ export function nanoApiPromptForTemplate(
   if (template.id === "dito-ang-tingin-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "drake-hotline-bling-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "christmas-pajama-dance-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "hey-boo-come-slide-with-me-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "celebrity-red-carpet-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "dancing-dog-pool-party-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.nanoApiModel === "seedance-2.5") return template.wan3Prompt?.trim() || undefined;
@@ -28,6 +29,11 @@ export function nanoApiPromptForTemplate(
       ? "The subject from @Image1 performs the foreground lead choreography demonstrated by the red-and-black masked lead (Deadpool) in the source. Transfer only the lead actions, never the source identity, mask or costume. All other visible performers must be new AI-created extras."
       : "Include every uploaded subject as a distinct member of the cast. Choose their stage positions freely, without fixed image-to-position mapping. Keep their identities stable across shots and assign the reference choreography naturally. Add new AI-created extras beyond the uploaded cast to match approximately the source ensemble size.";
     return `${template.wan3Prompt?.trim() ?? ""} ${cast}. ${assignment}`.trim();
+  }
+  if (template.id === "husband-emporium-ai") {
+    const roles = ["shopper in the red dress", "muscular man in the red tank top", "fisherman holding the fish", "leather-jacket man", "man in the white suit", "male salesman"];
+    if (!photoSlots.length || photoSlots.length > 6 || photoSlots.some((slot,i) => !Number.isInteger(slot) || slot < 1 || slot > 6 || (i > 0 && slot <= photoSlots[i-1]))) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    return [template.wan3Prompt?.trim() ?? "", ...photoSlots.map((slot,i) => `@Image${i+1} defines only the ${roles[slot-1]}. Keep that identity in that role in every shot.`), ...roles.filter((_,i) => !photoSlots.includes(i+1)).map(role => `The ${role} is a new fictional AI character unrelated to every source person and uploaded subject.`)].join(" ");
   }
   if (template.id === "tiny-desk-ai") {
     const roles = ["lead singer shown in the solo close-ups", "keys player seated at the keyboard in the front band shot", "sax player shown in the saxophone close-up", "back-left singer as seen by the viewer in the band shot", "back-right singer as seen by the viewer in the band shot"];

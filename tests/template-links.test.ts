@@ -23,7 +23,7 @@ test("related links follow the catalog collection and circular display order", (
 
 test("the three requested recommendation examples match exactly", () => {
   assert.deepEqual(getRelatedTemplates("toc-toc-dance-ai").map(item => item.slug), ["wassup-in-a-minute-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "vossi-bop-ai"]);
-  assert.deepEqual(getRelatedTemplates("epic-dunk-ai").map(item => item.slug), ["fish-cutting-meme-ai", "manchester-united-locker-room-ai", "the-office-car-ai", "aint-you-my-gangsta-b-ai", "window-peeper-ai"]);
+  assert.deepEqual(getRelatedTemplates("epic-dunk-ai").map(item => item.slug), ["fish-cutting-meme-ai", "manchester-united-locker-room-ai", "the-office-car-ai", "aint-you-my-gangsta-b-ai", "husband-emporium-ai"]);
   assert.deepEqual(getRelatedTemplates("first-time-in-a-fancy-cafe-ai").map(item => item.slug), ["first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "my-ride-is-here-ai"]);
 });
 

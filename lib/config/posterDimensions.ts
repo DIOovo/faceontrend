@@ -192,9 +192,17 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1280
   },
+  "/posters/hey-boo-come-slide-with-me-ai.webp": {
+    "width": 640,
+    "height": 1138
+  },
   "/posters/hop-hop-hop-ai.webp": {
     "width": 576,
     "height": 1024
+  },
+  "/posters/husband-emporium-ai.webp": {
+    "width": 640,
+    "height": 360
   },
   "/posters/i-love-the-smiths-ai-2.webp": {
     "width": 1024,

@@ -98,6 +98,8 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "husband-emporium-ai": { durationSeconds: [22], creditsByResolution: { "480P": 147, "720P": 367, "1080P": 1027 } },
+  "hey-boo-come-slide-with-me-ai": { durationSeconds: [28], creditsByResolution: { "480P": 187, "720P": 467, "1080P": 1307 } },
   "celebrity-red-carpet-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "dancing-dog-pool-party-ai": { durationSeconds: [13], creditsByResolution: { "480P": 87, "720P": 217, "1080P": 607 } },
   "christmas-pajama-dance-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },

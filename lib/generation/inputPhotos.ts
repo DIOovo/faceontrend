@@ -8,18 +8,18 @@ function assertStorageRef(value: string) {
 }
 
 export function encodePhotoStorageRefs(refs: readonly string[]): string {
-  if (refs.length < 1 || refs.length > 5) throw new Error("PHOTO_COUNT_INVALID");
+  if (refs.length < 1 || refs.length > 6) throw new Error("PHOTO_COUNT_INVALID");
   refs.forEach(assertStorageRef);
   return refs.length === 1 ? refs[0] : `${BUNDLE_PREFIX}${JSON.stringify(refs)}`;
 }
 
 export function encodePhotoStorageRefsWithSlots(refs: readonly string[], slots: readonly number[]): string {
-  if (refs.length < 1 || refs.length > 5 || slots.length !== refs.length) {
+  if (refs.length < 1 || refs.length > 6 || slots.length !== refs.length) {
     throw new Error("PHOTO_COUNT_INVALID");
   }
   refs.forEach(assertStorageRef);
   if (
-    slots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > 5) ||
+    slots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > 6) ||
     new Set(slots).size !== slots.length
   ) {
     throw new Error("PHOTO_SLOT_INVALID");
@@ -48,8 +48,8 @@ export function decodePhotoStorageBundle(value: string | null | undefined): {
   const refs = bundle.refs.map(String);
   const slots = bundle.slots.map(Number);
   if (
-    refs.length < 1 || refs.length > 5 || slots.length !== refs.length ||
-    slots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > 5) ||
+    refs.length < 1 || refs.length > 6 || slots.length !== refs.length ||
+    slots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > 6) ||
     new Set(slots).size !== slots.length
   ) {
     throw new Error("PHOTO_STORAGE_REF_INVALID");
@@ -68,7 +68,7 @@ export function decodePhotoStorageRefs(value: string | null | undefined): string
       throw new Error("PHOTO_STORAGE_REF_INVALID");
     }
     const refs = (parsed as { refs?: unknown }).refs;
-    if (!Array.isArray(refs) || refs.length < 1 || refs.length > 5) {
+    if (!Array.isArray(refs) || refs.length < 1 || refs.length > 6) {
       throw new Error("PHOTO_STORAGE_REF_INVALID");
     }
     const normalized = refs.map(String);
@@ -85,7 +85,7 @@ export function decodePhotoStorageRefs(value: string | null | undefined): string
   } catch {
     throw new Error("PHOTO_STORAGE_REF_INVALID");
   }
-  if (!Array.isArray(parsed) || parsed.length < 1 || parsed.length > 5) {
+  if (!Array.isArray(parsed) || parsed.length < 1 || parsed.length > 6) {
     throw new Error("PHOTO_STORAGE_REF_INVALID");
   }
   const refs = parsed.map(String);
