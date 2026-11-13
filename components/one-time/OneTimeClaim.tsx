@@ -1,4 +1,6 @@
 "use client";
+import { OneTimeTemplateSelection } from "./OneTimeTemplateSelection";
+import type { ComponentProps } from "react";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "@/components/generator/FishCaptionOptions";
 import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
 import { NO_SCRUBS_PHOTO_ROLES } from "@/lib/config/noScrubsPhotoRoles";
@@ -21,6 +23,7 @@ type Status = {
   hasEmail?: boolean;
   uploadAfterPayment?: boolean;
   templateId?: string;
+  needsTemplateSelection?: boolean;
   minPhotos?: number;
   maxPhotos?: number;
   jobId?: string;
@@ -29,7 +32,7 @@ type Status = {
   error?: string;
 };
 
-export function OneTimeClaim({ orderId }: { orderId: string }) {
+export function OneTimeClaim({ orderId, templates }: { orderId: string; templates: ComponentProps<typeof OneTimeTemplateSelection>["templates"] }) {
   const [status, setStatus] = useState<Status>({});
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -150,6 +153,8 @@ export function OneTimeClaim({ orderId }: { orderId: string }) {
   if (status.deliveryMode === "email" && status.workflowStatus === "awaiting_email") {
     return <div className="space-y-4"><p className="text-sm text-zinc-300">This earlier order uses the original email-delivery flow. Enter the delivery email to continue.</p><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm" placeholder="you@example.com"/><button type="button" disabled={busy} onClick={() => void startGeneration(email)} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Starting…" : "Start video generation"}</button>{message&&<p role="alert" className="text-sm text-red-300">{message}</p>}</div>;
   }
+
+  if (status.paymentStatus === "paid" && status.entitlementStatus === "available" && status.needsTemplateSelection) return <div className="space-y-4"><p className="text-sm text-zinc-300">Payment confirmed. Your universal pass covers one generation with any available template. Choose your template and supported quality below.</p><OneTimeTemplateSelection orderId={orderId} templates={templates} onSelected={() => setPollRevision(value => value + 1)} /></div>;
 
   if (status.result) return <div data-one-time-template={status.templateId} className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a data-analytics-download="one_time" href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
   if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div data-one-time-template={status.templateId} className="space-y-4">

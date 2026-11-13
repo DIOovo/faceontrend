@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { seoMetadata } from "@/lib/seo";
 import { PageShell } from "@/components/layout/PageShell";
 import { OneTimePurchase } from "@/components/one-time/OneTimePurchase";
-import { requireOneTimeTemplate } from "@/lib/one-time/validation";
 import { BuyButton } from "@/components/generator/BuyButton";
 import { CheckoutReturnNotice } from "@/components/payments/CheckoutReturnNotice";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
@@ -24,20 +23,6 @@ const PROVIDER_MODEL_LABELS: Record<string, string> = { nanoapi: "Genjutsu 1.0" 
 export default function PricingPage() {
   const oneTime = oneTimeProduct();
   const oneTimeReady = oneTimeCheckoutReady();
-  const oneTimeTemplates = generationTemplates
-    .filter((template) => template.display.publicPage !== false && oneTimeCheckoutReady(template.id))
-    .map((template) => ({
-      id: template.id,
-      name: template.display.title,
-      aspectRatio: template.aspectRatios[0],
-      versions: template.referenceVersions?.map(version => ({ id: version.id, label: version.label, duration: version.duration })),
-      resolutions: template.resolutions,
-      durations: template.durationSeconds.filter((duration) => {
-        try { return template.resolutions.some(resolution => Boolean(requireOneTimeTemplate(template.id, duration, resolution, template.aspectRatios[0]))); }
-        catch { return false; }
-      }),
-    }))
-    .filter((template) => template.durations.length > 0);
   const plans = getConfiguredPlans();
   const tieredTemplates = generationTemplates
     .filter((template) => template.display.publicPage !== false)
@@ -51,10 +36,9 @@ export default function PricingPage() {
         <p className="mt-3 text-sm text-zinc-400">Credits are reserved when a generation starts and returned automatically when it fails. Current prices and generation costs are shown below.</p>
         <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
           <h2 className="text-xl font-bold">Generate Once</h2>
-          <p className="mt-2 text-sm text-zinc-400">No account required. Choose a template and pay first. Once payment is confirmed, upload your authorized photos, generate, then preview and download in this browser. No delivery email is required.</p>
+          <p className="mt-2 text-sm text-zinc-400">No account required. Pay once, then upload your authorized photos, generate, preview and download in this browser.</p>
           {oneTime && <p className="mt-3 text-2xl font-black text-lime-400">{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)}</p>}
-          {oneTime && <p className="mt-2 text-sm text-zinc-400">One generation with any available template, supported resolution and duration. No resolution or duration surcharge.</p>}
-          {oneTimeReady ? <div className="mt-4 flex flex-wrap gap-4"><OneTimePurchase templates={oneTimeTemplates} priceLabel={oneTime ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100) : ""} /><Link href="/one-time/orders" className="inline-block rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold text-zinc-200">View guest orders</Link></div> : <p className="mt-3 text-sm text-amber-300">One-time checkout is temporarily unavailable.</p>}
+          {oneTimeReady ? <div className="mt-4 flex flex-wrap gap-4"><div className="w-full rounded-xl border border-zinc-700 bg-zinc-950/30 p-4 sm:p-5" aria-label="Universal One-Time Pass details"><p className="text-base font-semibold text-zinc-100">Universal One-Time Pass — no template restrictions</p><p className="mt-2 text-sm leading-6 text-zinc-300">Use it for one generation with any available template. Choose your template, supported resolution and duration after payment, with no extra charge for higher quality or longer supported videos.</p><p className="mt-2 text-xs leading-5 text-zinc-400">One pass covers one video generation.</p></div><OneTimePurchase priceLabel={oneTime ? new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100) : ""} /><Link href="/one-time/orders" className="inline-block rounded-xl border border-zinc-700 px-5 py-3 text-sm font-bold text-zinc-200">View guest orders</Link></div> : <p className="mt-3 text-sm text-amber-300">One-time checkout is temporarily unavailable.</p>}
           <p className="mt-4 text-xs leading-6 text-zinc-400">Unused One-Time Passes may be submitted for refund review within 7 days of purchase. <Link href="/refund" className="font-semibold text-lime-400 underline underline-offset-2 hover:text-lime-300">Refund Policy</Link> · <a href={`mailto:${site.supportEmail}?subject=FaceOnTrend%20Refund%20Request`} className="font-semibold text-lime-400 underline underline-offset-2 hover:text-lime-300">Contact support</a></p>
         </section>
         <h2 className="mt-12 text-xl font-bold">Credit Packs</h2>

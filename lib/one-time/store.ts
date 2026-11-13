@@ -1,3 +1,4 @@
+import { bindUniversalPassSql, UNASSIGNED_ONE_TIME_TEMPLATE } from "./universal";
 import "server-only";
 import crypto from "node:crypto";
 import { callDatabaseFunction, query, table } from "../database";
@@ -141,4 +142,9 @@ export async function claimDeliveries(workerToken: string, limit = 2): Promise<C
 export async function finishDelivery(orderId: string, workerToken: string, success: boolean, retryAt: Date | null, exhausted: boolean) {
   const result = await callDatabaseFunction<{ finish_one_time_delivery: boolean }>("finish_one_time_delivery", [orderId, workerToken, success, retryAt?.toISOString() ?? null, exhausted]);
   if (result.rows[0]?.finish_one_time_delivery !== true) throw new Error("DELIVERY_LEASE_LOST");
+}
+
+export async function bindUniversalPass(orderId: string, sessionHash: string, spec: { templateId: string; duration: number; resolution: string; aspectRatio: string }) {
+  const result = await query(bindUniversalPassSql(table("one_time_orders")), [orderId, sessionHash, spec.templateId, spec.duration, spec.resolution, spec.aspectRatio, UNASSIGNED_ONE_TIME_TEMPLATE]);
+  return result.rows.length === 1;
 }

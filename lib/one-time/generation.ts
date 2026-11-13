@@ -1,3 +1,4 @@
+import { UNASSIGNED_ONE_TIME_TEMPLATE } from "./universal";
 import { withFishCaption } from "../generation/fishCaption";
 import "server-only";
 import { getTemplate } from "../config/templates";
@@ -89,6 +90,7 @@ export async function startOneTimeGeneration(orderId: string, sessionHash: strin
   const order = await getOwnedOneTimeOrder(orderId, sessionHash);
   if (!order || order.deliveryMode !== "browser") throw new Error("ORDER_NOT_FOUND");
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
+  if (order.templateId === UNASSIGNED_ONE_TIME_TEMPLATE) throw new Error("TEMPLATE_SELECTION_REQUIRED");
   if (order.uploadAfterPayment && !validatedPhotoRef) throw new Error("UPLOAD_REQUIRED");
   await requireWaffoProductionGeneration();
   const store = getJobStore();
