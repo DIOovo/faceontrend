@@ -2,8 +2,22 @@ export const LATEST_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Owner-managed selection only. Adding a template never adds it to Popular picks. */
 export const POPULAR_TEMPLATE_SLUGS: readonly string[] = [
-  "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "damon-salvatore-ai",
-  "bad-times-ai", "coffee-making-ai", "window-peeper-ai",
+  "damon-salvatore-ai",
+  "bad-times-ai",
+  "i-love-the-smiths-ai",
+  "coffee-making-ai",
+  "first-time-in-a-fancy-cafe-ai",
+  "fish-cutting-meme-ai",
+  "manchester-united-locker-room-ai",
+  "the-office-car-ai",
+  "dame-hombro-ai",
+  "tiny-desk-ai",
+  "vossi-bop-ai",
+  "no-scrubs-ai",
+  "drake-hotline-bling-ai",
+  "christmas-pajama-dance-ai",
+  "gangstas-paradise-ai",
+  "dancing-dog-pool-party-ai",
 ];
 
 export function getLatestTemplates<T extends { publishedAt: string }>(catalog: readonly T[], now: number): T[] {
