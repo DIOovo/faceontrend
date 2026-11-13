@@ -29,6 +29,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "gangstas-paradise-ai": { first: "Lead performer", second: "Second performer" },
   "hey-boo-come-slide-with-me-ai": { first: "Left dancer", second: "Right dancer" },
   "christmas-pajama-dance-ai": { first: "Left dancer", second: "Right dancer" },
   "drake-hotline-bling-ai": { first: "Main position", second: "Supporting position" },
@@ -77,6 +78,10 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === "la-mujer-del-pelotero-ai") return "Upload one clear photo. Generate the 11-second 9:16 scene at 480P / 720P / 1080P. Review the quote before generation.";
+  if (template.id === "dog-grooming-time-ai") return "Upload one clear photo. Generate the 10-second 9:16 scene at 480P / 720P / 1080P. Review the quote before generation.";
+  if (template.id === "misanthropy-meme-ai") return "Upload one clear photo. Create a 2D anime-style side-eye reaction using the eight-second 9:16 tier at 480P / 720P / 1080P. The original drawing is preserved with padding.";
+  if (template.id === "gangstas-paradise-ai") return "Upload one lead photo and an optional second performer. The photos inspire the scene and a matching fictional choir around 24 seconds. The result uses the 30-second 16:9 format at 480P / 720P / 1080P.";
   if (template.id === "husband-emporium-ai") return "Upload 1–6 photos in any of the six optional role positions. Empty roles become new fictional AI characters. The reference is approximately 22.4 seconds in 16:9, using the 22-second tier at 480P / 720P / 1080P.";
   if (template.id === "hey-boo-come-slide-with-me-ai") return "Upload two photos. Image 1 is the left dancer and Image 2 the right dancer in the opening frame. Both are required. Generate the 28-second 9:16 dance at 480P / 720P / 1080P.";
   if (template.id === "celebrity-red-carpet-ai") return "Upload one photo of a person or pet. This subject is the star exiting the car and the subject of the fan-held portraits. The result uses the 10-second 9:16 format at 480P / 720P / 1080P.";
@@ -173,6 +178,9 @@ export default async function TemplatePage({
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
   const examplePrefixes: Record<string, string> = {
+    "la-mujer-del-pelotero-ai": "LaMujerdelPeloteroshow",
+    "misanthropy-meme-ai": "MisanthropyMemeshow",
+    "gangstas-paradise-ai": "Gangsta'sParadiseAIshow",
     "christmas-pajama-dance-ai": "ChristmasPajamaDanceshow",
     "drake-hotline-bling-ai": "hotlineblingshow",
     "no-scrubs-ai": "NoScrubsshow",
@@ -254,7 +262,7 @@ export default async function TemplatePage({
           </figure>)}
         </div> : <>
 
-        <div className="template-detail__video-wrap" data-frame={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai" || registeredTemplate.id === "shoulder-carry-ai" || aspectRatio === "16:9") ? "landscape" : "portrait"} data-template-video="hero" data-duration={demoDurationSeconds}>
+        <div className="template-detail__video-wrap" data-frame={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "dog-grooming-time-ai" || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai" || registeredTemplate.id === "shoulder-carry-ai" || aspectRatio === "16:9") ? "landscape" : "portrait"} data-template-video="hero" data-duration={demoDurationSeconds}>
           {template.previewVideoUrl ? (
             <TemplatePreviewVideo
               src={template.demoVideoUrl ?? template.previewVideoUrl}

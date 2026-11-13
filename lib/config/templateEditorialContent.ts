@@ -23,6 +23,372 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"dog-grooming-time-ai": {
+  "heading": "What Is the Dog Grooming Time AI Trend?",
+  "paragraphs": [
+    "Dog Grooming Time AI turns one pet photo into a comic salon scene where the usual grooming routine goes off script. A pet on a blue grooming table reacts to approaching clippers, dodges the grooming attempt and eventually takes over the tool itself. The payoff is a playful reversal, with a surprised groomer receiving the unexpected haircut instead. FaceOnTrend uses your uploaded photo to define the main pet while the reference guides the room, camera progression and performance timing. You do not need to film your pet at a salon or put an animal near real grooming equipment.",
+    "Choose a clear, authorized photo with the pet’s face, ears, fur markings and some body context visible. The reference is ten seconds in a portrait frame; the displayed show is approximately 9.04 seconds in landscape and is a preview rather than another generation format. New generations use the ten-second 9:16 tier at 480P, 720P or 1080P. Supporting groomers are fictional AI adults, not uploaded subjects or retained source people. The prompt keeps the gag harmless and avoids injury or real distress. Animal likeness, paws, clipper handling and sound may vary, so inspect the complete result before downloading or posting."
+  ],
+  "aliases": [
+    "My dog when it's grooming time",
+    "Dog grooming AI trend",
+    "Dog shaves groomer",
+    "Groomer vs dog AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Dog Grooming Time AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One Clear Photo",
+          "paragraph": "Choose one sharp JPG, PNG or WEBP photo up to 5 MB. Keep the subject’s features visible and confirm you have permission to use it."
+        },
+        {
+          "heading": "2. Select Resolution and Generate",
+          "paragraph": "Choose 480P, 720P or 1080P for the 10-second 9:16 format. Review the Credits or One-Time Pass quote before starting."
+        },
+        {
+          "heading": "3. Review and Download",
+          "paragraph": "Inspect the complete scene and subject continuity, then download through the existing account or guest-order flow."
+        }
+      ]
+    },
+    {
+      "heading": "The Pet and Groomer Role Reversal",
+      "paragraphs": [
+        "The reference supplies the salon staging and clipper gag. Your uploaded pet stays in the animal role throughout, with its own recognizable species and markings.",
+        "The prompt requests fictional adult groomers and a harmless comic haircut. This is generated entertainment, not a demonstration of real animal handling."
+      ]
+    },
+    {
+      "heading": "Photo Tips for Recognizable Results",
+      "paragraphs": [
+        "Use one intended subject per photo with even lighting and unobstructed features. A wider view supplies useful information about proportions, clothing or fur.",
+        "Avoid heavy blur, strong filters and crowded group photos. AI movement and likeness can vary, so check the complete video before publishing."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Pricing",
+      "paragraphs": [
+        "The configured 10-second 9:16 tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. Display examples may have different playback lengths; the generator quote uses the configured reference tier.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without also spending Credits. Explore Dancing Dog Pool Party AI or Christmas Pajama Dance AI for more playful formats."
+      ]
+    }
+  ],
+  "faqHeading": "Dog Grooming Time AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "One clear photo of the main subject. No second photo or background upload is required."
+    },
+    {
+      "question": "Who appears as the groomer?",
+      "answer": "A new fictional adult AI character. One uploaded photo defines only the pet; no groomer photo is needed."
+    },
+    {
+      "question": "Does the original subject remain in the video?",
+      "answer": "The prompt uses the uploaded subject’s own recognizable appearance rather than the original source identity. AI results can vary, so inspect the output."
+    },
+    {
+      "question": "What format and resolutions can I choose?",
+      "answer": "Generation uses the 10-second 9:16 tier at 480P, 720P or 1080P. The shows are previews rather than additional output-duration choices."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "The costs are 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Can I buy without signing in?",
+      "answer": "One-Time Pass supports guest checkout; Credits generation requires sign-in. Keep the same browser session for guest orders and save the downloaded result."
+    },
+    {
+      "question": "Will the movements and sound match exactly?",
+      "answer": "Exact gestures, sound and synchronization are not guaranteed. A definitively failed Credits task releases reserved Credits; One-Time Pass follows its separate recovery workflow. Review music rights before posting."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for this trend?",
+      "answer": "FaceOnTrend provides a dedicated one-photo workflow, a visible example and clear resolution-based pricing. Preview the format and check the result to decide whether it fits your project."
+    }
+  ]
+},
+"la-mujer-del-pelotero-ai": {
+  "heading": "What Is the La Mujer del Pelotero AI Trend?",
+  "paragraphs": [
+    "La Mujer del Pelotero AI turns one photo into a playful solo dance driven by a baseball-bat-style arm swing, rolling hands and small steps toward the camera. The routine gives the subject a series of clear gestures rather than requiring a complicated dance recording. On FaceOnTrend, your uploaded photo defines the dancer’s recognizable appearance while the supplied reference guides the movement order, framing and timing. You do not need to perform the choreography, film a separate background or prepare a matching outfit before starting.",
+    "Upload one sharp photo of a subject you are authorized to depict. The source measures approximately 10.63 seconds in vertical 9:16 and uses the eleven-second pricing tier. Three examples show the format with different appearances; their playback lengths do not create extra generation options. People, pets and illustrated characters can guide the dancer, with movement adapted to the subject’s anatomy. Choose 480P, 720P or 1080P and review the displayed quote. Clear eyes, visible hair or markings and some body context help guide the result. Likeness, gestures, timing and audio may vary, so review the whole video before sharing."
+  ],
+  "aliases": [
+    "La mujer del pelotero trend",
+    "Mujer del pelotero baile",
+    "La mujer del pelotero TikTok dance",
+    "Pelotero dance"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a La Mujer del Pelotero AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One Clear Photo",
+          "paragraph": "Choose one sharp JPG, PNG or WEBP photo up to 5 MB. Keep the subject’s features visible and confirm you have permission to use it."
+        },
+        {
+          "heading": "2. Select Resolution and Generate",
+          "paragraph": "Choose 480P, 720P or 1080P for the 11-second 9:16 format. Review the Credits or One-Time Pass quote before starting."
+        },
+        {
+          "heading": "3. Review and Download",
+          "paragraph": "Inspect the complete scene and subject continuity, then download through the existing account or guest-order flow."
+        }
+      ]
+    },
+    {
+      "heading": "The Bat-Swing Gesture and Solo Dance",
+      "paragraphs": [
+        "The reference guides the arm swing, rolling hands, expressive gestures and small steps. The uploaded photo supplies the performer rather than keeping the source dancer.",
+        "The result follows the supplied indoor routine. It does not add a bat prop or promise a different creator’s bathroom setting."
+      ]
+    },
+    {
+      "heading": "Photo Tips for Recognizable Results",
+      "paragraphs": [
+        "Use one intended subject per photo with even lighting and unobstructed features. A wider view supplies useful information about proportions, clothing or fur.",
+        "Avoid heavy blur, strong filters and crowded group photos. AI movement and likeness can vary, so check the complete video before publishing."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Pricing",
+      "paragraphs": [
+        "The configured 11-second 9:16 tier costs 73 / 183 / 513 Credits at 480P / 720P / 1080P. Display examples may have different playback lengths; the generator quote uses the configured reference tier.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution without also spending Credits. Explore Dancing Dog Pool Party AI or Christmas Pajama Dance AI for more playful formats."
+      ]
+    }
+  ],
+  "faqHeading": "La Mujer del Pelotero AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "One clear photo of the main subject. No second photo or background upload is required."
+    },
+    {
+      "question": "Do I need to learn the dance?",
+      "answer": "No. The configured reference guides the choreography from one uploaded photo. You do not need to upload a dance recording."
+    },
+    {
+      "question": "Does the original subject remain in the video?",
+      "answer": "The prompt uses the uploaded subject’s own recognizable appearance rather than the original source identity. AI results can vary, so inspect the output."
+    },
+    {
+      "question": "What format and resolutions can I choose?",
+      "answer": "Generation uses the 11-second 9:16 tier at 480P, 720P or 1080P. The shows are previews rather than additional output-duration choices."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "The costs are 73 / 183 / 513 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Can I buy without signing in?",
+      "answer": "One-Time Pass supports guest checkout; Credits generation requires sign-in. Keep the same browser session for guest orders and save the downloaded result."
+    },
+    {
+      "question": "Will the movements and sound match exactly?",
+      "answer": "Exact gestures, sound and synchronization are not guaranteed. A definitively failed Credits task releases reserved Credits; One-Time Pass follows its separate recovery workflow. Review music rights before posting."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for this trend?",
+      "answer": "FaceOnTrend provides a dedicated one-photo workflow, a visible example and clear resolution-based pricing. Preview the format and check the result to decide whether it fits your project."
+    }
+  ]
+},
+"misanthropy-meme-ai": {
+  "heading": "What Is the Misanthropy Meme AI Trend?",
+  "paragraphs": [
+    "Misanthropy Meme AI turns one uploaded photo into a short anime-style reaction built around sideways glances and an unimpressed expression. Rather than filming a performance or drawing every frame, you choose the subject and let the reference guide the head turns, eye movement and pauses. The humor comes from a character looking around as if they have had enough social interaction for one day. On FaceOnTrend, the supplied examples use a clean light background and a drawn character, keeping attention on the eyes and small changes in expression.",
+    "Upload one clear, authorized photo with unobstructed facial details. The prompt interprets your subject in a hand-drawn 2D style while preserving recognizable features instead of retaining the reference character’s identity. People, pets and illustrated subjects can guide the result, with expressions adapted to their own anatomy. The uploaded source measures approximately 7.57 seconds in a 3:4 frame; a padded 9:16 copy preserves the complete picture for generation. Pricing uses the eight-second tier at 480P, 720P or 1080P. The three examples are display previews, not separate versions. AI likeness, drawing style, timing and sound can vary, so review the completed animation before sharing."
+  ],
+  "aliases": [
+    "Misanthropy is when",
+    "Misanthropy animation meme",
+    "Left-right side-eye meme",
+    "World-weary anime reaction"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Misanthropy Meme AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One Clear Photo",
+          "paragraph": "Choose a JPG, PNG or WEBP image up to 5 MB. Use one intended subject with visible eyes and an unobstructed face."
+        },
+        {
+          "heading": "2. Select Resolution and Generate",
+          "paragraph": "Choose 480P, 720P or 1080P for the eight-second 9:16 format. Confirm photo permissions and review the Credits or One-Time Pass quote."
+        },
+        {
+          "heading": "3. Review and Download",
+          "paragraph": "Check the drawing, eye movement and subject continuity, then download through the existing account or guest-order flow."
+        }
+      ]
+    },
+    {
+      "heading": "The Left-Right Side-Eye Reaction",
+      "paragraphs": [
+        "The uploaded reference guides the sideways glances, small turns and pauses. A simple background keeps attention on the character’s world-weary expression.",
+        "Some versions of this trend use red backgrounds or exaggerated grins. This template follows the supplied light-background example rather than promising every variation of the meme."
+      ]
+    },
+    {
+      "heading": "Your Subject in a Hand-Drawn Anime Style",
+      "paragraphs": [
+        "The prompt asks for recognizable features from your photo interpreted as a 2D drawing. It does not automatically give every upload the source character’s black hair, red eyes, cat ears or outfit.",
+        "Pets retain their own species, markings and anatomy. The model may stylize details, so choose a sharp photo and inspect the result for identity continuity."
+      ]
+    },
+    {
+      "heading": "Photo Tips for a Clear Reaction",
+      "paragraphs": [
+        "Use even lighting, visible eyes and one subject per photo. Avoid heavy blur, sunglasses or objects covering the face.",
+        "A neutral expression gives the model room to animate the side-eye. Hair, glasses, fur and distinctive markings provide useful identity cues."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Pricing",
+      "paragraphs": [
+        "The source is approximately 7.57 seconds. A padded 9:16 reference preserves the original 3:4 drawing; the eight-second tier costs 53 / 133 / 373 Credits at 480P / 720P / 1080P.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution independently of Credits. Explore Bicep Heart AI or Husband Emporium AI for other playful character-led formats."
+      ]
+    }
+  ],
+  "faqHeading": "Misanthropy Meme AI FAQ",
+  "faqs": [
+    {
+      "question": "What is the Misanthropy Meme AI template?",
+      "answer": "A one-photo anime-style reaction based on sideways glances and an unimpressed expression. The supplied reference guides movement and timing."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "Upload one clear photo of a subject you are authorized to depict. No second photo or background upload is needed."
+    },
+    {
+      "question": "Will I become the original anime character?",
+      "answer": "The prompt uses your uploaded subject’s own recognizable features in a 2D style rather than retaining the source character’s identity or automatically copying its outfit."
+    },
+    {
+      "question": "Does this version turn the background red?",
+      "answer": "The supplied examples use a light background. The template follows those examples and does not promise a red-background variation."
+    },
+    {
+      "question": "Can I use a pet photo?",
+      "answer": "Yes, with appropriate rights and permissions. The prompt preserves the animal’s species and recognizable features while adapting the reaction to its anatomy."
+    },
+    {
+      "question": "What is the length and price?",
+      "answer": "Pricing uses the eight-second 9:16 tier: 53 / 133 / 373 Credits at 480P / 720P / 1080P. The reference measures about 7.57 seconds. A $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "What happens if generation fails?",
+      "answer": "A definitively failed Credits task releases reserved Credits through the existing failure flow. One-Time Pass uses its separate recovery workflow. Exact likeness, animation and audio are not guaranteed."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for the Misanthropy meme?",
+      "answer": "FaceOnTrend offers a dedicated one-photo workflow, three visible examples and clear resolution-based quotes. It suits creators who want this reaction without drawing and animating every frame themselves."
+    }
+  ]
+},
+"gangstas-paradise-ai": {
+  "heading": "What Is the Gangsta's Paradise AI Trend?",
+  "paragraphs": [
+    "Gangsta's Paradise AI turns one or two uploaded photos into a character-led rap and singing performance that builds toward a choir finale. One photo creates a solo lead. With two photos, the performers can sing together or alternate short phrases while keeping their own recognizable appearances. Instead of locking every result to a science-fiction hangar or a particular source cast, FaceOnTrend prompts a new setting inspired by the clothing, surroundings and character cues visible in your uploads. The reference guides movement and musical pacing rather than defining who must appear in the scene.",
+    "Around the twenty-four-second mark, the prompt requests a newly generated choir whose styling belongs in the uploaded subjects’ world. A chemistry-themed cast, for example, can inspire supporting singers in protective coveralls instead of unrelated soldiers. Those singers are fictional extras, not copies of the uploaded leads or people from the reference. Add one clear lead photo and an optional second performer, then choose 480P, 720P or 1080P. The approximately thirty-second source is adapted to 16:9 without cropping its original frame. Check the displayed quote and review the completed performance: likeness, scene interpretation, choir timing and sound can vary."
+  ],
+  "aliases": [
+    "Gangsta's Paradise AI",
+    "Gangstas Paradise AI",
+    "Gangsta's Paradise choir meme",
+    "Rap duo and choir AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Gangsta's Paradise AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload One or Two Performers",
+          "paragraph": "Add one clear JPG, PNG or WEBP photo up to 5 MB, plus an optional second photo. Clothing and surroundings help guide the new setting."
+        },
+        {
+          "heading": "2. Select Resolution and Generate",
+          "paragraph": "Choose 480P, 720P or 1080P for the 30-second 16:9 format. Review the Credits or One-Time Pass option and confirm photo permissions."
+        },
+        {
+          "heading": "3. Review the Leads and Choir",
+          "paragraph": "Check identity continuity, the scene and the choir finale before downloading through the existing account or guest-order workflow."
+        }
+      ]
+    },
+    {
+      "heading": "Solo, Duet or Alternating Phrases",
+      "paragraphs": [
+        "Image 1 defines the primary performer. An optional Image 2 defines a distinct second performer, who can join the lead or alternate phrases. There is no separate singing-mode selector.",
+        "With only one photo, the prompt keeps a single uploaded lead and does not bring back a second person from the source video. The choir remains a separate fictional supporting ensemble."
+      ]
+    },
+    {
+      "heading": "A Setting Inspired by Your Uploaded Photos",
+      "paragraphs": [
+        "Visible clothes, props and surroundings guide the generated environment. Two different photos are interpreted as cues for one coherent scene, not as a requirement to preserve the reference background.",
+        "The prompt excludes source characters from all roles. It does not assign every upload to the same hangar, street or crowd. Background interpretation can vary when the photos contain little context."
+      ]
+    },
+    {
+      "heading": "The Choir Finale Around 24 Seconds",
+      "paragraphs": [
+        "The prompt requests a choir section near 00:24, with supporting singers whose wardrobe and staging fit the leads. Protective clothing is one possible choice for a chemistry-themed cast.",
+        "Choir members are new fictional extras. The uploaded subjects remain the leads instead of being duplicated across the ensemble. Exact timing, synchronization and individual details may vary."
+      ]
+    },
+    {
+      "heading": "Video Specifications and Credits",
+      "paragraphs": [
+        "The reference measures approximately 29.84 seconds. The original 4:3 frame is preserved within a padded 16:9 reference; the 30-second tier costs 200 / 500 / 1400 Credits at 480P / 720P / 1080P.",
+        "A $9.99 One-Time Pass covers one generation at any supported resolution independently of Credits. Explore Tiny Desk AI or JME AI Video for more music-led performances."
+      ]
+    }
+  ],
+  "faqHeading": "Gangsta's Paradise AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "One photo is required and a second performer is optional. Use separate, clear photos of subjects you are authorized to depict."
+    },
+    {
+      "question": "Can both people sing?",
+      "answer": "With two photos, the prompt allows the two uploaded performers to sing together or alternate phrases. There is no separate mode selector, and exact delivery can vary."
+    },
+    {
+      "question": "Where does the scene come from?",
+      "answer": "The prompt builds a new setting using visible clothing, surroundings and character-context cues in your uploaded photos. The reference guides pacing and movement rather than a fixed setting."
+    },
+    {
+      "question": "When does the choir appear?",
+      "answer": "The prompt requests a choir section beginning around 24 seconds in the approximately 30-second video. This is an AI direction rather than a frame-accurate edit guarantee."
+    },
+    {
+      "question": "Who sings in the choir?",
+      "answer": "New fictional supporting singers with outfits and staging suited to the uploaded cast. A chemistry-themed cast can inspire a choir in protective coveralls. The source cast should not appear."
+    },
+    {
+      "question": "What is the price and output format?",
+      "answer": "The 30-second 16:9 format costs 200 / 500 / 1400 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+    },
+    {
+      "question": "Will it reproduce the exact original song?",
+      "answer": "Exact audio, lyrics, voices and synchronization are not guaranteed. Review the finished sound and any music rights before posting. A definitively failed Credits task releases reserved Credits; One-Time Pass uses its separate recovery workflow."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for this performance?",
+      "answer": "FaceOnTrend combines one- or two-photo casting, a photo-inspired environment and a themed choir instruction in one workflow. Preview the examples and check the result to decide whether it fits your project."
+    }
+  ]
+},
 "husband-emporium-ai": {
   "heading": "What Is the Husband Emporium AI Trend?",
   "paragraphs": [
@@ -410,11 +776,12 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
 "christmas-pajama-dance-ai": {
   "heading": "What Is the Christmas Pajama Dance AI Trend?",
   "paragraphs": [
-    "Christmas Pajama Dance AI brings two uploaded subjects into a cheerful holiday routine in matching festive pajamas. The dancers perform side by side, with coordinated steps, knee lifts and arm gestures framed by a bright home and Christmas decorations. On FaceOnTrend, your first photo identifies the dancer on the viewer’s left and your second photo identifies the dancer on the right. The reference guides the movement and timing, while your photos guide the cast’s recognizable appearance. You do not need to own matching sleepwear, decorate a room or film the choreography before starting.",
+    "Christmas Pajama Dance AI brings two uploaded subjects into a cheerful holiday routine in matching festive pajamas. If you are looking for a Christmas Couple Dance AI video, this format lets you cast yourself and a partner in the same coordinated performance. The dancers perform side by side, with coordinated steps, knee lifts and arm gestures framed by a bright home and Christmas decorations. On FaceOnTrend, your first photo identifies the dancer on the viewer’s left and your second photo identifies the dancer on the right. The reference guides the movement and timing, while your photos guide the cast’s recognizable appearance. You do not need to own matching sleepwear, decorate a room or film the choreography before starting.",
     "Upload two separate, clear photos of subjects you are authorized to depict. Both dancer positions are required. Full-body or wider photos can give the model useful context for the legs, posture and pajama fit; tightly cropped faces leave more of that appearance to inference. The supplied reference is fifteen seconds long in a vertical 9:16 frame. Choose 480P, 720P or 1080P and review the quote before generating. Three show videos demonstrate the format with different subjects, but they are previews rather than separate generation versions. AI likeness, clothing, hands, feet and sound can vary, so review the complete result before sharing."
   ],
   "aliases": [
     "Christmas pajama dance",
+    "Christmas Couple Dance AI",
     "Holiday pajama dance AI",
     "Deck the Halls dance AI",
     "Matching Christmas pajamas AI video"
@@ -1092,20 +1459,27 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   ]
 },
 "manchester-united-locker-room-ai": {
-  "heading": "What Is the Manchester United Locker Room AI Format?",
+  "heading": "What Is the Spin That Coupe Like What AI Format?",
   "paragraphs": [
-    "Manchester United Locker Room AI turns your uploaded subjects into the cast of a short reference-led performance. Put your three subjects into a football locker-room encounter. One sits, one stands and the third comes through the door, following the reference scene. The source guides the camera, scene timing and movement while the uploaded photos guide the subjects’ own appearances. You can explore the format directly in the browser without filming the scene yourself or writing a custom prompt. The goal is a recognizable, coherent sequence around the cast you choose, with consistent clothing, features and body proportions as the action develops.",
+    "Spin That Coupe Like What AI turns your uploaded subjects into the cast of a short reference-led performance. Put your three subjects into a football locker-room encounter. One sits, one stands and the third comes through the door, following the reference scene. The source guides the camera, scene timing and movement while the uploaded photos guide the subjects’ own appearances. You can explore the format directly in the browser without filming the scene yourself or writing a custom prompt. The goal is a recognizable, coherent sequence around the cast you choose, with consistent clothing, features and body proportions as the action develops.",
     "Upload all three photos: Image 1 is the seated person, Image 2 is the person already standing, and Image 3 is the person who enters through the door. Roles remain fixed throughout. The reference is approximately 9.1 seconds in 9:16; pricing uses the 10-second tier. Choose 480P, 720P or 1080P and review the displayed Credits quote before starting. Use separate, clear JPG, PNG or WEBP photos up to 5 MB each, with unobstructed features and visible clothing or body context. Both likeness and motion can vary during AI generation, so inspect the full result before sharing. The three uploaded examples are previews rather than additional reference choices. For another character-driven format, explore End of Watch AI or JME AI Video."
   ],
   "aliases": [
-    "Manchester United Locker Room AI video",
-    "Manchester United Locker Room meme",
-    "Manchester United Locker Room scene"
+    "Spin That Coupe Like What",
+    "Spin That Coupe Like What AI",
+    "Manchester United Locker Room AI",
+    "Locker-room meme AI"
   ],
   "sections": [
-    { "heading": "What Happens in the Locker Room Scene?", "paragraphs": ["The scene begins beside a bench and hanging football shirts. One subject stays seated while a second is already standing in the room. A third comes through the door, creating a three-way encounter that the handheld camera follows. The prompt binds each uploaded image to that specific role, including when someone moves out of view and returns.", "Use your three photos to choose the cast rather than relying on the people in the source. Check the complete result for consistent appearances, coherent gestures and a clear entrance. This is a fictional fan-inspired scene, not footage of a real club event."] },
     {
-      "heading": "How to Make a Manchester United Locker Room AI Video",
+      "heading": "What Happens in the Locker Room Scene?",
+      "paragraphs": [
+        "The scene begins beside a bench and hanging football shirts. One subject stays seated while a second is already standing in the room. A third comes through the door, creating a three-way encounter that the handheld camera follows. The prompt binds each uploaded image to that specific role, including when someone moves out of view and returns.",
+        "Use your three photos to choose the cast rather than relying on the people in the source. Check the complete result for consistent appearances, coherent gestures and a clear entrance. This is a fictional fan-inspired scene, not footage of a real club event."
+      ]
+    },
+    {
+      "heading": "How to Make a Spin That Coupe Like What AI Video",
       "subsections": [
         {
           "heading": "1. Upload Your Role Photos",
@@ -1156,7 +1530,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       ]
     }
   ],
-  "faqHeading": "Manchester United Locker Room AI FAQ",
+  "faqHeading": "Spin That Coupe Like What AI FAQ",
   "faqs": [
     {
       "question": "How many photos are required?",

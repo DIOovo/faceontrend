@@ -98,6 +98,10 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "la-mujer-del-pelotero-ai": { durationSeconds: [11], creditsByResolution: { "480P": 73, "720P": 183, "1080P": 513 } },
+  "dog-grooming-time-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
+  "misanthropy-meme-ai": { durationSeconds: [8], creditsByResolution: { "480P": 53, "720P": 133, "1080P": 373 } },
+  "gangstas-paradise-ai": { durationSeconds: [30], creditsByResolution: { "480P": 200, "720P": 500, "1080P": 1400 } },
   "husband-emporium-ai": { durationSeconds: [22], creditsByResolution: { "480P": 147, "720P": 367, "1080P": 1027 } },
   "hey-boo-come-slide-with-me-ai": { durationSeconds: [28], creditsByResolution: { "480P": 187, "720P": 467, "1080P": 1307 } },
   "celebrity-red-carpet-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },

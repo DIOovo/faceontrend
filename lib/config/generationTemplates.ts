@@ -1588,15 +1588,15 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "display": {
     "order": 37,
     "publishedAt": "2026-11-09T21:06:18+08:00",
-    "updatedAt": "2026-11-09T21:06:18+08:00",
-    "title": "Manchester United Locker Room AI",
-    "pageTitle": "Manchester United Locker Room AI Video Generator",
-    "seoTitle": "Manchester United Locker Room AI Video | FaceOnTrend",
-    "seoDescription": "Create a Manchester United Locker Room AI video from three photos. Assign the seated, standing and entering roles in a short football dressing-room scene.",
-    "heroDescription": "Put your three subjects into a football locker-room encounter. One sits, one stands and the third comes through the door, following the reference scene.",
-    "shortTitle": "Locker",
+    "updatedAt": "2026-11-13T09:41:13+08:00",
+    "title": "Spin That Coupe Like What AI",
+    "pageTitle": "Spin That Coupe Like What AI Video Generator",
+    "seoTitle": "Spin That Coupe Like What AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Spin That Coupe Like What AI video from three photos. Cast the seated, standing and entering roles in a short 9:16 locker-room scene on FaceOnTrend.",
+    "heroDescription": "Create your Spin That Coupe Like What locker-room scene with three photos: one subject sits, one stands and the third enters through the door.",
+    "shortTitle": "Spin That Coupe",
     "category": "Football locker room scene",
-    "description": "Three subjects take the seated, standing and entering roles in a football dressing-room encounter.",
+    "description": "Three photos become the seated, standing and entering roles in the Spin That Coupe Like What locker-room scene.",
     "collection": "Comedy",
     "tone": "slate",
     "posterUrl": "/posters/manchester-united-locker-room-ai.webp",
@@ -1954,12 +1954,12 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "display": {
     "order": 44,
     "publishedAt": "2026-11-11T15:14:54+08:00",
-    "updatedAt": "2026-11-11T15:14:54+08:00",
+    "updatedAt": "2026-11-13T10:00:14+08:00",
     "title": "Christmas Pajama Dance AI",
     "pageTitle": "Christmas Pajama Dance AI Video Generator",
     "seoTitle": "Christmas Pajama Dance AI Video Generator | FaceOnTrend",
     "seoDescription": "Create a Christmas Pajama Dance AI video from two photos. Dress your pair in festive pajamas for a 15-second 9:16 routine at 480P, 720P or 1080P.",
-    "heroDescription": "Your pair, festive pajamas and a Christmas dance. Upload two photos and bring your dancers into the holiday routine without filming it yourself.",
+    "heroDescription": "Make a Christmas Couple Dance AI video with your pair in festive pajamas. Upload two photos and join the holiday routine without filming it yourself.",
     "shortTitle": "Pajamas",
     "category": "Holiday partner dance",
     "description": "Two uploaded subjects perform a coordinated holiday routine in matching festive pajamas.",
@@ -2193,5 +2193,201 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "generationMode": "reference-edit",
   "minPhotos": 1,
   "maxPhotos": 6
+},
+{
+  "id": "gangstas-paradise-ai",
+  "display": {
+    "order": 49,
+    "publishedAt": "2026-11-13T09:56:50+08:00",
+    "updatedAt": "2026-11-13T09:56:50+08:00",
+    "title": "Gangsta's Paradise AI",
+    "pageTitle": "Gangsta's Paradise AI Video Generator",
+    "seoTitle": "Gangsta's Paradise AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Gangsta's Paradise AI video from 1–2 photos. Build a solo or duo performance with a photo-inspired setting and a matching AI choir near 24 seconds.",
+    "heroDescription": "One lead or a duet. Turn your photos into a character-led performance, with a scene and finale choir inspired by your cast.",
+    "shortTitle": "Gangsta’s Paradise",
+    "category": "Rap and choir performance",
+    "description": "One or two uploaded subjects perform in a photo-inspired setting with a themed fictional choir entering around 24 seconds.",
+    "collection": "Dance & music",
+    "tone": "slate",
+    "posterUrl": "/posters/gangstas-paradise-ai.webp",
+    "showFile": "Gangsta'sParadiseAIshow1.mp4"
+  },
+  "title": {
+    "en": "Gangsta's Paradise",
+    "es": "Gangsta's Paradise",
+    "de": "Gangsta's Paradise",
+    "it": "Gangsta's Paradise"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Generate a new approximately 30-second cinematic Gangsta's Paradise-style rap and choir performance. @Video1 is a guide only for performance rhythm, gestures, camera pacing and the progression toward the choir finale. Do not inherit any source performer's identity, appearance, costume, named character, source crowd or fixed source location. Use the uploaded photo or photos as the exclusive identity references for the lead performers. Preserve their recognizable faces, hair or fur, species, markings, proportions and clothing across shots; pets, animals and illustrated characters retain their own anatomy with naturally adapted performance gestures. Design a coherent new setting from visible environment, outfit and character-context cues in the uploaded photos, not from the source video; when two photos differ, combine compatible cues into one plausible performance space. Build toward a clear choir section starting around 00:24 and continuing to the end. Reveal a newly generated ensemble that sings together, with wardrobe, roles and surroundings consistent with the uploaded leads' visual world. For example, uploaded characters shown in a chemistry/crime-drama context can inspire a fictional choir in protective coveralls or hazmat suits, without recreating any source character. Do not default to armoured soldiers or the reference cast. The choir must consist of new fictional supporting performers, not repeated copies of uploaded leads. Maintain coherent staging, stable identities and natural singing expressions. No source-video characters may appear in leads, choir, background, portraits or props. Audio may follow the musical mood and performance structure, without promising an exact song recording, original voice or perfect synchronization. No captions, lyrics on screen, logos or watermarks.",
+  "durationSeconds": [
+    30
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "30": "Gangsta'sParadiseAI/GangstasParadiseAIreference16x9.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 2
+},
+{
+  "id": "misanthropy-meme-ai",
+  "display": {
+    "order": 50,
+    "publishedAt": "2026-11-13T10:33:46+08:00",
+    "updatedAt": "2026-11-13T10:33:46+08:00",
+    "title": "Misanthropy Meme AI",
+    "pageTitle": "Misanthropy Meme AI Video Generator",
+    "seoTitle": "Misanthropy Meme AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Misanthropy Meme AI video from one photo. Turn your subject into a 2D anime-style side-eye reaction with an 8-second 9:16 format at 480P to 1080P.",
+    "heroDescription": "Your photo, an anime-style character and a perfectly unimpressed side-eye. Create the Misanthropy reaction without drawing each frame.",
+    "shortTitle": "Misanthropy",
+    "category": "Anime reaction meme",
+    "description": "One photo becomes an anime-style reaction with left-right glances and a world-weary expression.",
+    "collection": "Comedy",
+    "tone": "violet",
+    "posterUrl": "/posters/misanthropy-meme-ai.webp",
+    "showFile": "MisanthropyMemeshow1.mp4"
+  },
+  "title": {
+    "en": "Misanthropy Meme",
+    "es": "Misanthropy Meme",
+    "de": "Misanthropy Meme",
+    "it": "Misanthropy Meme"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Misanthropy Meme reaction animation with the single subject from @Image1 as the only featured character. Interpret the uploaded subject in a clean hand-drawn 2D anime style while preserving recognizable face shape, hair or fur, eye details, glasses, markings and other distinctive features. People stay human; pets, animals and illustrated characters retain their own species and anatomy, with naturally adapted eyes and facial gestures. Use @Video1 only for the left-right side-eye sequence, head turns, pauses, subtle world-weary expression, framing and timing. Keep a simple light background and consistent linework and shading across frames. Do not inherit the source girl's identity, black hairstyle, red eyes, cat ears, school-style outfit or accessories unless independently shown in @Image1. Keep the outfit non-revealing and the tone playful. Exactly one character, no duplicate heads, extra cast or inconsistent identity. Follow the supplied reference's expressions rather than inventing unrelated dramatic scenes or promising a red-background sequence. No text, captions, logos or watermarks.",
+  "durationSeconds": [
+    8
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "8": "MisanthropyMemer/MisanthropyMemereference9x16.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "la-mujer-del-pelotero-ai",
+  "display": {
+    "order": 51,
+    "publishedAt": "2026-11-13T11:09:44+08:00",
+    "updatedAt": "2026-11-13T11:09:44+08:00",
+    "title": "La Mujer del Pelotero AI",
+    "pageTitle": "La Mujer del Pelotero AI Video Generator",
+    "seoTitle": "La Mujer del Pelotero AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a La Mujer del Pelotero AI dance video from one photo. Follow the bat-swing gestures and solo routine in 9:16, with 480P, 720P and 1080P options.",
+    "heroDescription": "One photo, a playful bat-swing gesture and your own solo dance. Join the La Mujer del Pelotero routine without learning the choreography.",
+    "shortTitle": "Pelotero",
+    "category": "Solo Latin dance",
+    "description": "One uploaded subject follows the bat-swing gestures, hand movements and smiling steps of the solo routine.",
+    "collection": "Dance & music",
+    "tone": "amber",
+    "posterUrl": "/posters/la-mujer-del-pelotero-ai.webp",
+    "showFile": "LaMujerdelPeloteroshow1.mp4"
+  },
+  "title": {
+    "en": "La Mujer del Pelotero",
+    "es": "La Mujer del Pelotero",
+    "de": "La Mujer del Pelotero",
+    "it": "La Mujer del Pelotero"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new La Mujer del Pelotero solo dance video with the subject from @Image1 as the only dancer. Use @Video1 only for the gesture order, baseball-bat-style arm swing, hand rolls, pointing gestures, palm movements, small steps, expressions, camera framing, indoor layout and timing. Preserve the uploaded subject's recognizable face, hair or fur, clothing, markings, proportions and visual style rather than inheriting the original dancer's identity. People stay human; pets, animals and illustrated characters retain their species and anatomy with gestures naturally adapted to their limbs. Follow the reference's playful performance while keeping coherent hands, feet and stable ground contact. Do not include the original performer, extra dancers, duplicate bodies, captions, logos or watermarks. Audio is enabled but an exact song recording is not guaranteed.",
+  "durationSeconds": [
+    11
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "11": "LaMujerdelPelotero/LaMujerdelPeloteroreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "dog-grooming-time-ai",
+  "display": {
+    "order": 52,
+    "publishedAt": "2026-11-13T11:09:44+08:00",
+    "updatedAt": "2026-11-13T11:09:44+08:00",
+    "title": "Dog Grooming Time AI",
+    "pageTitle": "Dog Grooming Time AI Video Generator",
+    "seoTitle": "Dog Grooming Time AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Dog Grooming Time AI video from one pet photo. Make your pet the star of a playful grooming-salon role reversal in 10-second 9:16 at 480P to 1080P.",
+    "heroDescription": "Your pet takes over grooming time. Turn one photo into a playful salon skit where the clippers end up in the wrong paws.",
+    "shortTitle": "Grooming Time",
+    "category": "Pet grooming comedy",
+    "description": "One pet photo leads a playful grooming-salon reversal with surprised fictional groomers and buzzing clippers.",
+    "collection": "Comedy",
+    "tone": "amber",
+    "posterUrl": "/posters/dog-grooming-time-ai.webp",
+    "showFile": "DogGroomingTimeshow.mp4"
+  },
+  "title": {
+    "en": "Dog Grooming Time",
+    "es": "Dog Grooming Time",
+    "de": "Dog Grooming Time",
+    "it": "Dog Grooming Time"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new playful Dog Grooming Time comedy scene starring the pet from @Image1. Use @Video1 only for the grooming salon, padded blue table, camera progression, dodging gestures, clipper handling, surprised reactions and scene timing. Preserve the uploaded pet's recognizable breed, species, ears, muzzle, fur colors, markings and body proportions; pets, animals and illustrated characters retain their own anatomy. The uploaded pet is the animal on the table throughout, never a groomer. All human groomers are new fictional adult AI characters unrelated to the reference people. Do not retain the source animal's identity or duplicate the uploaded pet. Build toward the role reversal in which the pet operates the clippers and leaves a comic shaved stripe on a groomer's hair. Keep the interaction harmless and clearly fictional, without kicks, bites, injury, blood or distress. Keep paws, tools and table contact coherent. No unrelated cast, captions, logos or watermarks. Audio may include clipper buzzing and comic reactions but exact source sound is not guaranteed.",
+  "durationSeconds": [
+    10
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "DogGroomingTime/DogGroomingTimereference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
 },
 ];

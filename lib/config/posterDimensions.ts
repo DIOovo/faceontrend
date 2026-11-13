@@ -128,6 +128,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 576,
     "height": 1024
   },
+  "/posters/dog-grooming-time-ai.webp": {
+    "width": 640,
+    "height": 360
+  },
   "/posters/drake-hotline-bling-ai-2.webp": {
     "width": 640,
     "height": 360
@@ -179,6 +183,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/flamingo-float-ai.webp": {
     "width": 640,
     "height": 1138
+  },
+  "/posters/gangstas-paradise-ai-2.webp": {
+    "width": 640,
+    "height": 480
+  },
+  "/posters/gangstas-paradise-ai-3.webp": {
+    "width": 640,
+    "height": 480
+  },
+  "/posters/gangstas-paradise-ai.webp": {
+    "width": 640,
+    "height": 480
   },
   "/posters/gemini-rain-couple-ai.webp": {
     "width": 720,
@@ -232,6 +248,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 640,
     "height": 476
   },
+  "/posters/la-mujer-del-pelotero-ai-2.webp": {
+    "width": 640,
+    "height": 1138
+  },
+  "/posters/la-mujer-del-pelotero-ai-3.webp": {
+    "width": 640,
+    "height": 1138
+  },
+  "/posters/la-mujer-del-pelotero-ai.webp": {
+    "width": 640,
+    "height": 1138
+  },
   "/posters/manchester-united-locker-room-ai-2.webp": {
     "width": 576,
     "height": 1024
@@ -247,6 +275,18 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/millionaire-ai.webp": {
     "width": 640,
     "height": 1138
+  },
+  "/posters/misanthropy-meme-ai-2.webp": {
+    "width": 640,
+    "height": 854
+  },
+  "/posters/misanthropy-meme-ai-3.webp": {
+    "width": 640,
+    "height": 854
+  },
+  "/posters/misanthropy-meme-ai.webp": {
+    "width": 640,
+    "height": 854
   },
   "/posters/money-flex-ai.webp": {
     "width": 576,

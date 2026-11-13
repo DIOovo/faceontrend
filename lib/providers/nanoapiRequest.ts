@@ -30,6 +30,13 @@ export function nanoApiPromptForTemplate(
       : "Include every uploaded subject as a distinct member of the cast. Choose their stage positions freely, without fixed image-to-position mapping. Keep their identities stable across shots and assign the reference choreography naturally. Add new AI-created extras beyond the uploaded cast to match approximately the source ensemble size.";
     return `${template.wan3Prompt?.trim() ?? ""} ${cast}. ${assignment}`.trim();
   }
+  if (template.id === "la-mujer-del-pelotero-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "dog-grooming-time-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "misanthropy-meme-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "gangstas-paradise-ai") {
+    if (photoSlots.length < 1 || photoSlots.length > 2 || photoSlots.some((slot,i) => slot !== i+1)) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    return `${template.wan3Prompt?.trim() ?? ""} @Image1 is the primary lead throughout. ${photoSlots.length === 2 ? "@Image2 is the distinct second lead throughout. Both uploaded performers may sing together or alternate short phrases. Keep their identities distinct and give both meaningful performance time." : "Show exactly one uploaded lead, the subject of @Image1, performing the solo phrases. Do not add a second featured lead. The new fictional choir joins around 00:24."}`;
+  }
   if (template.id === "husband-emporium-ai") {
     const roles = ["shopper in the red dress", "muscular man in the red tank top", "fisherman holding the fish", "leather-jacket man", "man in the white suit", "male salesman"];
     if (!photoSlots.length || photoSlots.length > 6 || photoSlots.some((slot,i) => !Number.isInteger(slot) || slot < 1 || slot > 6 || (i > 0 && slot <= photoSlots[i-1]))) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
