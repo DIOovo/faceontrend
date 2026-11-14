@@ -761,7 +761,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
       title: "Money Flex AI",
       pageTitle: "Money Flex AI Video Generator",
       seoTitle: "Money Flex AI Video Generator | FaceOnTrend",
-      seoDescription: "Create a Money Flex AI video from one photo. Recreate the cash-chain toss and banknote fan in a 15-second 9:16 clip at 480P, 720P or 1080P.",
+      seoDescription: "Create a Money Flex AI video with a Wealth Cash look from one photo. Recreate the cash-chain toss and banknote fan in a 15-second vertical clip.",
       heroDescription: "Turn one photo into the Money Flex trend: a chain of cash bundles, a playful toss and a fan of bills. Create your 15-second video in the browser.",
       shortTitle: "MF",
       category: "Cash flex meme",
