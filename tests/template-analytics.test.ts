@@ -35,7 +35,7 @@ test("template events reach all three trackers and tracker failures cannot block
 });
 
 
-test("PVUV queues events before its script loads and confirms each browser-observed conversion once", () => {
+test("PVUV queues safe early events and leaves terminal conversions to the server", () => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
   const items = new Map<string, string>();
   const win = { localStorage: { getItem: (key: string) => items.get(key), setItem: (key: string, value: string) => items.set(key, value) } } as unknown as typeof window;
@@ -44,7 +44,7 @@ test("PVUV queues events before its script loads and confirms each browser-obser
     trackEventOnce("purchase_completed", "private-order-id", { purchase_mode: "one_time" });
     trackEventOnce("purchase_completed", "private-order-id", { purchase_mode: "one_time" });
     const queued = (win as unknown as { pvuv: { q: unknown[][] } }).pvuv.q;
-    assert.deepEqual(queued, [["event", "purchase_completed", { purchase_mode: "one_time" }]]);
+    assert.deepEqual(queued, []);
     assert.equal(JSON.stringify(queued).includes("private-order-id"), false);
     for (let i = 0; i < 120; i++) trackTemplateEvent("generate_click", {});
     assert.equal(queued.length, 100);

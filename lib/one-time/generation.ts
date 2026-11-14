@@ -1,3 +1,4 @@
+import { reportGeneration } from "../analytics/pvuv";
 import { isUnassignedOneTime } from "./universal";
 import { withFishCaption } from "../generation/fishCaption";
 import "server-only";
@@ -39,6 +40,7 @@ async function submitClaimedGeneration(
   if (!template || !photo || photos.some((item) => !item)) {
     await store.update(job.id, { status: "failed", errorCode: "ONE_TIME_INPUT_UNAVAILABLE" });
     await releaseOneTimeGeneration(job.id);
+    await reportGeneration(job, "generation_failed", "ONE_TIME_INPUT_UNAVAILABLE");
     throw new Error("ONE_TIME_INPUT_UNAVAILABLE");
   }
   let providerTaskId: string;
@@ -63,12 +65,14 @@ async function submitClaimedGeneration(
       // A definitive create rejection means no upstream task exists. Restore
       // the pass so the buyer can correct the input and retry.
       await store.update(job.id, { status: "failed", errorCode: "PROVIDER_CREATE_FAILED" });
+      await reportGeneration(job, "generation_failed", "PROVIDER_CREATE_FAILED");
       await releaseOneTimeGeneration(job.id);
     }
     throw error;
   }
   try {
     await store.update(job.id, { providerTaskId });
+    await reportGeneration(job, "generation_started");
     await markOneTimeWorkflow(orderId, "processing");
   } catch (error) {
     console.error(JSON.stringify({

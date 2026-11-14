@@ -1,3 +1,4 @@
+import { reportGeneration } from "../analytics/pvuv";
 import { parseFishCaption, withFishCaption } from "../generation/fishCaption";
 import crypto from "crypto";
 import { getActiveTemplate, getTemplate, type VideoTemplate } from "../config/templates";
@@ -362,6 +363,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
         errorCode: e instanceof Error ? e.message.slice(0, 200) : "PROVIDER_CREATE_FAILED",
         creditsRefunded: job.creditsCharged,
       });
+      await reportGeneration({ ...job, creditsRefunded: job.creditsCharged }, "generation_failed", "PROVIDER_CREATE_FAILED");
     } catch (updateError) {
       // 任务状态更新失败时记录日志,但已退款,不阻塞响应
       console.error(JSON.stringify({
@@ -394,6 +396,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     throw new AppError("GENERATION_STATE_UNCERTAIN", 503);
   }
 
+  await reportGeneration(job, "generation_started");
   const created = await store.get(jobId);
   return created ?? job;
 }
@@ -452,7 +455,10 @@ export async function recoverActiveRealJobs(
 }
 
 export async function advanceJob(job: JobRecord): Promise<JobRecord> {
-  if (job.status === "succeeded" || job.status === "failed") return job;
+  if (job.status === "succeeded" || job.status === "failed") {
+    await reportGeneration(job, job.status === "succeeded" ? "generation_succeeded" : "generation_failed", job.errorCode ?? undefined);
+    return job;
+  }
 
   const age = Date.now() - new Date(job.createdAt).getTime();
   if (!job.providerTaskId) return failJob(job, "MISSING_PROVIDER_TASK");
@@ -464,6 +470,7 @@ export async function advanceJob(job: JobRecord): Promise<JobRecord> {
     return job;
   }
 
+  await reportGeneration(job, "generation_started");
   let poll;
   try {
     poll = await provider.pollTask(job.providerTaskId);
@@ -540,6 +547,7 @@ export async function advanceJob(job: JobRecord): Promise<JobRecord> {
         throw error;
       }
     }
+    await reportGeneration(job, "generation_succeeded");
     if (r2Configured && job.photoStorageRef) {
       await Promise.all(decodePhotoStorageRefs(job.photoStorageRef).map((ref) => deleteObject(ref).catch(() => {})));
     }
@@ -593,6 +601,7 @@ async function failJob(job: JobRecord, code: string): Promise<JobRecord> {
   if (job.purchaseMode === "one_time") {
     await store.update(job.id, { status: "failed", errorCode: code.slice(0, 200) });
     await releaseOneTimeGeneration(job.id);
+    await reportGeneration(job, "generation_failed", code);
     return (await store.get(job.id)) ?? job;
   }
   if (!job.userId) throw new Error("CREDIT_JOB_OWNER_MISSING");
@@ -610,6 +619,7 @@ async function failJob(job: JobRecord, code: string): Promise<JobRecord> {
   } else {
     await store.update(job.id, { status: "failed", errorCode: code.slice(0, 200) });
   }
+  await reportGeneration({ ...job, creditsRefunded: job.creditsCharged }, "generation_failed", code);
   return (await store.get(job.id)) ?? job;
 }
 

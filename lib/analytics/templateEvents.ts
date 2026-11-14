@@ -6,6 +6,8 @@ type AnalyticsWindow = {
   umami?: { track: (name: string, properties: TemplateEventProperties) => unknown };
 };
 
+let pvuvExcluded = false;
+export function setPvuvExcluded(value: boolean) { pvuvExcluded = value; }
 /** Tracking failures must never interrupt navigation, uploads, or paid actions. */
 export function trackTemplateEvent(name: string, properties: TemplateEventProperties) {
   if (typeof window === "undefined") return;
@@ -18,7 +20,10 @@ export function trackTemplateEvent(name: string, properties: TemplateEventProper
       queued.q = [];
       analytics.pvuv = queued;
     }
-    void Promise.resolve(analytics.pvuv("event", name, properties)).catch(() => {});
+    const serverOnly = ["purchase_completed", "generation_started", "generation_completed", "generation_failed"];
+    if (!pvuvExcluded && !(typeof document !== "undefined" && document.cookie.split(";").some(c => c.trim() === "faceontrend_analytics_optout=1")) && !serverOnly.includes(name)) {
+      void Promise.resolve(analytics.pvuv("event", name, properties)).catch(() => {});
+    }
   } catch {}
   try {
     void Promise.resolve(analytics.plausible?.(name, { props: properties })).catch(() => {});

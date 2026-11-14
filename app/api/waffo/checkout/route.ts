@@ -1,3 +1,4 @@
+import { analyticsCheckoutMetadata } from "@/lib/analytics/pvuv";
 import { selectedPaymentProvider, paymentProductSnapshot } from "@/lib/payments/paymentProvider";
 import { createDodoLiveCheckout, dodoLiveConfigured, verifyDodoLiveProduct } from "@/lib/payments/providers/dodoLive";
 import { NextRequest, NextResponse } from "next/server";
@@ -68,13 +69,14 @@ export async function POST(req: NextRequest) {
 
   const base = site.url.replace(/\/$/, "");
   try {
-    const result = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: user.id, productKey: product.planId, oneTime: false, buyerEmail: user.email, returnUrl: `${base}/pricing?checkout=success&order=${orderId}` }) : await createWaffoCheckout({
+    const result = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: user.id, productKey: product.planId, oneTime: false, analyticsMetadata: analyticsCheckoutMetadata(req, user.id, user.email), buyerEmail: user.email, returnUrl: `${base}/pricing?checkout=success&order=${orderId}` }) : await createWaffoCheckout({
       productId: product.productId,
       currency: product.currency,
       buyerIdentity: user.id,
       buyerEmail: user.email ?? undefined,
       successUrl: `${base}/pricing?checkout=success&order=${orderId}`,
       metadata: {
+        ...analyticsCheckoutMetadata(req, user.id, user.email),
         user_id: user.id,
         product_key: product.planId,
         waffo_product_id: product.productId,

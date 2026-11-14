@@ -4,6 +4,7 @@ export type DodoEvent = { type: string; data: unknown; business_id: string };
 export type DodoExecutor = (sql: string, values: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>;
 export type DodoDependencies = {
   client: { payments: { retrieve: (id: string) => Promise<DodoPayment> }; refunds: { retrieve: (id: string) => Promise<{ status: string; payment_id: string; business_id: string }> } };
+  onCommitted?: (order: Record<string, unknown>, payment: DodoPayment, refund: boolean) => Promise<void>;
   transaction: (work: (execute: DodoExecutor) => Promise<void>) => Promise<void>;
 };
 const table = (name: string) => `"faceontrend"."${name}"`;
@@ -33,10 +34,12 @@ export async function fulfillDodoEventUsing(event: DodoEvent, eventId: string, d
   if (typeof orderId !== "string" || !/^[a-f0-9-]{36}$/i.test(orderId)) throw new Error("DODO_ORDER_ID_INVALID");
   const oneTime = payment.metadata.purchase_mode === "one_time";
   const relation = table(oneTime ? "one_time_orders" : "payment_orders");
+  let committedOrder: Record<string, unknown> | undefined;
   await deps.transaction(async query => {
     const order = (await query(`select * from ${relation} where id=$1 for update`, [orderId])).rows[0];
     if (!order) throw new Error("DODO_ORDER_NOT_FOUND");
     const gateway = validateDodoPayment({ id: String(order.id), productId: String(order.product_id), productKey: String(oneTime ? order.product_key : order.plan_id), owner: String(oneTime ? order.waffo_buyer_identity : order.user_id), amountCents: Number(order.amount_cents), currency: String(order.currency), oneTime, gateway: typeof order.gateway_order_id === "string" ? order.gateway_order_id : null }, payment);
+    committedOrder = order;
     const status = oneTime ? order.payment_status : order.status;
     if (status !== "refunded") {
       if (status !== "paid" && status !== "pending") throw new Error("DODO_ORDER_NOT_PAYABLE");
@@ -52,4 +55,8 @@ export async function fulfillDodoEventUsing(event: DodoEvent, eventId: string, d
     }
     await query(`insert into ${table("payment_events")} (event_id,type) values ($1,$2) on conflict (event_id) do nothing`, [`dodo:${eventId}`, event.type]);
   });
+  if (committedOrder && deps.onCommitted) {
+    try { await deps.onCommitted(committedOrder, payment, refund); }
+    catch { console.error("[pvuv] committed payment analytics unavailable"); }
+  }
 }

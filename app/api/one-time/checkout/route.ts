@@ -1,3 +1,4 @@
+import { analyticsCheckoutMetadata, guestAnalyticsId } from "@/lib/analytics/pvuv";
 import { STANDARD_ONE_TIME_SPEC } from "@/lib/one-time/universal";
 import { getVerifiedAuthUser } from "@/lib/auth";
 import { selectedPaymentProvider, paymentProductSnapshot } from "@/lib/payments/paymentProvider";
@@ -63,10 +64,10 @@ export async function POST(req: NextRequest) {
     const buyerEmail = provider === "dodo" && hasAuthCookie
       ? (await getVerifiedAuthUser().catch(() => null))?.email
       : undefined;
-    const checkout = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: buyerIdentity, productKey: product.productKey, oneTime: true, buyerEmail, returnUrl: `${site.url}/one-time/claim?order=${orderId}` }) : await createWaffoCheckout({
+    const checkout = provider === "dodo" ? await createDodoLiveCheckout({ productId: product.productId, amountCents: product.amountCents, orderId, owner: buyerIdentity, productKey: product.productKey, oneTime: true, analyticsMetadata: analyticsCheckoutMetadata(req, guestAnalyticsId(session.sessionHash)), buyerEmail, returnUrl: `${site.url}/one-time/claim?order=${orderId}` }) : await createWaffoCheckout({
       productId: product.productId, currency: product.currency, buyerIdentity,
       successUrl: `${site.url}/one-time/claim?order=${orderId}`,
-      metadata: { purchase_mode: "one_time", product_key: product.productKey, waffo_product_id: product.productId, order_id: orderId, site_id: site.id, waffo_store_id: process.env.WAFFO_STORE_ID?.trim() || "" },
+      metadata: { ...analyticsCheckoutMetadata(req, guestAnalyticsId(session.sessionHash)), purchase_mode: "one_time", product_key: product.productKey, waffo_product_id: product.productId, order_id: orderId, site_id: site.id, waffo_store_id: process.env.WAFFO_STORE_ID?.trim() || "" },
       orderMerchantExternalId: orderId, language: "en", idempotencyKey: waffoCheckoutIdempotencyKey(orderId),
     });
     if (provider === "dodo") await linkOneTimeGateway(orderId, JSON.stringify({ provider, sessionId: checkout.sessionId }));

@@ -11,5 +11,7 @@ export async function POST() {
       return NextResponse.json({ error: "SIGN_OUT_FAILED" }, { status: 502 });
     }
   }
-  return NextResponse.json({ ok: true });
+  const response = NextResponse.json({ ok: true });
+  response.cookies.set("_pv_uid", "", { path: "/", maxAge: 0, secure: process.env.NODE_ENV === "production", sameSite: "lax" });
+  return response;
 }

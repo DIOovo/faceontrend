@@ -1,3 +1,4 @@
+import { reportPurchase, guestAnalyticsId } from "@/lib/analytics/pvuv";
 import { orderPaymentProvider } from "@/lib/payments/paymentProvider";
 import { NextRequest, NextResponse } from "next/server";
 import { databaseConfigured, query, table } from "@/lib/database";
@@ -119,11 +120,13 @@ export async function POST(req: NextRequest) {
     }
     if (isRefundSucceeded) {
       await revokeOneTimeOrder(order.id);
+      await reportPurchase({ orderId: order.id, userId: guestAnalyticsId(order.sessionHash), amountCents: order.amountCents, currency: order.currency, productKey: order.productKey, purchaseMode: "one_time", provider: "waffo" }, data.orderMetadata, true);
       await recordEvent(auditId, event.eventType);
       return ok();
     }
     try {
       await fulfillOneTimeOrder(order.id, data.orderId);
+      await reportPurchase({ orderId: order.id, userId: guestAnalyticsId(order.sessionHash), amountCents: order.amountCents, currency: order.currency, productKey: order.productKey, purchaseMode: "one_time", provider: "waffo" }, data.orderMetadata);
     } catch (error) {
       await recordEvent(auditId, `${event.eventType}:one_time_fulfillment_error`);
       console.error("waffo webhook: one-time fulfillment error", error instanceof Error ? error.message : "");
@@ -159,17 +162,11 @@ export async function POST(req: NextRequest) {
       console.error("waffo webhook: partial refund requires manual credit reconciliation", order.id);
       return ok();
     }
-    try { await reverseCreditPurchase(order.id, event.id); }
+    try { await reverseCreditPurchase(order.id, event.id); await reportPurchase({ orderId: String(order.id), userId: String(order.user_id), amountCents: Number(order.amount_cents), currency: String(order.currency), productKey: String(order.plan_id), purchaseMode: "credits", provider: "waffo" }, data.orderMetadata, true); }
     catch (error) {
       console.error("waffo webhook: refund reversal error", error instanceof Error ? error.message : "unknown");
       return NextResponse.json({ message: "failed" }, { status: 500 });
     }
-    await recordEvent(auditId, event.eventType);
-    return ok();
-  }
-
-  // 已入账:幂等返回(重复/并发投递、重复事件)
-  if (order.status === "paid") {
     await recordEvent(auditId, event.eventType);
     return ok();
   }
@@ -220,6 +217,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: "failed" }, { status: 500 });
   }
 
+  if (order.status === "paid") {
+    await reportPurchase({ orderId: String(order.id), userId: String(order.user_id), amountCents: Number(order.amount_cents), currency: String(order.currency), productKey: String(order.plan_id), purchaseMode: "credits", provider: "waffo" }, data.orderMetadata);
+    await recordEvent(auditId, event.eventType);
+    return ok();
+  }
+
   // ---- 原子入账:积分数量取本地订单行,pending→paid 原子认领 + insert-only 幂等 ----
   try {
     await purchaseCredits(
@@ -234,6 +237,8 @@ export async function POST(req: NextRequest) {
     // 非 2xx:让 Waffo 重试;purchase_credits 幂等,重试安全
     return NextResponse.json({ message: "failed" }, { status: 500 });
   }
+
+  await reportPurchase({ orderId: String(order.id), userId: String(order.user_id), amountCents: Number(order.amount_cents), currency: String(order.currency), productKey: String(order.plan_id), purchaseMode: "credits", provider: "waffo" }, data.orderMetadata);
 
   // 记录 Waffo 订单号(审计);purchase_credits 已完成 pending→paid
   await query(`update ${table("payment_orders")} set gateway_order_id=$2,updated_at=now() where id=$1`, [order.id,data.orderId]).catch((error) => console.error("waffo webhook: gateway id update error", error instanceof Error ? error.message : "unknown"));
