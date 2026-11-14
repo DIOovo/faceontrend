@@ -8,7 +8,6 @@ import type { VideoProvider } from "../providers";
 import { deleteObject, getObject } from "../storage";
 import { getJobStore } from "../jobs/store";
 import { claimBrowserOneTimeGeneration, claimOneTimeGeneration, getOneTimeOrder, getOwnedOneTimeOrder, markOneTimeWorkflow, releaseOneTimeGeneration, requireOneTimeAction } from "./store";
-import { requireWaffoProductionGeneration } from "../payments/waffoProductionReadiness";
 import { decodePhotoStorageBundle, decodePhotoStorageRefs } from "../generation/inputPhotos";
 import { PROVIDER_CREATE_OUTCOME_UNKNOWN } from "../providers/types";
 
@@ -96,7 +95,6 @@ export async function startOneTimeGeneration(orderId: string, sessionHash: strin
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
   if (isUnassignedOneTime(order.templateId)) throw new Error("TEMPLATE_SELECTION_REQUIRED");
   if (order.uploadAfterPayment && !validatedPhotoRef) throw new Error("UPLOAD_REQUIRED");
-  await requireWaffoProductionGeneration();
   const store = getJobStore();
   if (order.currentGenerationJobId) {
     const existing = await store.get(order.currentGenerationJobId);
@@ -128,7 +126,6 @@ export async function startLegacyEmailOneTimeGeneration(orderId: string, session
   const order = await getOwnedOneTimeOrder(orderId, sessionHash);
   if (!order || order.deliveryMode !== "email") throw new Error("ORDER_NOT_FOUND");
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
-  await requireWaffoProductionGeneration();
   const store = getJobStore();
   if (order.currentGenerationJobId) {
     const existing = await store.get(order.currentGenerationJobId);

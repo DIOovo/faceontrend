@@ -55,9 +55,10 @@ test("anonymous checkout accepts only a template spec; moderation happens after 
   assert.match(route, /setOneTimeSessionCookie/);
   const upload = await source("lib/one-time/upload.ts");
   assert.ok(upload.indexOf('paymentStatus !== "paid"') < upload.indexOf("file.arrayBuffer"));
-  assert.ok(upload.indexOf("requireGuestModeration(images, prompt)") < upload.indexOf("putObject(BUCKETS.uploads"));
-  assert.ok(upload.indexOf("requireGuestModeration(images, prompt)") < upload.indexOf("return startOneTimeGeneration"));
-  assert.match(upload, /for \(const photo of photos\) results\.push\(await runNsfwDetection\(photo\)\)/);
+  assert.ok(upload.indexOf("requireGuestModeration(images)") > 0);
+  assert.ok(upload.indexOf("requireGuestModeration(images)") < upload.indexOf("putObject(BUCKETS.uploads"));
+  assert.ok(upload.indexOf("requireGuestModeration(images)") < upload.indexOf("return startOneTimeGeneration"));
+  assert.match(upload, /for \(const photo of photos\) images\.push\(await runNsfwDetection\(photo\)\)/);
   assert.doesNotMatch(upload, /Promise\.all\(photos\.map\(\(photo\) => runNsfwDetection\(photo\)\)\)/);
 });
 

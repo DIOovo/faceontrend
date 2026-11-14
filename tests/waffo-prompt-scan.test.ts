@@ -432,53 +432,31 @@ test("empty/whitespace/over-length prompts are rejected before any scan", async 
   });
 });
 
-// ---- 生成链路:Prompt 门必须先于任何费用与副作用(源码级断言) ----
-
+// The legacy scanner remains unit-tested for compatibility, but is not called by generation.
 async function readSource(rel: string): Promise<string> {
   return readFile(new URL(`../${rel}`, import.meta.url), "utf8");
 }
 
-test("generation service: prompt scan precedes upload, credit hold and provider job creation", async () => {
-  const service = await readSource("lib/jobs/service.ts");
-  const mockGate = service.indexOf("if (!provider.mock)");
-  const promptScan = service.indexOf("runWaffoPromptScan(promptToScan)");
-  const upload = service.indexOf("putObject(");
-  const hold = service.indexOf("holdCredits(");
-  const insert = service.indexOf("store.insert(");
-  const create = service.indexOf("provider.createJob(");
-  assert.ok(mockGate > -1, "moderation gate lives inside the non-mock branch");
-  assert.ok(promptScan > mockGate, "prompt scan must sit inside the moderation gate");
-  assert.ok(upload > promptScan, "prompt scan must precede image upload");
-  assert.ok(hold > promptScan, "prompt scan must precede credit hold");
-  assert.ok(insert > promptScan, "prompt scan must precede generation job insertion");
-  assert.ok(create > promptScan, "prompt scan must precede provider job creation");
+test("generation and uploads have no Waffo scan or merchant dependency", async () => {
+  for (const file of ["lib/jobs/service.ts", "lib/one-time/upload.ts", "lib/one-time/generation.ts"]) {
+    const source = await readSource(file);
+    assert.doesNotMatch(source, /runWaffoPromptScan|requireWaffoProductionGeneration/);
+  }
 });
 
-test("one-time upload scans the prompt before storing photos or reserving the entitlement", async () => {
+test("image safety remains before paid side effects in both purchase modes", async () => {
+  const service = await readSource("lib/jobs/service.ts");
+  const moderation = service.indexOf("await runNsfwDetection(photo)");
+  for (const effect of ["putObject(", "holdCredits(", "store.insert(", "provider.createJob("]) assert.ok(moderation > 0 && moderation < service.indexOf(effect));
+  assert.match(service, /IMAGE_NOT_ALLOWED/);
+  assert.match(service, /IMAGE_MODERATION_UNAVAILABLE/);
   const upload = await readSource("lib/one-time/upload.ts");
-  const finalPrompt = upload.indexOf("const promptToScan =");
-  const promptScan = upload.indexOf("runWaffoPromptScan(promptToScan)");
-  const storePhoto = upload.indexOf("putObject(");
-  const reserve = upload.indexOf("startOneTimeGeneration(");
-  assert.ok(finalPrompt > -1 && finalPrompt < promptScan, "one-time flow must build the provider-specific final prompt");
-  assert.ok(promptScan > -1, "one-time flow must scan the final prompt");
-  assert.ok(storePhoto > promptScan, "prompt scan must precede private photo storage");
-  assert.ok(reserve > promptScan, "prompt scan must precede entitlement reservation and job creation");
+  assert.ok(upload.indexOf("requireGuestModeration(images)") < upload.indexOf("putObject("));
 });
 
-test("generation service: scans the actual template prompt and fails closed on every non-allow verdict", async () => {
-  const service = await readSource("lib/jobs/service.ts");
-  // 审核对象是发给 Wan 的最终 Prompt 原文(服务端模板),不是前端输入
-  assert.match(service, /getFinalWan3Prompt\(template, photos\.length\)/);
-  // block / review(无自动复审,安全暂停)/ degraded+unavailable / 模板不可扫描
-  assert.match(service, /PROMPT_NOT_ALLOWED/);
-  assert.match(service, /PROMPT_REVIEW_REQUIRED/);
-  assert.match(service, /MODERATION_UNAVAILABLE", 503/);
-  // 不修改 wan3Prompt 原文、不改 prompt_extend
-  const provider = await readSource("lib/providers/wan3Video.provider.ts");
+test("removing Waffo scanning does not modify the model prompt extension behavior", async () => {
   const request = await readSource("lib/providers/wan3Request.ts");
   assert.match(request, /prompt_extend: input\.template\.promptExtend/);
-  assert.doesNotMatch(provider, /runWaffoPromptScan/);
 });
 
 test("generator maps prompt-gate errors to localized copy in all four languages", async () => {

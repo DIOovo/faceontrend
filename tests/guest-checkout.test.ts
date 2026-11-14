@@ -45,9 +45,9 @@ test("paid uploads enforce consent, photo count, and an aggregate limit below th
 });
 
 test("all existing image and prompt verdicts fail closed except normal plus allow", () => {
-  assert.doesNotThrow(()=>requireGuestModeration([{verdict:"normal"}],{verdict:"allow"}));
-  for (const verdict of ["nsfw","unavailable","unknown"]) assert.throws(()=>requireGuestModeration([{verdict}],{verdict:"allow"}));
-  for (const verdict of ["block","review","degraded","unavailable"]) assert.throws(()=>requireGuestModeration([{verdict:"normal"}],{verdict}));
+  assert.doesNotThrow(()=>requireGuestModeration([{verdict:"normal"}]));
+  for (const verdict of ["nsfw","unavailable","unknown"]) assert.throws(()=>requireGuestModeration([{verdict}]));
+  assert.throws(()=>requireGuestModeration([]), /MODERATION_UNAVAILABLE/);
 });
 
 test("incremental guest migration preserves old orders and enforces paid, owned, single-use claims", async (t) => {
@@ -84,7 +84,7 @@ test("incremental guest migration preserves old orders and enforces paid, owned,
   });
   await t.test("missing and rejected uploads leave the pass available for corrected inputs",async()=>{
     await assert.rejects(db.query("select * from faceontrend.claim_browser_one_time_generation($1,$2,$3)",[order,session,randomUUID()]),/UPLOAD_REQUIRED/);
-    assert.throws(()=>requireGuestModeration([{verdict:"nsfw"}],{verdict:"allow"}),/IMAGE_NOT_ALLOWED/);
+    assert.throws(()=>requireGuestModeration([{verdict:"nsfw"}]),/IMAGE_NOT_ALLOWED/);
     assert.equal((await state()).entitlement_status,"available");
     assert.equal((await state()).photo_storage_ref,null);
   });

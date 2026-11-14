@@ -1,4 +1,5 @@
 "use client";
+import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
 import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
 import { NO_SCRUBS_PHOTO_ROLES } from "@/lib/config/noScrubsPhotoRoles";
@@ -97,7 +98,6 @@ export function GeneratorTool({
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [file2, setFile2] = useState<File | null>(null);
   const [fileUrl2, setFileUrl2] = useState<string | null>(null);
-  const [consent, setConsent] = useState<boolean[]>([false, false, false, false]);
   const [aspect, setAspect] = useState<AspectRatio>(aspectRatio);
   const [selectedDuration, setSelectedDuration] = useState<DurationSeconds>(duration);
   const [selectedResolution, setSelectedResolution] = useState<ResolutionId>(resolution);
@@ -172,7 +172,6 @@ export function GeneratorTool({
     setAdditionalFiles([]);
     setFileUrl(null);
     setFileUrl2(null);
-    setConsent([false, false, false, false]);
     setPhase("idle");
     setProgress(0);
     setResult(null);
@@ -399,7 +398,6 @@ export function GeneratorTool({
     const uploadedCount = (file ? 1 : 0) + (file2 ? 1 : 0) + additionalFiles.length;
     if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
     }
-    if (!consent.every(Boolean)) return setErrorMsg(t.toolErrorNoConsent);
 
     setErrorMsg(null);
     setPhase("submitting");
@@ -672,26 +670,7 @@ export function GeneratorTool({
 
           </div>
           <div className="generator-permissions">
-          <div className="generator-consents">
-            <p className="mb-2 text-sm font-semibold text-zinc-200">{t.toolConsentTitle}</p>
-            <div className="flex flex-col gap-2">
-              {t.toolConsentItems.map((item, i) => (
-                <label key={i} className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-zinc-400">
-                  <input
-                    type="checkbox"
-                    checked={consent[i]}
-                    onChange={(e) => {
-                      const next = [...consent];
-                      next[i] = e.target.checked;
-                      setConsent(next);
-                    }}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-lime-400"
-                  />
-                  <span>{item}</span>
-                </label>
-              ))}
-            </div>
-          </div>
+          <div className="generator-consents"><UploadAuthorizationNotice /></div>
 
           <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-3">
             <p className="mb-1 text-xs font-semibold text-zinc-300">{t.toolProhibitedTitle}</p>

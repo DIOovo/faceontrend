@@ -337,13 +337,12 @@ test("generation gate runs before upload, credit hold and Wan submission", async
   assert.match(service, /MODERATION_UNAVAILABLE/);
 });
 
-test("photos are moderated sequentially while the Waffo prompt gate remains concurrent", async () => {
+test("photos are moderated sequentially without Waffo prompt scanning", async () => {
   const service = await readFile(new URL("../lib/jobs/service.ts", import.meta.url), "utf8");
-  assert.match(service, /Promise\.all\(\[/);
   assert.match(service, /for \(const photo of photos\)/);
-  assert.match(service, /results\.push\(await runNsfwDetection\(photo\)\)/);
+  assert.match(service, /moderations\.push\(await runNsfwDetection\(photo\)\)/);
   assert.doesNotMatch(service, /Promise\.all\(photos\.map\(\(photo\) => runNsfwDetection\(photo\)\)\)/);
-  assert.match(service, /runWaffoPromptScan\(promptToScan\)/);
+  assert.doesNotMatch(service, /runWaffoPromptScan|requireWaffoProductionGeneration/);
   assert.doesNotMatch(service, /publicFigure|Rekognition|AWS_/i);
 });
 
@@ -356,7 +355,7 @@ test("image moderation uses SeeAPI NSFW Filter 2.0 and drops Replicate env", asy
   assert.doesNotMatch(envExample, /REPLICATE_API_TOKEN=/);
   assert.match(envExample, /SEEAPI_API_KEY=/);
   const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
-  assert.match(readme, /nsfw-filter-2/);
+  assert.match(readme, /fal-ai\/imageutils\/nsfw/);
 });
 
 test("all four languages keep NSFW and unavailable messages", () => {

@@ -23,9 +23,7 @@ export function validateGuestFiles(files: readonly { size: number }[], minPhotos
   if (files.some((file) => file.size > 5 * 1024 * 1024) || files.reduce((sum, file) => sum + file.size, 0) > MAX_GUEST_UPLOAD_BYTES) throw new Error("FILE_TOO_LARGE");
 }
 
-export function requireGuestModeration(images: readonly { verdict: string }[], prompt: { verdict: string }) {
+export function requireGuestModeration(images: readonly { verdict: string }[]) {
   if (images.some((image) => image.verdict === "nsfw")) throw new Error("IMAGE_NOT_ALLOWED");
   if (!images.length || images.some((image) => image.verdict !== "normal")) throw new Error("MODERATION_UNAVAILABLE");
-  if (prompt.verdict === "block") throw new Error("PROMPT_NOT_ALLOWED");
-  if (prompt.verdict !== "allow") throw new Error(prompt.verdict === "review" ? "PROMPT_REVIEW_REQUIRED" : "MODERATION_UNAVAILABLE");
 }

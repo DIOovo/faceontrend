@@ -4,7 +4,7 @@ import { R2_PRIVATE_BUCKET, r2Client } from "../r2";
 import { BUCKETS, scopedStoragePath } from "../storage";
 import { requireOneTimeTemplate } from "./validation";
 import { getProvider, VideoProviderConfigurationError } from "../providers";
-import { moderationConfigured } from "../moderation/seeapiNsfw";
+import { moderationConfigured } from "../moderation/falNsfw";
 
 export async function requirePurchasableTemplate(templateId: string, duration: number, resolution: string, aspectRatio: string) {
   const template = requireOneTimeTemplate(templateId, duration, resolution, aspectRatio);

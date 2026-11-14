@@ -137,7 +137,7 @@ test("existing provider tasks are recovered without re-checking the purchase gat
 
   assert.ok(recoveryStart >= 0 && recoveryEnd > recoveryStart);
   assert.doesNotMatch(recoveryPath, /requireWaffoProductionGeneration/);
-  assert.match(service.slice(0, recoveryStart), /requireWaffoProductionGeneration/);
+  assert.doesNotMatch(service.slice(0, recoveryStart), /requireWaffoProductionGeneration/);
 });
 
 test("long-running and delivery-pending provider jobs remain recoverable without refunds", async () => {

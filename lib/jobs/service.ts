@@ -14,8 +14,7 @@ import {
 import { isDevTestUser } from "../config/dev";
 import { getProvider, getProviderForJob, VideoProviderConfigurationError } from "../providers";
 import { PROVIDER_CREATE_OUTCOME_UNKNOWN, type ProviderPollResult } from "../providers/types";
-import { runNsfwDetection } from "../moderation/seeapiNsfw";
-import { runWaffoPromptScan } from "../moderation/waffoPromptScan";
+import { runNsfwDetection } from "../moderation/falNsfw";
 import { sniffImageContentType } from "../moderation/adminTest";
 import { getJobStore, type JobRecord, type ProviderUsage } from "./store";
 import { commitCredits, holdCredits, refundCredits } from "./credits";
@@ -27,10 +26,7 @@ import {
   type RecoveryBatchSummary,
 } from "./recoveryBatch";
 import { completeOneTimeGeneration, markOneTimeWorkflow, releaseOneTimeGeneration } from "../one-time/store";
-import { requireWaffoProductionGeneration } from "../payments/waffoProductionReadiness";
 import { decodePhotoStorageRefs, encodePhotoStorageRefs } from "../generation/inputPhotos";
-import { getFinalWan3Prompt } from "../providers/wan3Request";
-import { nanoApiPromptForTemplate } from "../providers/nanoapiRequest";
 
 export class AppError extends Error {
   constructor(public code: string, public status = 400) {
@@ -157,52 +153,11 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     throw new AppError(error instanceof Error ? error.message : "PROVIDER_SPEC_NOT_SUPPORTED", 409);
   }
 
-  // Waffo is the authoritative production-collection approval source. This
-  // authenticated check runs before moderation uploads, private storage,
-  // credit reservation, job insertion or any Wan request. A short cache lets
-  // approval take effect automatically without a deployment.
+  // Image moderation must succeed before storage, credit reservation or a paid job.
+  // Payment-provider availability is independent of generation and recovery.
   if (!provider.mock) {
-    try {
-      await requireWaffoProductionGeneration();
-    } catch {
-      throw new AppError("GENERATION_TEMPORARILY_UNAVAILABLE", 503);
-    }
-  }
-
-  // 审核门(真实 Provider 必须先过审):NSFW(SeeAPI NSFW Filter 2.0)与 Waffo
-  // Prompt 内容安全(scan-prompt)。
-  // Prompt 审核对象是即将逐字发给 Wan 的模板 wan3Prompt 原文(最终 Prompt,
-  // 非前端输入;prompt_extend:false 下不做任何改写);真实模板若无文本 Prompt,
-  // 该环节无法覆盖 → 失败关闭,绝不伪造文本送审。
-  // 三项检查消费 input.photo 的同一份内存字节与同一份模板配置(与随后上传/
-  // 提交 Provider 的内容一致),同时发起、全部等待——任一判拒即拒,任一不可用
-  // 即失败关闭,不存在互相跳过的窗口。
-  // 拒绝/不可用均位于 putObject/holdCredits/store.insert/createJob 之前,零副作用
-  // (不产生 Wan 费用、不扣积分);幂等键命中的重试在上方早退,不会重复付费审核;
-  // mock(本地沙盒)不出进程、不调 Wan,不审核。
-  if (!provider.mock) {
-    const promptToScan = template.providerOverride === "nanoapi"
-      ? nanoApiPromptForTemplate(template, photoSlots) ?? getFinalWan3Prompt(template, photos.length)
-      : getFinalWan3Prompt(template, photos.length);
-    if (
-      !promptToScan ||
-      promptToScan.trim().length === 0 ||
-      promptToScan.length > 10_000
-    ) {
-      console.error("prompt moderation unavailable: template prompt not scannable");
-      throw new AppError("MODERATION_UNAVAILABLE", 503);
-    }
-    const imageModeration = async () => {
-      const results = [];
-      // Keep the Waffo prompt scan concurrent, but submit photos to the
-      // image-moderation provider one at a time to keep payloads bounded.
-      for (const photo of photos) results.push(await runNsfwDetection(photo));
-      return results;
-    };
-    const [moderations, promptScan] = await Promise.all([
-      imageModeration(),
-      runWaffoPromptScan(promptToScan),
-    ]);
+    const moderations = [];
+    for (const photo of photos) moderations.push(await runNsfwDetection(photo));
     if (moderations.some((item) => item.verdict === "nsfw")) throw new AppError("IMAGE_NOT_ALLOWED", 400);
     const failedImage = moderations.find((item) => item.verdict === "unavailable");
     if (failedImage) {
@@ -221,15 +176,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
       );
       throw new AppError("IMAGE_MODERATION_UNAVAILABLE", 503);
     }
-    // Waffo 判定:仅 allow 放行;block 拒绝;review 暂停(无自动复审,安全拒绝);
-    // degraded/unavailable 一律失败关闭
-    if (promptScan.verdict === "block") throw new AppError("PROMPT_NOT_ALLOWED", 400);
-    if (promptScan.verdict === "review") {
-      throw new AppError("PROMPT_REVIEW_REQUIRED", 503);
-    }
-    if (promptScan.verdict === "degraded" || promptScan.verdict === "unavailable") {
-      throw new AppError("MODERATION_UNAVAILABLE", 503);
-    }
+
   }
 
   const jobId = crypto.randomUUID();

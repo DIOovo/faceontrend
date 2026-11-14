@@ -160,7 +160,7 @@ export const pages = {
         {
           title: "Generation availability and third-party services",
           paragraphs: [
-            "AI generation may fail, be delayed or be interrupted. The service currently uses Wan and Seedance for video generation, SeeAPI NSFW Filter 2.0 for image safety checks, Waffo for prompt checks and hosted checkout, Neon for authentication and business records, and Cloudflare R2 for private customer storage and public reference media. Their availability and processing may affect the service and its output.",
+            "AI generation may fail, be delayed or be interrupted. The service currently uses Wan and Seedance for video generation, fal.ai imageutils/nsfw for image safety checks, Dodo Payments for hosted checkout, Neon for authentication and business records, and Cloudflare R2 for private customer storage and public reference media. Their availability and processing may affect the service and its output.",
             "No particular model, price, duration, resolution, processing time or result is promised unless it is expressly shown as available when you submit a request.",
           ],
         },
@@ -239,8 +239,8 @@ export const pages = {
         {
           title: "Third-party processing",
           paragraphs: [
-            "Uploaded content and generation parameters may be transmitted to Wan and Seedance for video generation, to SeeAPI NSFW Filter 2.0 for image safety checks, and to Waffo for configured prompt checks. These providers process data under their own terms and privacy practices; [SITE_NAME] does not claim zero retention or exclusion from model improvement unless the applicable provider has expressly confirmed it.",
-            "Purchases are processed through Waffo. Waffo handles payment credentials through its hosted checkout; [SITE_NAME] keeps only the order and transaction metadata needed for fulfillment, support, accounting, fraud prevention and disputes.",
+            "Uploaded content and generation parameters may be transmitted to Wan and Seedance for video generation, to fal.ai imageutils/nsfw for image safety checks. These providers process data under their own terms and privacy practices; [SITE_NAME] does not claim zero retention or exclusion from model improvement unless the applicable provider has expressly confirmed it.",
+            "New purchases are processed through Dodo Payments, which handles payment credentials through its hosted checkout. Historical Waffo orders continue to be handled by Waffo; [SITE_NAME] keeps only the order and transaction metadata needed for fulfillment, support, accounting, fraud prevention and disputes.",
           ],
         },
         {
@@ -252,7 +252,7 @@ export const pages = {
         {
           title: "Retention and deletion",
           paragraphs: [
-            "For image safety checks, the service encodes an in-memory moderation payload for SeeAPI and does not create a separate temporary Cloudflare R2 moderation copy. Generation inputs are removed after a job succeeds or definitively fails; unpaid One-Time checkout uploads expire after 24 hours. Generated videos remain privately available until they are deleted for operational, legal or support reasons, or after a verified deletion request; no fixed automatic deletion deadline is promised. Third-party providers may apply their own processing and retention rules.",
+            "For image safety checks, the service encodes an in-memory moderation payload for fal.ai and does not create a separate temporary Cloudflare R2 moderation copy. Generation inputs are removed after a job succeeds or definitively fails; unpaid One-Time checkout uploads expire after 24 hours. Generated videos remain privately available until they are deleted for operational, legal or support reasons, or after a verified deletion request; no fixed automatic deletion deadline is promised. Third-party providers may apply their own processing and retention rules.",
             "Account, order, transaction, task and security records are retained for service operation, fraud prevention, accounting, legal compliance and dispute resolution for as long as reasonably necessary or legally required.",
             "You may contact [SUPPORT_EMAIL] to request access to or deletion of personal data. Requests may require identity verification and remain subject to applicable legal, security, accounting and dispute-retention obligations. This contact process is not a claim that an automated self-service deletion workflow exists.",
           ],

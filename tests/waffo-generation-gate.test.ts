@@ -48,30 +48,21 @@ test("new checkouts require exact remote price parity without changing the gener
   assert.equal(evaluateWaffoProductionReadiness(store, ["PROD_a"], "STO_1").ready, true);
 });
 
-test("all real generation entry points gate before paid side effects", async () => {
-  const service = await readFile(new URL("../lib/jobs/service.ts", import.meta.url), "utf8");
-  const gate = service.indexOf("await requireWaffoProductionGeneration()", service.indexOf("export async function createGeneration"));
-  assert.ok(gate > -1);
-  for (const sideEffect of ["runNsfwDetection", "putObject(", "holdCredits(", "store.insert(", "provider.createJob("]) {
-    assert.ok(gate < service.indexOf(sideEffect, gate), `${sideEffect} must occur after the Waffo gate`);
+test("generation no longer calls Waffo while image moderation and historical payment verification remain", async () => {
+  for (const file of ["../lib/jobs/service.ts", "../lib/one-time/upload.ts", "../lib/one-time/generation.ts"]) {
+    const source = await readFile(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /requireWaffoProductionGeneration|runWaffoPromptScan/);
   }
-  const recover = service.slice(service.indexOf("export async function recoverActiveRealJobs"));
-  assert.ok(recover.indexOf("requireWaffoProductionGeneration") < recover.indexOf("claimActiveRealJobs"));
-
-  const oneTime = await readFile(new URL("../lib/one-time/generation.ts", import.meta.url), "utf8");
-  const browserStart = oneTime.slice(oneTime.indexOf("export async function startOneTimeGeneration"));
-  assert.ok(browserStart.indexOf("requireWaffoProductionGeneration") < browserStart.indexOf("claimBrowserOneTimeGeneration"));
-  const legacyStart = oneTime.slice(oneTime.indexOf("export async function startLegacyEmailOneTimeGeneration"));
-  assert.ok(legacyStart.indexOf("requireWaffoProductionGeneration") < legacyStart.indexOf("claimOneTimeGeneration"));
-
-  const checkout = await readFile(new URL("../app/api/one-time/checkout/route.ts", import.meta.url), "utf8");
-  const checkoutPost = checkout.slice(checkout.indexOf("export async function POST"));
-  assert.ok(checkoutPost.indexOf("requireWaffoCheckoutCatalogReady") < checkoutPost.indexOf("consumeAnonymousUploadLimit"));
-  assert.ok(checkoutPost.indexOf("requireWaffoCheckoutCatalogReady") < checkoutPost.indexOf("createWaffoCheckout("));
+  const service = await readFile(new URL("../lib/jobs/service.ts", import.meta.url), "utf8");
+  const moderation = service.indexOf("await runNsfwDetection(photo)");
+  for (const effect of ["putObject(", "holdCredits(", "store.insert(", "provider.createJob("]) assert.ok(moderation > 0 && moderation < service.indexOf(effect), effect);
   const upload = await readFile(new URL("../lib/one-time/upload.ts", import.meta.url), "utf8");
-  const uploadBody = upload.slice(upload.indexOf("export async function uploadAndStartOneTimeGeneration"));
-  assert.ok(uploadBody.indexOf("requireWaffoProductionGeneration") < uploadBody.indexOf("runNsfwDetection("));
-  assert.ok(uploadBody.indexOf("requireWaffoProductionGeneration") < uploadBody.indexOf("putObject("));
+  assert.ok(upload.indexOf("requireGuestModeration(images)") < upload.indexOf("putObject("));
+  const checkout = await readFile(new URL("../app/api/one-time/checkout/route.ts", import.meta.url), "utf8");
+  assert.match(checkout, /provider === "waffo"/);
+  assert.match(checkout, /verifyDodoLiveProduct/);
+  const webhook = await readFile(new URL("../app/api/waffo/webhook/route.ts", import.meta.url), "utf8");
+  assert.match(webhook, /verifyWaffoWebhook/);
 });
 
 test("the client exposes only the neutral temporary-unavailability message", async () => {

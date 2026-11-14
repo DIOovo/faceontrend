@@ -11,7 +11,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { RolePhotoUploads } from "@/components/generator/RolePhotoUploads";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { content as en } from "@/content/en";
+import { UploadAuthorizationNotice } from "@/components/generator/UploadAuthorizationNotice";
 import { MAX_GUEST_UPLOAD_BYTES } from "@/lib/one-time/uploadLimits";
 
 type Status = {
@@ -43,7 +43,6 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   const [files, setFiles] = useState<File[]>([]);
   const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null, null, null]);
   const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
-  const [consent, setConsent] = useState<boolean[]>(en.toolConsentItems.map(() => false));
   const [fishCaption, setFishCaption] = useFishCaption(status.templateId === "fish-cutting-meme-ai");
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
   const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
@@ -137,7 +136,6 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
     if (chipmunks && roleFiles.slice(0, 3).some((file) => !file)) return setMessage("Upload the Center, Left and Right photos. Background is optional.");
     if (selectedFiles.length < (status.minPhotos ?? 1) || selectedFiles.length > (status.maxPhotos ?? 1)) return setMessage("Choose the supported number of photos.");
     if (selectedFiles.reduce((sum, item) => sum + item.file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
-    if (!consent.every(Boolean)) return setMessage("Confirm all authorization statements before generating.");
     const form = new FormData();
     if (status.templateId === "fish-cutting-meme-ai") appendFishCaption(form, fishCaption);
     form.set("photo", selectedFiles[0].file);
@@ -176,8 +174,8 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
     {roleAwareJisoo && <p className="text-xs text-zinc-400">Upload either dancer or both. At least one photo is required; an empty dancer role is left unchanged.</p>}
     <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
     {status.templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
-    {en.toolConsentItems.map((item, index) => <label key={item} className="flex items-start gap-2 text-xs leading-5 text-zinc-400"><input type="checkbox" checked={consent[index]} disabled={busy} onChange={(event) => setConsent((current) => current.map((value, i) => i === index ? event.target.checked : value))} className="mt-1 accent-lime-400"/><span>{item}</span></label>)}
-    <button type="button" disabled={busy || !selectedFiles.length || !consent.every(Boolean)} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
+    <UploadAuthorizationNotice />
+    <button type="button" disabled={busy || !selectedFiles.length} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
     {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}
     <Link href="/one-time/orders" className="text-sm text-zinc-400 underline">Guest orders</Link>
   </div>;

@@ -27,10 +27,10 @@
 - Neon Auth is the sole account system and must support Google plus email OTP. A verified Neon user ID is the business owner ID.
 - The production application callback is `https://faceontrend.com/api/auth/callback`; keep redirects internal and configure the Neon-managed Google callback exactly as shown by its console.
 - Cloudflare R2 is the sole binary store. `vidoro-assets` is public media only; `R2_PRIVATE_BUCKET` has no public/custom domain and stores private customer data under the retained compatibility prefix `private/pioneertemplate/`. Never rename that prefix during a brand or database migration.
-- Waffo is the payment authority. Verify raw webhook signatures before writes, then verify site/store, owner, product, currency, amount, and idempotency.
+- The order’s payment provider (Dodo for new purchases) is the payment authority. Verify raw webhook signatures before writes, then verify site/store, owner, product, currency, amount, and idempotency.
 - New Checkout sessions require exact local/remote Product ID, currency, and price parity. Historical and delayed webhooks are validated against their immutable local order snapshots.
-- Preserve the Waffo production-readiness gate: while approval cannot be reliably confirmed, do not make a real Wan request. The generation button may remain usable and return a neutral unavailable state.
-- Preserve SeeAPI NSFW Filter 2.0 image moderation and Waffo prompt scanning. Any unavailable real-generation safety dependency fails closed.
+- Generation and recovery must not depend on Waffo merchant readiness or prompt scanning. Preserve historical Waffo payment webhooks and order ownership.
+- Preserve fal.ai imageutils/nsfw image moderation. Unknown, failed or unavailable image moderation must block generation before paid side effects.
 
 ## Verification
 

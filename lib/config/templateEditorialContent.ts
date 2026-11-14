@@ -20,7 +20,7 @@ const sharedRightsGuidance =
   "You must own or have permission to use every uploaded photo, the depicted likeness, and any other material involved. Your use must also follow the FaceOnTrend Terms, Acceptable Use Policy, and any applicable third-party service terms. FaceOnTrend does not grant rights to third-party characters, music, trademarks, or other protected material.";
 
 const sharedPrivacyGuidance =
-  "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
+  "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
 "bigxthaplug-give-it-all-ai": {
