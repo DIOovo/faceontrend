@@ -1,4 +1,4 @@
-import { UNASSIGNED_ONE_TIME_SPEC } from "@/lib/one-time/universal";
+import { STANDARD_ONE_TIME_SPEC } from "@/lib/one-time/universal";
 import { getVerifiedAuthUser } from "@/lib/auth";
 import { selectedPaymentProvider, paymentProductSnapshot } from "@/lib/payments/paymentProvider";
 import { createDodoLiveCheckout, verifyDodoLiveProduct } from "@/lib/payments/providers/dodoLive";
@@ -13,6 +13,7 @@ import { getOrCreateOneTimeSession, setOneTimeSessionCookie } from "@/lib/one-ti
 import { requireWaffoCheckoutCatalogReady } from "@/lib/payments/waffoProductionReadiness";
 
 import { requirePurchasableTemplate } from "@/lib/one-time/readiness";
+import { requireStandardOneTimeSpec } from "@/lib/one-time/policy";
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
 export async function POST(req: NextRequest) {
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
   const aspectRatio = normalizeAspectRatio(body?.aspectRatio);
   const universal = body?.universal === true && !templateId && body?.duration == null && body?.resolution == null && body?.aspectRatio == null;
   if (!universal && (!duration || !resolution || !aspectRatio)) return fail("SPEC_NOT_AVAILABLE", 400);
-  try { if (!universal) await requirePurchasableTemplate(templateId, duration!, resolution!, aspectRatio!); }
+  try { if (!universal) { requireStandardOneTimeSpec(templateId, duration!, resolution!); await requirePurchasableTemplate(templateId, duration!, resolution!, aspectRatio!); } }
   catch (error) {
     const code = error instanceof Error ? error.message : "TEMPLATE_NOT_READY";
     return fail(code, ["VIDEO_PROVIDER_NOT_CONFIGURED", "GENERATION_TEMPORARILY_UNAVAILABLE"].includes(code) ? 503 : 409);
@@ -50,7 +51,7 @@ export async function POST(req: NextRequest) {
   const orderId = crypto.randomUUID();
   const buyerIdentity = `one-time-${crypto.randomUUID()}`;
   try {
-    await insertOneTimeOrder({ id: orderId, sessionHash: session.sessionHash, buyerIdentity, productKey: product.productKey, productId: paymentProductSnapshot(provider, product.productId), amountCents: product.amountCents, currency: product.currency, validDays: product.validDays, ...(universal ? UNASSIGNED_ONE_TIME_SPEC : { templateId, durationSeconds: duration!, resolution: resolution!, aspectRatio: aspectRatio! }), photoStorageRef: null });
+    await insertOneTimeOrder({ id: orderId, sessionHash: session.sessionHash, buyerIdentity, productKey: product.productKey, productId: paymentProductSnapshot(provider, product.productId), amountCents: product.amountCents, currency: product.currency, validDays: product.validDays, ...(universal ? STANDARD_ONE_TIME_SPEC : { templateId, durationSeconds: duration!, resolution: resolution!, aspectRatio: aspectRatio! }), photoStorageRef: null });
   } catch (error) {
     console.error("one-time order create failed", error instanceof Error ? error.message.slice(0, 120) : "UNKNOWN");
     return fail("ORDER_CREATE_FAILED", 500);

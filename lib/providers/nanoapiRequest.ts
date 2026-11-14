@@ -31,6 +31,7 @@ export function nanoApiPromptForTemplate(
     return `${template.wan3Prompt?.trim() ?? ""} ${cast}. ${assignment}`.trim();
   }
   if (template.id === "la-mujer-del-pelotero-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "bigxthaplug-give-it-all-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "dog-grooming-time-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "misanthropy-meme-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "gangstas-paradise-ai") {

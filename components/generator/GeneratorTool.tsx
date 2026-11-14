@@ -46,6 +46,7 @@ export function GeneratorTool({
   resolutionPricing,
   resolutionPricingByDuration,
   oneTimePrice,
+  oneTimeDuration,
   creditPackReference,
   onBusyChange,
 }: {
@@ -72,6 +73,7 @@ export function GeneratorTool({
   resolutionPricingByDuration?: Partial<Record<DurationSeconds, readonly { id: ResolutionId; label: string; credits: number }[]>>;
   /** When set, the One-Time Pass only covers this resolution; other tiers are Credits-only. */
   /** Server-owned display price; the checkout route revalidates remote parity. */
+  oneTimeDuration?: number;
   oneTimePrice?: { amountCents: number; currency: string };
   /** Server-computed credit-pack reference for the USD equivalence estimate. */
   creditPackReference?: { packLabel: string; priceUsd: number; packCredits: number };
@@ -479,10 +481,10 @@ export function GeneratorTool({
     try {
       const response = await fetch("/api/one-time/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ templateId, duration: selectedDuration, resolution: selectedResolution, aspectRatio: aspect }),
+        body: JSON.stringify({ templateId, duration: oneTimeDuration ?? Math.min(...durationOptions), resolution: "720P", aspectRatio: aspect }),
       });
       const body = await response.json().catch(() => ({}));
-      if (response.ok && typeof body.url === "string") { trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: selectedResolution, duration: selectedDuration }); window.location.href = body.url; return; }
+      if (response.ok && typeof body.url === "string") { trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: "720P", duration: oneTimeDuration ?? Math.min(...durationOptions) }); window.location.href = body.url; return; }
       setPhase("error"); setErrorMsg(mapError(String(body.error || "UNKNOWN")));
     } catch { setPhase("error"); setErrorMsg(t.toolErrorGeneric); }
   }
@@ -823,7 +825,7 @@ export function GeneratorTool({
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
               <p className="font-bold text-zinc-100">Generate Once</p>
-              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">No account required · Pay first, then upload your photos and confirm authorization · Preview and download in this browser</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">720P · Shortest available duration ({oneTimeDuration ?? Math.min(...durationOptions)}s) · No account required · Pay first, then upload your photos and confirm authorization · Preview and download in this browser</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
                 Failed generations may be retried. Payment refunds are subject to our{" "}
                 <Link href="/refund" className="text-lime-400 underline">
@@ -831,7 +833,7 @@ export function GeneratorTool({
                 </Link>
                 .
               </p>
-              <button data-template-event="template_one_time_click" type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || busy} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
+              <button data-template-event="template_one_time_click" type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || busy || !resolutionOptions.includes("720P") || !durationOptions.includes(oneTimeDuration ?? Math.min(...durationOptions))} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
 
             </div>
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">

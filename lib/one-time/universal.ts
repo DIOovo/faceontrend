@@ -10,3 +10,10 @@ export function bindUniversalPassSql(relation: string) {
     and photo_storage_ref is null and current_generation_job_id is null
     and (entitlement_expires_at is null or entitlement_expires_at>now()) returning id`;
 }
+
+// Separate pending marker preserves already purchased unrestricted passes.
+export const STANDARD_ONE_TIME_TEMPLATE = "__unassigned_one_time_720_min_v1__";
+export const STANDARD_ONE_TIME_SPEC = { ...UNASSIGNED_ONE_TIME_SPEC, templateId: STANDARD_ONE_TIME_TEMPLATE } as const;
+export function isUnassignedOneTime(templateId: string) {
+  return templateId === UNASSIGNED_ONE_TIME_TEMPLATE || templateId === STANDARD_ONE_TIME_TEMPLATE;
+}

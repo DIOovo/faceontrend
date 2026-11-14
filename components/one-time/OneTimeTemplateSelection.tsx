@@ -28,7 +28,7 @@ export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { t
       const response = await fetch(`/api/one-time/orders/${encodeURIComponent(orderId)}/selection`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ templateId: selected?.versions?.some(version => version.id === referenceId) ? referenceId : templateId, duration, resolution: outputResolution, aspectRatio: selected?.aspectRatio }),
+        body: JSON.stringify({ templateId: selectedVersion?.id ?? templateId, duration, resolution: outputResolution, aspectRatio: selected?.aspectRatio }),
       });
       const body = await response.json().catch(() => ({}));
       if (response.ok) {
@@ -59,7 +59,7 @@ export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { t
         </select>
       </label>
       {selected?.versions?.length ? <label className="block text-sm font-medium text-zinc-300">{selected.id === "my-ride-is-here-ai" ? "Scene version" : "Reference version"}
-        <select aria-label="One-Time reference version" disabled={busy} value={referenceId || selected.id} onChange={(event) => setReferenceId(event.target.value)} className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-100">
+        <select aria-label="One-Time reference version" disabled={busy} value={selectedVersion?.id ?? ""} onChange={(event) => setReferenceId(event.target.value)} className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-100">
           {selected.versions.map(version => <option key={version.id} value={version.id}>{version.label}</option>)}
         </select>
         <span className="mt-2 block text-xs text-zinc-400">Same One-Time Pass price</span>

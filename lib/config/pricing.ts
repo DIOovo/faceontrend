@@ -99,6 +99,7 @@ const RESOLUTION_CREDIT_TIERS: Record<
   }
 > = {
   "la-mujer-del-pelotero-ai": { durationSeconds: [11], creditsByResolution: { "480P": 73, "720P": 183, "1080P": 513 } },
+  "bigxthaplug-give-it-all-ai": { durationSeconds: [10, 20, 30], creditsByResolution: {}, creditsByDuration: { 10: { "480P": 67, "720P": 167, "1080P": 467 }, 20: { "480P": 133, "720P": 333, "1080P": 933 }, 30: { "480P": 200, "720P": 500, "1080P": 1400 } } },
   "dog-grooming-time-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "misanthropy-meme-ai": { durationSeconds: [8], creditsByResolution: { "480P": 53, "720P": 133, "1080P": 373 } },
   "gangstas-paradise-ai": { durationSeconds: [30], creditsByResolution: { "480P": 200, "720P": 500, "1080P": 1400 } },

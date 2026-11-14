@@ -23,6 +23,101 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including processing by SeeAPI and other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"bigxthaplug-give-it-all-ai": {
+  "heading": "What Is the BigXthaPlug Give It All AI Trend?",
+  "paragraphs": [
+    "BigXthaPlug Give It All AI brings one uploaded subject into a hanging-microphone rap performance with a supporting crowd. The reference supplies the performance energy, changing camera angles and rhythmic gestures, while your photo defines the lead singer. The intended role is the foreground performer wearing blue in the reference, not a spectator standing behind him. On FaceOnTrend, the uploaded subject keeps their own recognizable appearance instead of automatically inheriting the source singer’s face, build or outfit. You do not need to record yourself rapping or organize a real crowd to try the format.",
+    "Choose a clear, authorized photo that shows useful facial, clothing and body details. Those cues also guide the wardrobe and visual world of the newly generated supporting extras. No reference person should remain in the crowd, and the lead should not be duplicated into every background role. Select ten, twenty or thirty seconds: the shorter references use the beginning of the same thirty-second source. The supplied file is 16:9 with black borders, preserved without cropping. Choose 480P, 720P or 1080P and review the quote before generating. Likeness, crowd interpretation, sound and synchronization can vary, so inspect the completed performance before sharing."
+  ],
+  "aliases": [
+    "BigXthaPlug Give It All",
+    "Give It All AI",
+    "From The Block AI performance",
+    "Hanging mic rap AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a BigXthaPlug Give It All AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Lead Performer",
+          "paragraph": "Add one clear JPG, PNG or WEBP photo up to 5 MB. The subject takes the blue-shirt singer’s role, with their own recognizable features and clothing."
+        },
+        {
+          "heading": "2. Choose Duration and Resolution",
+          "paragraph": "Select 10, 20 or 30 seconds, then 480P, 720P or 1080P. Review the Credits or One-Time Pass quote and confirm photo permissions."
+        },
+        {
+          "heading": "3. Review the Performance and Crowd",
+          "paragraph": "Check the lead identity, microphone placement and background cast, then download through the existing account or guest-order flow."
+        }
+      ]
+    },
+    {
+      "heading": "One Uploaded Lead, Not a Background Spectator",
+      "paragraphs": [
+        "The photo is assigned to the foreground performer at the hanging microphone throughout the clip. The blue-shirt singer is a positional reference, not an instruction to copy his appearance.",
+        "People, pets and illustrated subjects can guide the lead. The prompt adapts performance gestures to their own anatomy while keeping the uploaded identity consistent across angles."
+      ]
+    },
+    {
+      "heading": "A New Crowd That Fits Your Subject",
+      "paragraphs": [
+        "Supporting extras are generated as distinct fictional characters. Their clothes and styling should suit visual cues in the uploaded photo rather than retaining the original audience.",
+        "Protective clothing, formal outfits or sportswear can guide different supporting ensembles. This is an AI interpretation, not a guaranteed character-universe detector; clearer visual context helps. No extra crowd photos are required."
+      ]
+    },
+    {
+      "heading": "Choose a 10, 20 or 30-Second Performance",
+      "paragraphs": [
+        "The 10-second version follows the first ten seconds of the reference; the 20-second version follows its first twenty seconds. The 30-second version uses the original reference. These are duration choices, not separate scenes.",
+        "The source remains unchanged in Cloudflare. Shorter references are prepared once and stored separately, so no video trimming is needed for each generation request."
+      ]
+    },
+    {
+      "heading": "Output Specifications and Credits",
+      "paragraphs": [
+        "The output uses 16:9. At 480P / 720P / 1080P, ten seconds costs 67 / 167 / 467 Credits, twenty seconds costs 133 / 333 / 933 Credits and thirty seconds costs 200 / 500 / 1400 Credits.",
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration without also spending Credits. Explore Tiny Desk AI, JME AI Video or Gangsta’s Paradise AI for other performance formats."
+      ]
+    }
+  ],
+  "faqHeading": "BigXthaPlug Give It All AI FAQ",
+  "faqs": [
+    {
+      "question": "How many photos do I need?",
+      "answer": "One photo of the lead performer. No photos of the crowd are required."
+    },
+    {
+      "question": "Which person does my photo control?",
+      "answer": "The foreground lead singer wearing blue in the reference. The uploaded subject is not assigned to a background person."
+    },
+    {
+      "question": "Will people from the original video remain?",
+      "answer": "The prompt excludes all reference people, including the lead, supporting performers and spectators. Background extras are new fictional characters styled to fit your photo’s visual context."
+    },
+    {
+      "question": "What is the difference between the three durations?",
+      "answer": "The ten- and twenty-second references start at the same point as the original and stop earlier. Thirty seconds uses the full source. All three are selectable in the generator."
+    },
+    {
+      "question": "Does my subject have to wear blue denim?",
+      "answer": "No. The photo supplies the subject’s own appearance and clothing. The blue shirt only identifies the lead role in the reference."
+    },
+    {
+      "question": "How much does it cost?",
+      "answer": "At 480P / 720P / 1080P: 10 seconds costs 67 / 167 / 467 Credits; 20 seconds costs 133 / 333 / 933; 30 seconds costs 200 / 500 / 1400. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
+    },
+    {
+      "question": "Are the original song and lip synchronization guaranteed?",
+      "answer": "No exact audio, voice or frame-perfect synchronization is guaranteed. Review the output and relevant music rights before posting. Definitively failed Credits tasks release reserved Credits; One-Time Pass uses its separate recovery workflow."
+    },
+    {
+      "question": "Is FaceOnTrend a good AI template generator for Give It All?",
+      "answer": "FaceOnTrend provides a dedicated one-photo workflow, three duration choices and instructions for a new context-matching crowd. Preview the example and check the finished result to decide whether it fits your project."
+    }
+  ]
+},
 "dog-grooming-time-ai": {
   "heading": "What Is the Dog Grooming Time AI Trend?",
   "paragraphs": [
@@ -71,7 +166,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Specifications and Pricing",
       "paragraphs": [
         "The configured 10-second 9:16 tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. Display examples may have different playback lengths; the generator quote uses the configured reference tier.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without also spending Credits. Explore Dancing Dog Pool Party AI or Christmas Pajama Dance AI for more playful formats."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration without also spending Credits. Explore Dancing Dog Pool Party AI or Christmas Pajama Dance AI for more playful formats."
       ]
     }
   ],
@@ -95,7 +190,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "The costs are 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "The costs are 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Can I buy without signing in?",
@@ -159,7 +254,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Specifications and Pricing",
       "paragraphs": [
         "The configured 11-second 9:16 tier costs 73 / 183 / 513 Credits at 480P / 720P / 1080P. Display examples may have different playback lengths; the generator quote uses the configured reference tier.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without also spending Credits. Explore Dancing Dog Pool Party AI or Christmas Pajama Dance AI for more playful formats."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration without also spending Credits. Explore Dancing Dog Pool Party AI or Christmas Pajama Dance AI for more playful formats."
       ]
     }
   ],
@@ -183,7 +278,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "The costs are 73 / 183 / 513 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "The costs are 73 / 183 / 513 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Can I buy without signing in?",
@@ -254,7 +349,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Specifications and Pricing",
       "paragraphs": [
         "The source is approximately 7.57 seconds. A padded 9:16 reference preserves the original 3:4 drawing; the eight-second tier costs 53 / 133 / 373 Credits at 480P / 720P / 1080P.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution independently of Credits. Explore Bicep Heart AI or Husband Emporium AI for other playful character-led formats."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration independently of Credits. Explore Bicep Heart AI or Husband Emporium AI for other playful character-led formats."
       ]
     }
   ],
@@ -282,7 +377,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What is the length and price?",
-      "answer": "Pricing uses the eight-second 9:16 tier: 53 / 133 / 373 Credits at 480P / 720P / 1080P. The reference measures about 7.57 seconds. A $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "Pricing uses the eight-second 9:16 tier: 53 / 133 / 373 Credits at 480P / 720P / 1080P. The reference measures about 7.57 seconds. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "What happens if generation fails?",
@@ -349,7 +444,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Specifications and Credits",
       "paragraphs": [
         "The reference measures approximately 29.84 seconds. The original 4:3 frame is preserved within a padded 16:9 reference; the 30-second tier costs 200 / 500 / 1400 Credits at 480P / 720P / 1080P.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution independently of Credits. Explore Tiny Desk AI or JME AI Video for more music-led performances."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration independently of Credits. Explore Tiny Desk AI or JME AI Video for more music-led performances."
       ]
     }
   ],
@@ -377,7 +472,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What is the price and output format?",
-      "answer": "The 30-second 16:9 format costs 200 / 500 / 1400 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "The 30-second 16:9 format costs 200 / 500 / 1400 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Will it reproduce the exact original song?",
@@ -448,7 +543,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Specifications and Pricing",
       "paragraphs": [
         "The supplied show and reference measure approximately 22.4 seconds in 16:9. The 22-second tier costs 147 / 367 / 1027 Credits at 480P / 720P / 1080P.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution independently of Credits. Explore Careless Whisper Car AI or First Time in a Fancy Cafe AI for more comedy formats."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration independently of Credits. Explore Careless Whisper Car AI or First Time in a Fancy Cafe AI for more comedy formats."
       ]
     }
   ],
@@ -472,7 +567,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What is the duration, format and price?",
-      "answer": "The source is approximately 22.4 seconds in 16:9, billed using the 22-second tier: 147 / 367 / 1027 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "The source is approximately 22.4 seconds in 16:9, billed using the 22-second tier: 147 / 367 / 1027 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Will the original dialogue be exact?",
@@ -543,7 +638,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Length, Resolution and Pricing",
       "paragraphs": [
         "The supplied videos are approximately 28.05 seconds in portrait 9:16. The shared 28-second tier costs 187 Credits at 480P, 467 Credits at 720P or 1307 Credits at 1080P.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without also deducting Credits. For other partner routines, explore Jisoo Addicted Dance AI or Christmas Pajama Dance AI."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration without also deducting Credits. For other partner routines, explore Jisoo Addicted Dance AI or Christmas Pajama Dance AI."
       ]
     }
   ],
@@ -567,7 +662,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does the dance cost?",
-      "answer": "The cost is 187 / 467 / 1307 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass instead covers one generation at any supported resolution."
+      "answer": "The cost is 187 / 467 / 1307 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass instead covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Will I get the exact dance and original song?",
@@ -638,7 +733,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Specifications and Pricing",
       "paragraphs": [
         "The supplied show and reference measure approximately 10.05 seconds in 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without also deducting Credits. Explore Flamingo Float AI or Dancing Dog Pool Party AI for other playful scenes."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration without also deducting Credits. Explore Flamingo Float AI or Dancing Dog Pool Party AI for other playful scenes."
       ]
     }
   ],
@@ -662,7 +757,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "Choose 67 / 167 / 467 Credits at 480P / 720P / 1080P, or a $9.99 One-Time Pass for one generation at any supported resolution."
+      "answer": "Choose 67 / 167 / 467 Credits at 480P / 720P / 1080P, or a $9.99 One-Time Pass for one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Can I buy without an account?",
@@ -733,7 +828,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Length, Resolution and Pricing",
       "paragraphs": [
         "The source media measures approximately 13.4 seconds. The shared 13-second tier costs 87 Credits at 480P, 217 Credits at 720P or 607 Credits at 1080P. The exact selected quote appears before generation.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also deduct Credits. For more playful animal-friendly formats, explore Christmas Pajama Dance AI, Flamingo Float AI or Fish Cutting Meme AI."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration with no template restrictions. It does not also deduct Credits. For more playful animal-friendly formats, explore Christmas Pajama Dance AI, Flamingo Float AI or Fish Cutting Meme AI."
       ]
     }
   ],
@@ -757,7 +852,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "The costs are 87 / 217 / 607 Credits at 480P / 720P / 1080P. Alternatively, the $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "The costs are 87 / 217 / 607 Credits at 480P / 720P / 1080P. Alternatively, the $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Can I buy one video without signing in?",
@@ -836,7 +931,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Christmas Pajama Dance Output and Pricing",
       "paragraphs": [
         "The 15-second tier costs 100 Credits at 480P, 250 Credits at 720P or 700 Credits at 1080P. The selected quote is displayed before generation and uses the shared account wallet.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without a resolution or duration surcharge. It does not also spend Credits. For more partner formats, explore Dito Ang Tingin AI or Jisoo Addicted Dance AI."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration with no template restrictions. It does not also spend Credits. For more partner formats, explore Dito Ang Tingin AI or Jisoo Addicted Dance AI."
       ]
     }
   ],
@@ -860,7 +955,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does Christmas Pajama Dance AI cost?",
-      "answer": "The costs are 100 / 250 / 700 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "The costs are 100 / 250 / 700 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Can I generate without an account?",
@@ -931,7 +1026,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Hotline Bling AI Output and Pricing",
       "paragraphs": [
         "The 18-second tier costs 120 Credits at 480P, 300 Credits at 720P or 840 Credits at 1080P. The displayed quote and server charge use the shared pricing configuration.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also spend Credits. For more dance formats, explore No Scrubs AI, Jisoo Addicted Dance AI or Dito Ang Tingin AI."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration with no template restrictions. It does not also spend Credits. For more dance formats, explore No Scrubs AI, Jisoo Addicted Dance AI or Dito Ang Tingin AI."
       ]
     }
   ],
@@ -955,7 +1050,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "An 18-second generation costs 120 / 300 / 840 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "An 18-second generation costs 120 / 300 / 840 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Can I generate without an account?",
@@ -1026,7 +1121,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "No Scrubs AI Pricing and Output",
       "paragraphs": [
         "The configured output is 22 seconds in 16:9. A generation costs 147 Credits at 480P, 367 Credits at 720P or 1027 Credits at 1080P. The shared quote is shown before submission.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution and does not also deduct Credits. For more group formats, explore Chipmunks Dance AI, Tiny Desk AI or Dito Ang Tingin AI."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration and does not also deduct Credits. For more group formats, explore Chipmunks Dance AI, Tiny Desk AI or Dito Ang Tingin AI."
       ]
     }
   ],
@@ -1050,7 +1145,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "The costs are 147 / 367 / 1027 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "The costs are 147 / 367 / 1027 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Do I need an account?",
@@ -1120,7 +1215,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Dito Ang Tingin Output and Pricing",
       "paragraphs": [
         "The 14-second tier costs 93 Credits at 480P, 233 Credits at 720P or 653 Credits at 1080P. The selected quote is displayed before generation. All account-based formats share the existing Credits wallet.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also spend Credits. For another two-person scene, explore Ain’t You My Gangsta B AI or I Love The Smiths AI."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration with no template restrictions. It does not also spend Credits. For another two-person scene, explore Ain’t You My Gangsta B AI or I Love The Smiths AI."
       ]
     }
   ],
@@ -1144,7 +1239,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "A generation costs 93 / 233 / 653 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass is an alternative for one generation at any supported resolution."
+      "answer": "A generation costs 93 / 233 / 653 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass is an alternative for one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "Can I create it without an account?",
@@ -1208,7 +1303,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Output and Pricing",
       "paragraphs": [
         "Both versions use a 10-second, 9:16 output tier. The costs are 67 Credits at 480P, 167 at 720P or 467 at 1080P. The selected version does not add a surcharge.",
-        "The $9.99 One-Time Pass covers one selected version at any supported resolution and does not also spend wallet Credits. For another two-person scene, explore I Love The Smiths AI or End of Watch AI."
+        "The $9.99 One-Time Pass covers one selected version at 720P at the template’s shortest available duration and does not also spend wallet Credits. For another two-person scene, explore I Love The Smiths AI or End of Watch AI."
       ]
     }
   ],
@@ -1232,7 +1327,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does it cost?",
-      "answer": "A generation costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one version at any supported resolution."
+      "answer": "A generation costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. Alternatively, a $9.99 One-Time Pass covers one version at 720P at the template’s shortest available duration."
     },
     {
       "question": "Do I need an account?",
@@ -1303,7 +1398,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Shut Up Stormzy AI Output and Pricing",
       "paragraphs": [
         "The 26-second tier costs 173 Credits at 480P, 433 Credits at 720P or 1213 Credits at 1080P. The selected quote is shown before generation and uses the shared account wallet.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution without a duration or resolution surcharge. It does not also deduct Credits for that job. Guest buyers should keep the browser session and save their downloaded video."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration with no template restrictions. It does not also deduct Credits for that job. Guest buyers should keep the browser session and save their downloaded video."
       ]
     },
     {
@@ -1333,7 +1428,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does Shut Up Stormzy AI cost?",
-      "answer": "The 26-second tier costs 173 / 433 / 1213 Credits at 480P / 720P / 1080P. Alternatively, the $9.99 One-Time Pass covers one generation at any supported resolution. The pass does not also charge wallet Credits."
+      "answer": "The 26-second tier costs 173 / 433 / 1213 Credits at 480P / 720P / 1080P. Alternatively, the $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration. The pass does not also charge wallet Credits."
     },
     {
       "question": "Do I need an account?",
@@ -1378,7 +1473,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
         },
         {
           "heading": "2. Choose Resolution and Review the Price",
-          "paragraph": "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution independently."
+          "paragraph": "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration independently."
         },
         {
           "heading": "3. Generate, Review and Download",
@@ -1403,7 +1498,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Video Specifications and Credits",
       "paragraphs": [
-        "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution independently.",
+        "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration independently.",
         "The displayed quote and server reservation use the same shared pricing rules. One-Time Pass does not also deduct Credits for the same job."
       ]
     },
@@ -1438,7 +1533,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the video specifications and prices?",
-      "answer": "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution independently."
+      "answer": "The approximately 14.87-second 9:16 source uses the fifteen-second tier: 100 Credits at 480P, 250 at 720P or 700 at 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration independently."
     },
     {
       "question": "Is FaceOnTrend the best AI template generator for this car scene?",
@@ -1511,7 +1606,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Video Specifications and Credits",
       "paragraphs": [
-        "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately.",
+        "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately.",
         "The One-Time Pass and Credits wallet retain independent payment and entitlement flows. The same job does not also consume Credits when generated through One-Time Pass."
       ]
     },
@@ -1546,7 +1641,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the video specifications and prices?",
-      "answer": "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately."
+      "answer": "The reference uses 9:16. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately."
     },
     {
       "question": "What photos work best?",
@@ -1611,7 +1706,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Video Specifications and Credits",
       "paragraphs": [
-        "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately.",
+        "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately.",
         "The One-Time Pass and Credits wallet retain independent payment and entitlement flows. The same job does not also consume Credits when generated through One-Time Pass."
       ]
     },
@@ -1646,7 +1741,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the video specifications and prices?",
-      "answer": "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at any supported resolution separately."
+      "answer": "The reference uses 16:9. The ten-second pricing tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately."
     },
     {
       "question": "What photos work best?",
@@ -1721,7 +1816,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Can I Ride Dance Specifications and Credits",
       "paragraphs": [
         "The generation follows a 9:16 reference through NanoAPI Genjutsu 1.0. Its ten-second pricing tier costs 67 Credits at 480P, 167 Credits at 720P or 467 Credits at 1080P. The generator quote and server reservation use the same shared price source.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement flow. It does not also charge Credits for that job. The template’s configured duration applies without an additional duration surcharge to One-Time Pass."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its separate entitlement flow. It does not also charge Credits for that job. The template’s configured duration applies without an additional duration surcharge to One-Time Pass."
       ]
     },
     {
@@ -1759,7 +1854,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the output specifications and Credits prices?",
-      "answer": "The reference is approximately 9.94 seconds in 9:16. The ten-second tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at any supported resolution separately."
+      "answer": "The reference is approximately 9.94 seconds in 9:16. The ten-second tier costs 67 / 167 / 467 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately."
     },
     {
       "question": "Does the result include the exact Can I Ride song?",
@@ -1824,7 +1919,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Video Length, Resolution and Credits",
       "paragraphs": [
         "The source is approximately 18.76 seconds in a landscape 16:9 frame. The nineteen-second tier costs 127 Credits at 480P, 317 Credits at 720P or 887 Credits at 1080P. The page quote and server reservation use the same shared pricing configuration.",
-        "A $9.99 One-Time Pass covers one generation at any supported resolution through its independent entitlement flow. It does not also deduct Credits for that job. Account-based Credits generation and guest One-Time Pass purchases retain their existing purchase and recovery behavior."
+        "A $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its independent entitlement flow. It does not also deduct Credits for that job. Account-based Credits generation and guest One-Time Pass purchases retain their existing purchase and recovery behavior."
       ]
     },
     {
@@ -1862,7 +1957,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the video specifications and Credits prices?",
-      "answer": "The reference is approximately 18.76 seconds in 16:9. The nineteen-second tier costs 127 / 317 / 887 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at any supported resolution separately."
+      "answer": "The reference is approximately 18.76 seconds in 16:9. The nineteen-second tier costs 127 / 317 / 887 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately."
     },
     {
       "question": "Does the video include the exact original dialogue and song?",
@@ -1926,7 +2021,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Shoulder Carry Video Specifications and Credits",
       "paragraphs": [
         "The generation follows an approximately 8.64-second 9:16 reference using NanoAPI Genjutsu 1.0. The nine-second tier costs 60 Credits at 480P, 150 Credits at 720P or 420 Credits at 1080P. The displayed quote and server reservation use the same pricing source.",
-        "The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement flow. It does not also spend Credits for that job. Credits generation requires an account, while the guest purchase flow remains available through One-Time Pass."
+        "The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its separate entitlement flow. It does not also spend Credits for that job. Credits generation requires an account, while the guest purchase flow remains available through One-Time Pass."
       ]
     },
     {
@@ -1964,7 +2059,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What are the output specifications and price?",
-      "answer": "Generation follows the approximately 8.64-second 9:16 reference. The nine-second tier costs 60 / 150 / 420 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at any supported resolution separately."
+      "answer": "Generation follows the approximately 8.64-second 9:16 reference. The nine-second tier costs 60 / 150 / 420 Credits at 480P / 720P / 1080P. The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately."
     },
     {
       "question": "Will the result include the original performers or exact soundtrack?",
@@ -2037,7 +2132,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Vossi Bop Output Specifications and Credits",
       "paragraphs": [
         "Motion-control output follows the twenty-one-second, 16:9 reference. Choose 480P, 720P or 1080P. At that tier the cost is 140, 350 or 980 Credits respectively, with the displayed quote and server charge using the same pricing table.",
-        "The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. It does not also charge Credits for the same job. The shorter example is not a lower-cost nine-second generation option on this page."
+        "The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its separate entitlement workflow. It does not also charge Credits for the same job. The shorter example is not a lower-cost nine-second generation option on this page."
       ]
     },
     {
@@ -2075,7 +2170,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does Vossi Bop AI cost?",
-      "answer": "The twenty-one-second tier costs 140 Credits at 480P, 350 at 720P or 980 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
+      "answer": "The twenty-one-second tier costs 140 Credits at 480P, 350 at 720P or 980 at 1080P. The available $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately from the Credits wallet."
     },
     {
       "question": "Will my result exactly match an example?",
@@ -2139,7 +2234,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Fish Cutting Meme Duration, Resolution and Credits",
       "paragraphs": [
         "Motion-control output follows the approximately 6.56-second source. FaceOnTrend uses the seven-second resolution tier: 47 Credits for 480P, 117 for 720P and 327 for 1080P. The displayed quote and server charge use the same pricing table.",
-        "The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. It does not also charge Credits for the same job. Video duration describes the result, not the time the provider needs to render it."
+        "The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its separate entitlement workflow. It does not also charge Credits for the same job. Video duration describes the result, not the time the provider needs to render it."
       ]
     },
     {
@@ -2181,7 +2276,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does the Fish Cutting Meme cost?",
-      "answer": "The seven-second tier costs 47 Credits at 480P, 117 at 720P or 327 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
+      "answer": "The seven-second tier costs 47 Credits at 480P, 117 at 720P or 327 at 1080P. The available $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately from the Credits wallet."
     },
     {
       "question": "Are Credits returned if generation fails?",
@@ -2250,7 +2345,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Tiny Desk Output Specifications and Credits",
       "paragraphs": [
         "The uploaded performance measures approximately 19.06 seconds and uses a vertical 9:16 frame. Motion-control generation follows that reference; FaceOnTrend quotes the nineteen-second tier. Photo count does not add a surcharge to that resolution tier.",
-        "The tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The $9.99 One-Time Pass covers one selected template generation at any supported resolution through its separate entitlement workflow. The quote shown before submission comes from the same server-owned pricing table used for charging."
+        "The tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The $9.99 One-Time Pass covers one selected template generation at 720P at the template’s shortest available duration through its separate entitlement workflow. The quote shown before submission comes from the same server-owned pricing table used for charging."
       ]
     },
     {
@@ -2292,7 +2387,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Does adding more band photos cost more?",
-      "answer": "No photo-count surcharge is added. The nineteen-second tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution."
+      "answer": "No photo-count surcharge is added. The nineteen-second tier costs 127 Credits at 480P, 317 at 720P or 887 at 1080P. The available $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration."
     },
     {
       "question": "What happens if generation fails?",
@@ -2351,7 +2446,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Dame Hombro Duration, Framing and Credits",
       "paragraphs": [
         "The uploaded reference is approximately 15.04 seconds long, with a 560×752 portrait frame. Motion-control generation follows that reference framing rather than promising a different crop. FaceOnTrend quotes the fifteen-second tier, separately from processing time.",
-        "The tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. Photo count does not change that resolution quote. The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. Review the quote shown before submitting."
+        "The tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. Photo count does not change that resolution quote. The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its separate entitlement workflow. Review the quote shown before submitting."
       ]
     },
     {
@@ -2393,7 +2488,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does Dame Hombro cost?",
-      "answer": "The fifteen-second tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
+      "answer": "The fifteen-second tier costs 100 Credits at 480P, 250 at 720P or 700 at 1080P. The available $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately from the Credits wallet."
     },
     {
       "question": "Are Credits returned if generation fails?",
@@ -2452,7 +2547,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Burning Bridges Duration, Resolution and Credits",
       "paragraphs": [
         "This uploaded source measures approximately 28.83 seconds and keeps its 16:9 frame. Motion-control generation follows the source length, while FaceOnTrend uses the twenty-nine-second pricing tier. Output length is separate from processing time, which depends on the provider queue.",
-        "At this tier, 480P costs 193 Credits, 720P costs 483 Credits and 1080P costs 1353 Credits. The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow, without a duration surcharge. The selected quote is shown before submission."
+        "At this tier, 480P costs 193 Credits, 720P costs 483 Credits and 1080P costs 1353 Credits. The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its separate entitlement workflow, without a duration surcharge. The selected quote is shown before submission."
       ]
     },
     {
@@ -2494,7 +2589,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What does Burning Bridges cost?",
-      "answer": "The twenty-nine-second tier costs 193 Credits at 480P, 483 at 720P or 1353 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
+      "answer": "The twenty-nine-second tier costs 193 Credits at 480P, 483 at 720P or 1353 at 1080P. The available $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately from the Credits wallet."
     },
     {
       "question": "Does the reference control the cast identities?",
@@ -2557,7 +2652,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "Epic Dunk Output Specifications and Credits",
       "paragraphs": [
         "The reference measures approximately 6.24 seconds. NanoAPI motion-control output follows the reference rather than an independently chosen runtime; FaceOnTrend prices this format at the six-second tier. The source retains its original 16:9 video frame and black side areas around the portrait action.",
-        "At that tier, 480P costs 40 Credits, 720P costs 100 Credits and 1080P costs 280 Credits. The server uses the same quote shown in the generator. The $9.99 One-Time Pass covers one generation at any supported resolution through its separate entitlement workflow. Resolution changes do not add new story scenes."
+        "At that tier, 480P costs 40 Credits, 720P costs 100 Credits and 1080P costs 280 Credits. The server uses the same quote shown in the generator. The $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration through its separate entitlement workflow. Resolution changes do not add new story scenes."
       ]
     },
     {
@@ -2601,7 +2696,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What does this AI dunk video cost?",
-      "answer": "The six-second tier costs 40 Credits at 480P, 100 at 720P or 280 at 1080P. The available $9.99 One-Time Pass covers one generation at any supported resolution separately from the Credits wallet."
+      "answer": "The six-second tier costs 40 Credits at 480P, 100 at 720P or 280 at 1080P. The available $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration separately from the Credits wallet."
     },
     {
       "question": "Will the result look exactly like the example?",
@@ -2673,7 +2768,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "My Ride Is Here Output Options and Credits",
       "paragraphs": [
         "Crash costs 40 Credits at 480P, 100 at 720P or 280 at 1080P for its six-second output. Car / Traffic Stop costs 80 Credits at 480P, 200 at 720P or 560 at 1080P for twelve seconds. The displayed quote and server charge use the same pricing table.",
-        "The $9.99 One-Time Pass generates one selected version at any supported resolution without a duration surcharge. Credits are a shared wallet used across formats. Neither option guarantees that a generated result will match every detail of the sample or that a social post will reach a particular audience."
+        "The $9.99 One-Time Pass generates one selected version at 720P at the template’s shortest available duration without a duration surcharge. Credits are a shared wallet used across formats. Neither option guarantees that a generated result will match every detail of the sample or that a social post will reach a particular audience."
       ]
     },
     {
@@ -2715,7 +2810,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I use a One-Time Pass for either version?",
-      "answer": "Yes. The $9.99 One-Time Pass covers one selected version at any supported resolution with no duration surcharge. Choose the scene you want before purchasing; the selected version stays attached to the order."
+      "answer": "Yes. The $9.99 One-Time Pass covers one selected version at 720P at the template’s shortest available duration. Choose the scene you want before purchasing; the selected version stays attached to the order."
     },
     {
       "question": "Will my result match the example exactly?",
@@ -2794,7 +2889,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Video Length, Format and Credits",
       "paragraphs": [
-        "All four uploaded examples are approximately three and a half seconds long. They remain in their original 1920×1080, 16:9 reference frame, with side bars around the central illustration. NanoAPI's motion-control pricing has a four-second minimum, so the FaceOnTrend quote uses a four-second tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The four references share these prices. A separate $9.99 One-Time Pass covers one generation at any supported resolution in the selected version and does not add account Credits. Review the selected reference and resolution before continuing."
+        "All four uploaded examples are approximately three and a half seconds long. They remain in their original 1920×1080, 16:9 reference frame, with side bars around the central illustration. NanoAPI's motion-control pricing has a four-second minimum, so the FaceOnTrend quote uses a four-second tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The four references share these prices. A separate $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration in the selected version and does not add account Credits. Review the selected reference and resolution before continuing."
       ]
     },
     {
@@ -2824,7 +2919,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "How much does a video cost?",
-      "answer": "Each version uses the same four-second pricing tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The separate One-Time Pass is $9.99 for one generation at any supported resolution and does not add account Credits."
+      "answer": "Each version uses the same four-second pricing tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The separate One-Time Pass is $9.99 for one generation at 720P at the template’s shortest available duration and does not add account Credits."
     },
     {
       "question": "What happens if generation fails?",
@@ -2892,7 +2987,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Toc Toc Dance Video Length, Resolution and Pricing",
       "paragraphs": [
-        "The uploaded demonstration and motion reference measure approximately 11.541 seconds, and FaceOnTrend uses the twelve-second tier for pricing. Account generation costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. All tiers use a vertical 9:16 frame. Uploading up to four subject photos does not change the selected resolution price. The separate $9.99 One-Time Pass covers one generation at any supported resolution with no duration surcharge; it does not add account Credits. Review the selected resolution and quote before continuing."
+        "The uploaded demonstration and motion reference measure approximately 11.541 seconds, and FaceOnTrend uses the twelve-second tier for pricing. Account generation costs 80 Credits at 480P, 200 Credits at 720P or 560 Credits at 1080P. All tiers use a vertical 9:16 frame. Uploading up to four subject photos does not change the selected resolution price. The separate $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration; it does not add account Credits. Review the selected resolution and quote before continuing."
       ]
     },
     {
@@ -2922,7 +3017,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I buy one Toc Toc video without an account?",
-      "answer": "When available, the $9.99 One-Time Pass covers one generation at any supported resolution. It does not add account Credits or charge extra for video length. The order and result stay linked to the purchasing browser session. Buying and using account Credits requires sign-in."
+      "answer": "When available, the $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration. It does not add account Credits. The order and result stay linked to the purchasing browser session. Buying and using account Credits requires sign-in."
     },
     {
       "question": "What happens if generation fails?",
@@ -2989,7 +3084,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Closing Door Prank Video Length, Resolution and Pricing",
       "paragraphs": [
-        "The supplied demonstration and motion reference measure approximately 19.967 seconds, so FaceOnTrend uses a twenty-second generation tier. The output frame is vertical 9:16. The shared pricing table charges 133 Credits at 480P, 333 Credits at 720P or 933 Credits at 1080P. A separate $9.99 One-Time Pass covers one generation at any supported resolution without adding Credits to an account. The pass does not charge extra for this template's length. Both purchase methods are one-time payments rather than recurring subscriptions. The reference contains an audio track, but generated sound and motion are not guaranteed to be an exact copy."
+        "The supplied demonstration and motion reference measure approximately 19.967 seconds, so FaceOnTrend uses a twenty-second generation tier. The output frame is vertical 9:16. The shared pricing table charges 133 Credits at 480P, 333 Credits at 720P or 933 Credits at 1080P. A separate $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration without adding Credits to an account. The pass does not charge extra for this template's length. Both purchase methods are one-time payments rather than recurring subscriptions. The reference contains an audio track, but generated sound and motion are not guaranteed to be an exact copy."
       ]
     },
     {
@@ -3019,7 +3114,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I buy one video without an account?",
-      "answer": "When available, the $9.99 One-Time Pass covers one generation at any supported resolution. It does not add account Credits or charge extra for this template's duration. The order and result remain linked to the purchasing browser session."
+      "answer": "When available, the $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration. It does not add account Credits or charge extra for this template's duration. The order and result remain linked to the purchasing browser session."
     },
     {
       "question": "What happens if generation fails?",
@@ -3086,7 +3181,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     {
       "heading": "Bicep Heart Video Specifications and Pricing",
       "paragraphs": [
-        "This FaceOnTrend template uses one photo and the configured NanoAPI reference workflow. The reference measures about 7.007 seconds, and the generation quote uses a seven-second tier. Account generation costs 47 Credits at 480P, 117 Credits at 720P or 327 Credits at 1080P. The separate $9.99 One-Time Pass covers one generation at any supported resolution; it does not add Credits to an account. Prices and purchase availability are shown before checkout. Neither method is a recurring subscription. The reference contains audio, but generated audio and motion can vary."
+        "This FaceOnTrend template uses one photo and the configured NanoAPI reference workflow. The reference measures about 7.007 seconds, and the generation quote uses a seven-second tier. Account generation costs 47 Credits at 480P, 117 Credits at 720P or 327 Credits at 1080P. The separate $9.99 One-Time Pass covers one generation at 720P at the template’s shortest available duration; it does not add Credits to an account. Prices and purchase availability are shown before checkout. Neither method is a recurring subscription. The reference contains audio, but generated audio and motion can vary."
       ]
     },
     {
@@ -3116,7 +3211,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "Can I buy one Bicep Heart video without an account?",
-      "answer": "When available, the $9.99 One-Time Pass covers one video at any supported resolution without adding account Credits. The paid order and result are accessed through the same browser session. Account Credit purchases and wallet generation require sign-in."
+      "answer": "When available, the $9.99 One-Time Pass covers one video at 720P at the template’s shortest available duration without adding account Credits. The paid order and result are accessed through the same browser session. Account Credit purchases and wallet generation require sign-in."
     },
     {
       "question": "What happens if generation fails?",
@@ -3618,7 +3713,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       { question: "Which photo becomes Character A?", answer: "The first image you upload (Image 1) defines Character A on the left, and the second image (Image 2) defines Character B on the right. The positions stay fixed for the whole video, so upload your files in the left-to-right order you want to see on screen." },
       { question: "Can I pair a human with a pet?", answer: "Yes. Any two subjects you are authorized to use can share the scene, including two people, a person and a pet, or two illustrated characters. Each subject keeps its own species and appearance: a dog stays a dog and a cat stays a cat." },
       { question: "How do I choose between 480P, 720P, and 1080P?", answer: "All three resolutions produce the same 15-second, 9:16 kitchen scene. The credit price changes: 100 Credits at 480P, 250 Credits at 720P, and 700 Credits at 1080P. The exact price for your selection is shown in the generator before you generate." },
-      { question: "Which resolutions does the One-Time Pass support?", answer: "The One-Time Pass covers one generation with any available template and its supported resolution and duration, including 480P, 720P or 1080P where offered. The price does not increase with resolution or duration." },
+      { question: "Which resolutions does the One-Time Pass support?", answer: "New One-Time Passes cover one generation with any available template at 720P. When a template offers multiple durations, only its shortest option is included. Use Credits to select other supported resolutions or longer durations. Previously purchased passes retain their original specifications." },
       { question: "What is the difference between Credits and the One-Time Pass?", answer: "Credits belong to your signed-in account, are shared across every format, and are returned automatically when a generation definitively fails. The One-Time Pass is a single-use entitlement that needs no account; a failed generation restores the pass for a retry instead of refunding automatically, and payment refunds follow the Refund Policy." },
     ],
   },

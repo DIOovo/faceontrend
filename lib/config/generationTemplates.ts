@@ -2390,4 +2390,57 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 1
 },
+{
+  "id": "bigxthaplug-give-it-all-ai",
+  "display": {
+    "order": 53,
+    "publishedAt": "2026-11-14T14:28:20+08:00",
+    "updatedAt": "2026-11-14T14:28:20+08:00",
+    "title": "BigXthaPlug Give It All AI",
+    "pageTitle": "BigXthaPlug Give It All AI Video Generator",
+    "seoTitle": "BigXthaPlug Give It All AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a BigXthaPlug Give It All AI video from one photo. Lead the hanging-mic performance with a matching fictional crowd in 10, 20 or 30 seconds.",
+    "heroDescription": "Your photo takes the lead at the hanging mic. Create the Give It All performance with a new supporting crowd that fits your subject.",
+    "shortTitle": "Give It All",
+    "category": "Hanging-mic rap performance",
+    "description": "One photo defines the lead singer; a new photo-inspired crowd supports the hanging-mic performance.",
+    "collection": "Dance & music",
+    "tone": "amber",
+    "posterUrl": "/posters/bigxthaplug-give-it-all-ai.webp",
+    "showFile": "giveitallshow.mp4"
+  },
+  "title": {
+    "en": "BigXthaPlug Give It All",
+    "es": "BigXthaPlug Give It All",
+    "de": "BigXthaPlug Give It All",
+    "it": "BigXthaPlug Give It All"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Give It All hanging-microphone performance with the single subject from @Image1 as the foreground lead singer. The uploaded subject performs the role demonstrated by the blue-denim-shirt singer in @Video1, not a background spectator or hype person. Use @Video1 only for performance gestures, rhythm, hanging vintage microphone, camera angles, cuts, staging and timing. Preserve the uploaded subject's own recognizable face, hairstyle or fur, species, markings, proportions, clothes and visual identity across wide shots and close-ups; never inherit the source singer's face, body shape, blue denim shirt, cap or jewellery unless independently present in @Image1. People stay human; pets, animals and illustrated characters retain their own species and anatomy with naturally adapted performance gestures. Generate every supporting spectator, hype performer and background extra as a NEW fictional character consistent with the uploaded subject's visible outfit, visual world and character-context cues. Infer suitable crowd wardrobe and styling from the photo; for example chemistry-themed protective clothing can inspire fictional extras in protective coveralls, formal attire can inspire a formally dressed audience, and a sports outfit can inspire sports supporters. Keep these extras distinct from one another and from the uploaded lead; do not repeat the uploaded face across the crowd. No person or recognizable character from the reference may appear anywhere in the new video, including background, foreground, reflections, posters or screens. Keep one uploaded lead throughout, with coherent microphone placement, hands or paws, crowd scale and camera progression. Do not add unrelated scenes, captions, logos or watermarks. Audio is enabled, but exact original voices, copyrighted song recording and frame-perfect lip synchronization are not guaranteed.",
+  "durationSeconds": [
+    10,
+    20,
+    30
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "giveitall/giveitallreference10s.mp4",
+    "20": "giveitall/giveitallreference20s.mp4",
+    "30": "giveitall/giveitallreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
 ];

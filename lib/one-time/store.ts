@@ -144,7 +144,7 @@ export async function finishDelivery(orderId: string, workerToken: string, succe
   if (result.rows[0]?.finish_one_time_delivery !== true) throw new Error("DELIVERY_LEASE_LOST");
 }
 
-export async function bindUniversalPass(orderId: string, sessionHash: string, spec: { templateId: string; duration: number; resolution: string; aspectRatio: string }) {
-  const result = await query(bindUniversalPassSql(table("one_time_orders")), [orderId, sessionHash, spec.templateId, spec.duration, spec.resolution, spec.aspectRatio, UNASSIGNED_ONE_TIME_TEMPLATE]);
+export async function bindUniversalPass(orderId: string, sessionHash: string, spec: { templateId: string; duration: number; resolution: string; aspectRatio: string }, pendingTemplate = UNASSIGNED_ONE_TIME_TEMPLATE) {
+  const result = await query(bindUniversalPassSql(table("one_time_orders")), [orderId, sessionHash, spec.templateId, spec.duration, spec.resolution, spec.aspectRatio, pendingTemplate]);
   return result.rows.length === 1;
 }

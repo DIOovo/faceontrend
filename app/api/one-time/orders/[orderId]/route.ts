@@ -1,4 +1,4 @@
-import { UNASSIGNED_ONE_TIME_TEMPLATE } from "@/lib/one-time/universal";
+import { isUnassignedOneTime, STANDARD_ONE_TIME_TEMPLATE } from "@/lib/one-time/universal";
 import { NextRequest } from "next/server";
 import { privateNoStoreJson } from "@/lib/http/privateNoStoreJson";
 import { readOneTimeSession } from "@/lib/one-time/session";
@@ -33,8 +33,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ orde
     deliveryStatus: order.deliveryStatus,
     hasEmail: Boolean(order.contactEmail),
     uploadAfterPayment: order.uploadAfterPayment,
-    templateId: order.templateId === UNASSIGNED_ONE_TIME_TEMPLATE ? undefined : order.templateId,
-    needsTemplateSelection: order.templateId === UNASSIGNED_ONE_TIME_TEMPLATE,
+    templateId: isUnassignedOneTime(order.templateId) ? undefined : order.templateId,
+    standardOneTime: order.templateId === STANDARD_ONE_TIME_TEMPLATE,
+    needsTemplateSelection: isUnassignedOneTime(order.templateId),
     minPhotos: getTemplate(order.templateId)?.minPhotos ?? 1,
     maxPhotos: getTemplate(order.templateId)?.maxPhotos ?? 1,
     jobId: order.currentGenerationJobId,

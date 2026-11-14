@@ -1,4 +1,5 @@
 import "./template-detail.css";
+import { standardOneTimeSpec } from "@/lib/one-time/policy";
 import type { Metadata } from "next";
 import { site } from "@/lib/config/site";
 import { getDemoDurationSeconds } from "@/lib/config/demoVideoMetadata";
@@ -79,6 +80,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
   if (template.id === "la-mujer-del-pelotero-ai") return "Upload one clear photo. Generate the 11-second 9:16 scene at 480P / 720P / 1080P. Review the quote before generation.";
+  if (template.id === "bigxthaplug-give-it-all-ai") return "Upload one photo for the lead singer at the hanging microphone. A new fictional crowd is styled to fit your subject. Choose 10, 20 or 30 seconds in 16:9 at 480P / 720P / 1080P.";
   if (template.id === "dog-grooming-time-ai") return "Upload one clear photo. Generate the 10-second 9:16 scene at 480P / 720P / 1080P. Review the quote before generation.";
   if (template.id === "misanthropy-meme-ai") return "Upload one clear photo. Create a 2D anime-style side-eye reaction using the eight-second 9:16 tier at 480P / 720P / 1080P. The original drawing is preserved with padding.";
   if (template.id === "gangstas-paradise-ai") return "Upload one lead photo and an optional second performer. The photos inspire the scene and a matching fictional choir around 24 seconds. The result uses the 30-second 16:9 format at 480P / 720P / 1080P.";
@@ -212,6 +214,7 @@ export default async function TemplatePage({
     } : undefined,
     resolutionPricing: resolutionPricing ?? undefined,
     resolutionPricingByDuration: resolutionPricingByDuration ?? undefined,
+    oneTimeDuration: standardOneTimeSpec(template.slug).duration,
     oneTimePrice: oneTime ? { amountCents: oneTime.amountCents, currency: oneTime.currency } : undefined,
     creditPackReference: getCreditPackReference(),
   };

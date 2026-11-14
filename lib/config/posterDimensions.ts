@@ -36,6 +36,10 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
     "width": 720,
     "height": 1280
   },
+  "/posters/bigxthaplug-give-it-all-ai.webp": {
+    "width": 640,
+    "height": 360
+  },
   "/posters/bulin-47-ai.webp": {
     "width": 640,
     "height": 1112
