@@ -17,3 +17,13 @@ export const STANDARD_ONE_TIME_SPEC = { ...UNASSIGNED_ONE_TIME_SPEC, templateId:
 export function isUnassignedOneTime(templateId: string) {
   return templateId === UNASSIGNED_ONE_TIME_TEMPLATE || templateId === STANDARD_ONE_TIME_TEMPLATE;
 }
+
+/** Normalize unused owned passes before the existing atomic generation claim.
+ * Never alter a reserved, completed, refunded or expired entitlement. */
+export function normalizeOneTimeResolutionSql(relation: string) {
+  return `update ${relation} set resolution='720P',updated_at=now()
+    where id=$1 and anonymous_session_hash=$2 and payment_status='paid'
+    and entitlement_status='available' and resolution <> '720P'
+    and duration_seconds > 0
+    and (entitlement_expires_at is null or entitlement_expires_at>now())`;
+}

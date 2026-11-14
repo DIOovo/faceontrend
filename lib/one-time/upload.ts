@@ -19,7 +19,7 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   if (!order || !order.uploadAfterPayment || order.deliveryMode !== "browser") throw new Error("ORDER_NOT_FOUND");
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
   if (order.entitlementStatus !== "available") throw new Error("ENTITLEMENT_NOT_AVAILABLE");
-  const config = await requirePurchasableTemplate(order.templateId, order.durationSeconds, order.resolution, order.aspectRatio);
+  const config = await requirePurchasableTemplate(order.templateId, order.durationSeconds, "720P", order.aspectRatio);
   const caption = parseFishCaption(config.id, form.get("fishCaption"), form.get("fishCaptionSubject"), form.get("fishCaptionPronoun"));
   const template = withFishCaption(getTemplate(config.id)!, caption);
   const values = [form.get("photo"), ...form.getAll("additionalPhotos")];

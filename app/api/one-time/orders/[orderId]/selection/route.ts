@@ -15,7 +15,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ord
   const body = await req.json().catch(() => null);
   const templateId = typeof body?.templateId === "string" ? body.templateId : "";
   const duration = normalizeDuration(body?.duration), resolution = normalizeResolution(body?.resolution), aspectRatio = normalizeAspectRatio(body?.aspectRatio);
-  if (!duration || !resolution || !aspectRatio) return privateNoStoreJson({error: "SPEC_NOT_AVAILABLE"}, {status: 400});
+  if (!duration || resolution !== "720P" || !aspectRatio) return privateNoStoreJson({error: "SPEC_NOT_AVAILABLE"}, {status: 400});
   try {
     if (order.templateId === STANDARD_ONE_TIME_TEMPLATE) requireStandardOneTimeSpec(templateId, duration, resolution);
     await requirePurchasableTemplate(templateId, duration, resolution, aspectRatio);

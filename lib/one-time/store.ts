@@ -1,4 +1,4 @@
-import { bindUniversalPassSql, UNASSIGNED_ONE_TIME_TEMPLATE } from "./universal";
+import { normalizeOneTimeResolutionSql, bindUniversalPassSql, UNASSIGNED_ONE_TIME_TEMPLATE } from "./universal";
 import "server-only";
 import crypto from "node:crypto";
 import { callDatabaseFunction, query, table } from "../database";
@@ -94,6 +94,7 @@ export async function revokeOneTimeOrder(orderId: string) {
   await query(`update ${table("one_time_orders")} set payment_status='refunded', entitlement_status=case when entitlement_status in ('available','reserved','action_required') then 'revoked' else entitlement_status end, workflow_status=case when entitlement_status in ('available','reserved','action_required') then 'expired' else workflow_status end, photo_cleanup_pending=case when entitlement_status in ('available','reserved','action_required') then true else photo_cleanup_pending end, updated_at=now() where id=$1 and payment_status='paid'`, [orderId]);
 }
 export async function claimOneTimeGeneration(orderId: string, sessionHash: string, email: string) {
+  await query(normalizeOneTimeResolutionSql(table("one_time_orders")), [orderId, sessionHash]);
   const jobId = crypto.randomUUID();
   const result = await callDatabaseFunction<{ job_id: string; created: boolean }>("claim_one_time_generation", [orderId, sessionHash, email, jobId]);
   const row = result.rows[0];
@@ -101,6 +102,7 @@ export async function claimOneTimeGeneration(orderId: string, sessionHash: strin
   return { jobId: row.job_id, created: row.created };
 }
 export async function claimBrowserOneTimeGeneration(orderId: string, sessionHash: string, photoStorageRef?: string) {
+  await query(normalizeOneTimeResolutionSql(table("one_time_orders")), [orderId, sessionHash]);
   const jobId = crypto.randomUUID();
   const result = photoStorageRef
     ? await callDatabaseFunction<{ job_id: string; created: boolean }>("claim_uploaded_one_time_generation", [orderId, sessionHash, jobId, photoStorageRef])
