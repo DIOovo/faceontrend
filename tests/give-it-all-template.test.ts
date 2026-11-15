@@ -12,6 +12,6 @@ test('Give It All maps each duration to its own reference and quote while keepin
   for(const [i,resolution] of (['480P','720P','1080P'] as const).entries()){assert.equal(getTemplateGenerationCredits(t.id,duration,resolution),prices[i]);assert.equal(requireOneTimeTemplate(t.id,duration,resolution,'16:9').id,t.id);}
  }
  assert.equal(getTemplateGenerationCredits(t.id,15,'720P'),null);
- assert.throws(()=>requireOneTimeTemplate(t.id,20,'720P','9:16'));
+ assert.throws(()=>requireOneTimeTemplate(t.id,20,'720P','2:1'));
  assert.throws(()=>validateGuestFiles([{size:10},{size:10}],1,1,true));
 });

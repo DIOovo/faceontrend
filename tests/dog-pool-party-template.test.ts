@@ -19,5 +19,5 @@ test("Dog Pool Party takes one main pet and generates background extras using th
   assert.equal(requireOneTimeTemplate(t.id,13,resolution,"9:16").id,t.id);
  }
  assert.equal(getTemplateGenerationCredits(t.id,15,"720P"),null);
- assert.throws(()=>requireOneTimeTemplate(t.id,13,"720P","16:9"),/TEMPLATE_NOT_READY/);
+ assert.throws(()=>requireOneTimeTemplate(t.id,13,"720P","2:1"),/TEMPLATE_NOT_READY/);
 });

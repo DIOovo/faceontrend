@@ -1,3 +1,4 @@
+import type { AspectRatio } from "../config/aspectRatios.ts";
 import type { GenerationMode } from "../config/video";
 
 export type ProviderState = "queued" | "processing" | "succeeded" | "failed";
@@ -64,7 +65,7 @@ export interface CreateProviderJobInput {
   /** wan3.0: 输出分辨率(服务端归一化 "480P"|"720P") */
   resolution?: string;
   /** wan3.0: 已由服务端校验的输出画幅。 */
-  aspectRatio?: "9:16" | "16:9";
+  aspectRatio?: AspectRatio;
   simulateFail: boolean;
   /** Stable logical job ID used for provider-side idempotency. */
   providerIdempotencyKey: string;
@@ -77,7 +78,7 @@ export interface VideoProvider {
     template: CreateProviderJobInput["template"];
     durationSeconds: number;
     resolution: string;
-    aspectRatio: "9:16" | "16:9";
+    aspectRatio: AspectRatio;
     photoCount: number;
     photoSlots?: readonly number[];
   }): void;

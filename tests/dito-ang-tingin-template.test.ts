@@ -16,5 +16,5 @@ test("Dito Ang Tingin keeps two photo roles and the verified fourteen-second ref
   assert.equal(requireOneTimeTemplate(t.id,14,resolution,"9:16").id,t.id);
  }
  assert.equal(getTemplateGenerationCredits(t.id,15,"720P"),null);
- assert.throws(()=>requireOneTimeTemplate(t.id,14,"720P","16:9"),/TEMPLATE_NOT_READY/);
+ assert.throws(()=>requireOneTimeTemplate(t.id,14,"720P","2:1"),/TEMPLATE_NOT_READY/);
 });

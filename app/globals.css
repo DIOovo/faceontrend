@@ -671,3 +671,15 @@ body:has(.home-shell--paper) { background: #eae9e4; }
 .generator-choice-faq h2 { max-width: 38ch; margin: 0 0 12px; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.25; letter-spacing: -.025em; }
 .generator-choice-faq p { max-width: 78ch; margin: 0; font-size: 14px; line-height: 1.85; color: #59645c; }
 .home-shell .generator-choice-faq { width: 100%; }
+
+/* Preview actions stay separate from the link that opens the template. */
+.list-preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #101610; }
+.list-preview__play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.list-preview__play svg { box-sizing: content-box; padding: 14px; background: rgb(0 0 0 / .65); border-radius: 50%; }
+.preview-sound { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #fff; background: rgb(0 0 0 / .8); border: 1px solid rgb(255 255 255 / .6); border-radius: 50%; cursor: pointer; }
+.preview-sound:hover { background: #203c30; }
+.preview-sound:focus-visible, .list-preview__play:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.preview-sound:disabled { opacity: .5; cursor: default; }
+.film-wall__card > .preview-sound { bottom: 42px; }
+.index-card__link { display: flex; flex: 1; flex-direction: column; }
+.list-preview__error { position: absolute; inset: auto 0 0; padding: 10px 62px 10px 12px; color: #fff; background: #182b27; font-size: 12px; line-height: 1.6; }

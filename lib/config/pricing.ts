@@ -1,3 +1,5 @@
+import { isAspectRatio } from "./aspectRatios.ts";
+import type { AspectRatio } from "./aspectRatios.ts";
 import { referencePricingId } from "./referenceVersionIds.ts";
 import { siteProfile } from "./siteProfile.ts";
 import {
@@ -21,7 +23,7 @@ export type PlanId = (typeof PLANS)[number]["id"];
 export const CHECKOUT_CURRENCY = siteProfile.currency;
 export type DurationSeconds = number;
 export type ResolutionId = "480P" | "720P" | "1080P";
-export type AspectRatio = "9:16" | "16:9";
+export type { AspectRatio } from "./aspectRatios.ts";
 
 export const RESOLUTIONS: { id: ResolutionId; label: string }[] = [
   { id: "480P", label: "480P" },
@@ -345,5 +347,5 @@ export function normalizeDuration(value: string | number | null | undefined): Du
   return isBillableOutputDuration(number) ? number : null;
 }
 export function normalizeAspectRatio(value: string | null | undefined): AspectRatio | null {
-  return value === "9:16" || value === "16:9" ? value : null;
+  return isAspectRatio(value) ? value : null;
 }

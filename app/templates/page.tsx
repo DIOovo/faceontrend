@@ -1,11 +1,9 @@
+import { TemplateListPreview } from "@/components/templates/TemplateListPreview";
 import { pageShareMetadata } from "@/lib/seo/pageShareImages";
 import { canonicalTemplateRoutes } from "@/lib/config/templateRoutes";
 import { serializeJsonLd } from "@/lib/seo/templateStructuredData";
-import { getPosterDimensions } from "@/lib/config/posterDimensions";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { templateImageAlt } from "@/lib/seo/templateImageAlt";
 import { ArrowUpRight } from "lucide-react";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
@@ -64,14 +62,9 @@ export default function AllTemplatesPage() {
             </div>
             <div className="templates-index__grid">
               {group.templates.map((template) => (
-                <Link key={template.slug} className="index-card" href={`/templates/${template.slug}`}>
-                  <div className="index-card__poster">
-                    {template.posterUrl ? (
-                      <Image src={template.posterUrl} alt={templateImageAlt(template.title)} {...getPosterDimensions(template.posterUrl)} sizes="(max-width: 767px) 100vw, (max-width: 1100px) 44vw, 300px" />
-                    ) : (
-                      <span aria-hidden="true">{template.shortTitle}</span>
-                    )}
-                  </div>
+                <article key={template.slug} className="index-card">
+                  <TemplateListPreview title={template.title} poster={template.posterUrl} src={template.demoVideoUrl ?? template.previewVideoUrl} />
+                  <Link href={`/templates/${template.slug}`} className="index-card__link">
                   <div className="index-card__body">
                     <span className="index-card__category">{template.category}</span>
                     <h3>{template.title}</h3>
@@ -82,7 +75,8 @@ export default function AllTemplatesPage() {
                       <span className="index-card__arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
                     </div>
                   </div>
-                </Link>
+                  </Link>
+                </article>
               ))}
             </div>
           </section>

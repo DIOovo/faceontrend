@@ -18,7 +18,7 @@ test("active templates with configured technical specs are purchasable", () => {
   assert.equal(requireOneTimeTemplate("jme-ai-video",14,"720P","9:16").id,"jme-ai-video");
   assert.equal(requireOneTimeTemplate("coffee-making-ai",15,"480P","9:16").id,"coffee-making-ai");
   assert.equal(requireOneTimeTemplate("coffee-making-ai",15,"1080P","9:16").id,"coffee-making-ai");
-  for (const [duration,resolution,aspect] of [[15,"720P","9:16"],[14,"4K","9:16"],[14,"720P","16:9"]] as const) {
+  for (const [duration,resolution,aspect] of [[15,"720P","9:16"],[14,"4K","9:16"],[14,"720P","2:1"]] as const) {
     assert.throws(() => requireOneTimeTemplate("window-peeper-ai",duration,resolution,aspect),/TEMPLATE_NOT_READY/);
   }
 });

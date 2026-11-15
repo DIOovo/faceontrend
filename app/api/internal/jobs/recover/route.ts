@@ -6,7 +6,7 @@ import { claimExpiredOneTimeUploads, markOneTimePhotoCleaned, releaseStalledOneT
 import { deleteObject } from "@/lib/storage";
 import { decodePhotoStorageRefs } from "@/lib/generation/inputPhotos";
 
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 function json(body: Record<string, unknown>, status = 200) {
   return NextResponse.json(body, {

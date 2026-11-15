@@ -1,3 +1,7 @@
+import { assertVideoEncoderAvailable } from "../video/reframe";
+import { providerAspectRatio } from "../config/aspectRatios.ts";
+import { aspectDimensions } from "../config/aspectRatios.ts";
+import type { AspectRatio } from "../config/aspectRatios.ts";
 import { HeadObjectCommand } from "@aws-sdk/client-s3";
 import { requiresReferenceVideo, resolveReferenceVideoSource } from "../config/video";
 import { R2_PRIVATE_BUCKET, r2Client } from "../r2";
@@ -9,6 +13,9 @@ import { moderationConfigured } from "../moderation/falNsfw";
 export async function requirePurchasableTemplate(templateId: string, duration: number, resolution: string, aspectRatio: string) {
   const template = requireOneTimeTemplate(templateId, duration, resolution, aspectRatio);
   if (!moderationConfigured()) throw new Error("GENERATION_TEMPORARILY_UNAVAILABLE");
+  if (template.nanoApiModel !== "seedance-2.5" && aspectRatio !== template.aspectRatios[0]) {
+    try { await assertVideoEncoderAvailable(); } catch { throw new Error("GENERATION_TEMPORARILY_UNAVAILABLE"); }
+  }
   let provider;
   try { provider = await getProvider(template.provider); }
   catch (error) {
@@ -31,12 +38,11 @@ export async function requirePurchasableTemplate(templateId: string, duration: n
         minPhotos: template.minPhotos,
         maxPhotos: template.maxPhotos,
         durationSeconds: duration,
-        width: aspectRatio === "9:16" ? 720 : 1280,
-        height: aspectRatio === "9:16" ? 1280 : 720,
+        ...aspectDimensions(template.aspectRatios[0]),
       },
       durationSeconds: duration,
       resolution,
-      aspectRatio: aspectRatio as "9:16" | "16:9",
+      aspectRatio: providerAspectRatio({ nanoApiModel: template.nanoApiModel, ...aspectDimensions(template.aspectRatios[0]) }, aspectRatio as AspectRatio),
       photoCount: template.minPhotos ?? 1,
     });
   } catch (error) {

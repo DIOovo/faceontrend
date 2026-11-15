@@ -1,3 +1,4 @@
+import type { AspectRatio } from "../config/aspectRatios.ts";
 import type { CreateProviderJobInput, ProviderPollResult } from "./types";
 import { safeProviderResultUrl } from "./resultUrl.ts";
 
@@ -30,7 +31,7 @@ export function buildSeeApiRequestBody(input: {
   videoUrl?: string;
   duration: number;
   resolution: string;
-  aspectRatio: "9:16" | "16:9";
+  aspectRatio: AspectRatio;
 }): SeeApiRequestBody {
   if (!Number.isInteger(input.duration) || input.duration < 2 || input.duration > 30) {
     throw new Error("SEEAPI_DURATION_UNSUPPORTED");

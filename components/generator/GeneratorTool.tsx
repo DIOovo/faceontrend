@@ -38,6 +38,8 @@ export function GeneratorTool({
   duration,
   resolution,
   aspectRatio,
+  supportedAspectRatios,
+  nativeAspectRatios,
   supportedDurations,
   supportedResolutions,
   minPhotos = 1,
@@ -60,6 +62,8 @@ export function GeneratorTool({
   duration: DurationSeconds;
   resolution: ResolutionId;
   aspectRatio: AspectRatio;
+  supportedAspectRatios?: readonly AspectRatio[];
+  nativeAspectRatios?: readonly AspectRatio[];
   supportedDurations?: readonly number[];
   supportedResolutions?: readonly ResolutionId[];
   minPhotos?: number;
@@ -83,10 +87,7 @@ export function GeneratorTool({
   onBusyChange?: (busy: boolean) => void;
 }) {
   const t = getDict(lang);
-  const supportedAspects: { id: AspectRatio; enabled: boolean }[] = [
-    { id: "9:16", enabled: aspectRatio === "9:16" },
-    { id: "16:9", enabled: aspectRatio === "16:9" },
-  ];
+  const supportedAspects = (supportedAspectRatios ?? [aspectRatio]).map(id => ({ id, enabled: true }));
   const [file, setFile] = useState<File | null>(null);
   const wassupTrio = templateId === "wassup-in-a-minute-ai-v5";
   const noScrubs = templateId === "no-scrubs-ai";
@@ -716,10 +717,13 @@ export function GeneratorTool({
 
           <div>
             <p className="mb-2 text-sm font-semibold text-zinc-200">{t.toolAspectLabel}</p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="generator-aspect-options grid grid-cols-2 gap-2" role="group" aria-label="Output aspect ratio">
               {supportedAspects.map((a) => (
                 <button
                   key={a.id}
+                  type="button"
+                  aria-pressed={aspect === a.id}
+                  data-template-change="template_aspect_change"
                   onClick={() => a.enabled && setAspect(a.id)}
                   disabled={busy || !a.enabled}
                   title={a.enabled ? undefined : t.toolAspectUnsupportedReason}
@@ -734,8 +738,9 @@ export function GeneratorTool({
               ))}
             </div>
             <p className="mt-2 text-[11px] leading-snug text-zinc-500">
-              {hombro ? "Output follows the original 560×752 portrait reference frame." : aspectRatio === "16:9" ? "This template follows the horizontal reference video (16:9). Vertical output is not offered for this scene." : t.toolAspectUnsupportedReason}
+              {supportedAspects.length > 1 ? "Choose your output frame. Aspect ratio does not change the credit cost." : hombro ? "Output follows the original 560×752 portrait reference frame." : aspectRatio === "16:9" ? "This template follows the horizontal reference video (16:9). Vertical output is not offered for this scene." : t.toolAspectUnsupportedReason}
             </p>
+            {supportedAspects.length > 1 && <p className="mt-2 text-xs text-zinc-400" role="status">{(nativeAspectRatios ?? [aspectRatio]).includes(aspect) ? "Generated directly in your selected frame." : "The complete video is fitted inside your selected frame with black padding. No cropping or extra generation charge."}</p>}
           </div>
 
           {errorMsg && (

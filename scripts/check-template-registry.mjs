@@ -1,3 +1,4 @@
+import { isAspectRatio } from "../lib/config/aspectRatios.ts";
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { generationTemplates } from "../lib/config/generationTemplates.ts";
@@ -75,8 +76,11 @@ for (const template of generationTemplates) {
   if (template.resolutions.includes("1080P") && template.provider !== "nanoapi") {
     fail(id, "1080P is only supported by the nanoapi provider");
   }
-  if (template.aspectRatios.length !== 1 || !["9:16", "16:9"].includes(template.aspectRatios[0])) {
-    fail(id, "the shared generator supports one 9:16 or 16:9 aspect ratio per template");
+  if (!template.aspectRatios.length || template.aspectRatios.some(ratio => !isAspectRatio(ratio)) || new Set(template.aspectRatios).size !== template.aspectRatios.length) {
+    fail(id, "invalid or duplicate output aspect ratio");
+  }
+  if (template.nanoApiModel !== "seedance-2.5" && (template.aspectRatios.length !== 1 || !["9:16", "16:9"].includes(template.aspectRatios[0]))) {
+    fail(id, "reference-led templates must retain their original frame");
   }
   // Every available reference-led format must include its reference clip.
   if (

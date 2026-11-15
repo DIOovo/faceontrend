@@ -1,3 +1,4 @@
+import type { AspectRatio } from "../config/aspectRatios.ts";
 import type { CreateProviderJobInput } from "./types";
 import { requiresReferenceVideo } from "../config/video.ts";
 
@@ -54,7 +55,7 @@ export function buildWan3RequestBody(input: {
   videoUrl?: string;
   duration: number;
   resolution: string;
-  aspectRatio: "9:16" | "16:9";
+  aspectRatio: AspectRatio;
 }) {
   const media = input.imageUrls.map((url) => ({ type: "reference_image", url }));
   if (requiresReferenceVideo(input.template.generationMode)) {

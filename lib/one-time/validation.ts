@@ -1,3 +1,4 @@
+import { isAspectRatio } from "../config/aspectRatios.ts";
 import { getTemplate, requiresReferenceVideo } from "../config/video.ts";
 import { MAX_GUEST_UPLOAD_BYTES } from "./uploadLimits.ts";
 export { MAX_GUEST_UPLOAD_BYTES, MAX_GUEST_REQUEST_BYTES } from "./uploadLimits.ts";
@@ -8,7 +9,7 @@ export function requireOneTimeTemplate(templateId: string, duration: number, res
   if (!template || !template.prompt.trim() ||
       !template.durationSeconds.includes(duration) ||
       !template.resolutions.some((item) => item === resolution) ||
-      !template.aspectRatios.some((item) => item === aspectRatio)) {
+      !isAspectRatio(aspectRatio)) {
     throw new Error("TEMPLATE_NOT_READY");
   }
   if (requiresReferenceVideo(template.generationMode) && !template.referenceByDuration[duration]) throw new Error("TEMPLATE_NOT_READY");
