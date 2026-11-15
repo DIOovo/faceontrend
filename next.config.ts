@@ -1,6 +1,11 @@
+import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Permit this machine’s network addresses for phone previews in development.
+  allowedDevOrigins: Object.values(networkInterfaces()).flatMap(entries =>
+    (entries ?? []).filter(entry => entry.family === "IPv4" && !entry.internal).map(entry => entry.address)
+  ),
   // Template detail URLs need a single 301, before framework slash normalization.
   skipTrailingSlashRedirect: true,
   async redirects() {

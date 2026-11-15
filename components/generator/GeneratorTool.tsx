@@ -1,4 +1,6 @@
 "use client";
+import { createClientRequestId } from "@/lib/client/requestId";
+import { MobileGeneratorBar } from "./MobileGeneratorBar";
 import { savePhotoDraft } from "@/lib/one-time/photoDraft";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
 import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
@@ -87,6 +89,7 @@ export function GeneratorTool({
   onBusyChange?: (busy: boolean) => void;
 }) {
   const t = getDict(lang);
+  const generatorRoot = useRef<HTMLElement>(null);
   const supportedAspects = (supportedAspectRatios ?? [aspectRatio]).map(id => ({ id, enabled: true }));
   const [file, setFile] = useState<File | null>(null);
   const wassupTrio = templateId === "wassup-in-a-minute-ai-v5";
@@ -406,7 +409,7 @@ export function GeneratorTool({
     setErrorMsg(null);
     setPhase("submitting");
     const idem =
-      (globalThis.sessionStorage?.getItem(`${storagePrefix}:idem`) as string) || crypto.randomUUID();
+      (globalThis.sessionStorage?.getItem(`${storagePrefix}:idem`) as string) || createClientRequestId();
     globalThis.sessionStorage?.setItem(`${storagePrefix}:idem`, idem);
 
     try {
@@ -501,7 +504,7 @@ export function GeneratorTool({
   useEffect(() => { onBusyChange?.(busy); }, [busy, onBusyChange]);
 
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>
+    <section ref={generatorRoot} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>
       {phase === "done" && result ? (
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-lg font-bold text-lime-400">{t.toolProgressDone}</h3>
@@ -548,7 +551,7 @@ export function GeneratorTool({
         </div>
       ) : (
         <div className="generator-form flex flex-col gap-5">
-          <div className="generator-uploads">
+          <div className="generator-uploads" tabIndex={-1}>
           {(wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
@@ -744,7 +747,7 @@ export function GeneratorTool({
           </div>
 
           {errorMsg && (
-            <p role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
+            <p data-generator-error tabIndex={-1} role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-300">
               {errorMsg}
               {phase === "error" && !busy && file && (
                 <button onClick={() => setPhase("idle")} className="ml-2 underline">
@@ -755,7 +758,7 @@ export function GeneratorTool({
           )}
 
           {busy && (
-            <div>
+            <div data-generator-progress tabIndex={-1}>
               <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
                 <div
                   className="h-full rounded-full bg-lime-400 transition-all duration-500"
@@ -815,7 +818,7 @@ export function GeneratorTool({
           )}
 
           {templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div data-generator-purchase-options tabIndex={-1} className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
               <p className="font-bold text-zinc-100">Generate Once</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">720P · Shortest available duration ({oneTimeDuration ?? Math.min(...durationOptions)}s) · No account required · Pay first, then upload your photos and confirm authorization · Preview and download in this browser</p>
@@ -877,6 +880,10 @@ export function GeneratorTool({
           </div>
         </div>
       )}
+      <MobileGeneratorBar root={generatorRoot} phase={phase} cost={cost} duration={selectedDuration} resolution={selectedResolution} aspect={aspect}
+        photoCount={wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs ? roleFiles.filter(Boolean).length : Number(Boolean(file)) + Number(Boolean(file2)) + additionalFiles.length}
+        minPhotos={minPhotos} oneTimeLabel={oneTimePurchaseAvailable ? oneTimePriceLabel : null} oneTimeDuration={oneTimeDuration ?? Math.min(...durationOptions)} available={generationEnabled || oneTimePurchaseAvailable}
+        error={errorMsg} resultUrl={result?.audioUrl} />
     </section>
   );
 }
