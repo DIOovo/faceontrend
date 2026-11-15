@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/i18n/dictionaries";
 import { getDict } from "@/lib/i18n/dictionaries";
 import { notifyAccountState } from "@/lib/client/accountEvents";
 
-type Phase = "idle" | "confirming" | "paid" | "pending";
+type Phase = "idle" | "confirming" | "paid" | "pending" | "failed";
 
 const POLL_INTERVAL_MS = 2000;
 const MAX_ATTEMPTS = 30; // ~60s
@@ -27,6 +27,7 @@ export function CheckoutReturnNotice({ lang }: { lang: Lang }) {
     checkout: params.get("checkout"),
     order: params.get("order"),
   }));
+  const [revision, setRevision] = useState(0);
   const [phase, setPhase] = useState<Phase>(() =>
     initial.checkout === "success" && initial.order ? "confirming" : "idle"
   );
@@ -49,6 +50,8 @@ export function CheckoutReturnNotice({ lang }: { lang: Lang }) {
         if (!alive) return;
         if (res.ok) {
           const data = (await res.json().catch(() => ({}))) as { status?: string };
+          if (!alive) return;
+          if (["failed", "cancelled", "canceled", "refunded", "expired"].includes(data.status ?? "")) { setPhase("failed"); return; }
           if (data.status === "paid") {
             trackEventOnce("purchase_completed", orderId, { purchase_mode: "credits" });
             setPhase("paid");
@@ -71,23 +74,27 @@ export function CheckoutReturnNotice({ lang }: { lang: Lang }) {
       alive = false;
       if (timer) clearTimeout(timer);
     };
-  }, [initial]);
+  }, [initial, revision]);
 
   // 终态后清理 URL 参数,避免刷新重复提示
   useEffect(() => {
-    if (phase === "paid" || phase === "pending") router.replace(pathname);
+    if (phase === "paid") router.replace(pathname);
   }, [phase, router, pathname]);
 
   if (phase === "idle") return null;
 
   const message =
-    phase === "paid"
+    phase === "failed"
+      ? "This payment was not confirmed as paid, or was refunded. Check your orders or contact support with your receipt before purchasing again."
+      : phase === "paid"
       ? t.checkoutReturnSuccess
       : phase === "pending"
         ? t.checkoutReturnPending
         : t.checkoutReturnProcessing;
   const tone =
-    phase === "paid"
+    phase === "failed"
+      ? "This payment was not confirmed as paid, or was refunded. Check your orders or contact support with your receipt before purchasing again."
+      : phase === "paid"
       ? "border-lime-400/40 bg-lime-400/5 text-lime-400"
       : "border-zinc-700 bg-zinc-900/60 text-zinc-300";
 
@@ -98,6 +105,7 @@ export function CheckoutReturnNotice({ lang }: { lang: Lang }) {
       className={`mb-6 rounded-2xl border px-4 py-3 text-sm ${tone}`}
     >
       {message}
+      {phase === "pending" && <button type="button" className="ml-3 underline" onClick={() => { setPhase("confirming"); setRevision(value => value + 1); }}>Check payment again</button>}
     </div>
   );
 }

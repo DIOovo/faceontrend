@@ -67,7 +67,7 @@ test("generation no longer calls Waffo while image moderation and historical pay
 
 test("the client exposes only the neutral temporary-unavailability message", async () => {
   const generator = await readFile(new URL("../components/generator/GeneratorTool.tsx", import.meta.url), "utf8");
-  const claim = await readFile(new URL("../components/one-time/OneTimeClaim.tsx", import.meta.url), "utf8");
+  const claim = await readFile(new URL("../components/one-time/OneTimeClaim.tsx", import.meta.url), "utf8") + "\n" + await readFile(new URL("../lib/one-time/claimState.ts", import.meta.url), "utf8");
   const message = "Video generation is temporarily unavailable. Please try again later.";
   assert.match(generator, new RegExp(message.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(claim, new RegExp(message.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));

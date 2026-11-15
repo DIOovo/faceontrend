@@ -1,4 +1,5 @@
 "use client";
+import { savePhotoDraft } from "@/lib/one-time/photoDraft";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
 import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
@@ -484,7 +485,13 @@ export function GeneratorTool({
         body: JSON.stringify({ templateId, duration: oneTimeDuration ?? Math.min(...durationOptions), resolution: "720P", aspectRatio: aspect }),
       });
       const body = await response.json().catch(() => ({}));
-      if (response.ok && typeof body.url === "string") { trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: "720P", duration: oneTimeDuration ?? Math.min(...durationOptions) }); window.location.href = body.url; return; }
+      if (response.ok && typeof body.url === "string") {
+        if (typeof body.orderId === "string") {
+          const roles = wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs;
+          const dancers = maxPhotos === 2;
+          await savePhotoDraft(body.orderId, { templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: roles ? roleFiles : dancers ? [file, file2] : [file, ...additionalFiles] });
+        }
+        trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: "720P", duration: oneTimeDuration ?? Math.min(...durationOptions) }); window.location.href = body.url; return; }
       setPhase("error"); setErrorMsg(mapError(String(body.error || "UNKNOWN")));
     } catch { setPhase("error"); setErrorMsg(t.toolErrorGeneric); }
   }
