@@ -5,14 +5,14 @@ import Image from "next/image";
 import { getPosterDimensions } from "@/lib/config/posterDimensions";
 import { templateImageAlt } from "@/lib/seo/templateImageAlt";
 import Link from "next/link";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type { TemplateCatalogItem } from "@/lib/config/templateCatalog";
 import { getLatestTemplates, getPopularTemplates } from "@/lib/config/homeCollections";
 
 const filters = ["All templates", "Cinematic", "Comedy", "Dance & music"] as const;
 const collections = ["Latest", "Popular picks", "All templates"] as const;
 
-function Preview({ template }: { template: TemplateCatalogItem }) {
+function Preview({ template, muted }: { template: TemplateCatalogItem; muted: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -21,8 +21,8 @@ function Preview({ template }: { template: TemplateCatalogItem }) {
     return () => document.removeEventListener("visibilitychange", stop);
   }, []);
   return <>
-    <video ref={ref} autoPlay muted loop playsInline preload="none" poster={template.posterUrl}
-      onError={() => setFailed(true)} aria-hidden="true">
+    <video ref={ref} autoPlay muted={muted} loop playsInline preload="none" poster={template.posterUrl}
+      onError={() => setFailed(true)} onPlay={event => { document.querySelectorAll("video").forEach(video => { if (video !== event.currentTarget) video.pause(); }); }} aria-hidden="true">
       <source src={template.demoVideoUrl ?? template.previewVideoUrl} type="video/mp4" />
     </video>
     {failed && <span className="film-wall__error">Preview unavailable. Open the template to explore.</span>}
@@ -34,6 +34,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
   const [collection, setCollection] = useState<(typeof collections)[number]>("Latest");
   const [filter, setFilter] = useState<(typeof filters)[number]>("All templates");
   const [centerSlug, setCenterSlug] = useState(catalog[0]?.slug);
+  const [muted, setMuted] = useState(true);
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
   useEffect(() => {
     const refresh = () => setNow(Date.now());
@@ -54,6 +55,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
   const centered = templates[centerIndex];
 
   function select(template: TemplateCatalogItem) {
+    setMuted(true);
     setCenterSlug(template.slug);
     setPlayingSlug((current) => current === template.slug ? null : template.slug);
   }
@@ -115,16 +117,20 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
             aria-label={`${playing ? "Pause" : "Preview"} ${template.title}`}>
             {template.posterUrl && <Image src={template.posterUrl} alt={templateImageAlt(template.title)} {...getPosterDimensions(template.posterUrl)}
               sizes="(max-width: 767px) 76vw, (max-width: 1100px) 350px, 440px" preload={index === 0} />}
-            {playing && (template.demoVideoUrl ?? template.previewVideoUrl) && <Preview template={template} />}
+            {playing && (template.demoVideoUrl ?? template.previewVideoUrl) && <Preview template={template} muted={muted} />}
             <span className="film-wall__play" aria-hidden="true">{playing ? <Pause size={22} /> : <Play size={22} />}</span>
           </button>
+          {playing && (template.demoVideoUrl ?? template.previewVideoUrl) && <button type="button" className="preview-sound" aria-label={`${muted ? "Unmute" : "Mute"} ${template.title} preview`} aria-pressed={!muted} onClick={event => {
+            const video = event.currentTarget.closest("article")?.querySelector("video");
+            if (video) { video.muted = !muted; setMuted(!muted); void video.play().catch(() => { video.muted = true; setMuted(true); }); }
+          }}>{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>}
           <span className="film-wall__caption">{template.title}</span>
         </article>;
       })}
     </div>
     <div className="film-wall__details">
       <div className="film-wall__selection" aria-live="polite">
-        <span className="film-wall__eyebrow">{playingSlug === centered.slug ? "Now previewing · Muted" : "Click the frame to preview"}</span>
+        <span className="film-wall__eyebrow">{playingSlug === centered.slug ? `Now previewing · ${muted ? "Muted" : "Sound on"}` : "Click the frame to preview"}</span>
         <h3>{centered.title}</h3>
         <p>{centered.supportedDurationSeconds.join(" / ")}s · {centered.creditQuote}</p>
       </div>

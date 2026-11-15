@@ -1,3 +1,5 @@
+import { providerAspectRatio } from "../config/aspectRatios.ts";
+import type { AspectRatio } from "../config/aspectRatios.ts";
 import { reportGeneration } from "../analytics/pvuv";
 import { isUnassignedOneTime } from "./universal";
 import { withFishCaption } from "../generation/fishCaption";
@@ -47,7 +49,7 @@ async function submitClaimedGeneration(
     ({ providerTaskId } = await provider.createJob({
       photo, photoStorageRef: photoRefs[0], additionalPhotoStorageRefs: photoRefs.slice(1), photoSlots, template, quality: order.resolution,
       durationSeconds: order.durationSeconds, resolution: order.resolution,
-      aspectRatio: order.aspectRatio as "9:16" | "16:9", simulateFail: false,
+      aspectRatio: providerAspectRatio(template, order.aspectRatio as AspectRatio), simulateFail: false,
       providerIdempotencyKey: job.id,
     }));
   } catch (error) {

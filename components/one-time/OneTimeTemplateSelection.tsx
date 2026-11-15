@@ -1,4 +1,5 @@
 "use client";
+import { OUTPUT_ASPECT_RATIOS } from "@/lib/config/aspectRatios";
 import { trackTemplateEvent } from "@/lib/analytics/templateEvents";
 
 import { useRef, useState } from "react";
@@ -8,6 +9,7 @@ type TemplateOption = { id: string; name: string; durations: readonly number[]; 
 export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { templates: TemplateOption[]; orderId: string; onSelected: () => void }) {
   const [templateId, setTemplateId] = useState("");
   const [referenceId, setReferenceId] = useState("");
+  const [outputAspect, setOutputAspect] = useState("");
   const [resolution, setResolution] = useState("720P");
   const [selectedDuration, setSelectedDuration] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -16,6 +18,7 @@ export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { t
   const selected = templates.find((template) => template.id === templateId);
   const selectedVersion = selected?.versions?.find(version => version.id === referenceId) ?? selected?.versions?.[0];
   const duration = selectedVersion?.duration ?? (selected?.durations.includes(selectedDuration) ? selectedDuration : selected?.durations[0]) ?? 0;
+  const aspect = outputAspect || selectedVersion?.aspectRatio || selected?.aspectRatio || "9:16";
   const outputResolution = selected?.resolutions.includes(resolution) ? resolution : selected?.resolutions[0] ?? "720P";
 
   async function buy() {
@@ -28,7 +31,7 @@ export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { t
       const response = await fetch(`/api/one-time/orders/${encodeURIComponent(orderId)}/selection`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ templateId: selectedVersion?.id ?? templateId, duration, resolution: outputResolution, aspectRatio: selectedVersion?.aspectRatio ?? selected?.aspectRatio }),
+        body: JSON.stringify({ templateId: selectedVersion?.id ?? templateId, duration, resolution: outputResolution, aspectRatio: aspect }),
       });
       const body = await response.json().catch(() => ({}));
       if (response.ok) {
@@ -52,6 +55,7 @@ export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { t
         <select value={templateId} disabled={busy} onChange={(event) => {
           setTemplateId(event.target.value);
           setReferenceId("");
+          setOutputAspect("");
           setError("");
         }} className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-100">
           <option value="">Choose a template</option>
@@ -79,6 +83,12 @@ export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { t
         </select>
       </label>}
     </div>}
+    {selected && <label className="block text-sm font-medium text-zinc-300">Output aspect ratio
+      <select value={aspect} disabled={busy} onChange={event => setOutputAspect(event.target.value)} className="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-100">
+        {OUTPUT_ASPECT_RATIOS.map(ratio => <option key={ratio} value={ratio}>{ratio}</option>)}
+      </select>
+      <span className="mt-2 block text-xs text-zinc-400">Reference-led templates keep the full picture with black padding when the selected frame differs. Same One-Time Pass price.</span>
+    </label>}
     <button type="button" onClick={() => void buy()} disabled={busy || !selected || !duration} className="w-full rounded-xl bg-lime-400 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-50">{busy ? "Saving…" : "Use this template"}</button>
     {error && <p role="alert" className="text-sm text-amber-300">{error}</p>}
   </div>;

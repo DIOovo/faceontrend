@@ -1,3 +1,5 @@
+import { isAspectRatio } from "../config/aspectRatios.ts";
+import type { AspectRatio } from "../config/aspectRatios.ts";
 import { assertPublicMediaUrl, toNanoApiResolution } from "./nanoapiRequest.ts";
 
 export const SEEDANCE_MODEL = "seedance-2.5" as const;
@@ -8,19 +10,19 @@ export function buildSeedanceRequestBody(input: {
   prompt: string;
   duration: number;
   resolution: string;
-  aspectRatio: "9:16" | "16:9";
+  aspectRatio: AspectRatio;
   audio: boolean;
 }) {
   if (input.imageUrls.length !== 1) throw new Error("NANOAPI_PHOTO_COUNT_UNSUPPORTED");
   if (!Number.isInteger(input.duration) || input.duration < 4 || input.duration > 30) throw new Error("NANOAPI_DURATION_INVALID");
-  if (!["9:16", "16:9"].includes(input.aspectRatio)) throw new Error("NANOAPI_ASPECT_RATIO_INVALID");
+  if (!isAspectRatio(input.aspectRatio)) throw new Error("NANOAPI_ASPECT_RATIO_INVALID");
   const prompt = input.prompt.trim();
   if (!prompt || prompt.length > 8000) throw new Error("NANOAPI_PROMPT_INVALID");
   return {
     model: SEEDANCE_MODEL,
     mode: "reference_to_video" as const,
     image_urls: input.imageUrls.map(url => assertPublicMediaUrl(url, "IMAGE")),
-    prompt,
+    prompt: prompt.replace(/\bFormat:\s*(?:9:16|16:9)(?=[,\s])/g, `Format: ${input.aspectRatio}`),
     duration: input.duration,
     resolution: toNanoApiResolution(input.resolution),
     aspect_ratio: input.aspectRatio,

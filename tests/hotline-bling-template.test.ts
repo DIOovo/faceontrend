@@ -18,5 +18,5 @@ test("Hotline Bling preserves two alternating roles and the original widescreen 
   assert.equal(requireOneTimeTemplate(t.id,18,resolution,"16:9").id,t.id);
  }
  assert.equal(getTemplateGenerationCredits(t.id,15,"720P"),null);
- assert.throws(()=>requireOneTimeTemplate(t.id,18,"720P","9:16"),/TEMPLATE_NOT_READY/);
+ assert.throws(()=>requireOneTimeTemplate(t.id,18,"720P","2:1"),/TEMPLATE_NOT_READY/);
 });

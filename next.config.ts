@@ -18,7 +18,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
   partialPrefetching: true,
-  serverExternalPackages: ["sharp"],
+  serverExternalPackages: ["sharp", "ffmpeg-static"],
+  outputFileTracingIncludes: { "/api/internal/jobs/recover": ["./node_modules/ffmpeg-static/ffmpeg"] },
   turbopack: {
     rules: {
       "*.css": {

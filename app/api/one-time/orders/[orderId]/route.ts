@@ -33,6 +33,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ orde
     deliveryStatus: order.deliveryStatus,
     hasEmail: Boolean(order.contactEmail),
     uploadAfterPayment: order.uploadAfterPayment,
+    durationSeconds: order.durationSeconds,
+    resolution: order.resolution,
     templateId: isUnassignedOneTime(order.templateId) ? undefined : order.templateId,
     standardOneTime: order.templateId === STANDARD_ONE_TIME_TEMPLATE,
     needsTemplateSelection: isUnassignedOneTime(order.templateId),

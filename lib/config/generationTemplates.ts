@@ -1,3 +1,4 @@
+import { OUTPUT_ASPECT_RATIOS } from "./aspectRatios.ts";
 import { WASSUP_REFERENCE_IDS } from "./referenceVersionIds.ts";
 // Exact model and Prompt snapshots from the seven original projects. No accounts, prices or credentials.
 import type { VideoTemplate } from "./video";
@@ -675,7 +676,7 @@ Shot by shot:
 Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy transition, shaky handheld, oversaturated.`,
     durationSeconds: [4],
     resolutions: ["480P", "720P", "1080P"],
-    aspectRatios: ["9:16"],
+    aspectRatios: OUTPUT_ASPECT_RATIOS,
     audio: true,
     promptExtend: false,
     referenceByDuration: {},
@@ -1071,9 +1072,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     "720P",
     "1080P"
   ],
-  "aspectRatios": [
-    "9:16"
-  ],
+  "aspectRatios": OUTPUT_ASPECT_RATIOS,
   "audio": true,
   "promptExtend": false,
   "referenceByDuration": {},

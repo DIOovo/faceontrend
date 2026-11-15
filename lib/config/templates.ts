@@ -1,3 +1,5 @@
+import { OUTPUT_ASPECT_RATIOS } from "./aspectRatios.ts";
+import type { AspectRatio } from "./aspectRatios.ts";
 import {
   getActiveTemplate as getConfiguredActiveTemplate,
   getTemplate as getConfiguredTemplate,
@@ -12,6 +14,7 @@ export interface VideoTemplate {
   titleEs: string;
   durationSeconds: number;
   supportedDurationSeconds: readonly number[];
+  supportedAspectRatios: readonly AspectRatio[];
   supportedResolutions: readonly string[];
   generationMode: GenerationMode;
   minPhotos: number;
@@ -38,6 +41,7 @@ function materialize(template: ConfiguredVideoTemplate | undefined): VideoTempla
     durationSeconds: Math.max(...template.durationSeconds),
     supportedDurationSeconds: template.durationSeconds,
     supportedResolutions: template.resolutions,
+    supportedAspectRatios: OUTPUT_ASPECT_RATIOS,
     generationMode: template.generationMode ?? "reference-edit",
     minPhotos: template.minPhotos ?? 1,
     maxPhotos: template.maxPhotos ?? 1,

@@ -20,6 +20,6 @@ test("No Scrubs uses exactly three cast roles and the pre-padded reference",()=>
   assert.equal(getTemplateGenerationCredits(t.id,22,resolution),credits);
   assert.equal(requireOneTimeTemplate(t.id,22,resolution,"16:9").id,t.id);
  }
- assert.throws(()=>requireOneTimeTemplate(t.id,22,"720P","9:16"),/TEMPLATE_NOT_READY/);
+ assert.throws(()=>requireOneTimeTemplate(t.id,22,"720P","2:1"),/TEMPLATE_NOT_READY/);
  assert.equal(getTemplateGenerationCredits(t.id,15,"720P"),null);
 });

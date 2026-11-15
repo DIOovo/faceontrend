@@ -1,3 +1,4 @@
+import { OUTPUT_ASPECT_RATIOS } from "@/lib/config/aspectRatios";
 import "./template-detail.css";
 import { standardOneTimeSpec } from "@/lib/one-time/policy";
 import type { Metadata } from "next";
@@ -8,6 +9,9 @@ import { TemplateStructuredData } from "@/components/templates/TemplateStructure
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { canonicalTemplateRoutes } from "@/lib/config/templateRoutes";
+import { TemplateSwitcher } from "@/components/templates/TemplateSwitcher";
+import { TemplateWorkspace } from "@/components/templates/TemplateWorkspace";
+import { templateCatalog } from "@/lib/config/templateCatalog";
 import { getTemplateBySlug } from "@/lib/config/templateCatalog";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
@@ -103,12 +107,12 @@ function templateUploadGuidance(template: (typeof generationTemplates)[number]):
   const orderNote = PHOTO_ORDER_NOTES[template.id];
   const outputSpec = template.id === "dame-hombro-ai" ? "The reference is approximately 15.04 seconds in its original 560×752 portrait frame. Choose 480P / 720P / 1080P; pricing uses the 15-second tier. Motion-control output follows the reference framing."
     : template.id === "my-ride-is-here-ai"
-    ? "Choose Crash for 6 seconds or Car / Traffic Stop for 12 seconds. Output is 9:16 at 480P / 720P / 1080P. Generation uses your photo and the selected prompt, without a reference video."
+    ? "Choose Crash for 6 seconds or Car / Traffic Stop for 12 seconds. Choose the output aspect ratio below at 480P / 720P / 1080P. Generation uses your photo and the selected prompt, without a reference video."
     : template.id === "wassup-in-a-minute-ai"
     ? "Choose one of four illustrated solo clips (4-second tier, 16:9) or the outdoor trio (about 15 seconds, 15-second tier, 9:16). The trio supports any 1–3 role photos; empty roles do not appear."
     : template.referenceVersions?.length
     ? `The references are short clips around 3.5 seconds in their original ${template.aspectRatios[0]} frame. Choose ${template.resolutions.join(" / ")}; pricing uses a 4-second minimum.`
-    : `The result is a ${template.durationSeconds.join(" / ")}-second ${template.resolutions.join(" / ")} ${template.aspectRatios[0]} video.`;
+    : `The result is a ${template.durationSeconds.join(" / ")}-second ${template.resolutions.join(" / ")} video. ${template.aspectRatios.length > 1 ? `Choose ${template.aspectRatios.join(" / ")} below; the default is ${template.aspectRatios[0]}.` : `Output frame: ${template.aspectRatios[0]}.`}`;
   return [photoCount, orderNote, outputSpec].filter(Boolean).join(" ");
 }
 
@@ -207,6 +211,8 @@ export default async function TemplatePage({
     resolution: initialResolution,
     aspectRatio,
     supportedDurations,
+    supportedAspectRatios: OUTPUT_ASPECT_RATIOS,
+    nativeAspectRatios: registeredTemplate.aspectRatios,
     supportedResolutions: supportedResolutions as readonly ResolutionId[],
     minPhotos, maxPhotos, modelLabel,
     photoLabels: template.slug === "dito-ang-tingin-ai" ? { first: "Image 1 · Foreground lead", second: "Image 2 · Partner behind" } : template.slug === "aint-you-my-gangsta-b-ai" ? { first: "Image 1 · Asker", second: "Image 2 · Answerer" } : PHOTO_LABELS[template.slug],
@@ -230,6 +236,7 @@ export default async function TemplatePage({
         <Link className="back-link" href="/templates">
           <ArrowLeft size={15} /> All AI video templates
         </Link>
+        <TemplateSwitcher currentSlug={template.slug} templates={templateCatalog.map(({ slug, title, collection, posterUrl }) => ({ slug, title, collection, posterUrl }))} />
       </nav>
 
       <header className="template-detail__heading">
@@ -257,6 +264,13 @@ export default async function TemplatePage({
         </div>
         {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds, minPhotos: version.minPhotos, maxPhotos: version.maxPhotos, aspectRatio: version.aspectRatio, examples: version.examples }))}/> : <GeneratorTool {...generatorProps}/>}
       </section>
+        <TemplateWorkspace key={template.slug} templateSlug={template.slug} title={template.title}
+          titles={Object.fromEntries(generationTemplates.flatMap(item => [[item.id, item.display.title], ...(item.referenceVersions ?? []).map(version => [version.id, `${item.display.title} · ${version.label}`])]))}
+          steps={[
+            { title: registeredTemplate.referenceVersions?.length ? "Choose your version and add your photos" : "Add your character photos", description: uploadGuidance },
+            { title: "Review the output and price", description: `For ${template.title}, choose from the duration and resolution options shown in the generator. Review the exact credit cost or One-Time Pass price, then confirm the required photo permissions. Examples show the format; your result uses your uploaded subjects.` },
+            { title: "Generate, review and download", description: "Choose Credits to generate with your account balance, or purchase a One-Time Pass. Account videos appear in My history here; One-Time Pass videos are available through One-Time Pass orders. Review the finished video before downloading the MP4. Failed credit generations are refunded automatically." },
+          ]}>
         <div className="template-stage">
         {examplePrefix ? <div className="template-example-gallery" aria-label="Example videos">
           {[1, 2, 3].map(number => <figure key={number}>
@@ -282,6 +296,7 @@ export default async function TemplatePage({
         </div>
         </>}
       </div>
+      </TemplateWorkspace>
       </div>
       {editorialContent ? <TemplateEditorialContent content={editorialContent} currentSlug={template.slug} /> : null}
       <RelatedTemplates slug={template.slug} />

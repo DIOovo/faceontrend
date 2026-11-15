@@ -1,3 +1,5 @@
+import { needsOutputPadding, providerAspectRatio, isAspectRatio } from "../config/aspectRatios.ts";
+import { assertVideoEncoderAvailable, padOutputVideo } from "../video/reframe";
 import { reportGeneration } from "../analytics/pvuv";
 import { parseFishCaption, withFishCaption } from "../generation/fishCaption";
 import crypto from "crypto";
@@ -9,7 +11,6 @@ import {
   normalizeDuration,
   normalizeResolution,
   PROVIDER_CNY_PER_SECOND,
-  type AspectRatio,
 } from "../config/credits";
 import { isDevTestUser } from "../config/dev";
 import { getProvider, getProviderForJob, VideoProviderConfigurationError } from "../providers";
@@ -116,8 +117,10 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     throw new AppError("SPEC_NOT_AVAILABLE");
   }
   // 不做拉伸适配:模板素材是什么方向就只开放什么比例
-  const templateAspect: AspectRatio = template.height >= template.width ? "9:16" : "16:9";
-  if (aspectRatio !== templateAspect) throw new AppError("ASPECT_NOT_SUPPORTED");
+  if (!template.supportedAspectRatios.includes(aspectRatio)) throw new AppError("ASPECT_NOT_SUPPORTED");
+  if (needsOutputPadding(template, aspectRatio)) {
+    try { await assertVideoEncoderAvailable(); } catch { throw new AppError("GENERATION_TEMPORARILY_UNAVAILABLE", 503); }
+  }
 
   if (input.idempotencyKey) {
     const existing = await store.findByIdempotencyKey(input.idempotencyKey);
@@ -148,7 +151,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     throw new AppError("GENERATION_ALREADY_IN_PROGRESS", 409);
   }
   try {
-    provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio, photoCount: photos.length, photoSlots });
+    provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio: providerAspectRatio(template, aspectRatio), photoCount: photos.length, photoSlots });
   } catch (error) {
     throw new AppError(error instanceof Error ? error.message : "PROVIDER_SPEC_NOT_SUPPORTED", 409);
   }
@@ -259,7 +262,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
       quality: resolution,
       durationSeconds: duration,
       resolution,
-      aspectRatio,
+      aspectRatio: providerAspectRatio(template, aspectRatio),
       simulateFail: input.simulateFail,
       providerIdempotencyKey: job.id,
     }));
@@ -593,8 +596,13 @@ async function persistResults(
   // Stream the provider MP4 to a deterministic private key. If the upload
   // succeeds but the following DB write is lost, the next recovery run sees
   // the object and finalizes without downloading or uploading it again.
-  const res = await fetch(resultUrl, { signal: AbortSignal.timeout(5 * 60_000) });
+  const template = getTemplate(job.templateId);
+  const ratio = job.aspectRatio;
+  const padding = template && isAspectRatio(ratio) && needsOutputPadding(template, ratio);
+  const res = await fetch(resultUrl, { signal: AbortSignal.timeout(padding ? 60_000 : 5 * 60_000) });
   if (!res.ok) throw new Error(`DOWNLOAD_RESULT_${res.status}`);
-  const audioRef = await putResponseObject(BUCKETS.results, objectPath, res, "video/mp4");
+  const audioRef = padding && isAspectRatio(ratio)
+    ? await putObject(BUCKETS.results, objectPath, await padOutputVideo(res, ratio, job.quality), "video/mp4")
+    : await putResponseObject(BUCKETS.results, objectPath, res, "video/mp4");
   return { audio: audioRef, silent: null, poster: null };
 }
