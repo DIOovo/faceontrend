@@ -1,4 +1,5 @@
 "use client";
+import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
 import { OneTimeTemplateSelection } from "./OneTimeTemplateSelection";
 import type { ComponentProps } from "react";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "@/components/generator/FishCaptionOptions";
@@ -49,11 +50,12 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   const roleAwarePajama = status.templateId === "christmas-pajama-dance-ai" || status.templateId === "hey-boo-come-slide-with-me-ai";
   const roleAwareHotline = status.templateId === "drake-hotline-bling-ai";
   const roleAware58thFloor = status.templateId === "58th-floor-ai";
+  const wassupTrio = status.templateId === "wassup-in-a-minute-ai-v5";
   const husband = status.templateId === "husband-emporium-ai";
   const tinyDesk = status.templateId === "tiny-desk-ai";
   const noScrubs = status.templateId === "no-scrubs-ai";
   const chipmunks = status.templateId === "chipmunks-dance-ai";
-  const selectedFiles = husband || chipmunks || tinyDesk || noScrubs
+  const selectedFiles = wassupTrio || husband || chipmunks || tinyDesk || noScrubs
     ? roleFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama
     ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
@@ -158,7 +160,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   if (status.result) return <div data-one-time-template={status.templateId} className="space-y-4"><p className="text-sm font-semibold text-lime-400">Your video is ready.</p><video className="aspect-[9/16] w-full rounded-xl bg-black object-contain" src={status.result.videoUrl} controls playsInline preload="metadata"/><a data-analytics-download="one_time" href={status.result.downloadUrl} className="block rounded-xl bg-lime-400 px-4 py-3 text-center font-bold text-zinc-950 hover:bg-lime-300">Download MP4</a><p className="text-xs leading-5 text-amber-200">Save the downloaded video somewhere safe. Guest orders are tied to this browser session and may not be recoverable if browser data is cleared.</p><Link href="/one-time/orders" className="block text-center text-sm text-zinc-400 underline hover:text-lime-400">View all guest orders</Link></div>;
   if (status.uploadAfterPayment && status.entitlementStatus === "available") return <div data-one-time-template={status.templateId} className="space-y-4">
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Upload your photos to use this pass.</p>
-    {(husband || chipmunks || tinyDesk || noScrubs) ? <RolePhotoUploads roles={husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
+    {(wassupTrio || husband || chipmunks || tinyDesk || noScrubs) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
     }} /> : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama ? <div className="grid gap-4 sm:grid-cols-2">
       {(roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">

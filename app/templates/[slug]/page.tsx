@@ -63,7 +63,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
   "fish-cutting-meme-ai": "Upload one clear photo of the single cook. The reference is 6.56 seconds in a 16:9 container with portrait content and side bars; pricing uses the 7-second tier. The additional videos are display examples, not separate generation references.",
   "tiny-desk-ai": "Lead is required. Keys, Sax, Back left and Back right are optional fixed band seats. Left and right are from the viewer’s perspective in the band shot. Empty seats use new fictional AI musicians, not the original performers.",
   "dame-hombro-ai": "Upload Image 1 for the lead; Image 2 and Image 3 are optional additional performers. Only uploaded subjects appear. Unuploaded reference performers are omitted, not filled with AI extras.",
-  "wassup-in-a-minute-ai": "Upload one photo for the single illustrated subject. Choose one of the four reference versions before uploading. The original clips are around 3.5 seconds, with a 4-second minimum pricing tier. Their original 16:9 frame and side bars are preserved.",
+  "wassup-in-a-minute-ai": "Choose an illustrated solo version or the new outdoor trio. The trio supports 1–3 optional role photos: Left, Center and Right. Upload at least one; unfilled roles and all original source people are absent. Illustrated versions use the 4-second tier; the approximately 15-second trio uses the 15-second tier.",
   "toc-toc-dance-ai": "Upload 1–4 photos in cast order. Each photo identifies one dancer. Only the uploaded subjects are requested in the output; unuploaded reference performers are omitted.",
   "money-flex-ai": "Upload one photo for the main performer. A waist-up or fuller view provides useful body and clothing context for the cash-bundle gestures.",
   "first-time-at-a-fancy-restaurant-ai": "Upload one photo for the guest trying to use the hanging tap. The mirror reflection is the same subject; a second photo is not needed.",
@@ -104,6 +104,8 @@ function templateUploadGuidance(template: (typeof generationTemplates)[number]):
   const outputSpec = template.id === "dame-hombro-ai" ? "The reference is approximately 15.04 seconds in its original 560×752 portrait frame. Choose 480P / 720P / 1080P; pricing uses the 15-second tier. Motion-control output follows the reference framing."
     : template.id === "my-ride-is-here-ai"
     ? "Choose Crash for 6 seconds or Car / Traffic Stop for 12 seconds. Output is 9:16 at 480P / 720P / 1080P. Generation uses your photo and the selected prompt, without a reference video."
+    : template.id === "wassup-in-a-minute-ai"
+    ? "Choose one of four illustrated solo clips (4-second tier, 16:9) or the outdoor trio (about 15 seconds, 15-second tier, 9:16). The trio supports any 1–3 role photos; empty roles do not appear."
     : template.referenceVersions?.length
     ? `The references are short clips around 3.5 seconds in their original ${template.aspectRatios[0]} frame. Choose ${template.resolutions.join(" / ")}; pricing uses a 4-second minimum.`
     : `The result is a ${template.durationSeconds.join(" / ")}-second ${template.resolutions.join(" / ")} ${template.aspectRatios[0]} video.`;
@@ -237,7 +239,7 @@ export default async function TemplatePage({
           <p className="template-detail__description">{template.heroDescription ?? template.seoDescription}</p>
           <div className="template-detail__facts">
             <span>{modelLabel}</span>
-            <span>{registeredTemplate.id === "aint-you-my-gangsta-b-ai" ? "Yes / No · 10s output" : registeredTemplate.id === "my-ride-is-here-ai" ? "6s Crash / 12s Car output" : registeredTemplate.referenceVersions?.length ? "~3.5s clips · 4s pricing tier" : `${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
+            <span>{registeredTemplate.id === "aint-you-my-gangsta-b-ai" ? "Yes / No · 10s output" : registeredTemplate.id === "my-ride-is-here-ai" ? "6s Crash / 12s Car output" : registeredTemplate.referenceVersions?.length ? "4s solo / 15s trio" : `${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
             <span>{resolutionPricing
               ? `${resolutionPricing[0].id}–${resolutionPricing[resolutionPricing.length - 1].id} · From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`
               : "Server-priced output tier"}</span>
@@ -253,7 +255,7 @@ export default async function TemplatePage({
           <p className="template-generator__guidance">{uploadGuidance}</p>
 
         </div>
-        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds }))}/> : <GeneratorTool {...generatorProps}/>}
+        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds, minPhotos: version.minPhotos, maxPhotos: version.maxPhotos, aspectRatio: version.aspectRatio, examples: version.examples }))}/> : <GeneratorTool {...generatorProps}/>}
       </section>
         <div className="template-stage">
         {examplePrefix ? <div className="template-example-gallery" aria-label="Example videos">

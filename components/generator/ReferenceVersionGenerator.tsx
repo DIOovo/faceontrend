@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore, type ComponentProps } from "react";
 import { GeneratorTool } from "./GeneratorTool";
 import { TemplatePreviewVideo } from "@/components/templates/TemplatePreviewVideo";
 
-type VersionOption = { id: string; label: string; src: string; poster: string; duration: number; measuredSeconds: number };
+type VersionOption = { id: string; label: string; src: string; poster: string; duration: number; measuredSeconds: number; minPhotos?: number; maxPhotos?: number; aspectRatio?: "9:16" | "16:9"; examples?: readonly {showFile:string;posterUrl:string}[] };
 function subscribeToReferenceChange(listener: () => void) {
   window.addEventListener("storage", listener);
   window.addEventListener("reference-version-change", listener);
@@ -29,13 +29,15 @@ export function ReferenceVersionGenerator({ versions, ...generatorProps }: Omit<
           {versions.map(version => <option key={version.id} value={version.id}>{version.label}</option>)}
         </select>
       </label>
-      <p className="mt-3 text-xs leading-relaxed text-zinc-400">{promptOnly ? `Choose your scene before adding a photo. Output: ${selected.duration}s · 9:16. The example is a preview only; generation uses your photo and the selected scene prompt, with no reference video.` : `Choose your reference before adding a photo. ${generatorProps.templateId === "aint-you-my-gangsta-b-ai" ? `Choose Yes or No. Image 1 asks; Image 2 answers. Output: 10s · 9:16. Reference: ${selected.measuredSeconds}s.` : `The original ${selected.measuredSeconds}s clip keeps its 16:9 frame and side bars. Pricing uses the 4-second minimum.`}`}</p>
+      <p className="mt-3 text-xs leading-relaxed text-zinc-400">{promptOnly ? `Choose your scene before adding a photo. Output: ${selected.duration}s · 9:16. The example is a preview only; generation uses your photo and the selected scene prompt, with no reference video.` : `Choose your reference before adding a photo. ${generatorProps.templateId === "aint-you-my-gangsta-b-ai" ? `Choose Yes or No. Image 1 asks; Image 2 answers. Output: 10s · 9:16. Reference: ${selected.measuredSeconds}s.` : `The reference measures ${selected.measuredSeconds}s. Output frame: ${selected.aspectRatio ?? generatorProps.aspectRatio}. Pricing uses the ${selected.duration}-second tier. ${selected.maxPhotos === 3 ? "Upload 1–3 photos for Left, Center and Right. Unfilled roles do not appear; no source people are retained." : "Upload one photo for the illustrated subject."}`}`}</p>
 
     </div>
-    <GeneratorTool key={selected.id} {...generatorProps} templateId={selected.id} duration={selected.duration} supportedDurations={[selected.duration]} onBusyChange={setBusy}/>
-      <figure className="generator-version-preview">
-        <figcaption>{selected.label}</figcaption>
-        <TemplatePreviewVideo key={selected.id} src={selected.src} poster={selected.poster}/>
-      </figure>
+    <GeneratorTool key={selected.id} {...generatorProps} templateId={selected.id} duration={selected.duration} supportedDurations={[selected.duration]} minPhotos={selected.minPhotos ?? generatorProps.minPhotos} maxPhotos={selected.maxPhotos ?? generatorProps.maxPhotos} aspectRatio={selected.aspectRatio ?? generatorProps.aspectRatio} onBusyChange={setBusy}/>
+      <div className={selected.examples?.length ? "grid gap-4 md:grid-cols-3" : ""}>
+        {(selected.examples ?? [{showFile:"",posterUrl:selected.poster}]).map((example,i)=><figure key={example.showFile} className="generator-version-preview">
+          <figcaption>{selected.label}{selected.examples?.length ? ` · Example ${i+1}` : ""}</figcaption>
+          <TemplatePreviewVideo src={example.showFile ? `/api/show/${example.showFile}` : selected.src} poster={example.posterUrl}/>
+        </figure>)}
+      </div>
   </div>;
 }

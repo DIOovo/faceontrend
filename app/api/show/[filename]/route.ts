@@ -36,7 +36,7 @@ const ALLOWED_SHOW_FILES = new Set([
   "burningbridges.mp4",
   "EpicDunk.mp4",
   "myrideisherecar.mp4", "myrideisherecrash.mp4",
-  "WassupinaMinute1.mp4", "WassupinaMinute2.mp4", "WassupinaMinute3.mp4", "WassupinaMinute4.mp4",
+  "WassupinaMinute1.mp4", "WassupinaMinute2.mp4", "WassupinaMinute3.mp4", "WassupinaMinute4.mp4", "WassupinaMinute5.mp4", "WassupinaMinute6.mp4", "WassupinaMinute7.mp4",
   "toctoc.mp4",
   "Closingdoorprank.mp4",
   "BicepHeartAI.mp4",

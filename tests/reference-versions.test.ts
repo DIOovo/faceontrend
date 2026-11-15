@@ -13,8 +13,8 @@ import { requireOneTimeTemplate } from "../lib/one-time/validation.ts";
 
 const parent = generationTemplates.find(t => t.id === "wassup-in-a-minute-ai")!;
 test("four exact reference IDs bind preview, model input, framing and the same server quote", () => {
-  assert.equal(parent.referenceVersions?.length, 4);
-  for (const [index, version] of parent.referenceVersions!.entries()) {
+  assert.equal(parent.referenceVersions?.length, 5);
+  for (const [index, version] of parent.referenceVersions!.slice(0,4).entries()) {
     const t = getTemplate(version.id)!;
     assert.ok(videoConfigurationReady(version.id));
     assert.equal(t.referenceByDuration[4], `WassupinaMinute/WassupinaMinutereference${index + 1}.mp4`);

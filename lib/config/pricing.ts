@@ -158,8 +158,9 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration: { 6: { "480P": 40, "720P": 100, "1080P": 280 }, 12: { "480P": 80, "720P": 200, "1080P": 560 } },
   },
   "wassup-in-a-minute-ai": {
-    durationSeconds: [4],
+    durationSeconds: [4, 15],
     creditsByResolution: { "480P": 27, "720P": 67, "1080P": 187 },
+    creditsByDuration: { 4: { "480P": 27, "720P": 67, "1080P": 187 }, 15: { "480P": 100, "720P": 250, "1080P": 700 } },
   },
   "toc-toc-dance-ai": {
     durationSeconds: [12],

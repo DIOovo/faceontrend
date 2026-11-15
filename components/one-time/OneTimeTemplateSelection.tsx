@@ -3,7 +3,7 @@ import { trackTemplateEvent } from "@/lib/analytics/templateEvents";
 
 import { useRef, useState } from "react";
 
-type TemplateOption = { id: string; name: string; durations: readonly number[]; resolutions: readonly string[]; aspectRatio: string; versions?: { id: string; label: string; duration: number }[] };
+type TemplateOption = { id: string; name: string; durations: readonly number[]; resolutions: readonly string[]; aspectRatio: string; versions?: { id: string; label: string; duration: number; aspectRatio?: string }[] };
 
 export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { templates: TemplateOption[]; orderId: string; onSelected: () => void }) {
   const [templateId, setTemplateId] = useState("");
@@ -28,7 +28,7 @@ export function OneTimeTemplateSelection({ templates, orderId, onSelected }: { t
       const response = await fetch(`/api/one-time/orders/${encodeURIComponent(orderId)}/selection`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ templateId: selectedVersion?.id ?? templateId, duration, resolution: outputResolution, aspectRatio: selected?.aspectRatio }),
+        body: JSON.stringify({ templateId: selectedVersion?.id ?? templateId, duration, resolution: outputResolution, aspectRatio: selectedVersion?.aspectRatio ?? selected?.aspectRatio }),
       });
       const body = await response.json().catch(() => ({}));
       if (response.ok) {

@@ -1,4 +1,5 @@
 "use client";
+import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
 import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
 import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
@@ -86,6 +87,7 @@ export function GeneratorTool({
     { id: "16:9", enabled: aspectRatio === "16:9" },
   ];
   const [file, setFile] = useState<File | null>(null);
+  const wassupTrio = templateId === "wassup-in-a-minute-ai-v5";
   const noScrubs = templateId === "no-scrubs-ai";
   const officeCar = templateId === "the-office-car-ai";
   const lockerRoom = templateId === "manchester-united-locker-room-ai";
@@ -382,7 +384,7 @@ export function GeneratorTool({
       setErrorMsg(t.toolBusy);
       return;
     }
-    if (husband) {
+    if (husband || wassupTrio) {
       if (!roleFiles.some(Boolean)) return setErrorMsg("Upload at least one role photo.");
     } else if (lockerRoom || officeCar || noScrubs) {
       if (roleFiles.slice(0, 3).some(item => !item)) return setErrorMsg(noScrubs ? "Upload the Center, Left and Right photos." : officeCar ? "Upload the driver, front passenger and back-seat passenger photos." : "Upload the seated, standing and entering person photos.");
@@ -408,11 +410,11 @@ export function GeneratorTool({
     try {
       const fd = new FormData();
       if (templateId === "fish-cutting-meme-ai") appendFishCaption(fd, fishCaption);
-      const primaryFile = husband ? roleFiles.find(Boolean) : (husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? roleFiles[0] : file ?? file2;
+      const primaryFile = (husband || wassupTrio) ? roleFiles.find(Boolean) : (wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? roleFiles[0] : file ?? file2;
       if (!primaryFile) return setErrorMsg(t.toolErrorNoFile);
       fd.set("photo", primaryFile);
-      if (husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) {
-        (husband ? roleFiles.filter(Boolean).slice(1) : roleFiles.slice(1, tinyDesk ? 5 : (hombro || lockerRoom || officeCar || noScrubs) ? 3 : 4)).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
+      if (wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) {
+        ((husband || wassupTrio) ? roleFiles.filter(Boolean).slice(1) : roleFiles.slice(1, tinyDesk ? 5 : (hombro || lockerRoom || officeCar || noScrubs) ? 3 : 4)).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
         fd.set("photoSlots", (hombro ? roleFiles.slice(0, 3).filter(Boolean).map((_, i) => i + 1) : roleFiles.flatMap((item, index) => item ? [index + 1] : [])).join(","));
       } else {
       if (file && file2) fd.append("additionalPhotos", file2);
@@ -539,7 +541,7 @@ export function GeneratorTool({
       ) : (
         <div className="generator-form flex flex-col gap-5">
           <div className="generator-uploads">
-          {(husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? <RolePhotoUploads roles={husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
+          {(wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
           }} /> : maxPhotos === 2 ? (

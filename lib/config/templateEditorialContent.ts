@@ -2826,7 +2826,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   "heading": "What Is the Wassup in a Minute AI Trend?",
   "paragraphs": [
     "Wassup in a Minute AI turns your photo into an illustrated character sway. The format combines a recognizable subject, an anime-style drawing and a small repeating rocking movement. FaceOnTrend offers four uploaded motion references with different poses and outfits: a standing cash pose, a seated bench pose, a leaning figure and a purple-outfit pose. Choose the one you want before uploading your photo. The selected reference guides the drawing treatment, scene and movement, while your image identifies the single main subject.",
-    "These FaceOnTrend versions are short loops, not ten- or fifteen-second scenes. The uploaded clips measure approximately 3.48 to 3.6 seconds and retain their original horizontal 16:9 frame with side bars around the illustration. The quote uses a four-second minimum pricing tier. Choose 480P, 720P or 1080P, review the cost and complete the photo permissions before generating. You do not need to draw the character, build animation keyframes or write a prompt. Review the finished likeness, clothing and movement before sharing, because AI results can vary. For another playful performance, explore Money Flex AI, Bicep Heart AI or Toc Toc Dance AI within FaceOnTrend."
+    "The original four illustrated versions are short loops. A fifth outdoor trio version supports 1–3 role photos: Left, Center and Right. Upload at least one photo. Only uploaded subjects appear; empty roles and all source-video identities are absent. The trio reference is about 15 seconds in a 9:16 file and uses the 15-second pricing tier (100 / 250 / 700 Credits at 480P / 720P / 1080P). Its three examples are shown together below the version selector. The uploaded clips measure approximately 3.48 to 3.6 seconds and retain their original horizontal 16:9 frame with side bars around the illustration. The quote uses a four-second minimum pricing tier. Choose 480P, 720P or 1080P, review the cost and complete the photo permissions before generating. You do not need to draw the character, build animation keyframes or write a prompt. Review the finished likeness, clothing and movement before sharing, because AI results can vary. For another playful performance, explore Money Flex AI, Bicep Heart AI or Toc Toc Dance AI within FaceOnTrend."
   ],
   "aliases": [
     "Wassup been a minute trend",
@@ -2840,8 +2840,8 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       "heading": "How to Make a Wassup in a Minute AI Video",
       "subsections": [
         {
-          "heading": "1. Choose a Reference and Upload One Photo",
-          "paragraph": "Pick one of the four reference previews, then upload a clear, authorized JPG, PNG or WEBP photo of one subject. Choosing another version changes the reference sent to the model. Each video uses one photo and one selected motion clip; you do not need to upload four people."
+          "heading": "1. Choose a Reference and Upload Your Photos",
+          "paragraph": "Pick a solo illustration or the outdoor trio, then upload clear, authorized JPG, PNG or WEBP photos. Solo versions use one photo. For the trio, select any of the optional Left, Center and Right roles; at least one is required. Unfilled roles do not appear. Choosing another version changes the reference sent to the model. Each video uses one photo and one selected motion clip; you do not need to upload four people."
         },
         {
           "heading": "2. Choose a Resolution and Generate",
@@ -2854,7 +2854,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
       ]
     },
     {
-      "heading": "Four Wassup in a Minute Reference Versions",
+      "heading": "Wassup in a Minute Reference Versions",
       "subsections": [
         {
           "heading": "Version 1: Standing With Cash",
@@ -2903,23 +2903,23 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   "faqs": [
     {
       "question": "How many photos do I upload?",
-      "answer": "Upload one photo for the single illustrated subject. The four available versions are alternative reference clips, not four required photo positions. Choose the reference you want before adding your photo."
+      "answer": "Solo versions use one photo. The outdoor trio offers three optional positions: Left, Center and Right. Upload any 1–3 photos. Only your uploaded subjects appear; unfilled roles and original reference people do not appear."
     },
     {
-      "question": "Can I choose all four Wassup in a Minute references?",
-      "answer": "You can choose any one of the four versions for each generation. The standing cash pose, seated bench pose, leaning figure and purple outfit each use their corresponding reference file. The selected version stays bound to the generated task and any One-Time order."
+      "question": "Which Wassup in a Minute versions can I choose?",
+      "answer": "Choose one of the four illustrated solo versions or the outdoor trio for each generation. The standing cash pose, seated bench pose, leaning figure and purple outfit each use their corresponding reference file. The selected version stays bound to the generated task and any One-Time order."
     },
     {
       "question": "How long are these videos?",
-      "answer": "The uploaded references measure approximately 3.6, 3.6, 3.48 and 3.52 seconds. The quote uses a four-second minimum pricing tier. These are short loops, not ten- or fifteen-second scenes."
+      "answer": "The uploaded references measure approximately 3.6, 3.6, 3.48 and 3.52 seconds. The quote uses a four-second minimum pricing tier. The outdoor trio reference measures about 15 seconds and uses the 15-second pricing tier; its three show videos are demonstrations rather than alternative generation lengths."
     },
     {
       "question": "Is the output vertical?",
-      "answer": "The original references use a horizontal 16:9 frame with side bars around the illustration. FaceOnTrend preserves that framing for these versions. Available resolutions are 480P, 720P and 1080P."
+      "answer": "The original references use a horizontal 16:9 frame with side bars around the illustration. FaceOnTrend preserves that framing for the solo versions. The outdoor trio uses the uploaded 9:16 reference file. Available resolutions are 480P, 720P and 1080P."
     },
     {
       "question": "How much does a video cost?",
-      "answer": "Each version uses the same four-second pricing tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The separate One-Time Pass is $9.99 for one generation at 720P at the template’s shortest available duration and does not add account Credits."
+      "answer": "The four solo versions use the four-second pricing tier: 27 Credits at 480P, 67 Credits at 720P or 187 Credits at 1080P. The outdoor trio uses the 15-second tier: 100 / 250 / 700 Credits at 480P / 720P / 1080P. The separate One-Time Pass is $9.99 for one generation at 720P at the template’s shortest available duration and does not add account Credits."
     },
     {
       "question": "What happens if generation fails?",

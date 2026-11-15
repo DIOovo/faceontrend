@@ -20,6 +20,11 @@ export function nanoApiPromptForTemplate(
   if (template.id === "celebrity-red-carpet-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "dancing-dog-pool-party-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.nanoApiModel === "seedance-2.5") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "wassup-in-a-minute-ai-v5") {
+    if (!photoSlots.length || photoSlots.length > 3 || new Set(photoSlots).size !== photoSlots.length || photoSlots.some(s => !Number.isInteger(s) || s < 1 || s > 3)) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    const roles = ["viewer-left dancer", "center dancer", "viewer-right dancer"];
+    return `${template.wan3Prompt?.trim() ?? ""} ${photoSlots.map((slot,i) => `@Image${i+1} is the ${roles[slot-1]}.`).join(" ")} Show exactly ${photoSlots.length} uploaded subject(s). ${roles.filter((_,i)=>!photoSlots.includes(i+1)).map(role=>`The ${role} is absent; do not show the source person or any substitute.`).join(" ")}`;
+  }
   if (template.id === "wassup-in-a-minute-ai" || findReferenceVersion(template.id)?.parent.id === "wassup-in-a-minute-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "burning-bridges-ai") {
     const count = photoSlots.length;

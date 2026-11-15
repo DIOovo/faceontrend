@@ -1,5 +1,8 @@
 // Generated from actual public images by scripts/update-poster-dimensions.mjs.
 const posterDimensions: Record<string, { width: number; height: number }> = {
+  "/posters/wassup-in-a-minute-ai-5.webp": { width: 1920, height: 1080 },
+  "/posters/wassup-in-a-minute-ai-6.webp": { width: 576, height: 1024 },
+  "/posters/wassup-in-a-minute-ai-7.webp": { width: 576, height: 1024 },
   "/posters/2027-new-year-ai-trend.webp": {
     "width": 480,
     "height": 854

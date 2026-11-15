@@ -29,7 +29,7 @@ export type TemplateDisplayDefinition = {
   showFile?: string;
 };
 
-export type ReferenceVersion = { id: string; label: string; reference?: string; prompt?: string; showFile: string; posterUrl: string; duration: number; measuredSeconds: number };
+export type ReferenceVersion = { id: string; label: string; reference?: string; prompt?: string; showFile: string; posterUrl: string; duration: number; measuredSeconds: number; minPhotos?: number; maxPhotos?: number; aspectRatio?: "9:16" | "16:9"; examples?: readonly { showFile: string; posterUrl: string }[] };
 export type RegisteredVideoTemplate = VideoTemplate & { display: TemplateDisplayDefinition; referenceVersions?: readonly ReferenceVersion[] };
 
 export const generationTemplates: readonly RegisteredVideoTemplate[] = [
@@ -942,8 +942,8 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
       "title": "Wassup in a Minute AI",
       "pageTitle": "Wassup in a Minute AI Video Generator",
       "seoTitle": "Wassup in a Minute AI Video Generator | FaceOnTrend",
-      "seoDescription": "Create a Wassup in a Minute AI video from one photo. Pick one of four anime-sway references, with 480P–1080P and a 4-second pricing tier.",
-      "heroDescription": "Bring your photo into a Wassup in a Minute anime sway. Pick one of four illustrated references and generate your own short character loop.",
+      "seoDescription": "Create a Wassup in a Minute AI video from one photo. Choose an anime solo or outdoor trio reference, with 1–3 photos and 480P–1080P output.",
+      "heroDescription": "Bring your photo into a Wassup in a Minute anime sway. Choose an illustrated solo or outdoor trio and bring your selected subjects into the scene.",
       "shortTitle": "WM",
       "category": "Anime sway",
       "description": "One uploaded subject becomes an illustrated sway in one of four short reference versions.",
@@ -1018,6 +1018,18 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
         "posterUrl": "/posters/wassup-in-a-minute-ai-4.webp",
         "duration": 4,
         "measuredSeconds": 3.52
+      }
+      ,{
+        id: WASSUP_REFERENCE_IDS[4], label: "Version 5 · Outdoor trio · Left / Center / Right",
+        reference: "WassupinaMinute/WassupinaMinutereference5.mp4",
+        showFile: "WassupinaMinute5.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-5.webp",
+        duration: 15, measuredSeconds: 15, minPhotos: 1, maxPhotos: 3, aspectRatio: "9:16",
+        prompt: "Create a new Wassup in a Minute outdoor dance video. Use @Video1 only for movement, timing, camera framing and outdoor scenery. The available roles are viewer-left, center and viewer-right. Uploaded photos define only their assigned dancers. Show exactly the number of uploaded subjects. Leave every unfilled role absent throughout all shots; recompose the group naturally without adding any people. Never show or retain any person, face, identity or likeness from the source video. Do not clone uploaded subjects into empty roles. Preserve each uploaded subject's recognizable features, species and anatomy consistently. No extra dancers, background people, text or logos.",
+        examples: [
+          { showFile: "WassupinaMinute5.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-5.webp" },
+          { showFile: "WassupinaMinute6.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-6.webp" },
+          { showFile: "WassupinaMinute7.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-7.webp" }
+        ]
       }
     ]
   },
