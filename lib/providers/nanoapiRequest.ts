@@ -12,11 +12,20 @@ export function nanoApiPromptForTemplate(
   photoSlots: readonly number[],
 ): string | undefined {
   if (template.id === "aint-you-my-gangsta-b-ai" || template.id === "aint-you-my-gangsta-b-ai-no") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "king-jin-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "pretend-drive-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "pimpwalk-entrance-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "no-scrubs-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "dito-ang-tingin-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "drake-hotline-bling-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "christmas-pajama-dance-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "hey-boo-come-slide-with-me-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "babydoll-dance-ai" || template.id === "babydoll-dance-ai-group") {
+    const group = template.id.endsWith("-group");
+    if (!photoSlots.length || photoSlots.length > (group ? 6 : 2) || new Set(photoSlots).size !== photoSlots.length || photoSlots.some(s => !Number.isInteger(s) || s < 1 || s > (group ? 6 : 2))) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    return `${template.wan3Prompt?.trim() ?? ""} ${photoSlots.map((slot,i)=>`@Image${i+1} defines ${group ? `distinct lead dancer ${slot} in upload order` : slot === 1 ? "the source suit-and-cap dancer's role" : "the source black-outfit partner's role"}.`).join(" ")} Include all ${photoSlots.length} uploaded subjects. Every other performer is a new fictional AI dancer. Never retain any reference person's face or identity, in any shot. Never duplicate an uploaded subject into another role.`;
+  }
+  if (template.id === "need-for-speed-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "celebrity-red-carpet-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "dancing-dog-pool-party-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.nanoApiModel === "seedance-2.5") return template.wan3Prompt?.trim() || undefined;

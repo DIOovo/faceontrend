@@ -57,6 +57,7 @@ export async function POST(req: NextRequest) {
         .split(",")
         .filter(Boolean)
         .map(Number),
+      speedTransport: form.get("speedTransport"),
       fishCaptionEnabled: form.get("fishCaption"),
       fishCaptionSubject: form.get("fishCaptionSubject"),
       fishCaptionPronoun: form.get("fishCaptionPronoun"),

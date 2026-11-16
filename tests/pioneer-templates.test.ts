@@ -14,9 +14,9 @@ import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } fr
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 53);
+  assert.equal(generationTemplates.length, 58);
   assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
-  assert.equal(templateCatalog.length, 52);
+  assert.equal(templateCatalog.length, 57);
   for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -50,6 +50,11 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
+    ["king-jin-ai", "King Jin AI Trend Video Generator | FaceOnTrend"],
+    ["pretend-drive-ai", "Pretend Drive AI Video Generator | FaceOnTrend"],
+    ["pimpwalk-entrance-ai", "Pimpwalk Entrance AI Video Generator | FaceOnTrend"],
+    ["babydoll-dance-ai", "Babydoll Dance AI Video Generator | FaceOnTrend"],
+    ["need-for-speed-ai", "Need for Speed AI Video Generator | FaceOnTrend"],
     ["bigxthaplug-give-it-all-ai", "BigXthaPlug Give It All AI Video Generator | FaceOnTrend"],
     ["la-mujer-del-pelotero-ai", "La Mujer del Pelotero AI Video Generator | FaceOnTrend"],
     ["dog-grooming-time-ai", "Dog Grooming Time AI Video Generator | FaceOnTrend"],
@@ -104,7 +109,7 @@ test("all public template pages expose distinct SEO copy", () => {
     ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
     ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
   ]);
-  assert.equal(templateCatalog.length, 52);
+  assert.equal(templateCatalog.length, 57);
   assert.equal(new Set(templateCatalog.map(template => template.seoTitle)).size, templateCatalog.length);
   for (const template of templateCatalog) {
     assert.ok(template.seoTitle.length <= 60, `${template.slug} exceeds the 60-character title limit`);
@@ -143,7 +148,7 @@ test("each template has unique editorial copy and its FAQ set", () => {
     const wordCount = introduction.trim().split(/\s+/).length;
     assert.ok(wordCount >= 150 && wordCount <= 250, `${template.slug} introduction has ${wordCount} words`);
     const deepDiveSlugs = new Set(["halloween-dance-ai", "dime-dime-baby-ai"]);
-    const expandedFaqSlugs = new Set(["bigxthaplug-give-it-all-ai", "la-mujer-del-pelotero-ai", "dog-grooming-time-ai", "misanthropy-meme-ai", "gangstas-paradise-ai", "husband-emporium-ai", "hey-boo-come-slide-with-me-ai", "celebrity-red-carpet-ai", "dancing-dog-pool-party-ai", "christmas-pajama-dance-ai", "drake-hotline-bling-ai", "no-scrubs-ai", "dito-ang-tingin-ai", "aint-you-my-gangsta-b-ai", "shut-up-stormzy-ai", "the-office-car-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai", "can-i-ride-dance-ai", "i-love-the-smiths-ai", "shoulder-carry-ai", "vossi-bop-ai", "fish-cutting-meme-ai", "tiny-desk-ai", "dame-hombro-ai", "burning-bridges-ai", "epic-dunk-ai", "my-ride-is-here-ai", "wassup-in-a-minute-ai", "toc-toc-dance-ai", "closing-door-prank-ai", "bicep-heart-ai", "money-flex-ai", "first-time-at-a-fancy-restaurant-ai", "hop-hop-hop-ai", "2027-new-year-ai-trend", "58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
+    const expandedFaqSlugs = new Set(["king-jin-ai", "pretend-drive-ai", "pimpwalk-entrance-ai", "babydoll-dance-ai", "need-for-speed-ai", "bigxthaplug-give-it-all-ai", "la-mujer-del-pelotero-ai", "dog-grooming-time-ai", "misanthropy-meme-ai", "gangstas-paradise-ai", "husband-emporium-ai", "hey-boo-come-slide-with-me-ai", "celebrity-red-carpet-ai", "dancing-dog-pool-party-ai", "christmas-pajama-dance-ai", "drake-hotline-bling-ai", "no-scrubs-ai", "dito-ang-tingin-ai", "aint-you-my-gangsta-b-ai", "shut-up-stormzy-ai", "the-office-car-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai", "can-i-ride-dance-ai", "i-love-the-smiths-ai", "shoulder-carry-ai", "vossi-bop-ai", "fish-cutting-meme-ai", "tiny-desk-ai", "dame-hombro-ai", "burning-bridges-ai", "epic-dunk-ai", "my-ride-is-here-ai", "wassup-in-a-minute-ai", "toc-toc-dance-ai", "closing-door-prank-ai", "bicep-heart-ai", "money-flex-ai", "first-time-at-a-fancy-restaurant-ai", "hop-hop-hop-ai", "2027-new-year-ai-trend", "58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
     if (deepDiveSlugs.has(template.slug)) {
       assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
     } else if (expandedFaqSlugs.has(template.slug)) {

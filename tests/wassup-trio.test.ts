@@ -7,7 +7,7 @@ const id='wassup-in-a-minute-ai-v5';
 test('outdoor trio has its own photo counts, reference, aspect, duration and quotes',()=>{
  const t=getTemplate(id)!;assert.equal(t.minPhotos,1);assert.equal(t.maxPhotos,3);assert.deepEqual(t.aspectRatios,['9:16']);assert.deepEqual(t.durationSeconds,[15]);assert.match(t.referenceByDuration[15]!,/reference5.mp4$/);
  assert.deepEqual((['480P','720P','1080P'] as const).map(r=>getTemplateGenerationCredits(id,15,r)),[100,250,700]);
- const v=generationTemplates.find(t=>t.id==='wassup-in-a-minute-ai')!.referenceVersions![4];assert.equal(v.examples?.length,3);
+ const v=generationTemplates.find(t=>t.id==='wassup-in-a-minute-ai')!.referenceVersions!.find(v => v.id === id)!;assert.equal(v.examples?.length,3);
 });
 test('sparse uploads retain exact Left Center Right mapping and exclude empty roles and source identities',()=>{
  const t=getTemplate(id)!;

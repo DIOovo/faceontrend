@@ -100,6 +100,11 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "king-jin-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
+  "pretend-drive-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
+  "pimpwalk-entrance-ai": { durationSeconds: [14], creditsByResolution: { "480P": 93, "720P": 233, "1080P": 653 } },
+  "need-for-speed-ai": { durationSeconds: [10, 20, 30], creditsByResolution: {}, creditsByDuration: { 10: { "480P": 67, "720P": 167, "1080P": 467 }, 20: { "480P": 133, "720P": 333, "1080P": 933 }, 30: { "480P": 200, "720P": 500, "1080P": 1400 } } },
+  "babydoll-dance-ai": { durationSeconds: [10, 20, 30], creditsByResolution: {}, creditsByDuration: { 10: { "480P": 67, "720P": 167, "1080P": 467 }, 20: { "480P": 133, "720P": 333, "1080P": 933 }, 30: { "480P": 200, "720P": 500, "1080P": 1400 } } },
   "la-mujer-del-pelotero-ai": { durationSeconds: [11], creditsByResolution: { "480P": 73, "720P": 183, "1080P": 513 } },
   "bigxthaplug-give-it-all-ai": { durationSeconds: [10, 20, 30], creditsByResolution: {}, creditsByDuration: { 10: { "480P": 67, "720P": 167, "1080P": 467 }, 20: { "480P": 133, "720P": 333, "1080P": 933 }, 30: { "480P": 200, "720P": 500, "1080P": 1400 } } },
   "dog-grooming-time-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },

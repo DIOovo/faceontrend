@@ -1,4 +1,6 @@
 "use client";
+import { SpeedTransportOptions } from "@/components/generator/SpeedTransportOptions";
+import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { createClientRequestId } from "@/lib/client/requestId";
 import { MobileGeneratorBar } from "./MobileGeneratorBar";
 import { savePhotoDraft } from "@/lib/one-time/photoDraft";
@@ -120,6 +122,7 @@ export function GeneratorTool({
   const animTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const pollFailureCount = useRef(0);
 
+  const [speedTransport, setSpeedTransport] = useState<SpeedTransport>("photo");
   const [fishCaption, setFishCaption] = useFishCaption(templateId === "fish-cutting-meme-ai");
   const secondPhotoOptional = maxPhotos === 2 && minPhotos < maxPhotos;
   const secondPhotoLabel = `${photoLabels?.second ?? "Image 2"}${secondPhotoOptional ? " (optional)" : ""}`;
@@ -162,7 +165,7 @@ export function GeneratorTool({
     pickFile(selected[0]);
     if (selected.length > 1) {
       pickFile2(selected[1]);
-    } else if ((templateId === "toc-toc-dance-ai" || templateId === "burning-bridges-ai")) {
+    } else if ((templateId === "babydoll-dance-ai-group" || templateId === "toc-toc-dance-ai" || templateId === "burning-bridges-ai")) {
       // A new one-photo selection must not retain a dancer from a previous batch.
       if (fileUrl2) URL.revokeObjectURL(fileUrl2);
       setFile2(null);
@@ -414,6 +417,7 @@ export function GeneratorTool({
 
     try {
       const fd = new FormData();
+      if (templateId === "need-for-speed-ai") fd.set("speedTransport", speedTransport);
       if (templateId === "fish-cutting-meme-ai") appendFishCaption(fd, fishCaption);
       const primaryFile = (husband || wassupTrio) ? roleFiles.find(Boolean) : (wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? roleFiles[0] : file ?? file2;
       if (!primaryFile) return setErrorMsg(t.toolErrorNoFile);
@@ -493,7 +497,7 @@ export function GeneratorTool({
         if (typeof body.orderId === "string") {
           const roles = wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs;
           const dancers = maxPhotos === 2;
-          await savePhotoDraft(body.orderId, { templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: roles ? roleFiles : dancers ? [file, file2] : [file, ...additionalFiles] });
+          await savePhotoDraft(body.orderId, { templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: roles ? roleFiles : dancers ? [file, file2] : templateId === "babydoll-dance-ai-group" ? [file, file2, ...additionalFiles] : [file, ...additionalFiles] });
         }
         trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: "720P", duration: oneTimeDuration ?? Math.min(...durationOptions) }); window.location.href = body.url; return; }
       setPhase("error"); setErrorMsg(mapError(String(body.error || "UNKNOWN")));
@@ -592,7 +596,7 @@ export function GeneratorTool({
                   >
                     <span className="text-2xl">＋</span>
                     <span className="text-sm font-semibold">{photoLabels ? `Upload ${photoLabels.first}` : "Upload Image 1"}</span>
-                    <span className="px-6 text-center text-[11px] leading-snug">{t.toolUploadHint}</span>
+                    <span className="px-6 text-center text-[11px] leading-snug">{templateId === "need-for-speed-ai" ? "JPG, PNG or WebP, up to 5 MB. Show the full vehicle, object or runner clearly, with good lighting and minimal obstruction." : t.toolUploadHint}</span>
                   </button>
                 )}
               </div>
@@ -632,14 +636,14 @@ export function GeneratorTool({
                   >
                     <span className="text-2xl">＋</span>
                     <span className="text-sm font-semibold">{`Upload ${secondPhotoLabel}`}</span>
-                    <span className="px-6 text-center text-[11px] leading-snug">{t.toolUploadHint}</span>
+                    <span className="px-6 text-center text-[11px] leading-snug">{templateId === "need-for-speed-ai" ? "JPG, PNG or WebP, up to 5 MB. Show the full vehicle, object or runner clearly, with good lighting and minimal obstruction." : t.toolUploadHint}</span>
                   </button>
                 )}
               </div>
             </div>
           ) : (
             <div>
-              <label className="mb-1 block text-sm font-semibold text-zinc-200">{t.toolUploadLabel}</label>
+              <label className="mb-1 block text-sm font-semibold text-zinc-200">{templateId === "need-for-speed-ai" ? "Upload your vehicle, object or runner" : t.toolUploadLabel}</label>
               <input
                 ref={inputRef}
                 type="file"
@@ -674,7 +678,7 @@ export function GeneratorTool({
                 >
                   <span className="text-2xl">＋</span>
                   <span className="text-sm font-semibold">{t.toolUploadButton}</span>
-                  <span className="px-6 text-center text-[11px] leading-snug">{t.toolUploadHint}</span>
+                  <span className="px-6 text-center text-[11px] leading-snug">{templateId === "need-for-speed-ai" ? "JPG, PNG or WebP, up to 5 MB. Show the full vehicle, object or runner clearly, with good lighting and minimal obstruction." : t.toolUploadHint}</span>
                   {maxPhotos > 1 && <span className="text-[11px] text-lime-400">Upload {minPhotos === maxPhotos ? minPhotos : `${minPhotos}–${maxPhotos}`} photos in subject order</span>}
                 </button>
               )}
@@ -817,6 +821,7 @@ export function GeneratorTool({
             </>
           )}
 
+          {templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
           {templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
           <div data-generator-purchase-options tabIndex={-1} className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">

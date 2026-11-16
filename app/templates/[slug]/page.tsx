@@ -1,3 +1,4 @@
+import { showDisplayUrl } from "@/lib/config/showDisplayUrl";
 import { OUTPUT_ASPECT_RATIOS } from "@/lib/config/aspectRatios";
 import "./template-detail.css";
 import { standardOneTimeSpec } from "@/lib/one-time/policy";
@@ -34,6 +35,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "pimpwalk-entrance-ai": { first: "Image 1 · Entering person", second: "Image 2 · Door holder" },
   "gangstas-paradise-ai": { first: "Lead performer", second: "Second performer" },
   "hey-boo-come-slide-with-me-ai": { first: "Left dancer", second: "Right dancer" },
   "christmas-pajama-dance-ai": { first: "Left dancer", second: "Right dancer" },
@@ -54,6 +56,9 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "king-jin-ai": "Upload one clear photo of the foreground star. Preserve the night-street entrance, lollipop gesture, blue corridor and skyline sequence. The supplied reference is about 10.04 seconds in a 16:9 container; pricing uses the 10-second tier. The three shows are examples, not duration options.",
+  "pretend-drive-ai": "Upload one clear photo for the only performer. The subject mimes driving while crouching and gliding down the road, without a visible vehicle. The supplied reference is exactly 15 seconds in a 16:9 file with portrait content and sidebars. Display examples are cropped for viewing; the generation reference is unchanged.",
+  "pimpwalk-entrance-ai": "Both photos are required. Image 1 replaces the entrant in blue stripes; Image 2 replaces the door holder in pink. The approximately 13.6-second 9:16 reference uses the 14-second pricing tier. Both shows are display examples of the same generation format.",
   "shut-up-stormzy-ai": "Upload one clear photo of the foreground lead. The reference is approximately 26.08 seconds in a 9:16 container with horizontal content and letterboxing; generation uses the 26-second tier. Background performers are new fictional AI extras. The three shows are display examples, not selectable durations.",
   "the-office-car-ai": "Upload three photos in role order: Image 1 is the driver, Image 2 is the front passenger, and Image 3 is the back-seat passenger. All three are required. The source is approximately 14.87 seconds in 9:16; pricing uses the 15-second tier.",
   "schooling-seniors-ai": "Image 1 is the lead who approaches the camera. Image 2 is the optional opening partner. Without Image 2, that role is a new fictional AI extra. The reference is approximately 9.47 seconds, preformatted to 16:9 with side padding; pricing uses the 10-second tier.",
@@ -96,6 +101,7 @@ function templateUploadGuidance(template: (typeof generationTemplates)[number]):
   if (template.id === "drake-hotline-bling-ai") return "Upload two photos: Main position for the opening performer, Supporting position for the alternate performer. Roles stay consistent through the reference cuts. The approximately 18.04-second reference uses an 18-second, 16:9 tier at 480P / 720P / 1080P.";
   if (template.id === "no-scrubs-ai") return "Upload three photos in group-shot role order: Center, Left, Right. Keep each performer assigned to the same role across close-ups and group shots. The approximately 21.9-second reference uses the 22-second tier at 480P / 720P / 1080P.";
   if (template.id === "aint-you-my-gangsta-b-ai") return "Upload exactly two photos. Image 1 is the asker and Image 2 is the answerer. Choose Yes or No; each uses its own approximately 10.2-second reference. Output uses the 10-second tier at 480P / 720P / 1080P in 9:16.";
+  if (template.id === "babydoll-dance-ai") return "Choose Duo for 1–2 photos or Group for 1–6 photos, then 10, 20 or 30 seconds at 480P / 720P / 1080P. Unfilled dancer positions become new fictional AI people; no original reference identities are retained.";
   if (template.id === "dito-ang-tingin-ai") return "Upload exactly two photos. Image 1 is the seated foreground lead; Image 2 is the partner who leans in behind them after the hand-cover reveal. The reference is approximately 14.19 seconds; generation uses the 14-second tier at 480P / 720P / 1080P in 9:16.";
   const min = template.minPhotos ?? 1;
   const max = template.maxPhotos ?? 1;
@@ -186,6 +192,9 @@ export default async function TemplatePage({
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
   const examplePrefixes: Record<string, string> = {
+    "king-jin-ai": "KingJinAIshow",
+    "pretend-drive-ai": "PretendDriveshow",
+    "pimpwalk-entrance-ai": "PimpWalkEntranceshow",
     "la-mujer-del-pelotero-ai": "LaMujerdelPeloteroshow",
     "misanthropy-meme-ai": "MisanthropyMemeshow",
     "gangstas-paradise-ai": "Gangsta'sParadiseAIshow",
@@ -215,7 +224,7 @@ export default async function TemplatePage({
     nativeAspectRatios: registeredTemplate.aspectRatios,
     supportedResolutions: supportedResolutions as readonly ResolutionId[],
     minPhotos, maxPhotos, modelLabel,
-    photoLabels: template.slug === "dito-ang-tingin-ai" ? { first: "Image 1 · Foreground lead", second: "Image 2 · Partner behind" } : template.slug === "aint-you-my-gangsta-b-ai" ? { first: "Image 1 · Asker", second: "Image 2 · Answerer" } : PHOTO_LABELS[template.slug],
+    photoLabels: template.slug === "babydoll-dance-ai" ? { first: "Image 1 · Suit-and-cap dancer", second: "Image 2 · Partner" } : template.slug === "dito-ang-tingin-ai" ? { first: "Image 1 · Foreground lead", second: "Image 2 · Partner behind" } : template.slug === "aint-you-my-gangsta-b-ai" ? { first: "Image 1 · Asker", second: "Image 2 · Answerer" } : PHOTO_LABELS[template.slug],
     photoRolePreviews: template.slug === "end-of-watch-ai" ? {
       first: { src: "/posters/end-of-watch-role-1.webp", description: "Bald character" },
       second: { src: "/posters/end-of-watch-role-2.webp", description: "Other character" },
@@ -246,7 +255,7 @@ export default async function TemplatePage({
           <p className="template-detail__description">{template.heroDescription ?? template.seoDescription}</p>
           <div className="template-detail__facts">
             <span>{modelLabel}</span>
-            <span>{registeredTemplate.id === "aint-you-my-gangsta-b-ai" ? "Yes / No · 10s output" : registeredTemplate.id === "my-ride-is-here-ai" ? "6s Crash / 12s Car output" : registeredTemplate.referenceVersions?.length ? "4s solo / 15s trio" : `${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
+            <span>{registeredTemplate.id === "aint-you-my-gangsta-b-ai" ? "Yes / No · 10s output" : registeredTemplate.id === "my-ride-is-here-ai" ? "6s Crash / 12s Car output" : registeredTemplate.id === "babydoll-dance-ai" ? "10 / 20 / 30s · Duo / Group" : registeredTemplate.referenceVersions?.length ? "4s solo / 15s trio" : `${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
             <span>{resolutionPricing
               ? `${resolutionPricing[0].id}–${resolutionPricing[resolutionPricing.length - 1].id} · From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`
               : "Server-priced output tier"}</span>
@@ -262,7 +271,7 @@ export default async function TemplatePage({
           <p className="template-generator__guidance">{uploadGuidance}</p>
 
         </div>
-        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: `/api/show/${version.showFile}`, poster: version.posterUrl, duration: version.duration, measuredSeconds: version.measuredSeconds, minPhotos: version.minPhotos, maxPhotos: version.maxPhotos, aspectRatio: version.aspectRatio, examples: version.examples }))}/> : <GeneratorTool {...generatorProps}/>}
+        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: showDisplayUrl(version.showFile), poster: version.posterUrl, duration: version.duration, supportedDurations: version.supportedDurations, measuredSeconds: version.measuredSeconds, minPhotos: version.minPhotos, maxPhotos: version.maxPhotos, aspectRatio: version.aspectRatio, examples: version.examples }))}/> : <GeneratorTool {...generatorProps}/>}
       </section>
         <TemplateWorkspace key={template.slug} templateSlug={template.slug} title={template.title}
           titles={Object.fromEntries(generationTemplates.flatMap(item => [[item.id, item.display.title], ...(item.referenceVersions ?? []).map(version => [version.id, `${item.display.title} · ${version.label}`])]))}
@@ -272,11 +281,11 @@ export default async function TemplatePage({
             { title: "Generate, review and download", description: "Choose Credits to generate with your account balance, or purchase a One-Time Pass. Account videos appear in My history here; One-Time Pass videos are available through One-Time Pass orders. Review the finished video before downloading the MP4. Failed credit generations are refunded automatically." },
           ]}>
         <div className="template-stage">
-        {examplePrefix ? <div className="template-example-gallery" aria-label="Example videos">
-          {[1, 2, 3].map(number => <figure key={number}>
+        {examplePrefix ? <div className="template-example-gallery" data-template={template.slug} data-count={template.slug === "pimpwalk-entrance-ai" ? 2 : 3} aria-label="Example videos">
+          {(template.slug === "pimpwalk-entrance-ai" ? [1, 2] : [1, 2, 3]).map(number => <figure key={number}>
             <figcaption>Example {number}</figcaption>
-            <div data-template-video={number === 1 ? "hero" : `example-${number}`} data-duration={getDemoDurationSeconds(`/api/show/${examplePrefix}${number}.mp4`)}>
-              <TemplatePreviewVideo src={`/api/show/${examplePrefix}${number}.mp4`} poster={`/posters/${template.slug}${number === 1 ? "" : `-${number}`}.webp`} />
+            <div data-template-video={number === 1 ? "hero" : `example-${number}`} data-duration={getDemoDurationSeconds(showDisplayUrl(`${examplePrefix}${number}.mp4`))}>
+              <TemplatePreviewVideo src={showDisplayUrl(`${examplePrefix}${number}.mp4`)} poster={`/posters/${template.slug}${number === 1 ? "" : `-${number}`}.webp`} />
             </div>
           </figure>)}
         </div> : <>

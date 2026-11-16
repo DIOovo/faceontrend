@@ -144,7 +144,7 @@ export function getTemplate(id: string | null | undefined): VideoTemplate | unde
   const resolved = findReferenceVersion(id);
   if (!resolved) return undefined;
   const { parent, version } = resolved;
-  return { ...parent, id: version.id, title: Object.fromEntries(Object.entries(parent.title).map(([lang, name]) => [lang, `${name} (${version.label})`])) as VideoTemplate["title"], prompt: version.prompt ?? parent.prompt, minPhotos: version.minPhotos ?? parent.minPhotos, maxPhotos: version.maxPhotos ?? parent.maxPhotos, aspectRatios: parent.nanoApiModel === "seedance-2.5" ? parent.aspectRatios : version.aspectRatio ? [version.aspectRatio] : parent.aspectRatios, durationSeconds: [version.duration], referenceByDuration: version.reference ? { [version.duration]: version.reference } : {} };
+  return { ...parent, id: version.id, title: Object.fromEntries(Object.entries(parent.title).map(([lang, name]) => [lang, `${name} (${version.label})`])) as VideoTemplate["title"], prompt: version.prompt ?? parent.prompt, minPhotos: version.minPhotos ?? parent.minPhotos, maxPhotos: version.maxPhotos ?? parent.maxPhotos, aspectRatios: parent.nanoApiModel === "seedance-2.5" ? parent.aspectRatios : version.aspectRatio ? [version.aspectRatio] : parent.aspectRatios, durationSeconds: version.supportedDurations ? [...version.supportedDurations] : [version.duration], referenceByDuration: version.referenceByDuration ?? (version.reference ? { [version.duration]: version.reference } : {}) };
 }
 
 export function getActiveTemplate(): VideoTemplate | undefined {

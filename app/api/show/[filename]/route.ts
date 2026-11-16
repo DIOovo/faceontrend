@@ -3,6 +3,10 @@ import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl, r2Client, r2Configured, R2_PRIVATE_BUCKET } from "@/lib/r2";
 
 const ALLOWED_SHOW_FILES = new Set([
+  "KingJinAIshow1.mp4", "KingJinAIshow2.mp4", "KingJinAIshow3.mp4",
+  "PretendDriveshow1.mp4", "PretendDriveshow2.mp4", "PretendDriveshow3.mp4",
+  "PimpWalkEntranceshow1.mp4", "PimpWalkEntranceshow2.mp4",
+  "NeedforSpeedshow.mp4", "BabydollDanceshow.mp4", "BabydollDanceduoshow.mp4",
   "giveitallshow.mp4",
   "DogGroomingTimeshow.mp4",
   "LaMujerdelPeloteroshow1.mp4", "LaMujerdelPeloteroshow2.mp4", "LaMujerdelPeloteroshow3.mp4",

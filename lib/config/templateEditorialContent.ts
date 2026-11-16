@@ -23,6 +23,369 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"king-jin-ai": {
+  "heading": "What Is the King Jin AI Trend?",
+  "paragraphs": [
+    "King Jin AI turns one uploaded photo into a confident cinematic entrance. The reference moves from a night street with a bowing crowd to a small lollipop gesture, a walk through a blue-lit corridor and a final city skyline shot. Your photo defines the foreground star across the complete sequence, while the reference supplies the movement, camera angles and scene transitions. The appeal is in the contrast between the dramatic surroundings and the lead’s relaxed expression, with the lollipop moment acting as a small visual beat rather than a dance or lip-sync performance.",
+    "On FaceOnTrend, upload one clear, authorized photo with useful face, hair and clothing details. The prompt asks the lead to keep those recognizable features through wide shots and close-ups, without inheriting the original performer’s identity. Choose 480P, 720P or 1080P with Credits, or use a One-Time Pass at 720P. The supplied reference is approximately 10.04 seconds in a horizontal 16:9 container, using the ten-second pricing tier. People, pets and fictional characters can guide the lead, with gestures adapted to their anatomy. Small props and identity continuity can vary, so review the completed video, especially the lollipop and final close-up, before sharing."
+  ],
+  "aliases": [
+    "King Jin AI trend",
+    "King Jin video generator",
+    "King Jin entrance AI",
+    "Night-street lollipop AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a King Jin AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Lead Photo",
+          "paragraph": "Choose one clear JPG, PNG or WebP photo. Good lighting and visible hair, face and clothing details help the subject remain recognizable across camera angles."
+        },
+        {
+          "heading": "2. Select Video Quality",
+          "paragraph": "Choose a supported resolution and review the quote. The template follows the approximately ten-second reference sequence; a One-Time Pass uses 720P."
+        },
+        {
+          "heading": "3. Review and Download",
+          "paragraph": "Check the street entrance, small lollipop gesture, corridor walk and skyline finish. Preview the result before downloading through your account or guest order."
+        }
+      ]
+    },
+    {
+      "heading": "Four Connected Scene Beats",
+      "paragraphs": [
+        "The night street establishes the lead and surrounding crowd. A closer shot highlights the lollipop gesture, followed by the blue corridor walk and city skyline finish. The template uses the supplied reference to retain that order.",
+        "The uploaded photo defines the star’s identity and appearance. Supporting people remain background figures; the prompt avoids duplicating the lead across the crowd."
+      ]
+    },
+    {
+      "heading": "The Lollipop Detail",
+      "paragraphs": [
+        "The small prop near the mouth is part of the scene. The prompt specifically asks for a lollipop rather than a cigarette, straw or unrelated object.",
+        "AI can still misinterpret small objects or change facial details between cuts. Check the prop, hands and face in the completed video rather than assuming every detail will match the example."
+      ]
+    },
+    {
+      "heading": "Three Examples, One Generation Format",
+      "paragraphs": [
+        "The three uploaded show videos demonstrate the same King Jin scene format. They are equally sized previews, not separate duration choices. The reference file supplies the generation sequence."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for the King Jin trend?",
+      "answer": "FaceOnTrend offers a dedicated King Jin AI template with one photo upload, three examples and a visible quote before generation. The reference supplies the street, corridor and skyline sequence while your photo defines the lead."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "One clear, authorized photo is required. Choose a well-lit image showing the subject’s recognizable face, hair and clothing."
+    },
+    {
+      "question": "What happens in the King Jin video?",
+      "answer": "The lead appears on a night street with a bowing crowd, performs a lollipop gesture, walks through a blue-lit corridor and finishes against a city skyline."
+    },
+    {
+      "question": "Can I use a pet or fictional character?",
+      "answer": "Yes. The prompt preserves species and distinguishing features while adapting walking and prop gestures to the subject’s anatomy. Review the result for consistency."
+    },
+    {
+      "question": "How long is the video and what does it cost?",
+      "answer": "The supplied reference is about 10.04 seconds, billed at the ten-second tier: 67 Credits for 480P, 167 for 720P or 467 for 1080P. The One-Time Pass uses 720P under the existing pass rules."
+    }
+  ]
+},
+
+"pretend-drive-ai": {
+  "heading": "What Is the Pretend Drive AI Template?",
+  "paragraphs": [
+    "Pretend Drive AI turns a single photo into an invisible-car driving meme. Your subject crouches in a low seated pose, holds both hands forward as if steering and glides along a road without any visible vehicle. The humor comes from the complete commitment to driving something that is not there: bent knees, a focused expression and a moving background, all held together through the changing camera angles. On FaceOnTrend, the uploaded photo replaces the only foreground performer. Their recognizable appearance stays with them through the front, side and rear views instead of borrowing the reference performer’s identity.",
+    "The supplied reference runs for fifteen seconds and includes road markings, large highway structures and tracking camera movement. It is stored in a horizontal 16:9 file containing a portrait scene with black sidebars. The display examples remove those sidebars for a clearer preview, while the model reference remains unchanged. Choose 480P, 720P or 1080P with Credits, or use a One-Time Pass at 720P. A clear full-body photo helps the model interpret the squat, balance and steering gesture. People, pets and fictional characters can lead the scene, with motion adapted to their own anatomy. Review the finished video for stable identity, coherent limbs and the absence of a real car before sharing."
+  ],
+  "aliases": [
+    "Pretend Drive AI",
+    "Invisible car AI video",
+    "Pretend driving meme",
+    "Fake driving AI template"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Pretend Drive AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Driver",
+          "paragraph": "Choose one clear JPG, PNG or WebP photo. Show the subject’s full appearance where possible, with good lighting and unobstructed features."
+        },
+        {
+          "heading": "2. Choose Video Quality",
+          "paragraph": "The template uses the complete 15-second reference. Choose 480P, 720P or 1080P with Credits and review the quote, or use a One-Time Pass at 720P."
+        },
+        {
+          "heading": "3. Preview the Invisible Ride",
+          "paragraph": "Check the subject, crouching pose and steering gesture. The joke needs an invisible vehicle, so review the result before downloading and sharing."
+        }
+      ]
+    },
+    {
+      "heading": "A Driver Without a Car",
+      "paragraphs": [
+        "The central effect is the absence of the vehicle. The subject keeps a seated squat and steering gesture while moving along the road. The prompt explicitly excludes a visible car body, wheels, seat, motorcycle or physical steering wheel.",
+        "The source supplies the motion and camera sequence. Your uploaded photo supplies the subject’s identity, clothing and appearance. The original performer should not remain in any view."
+      ]
+    },
+    {
+      "heading": "One Subject, Consistent From Every Angle",
+      "paragraphs": [
+        "The camera changes perspective while the subject moves, so a photo that shows more than just the face can help preserve recognizable body and clothing details.",
+        "Pets and fictional characters retain their species and distinctive features. The model adapts the pretend-driving gesture rather than forcing every subject into the same human body. AI results can vary, especially around limbs and hovering poses."
+      ]
+    },
+    {
+      "heading": "Three Examples of the Same Format",
+      "paragraphs": [
+        "The three supplied show videos are equally sized previews of the 15-second format. They are examples of the template, not additional duration choices."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for the Pretend Drive meme?",
+      "answer": "FaceOnTrend offers a dedicated Pretend Drive AI template with one photo upload, three example videos and a clear quote before generation. The reference supplies the invisible-car motion while your photo defines the performer."
+    },
+    {
+      "question": "Does this template put my subject in a real car?",
+      "answer": "No. The intended result is a subject crouching and pretending to steer while gliding along the road. The prompt excludes visible vehicles and driving props."
+    },
+    {
+      "question": "How many photos do I need?",
+      "answer": "One photo is required. A clear, well-lit image showing the subject’s full appearance is helpful for the low squat and steering gestures."
+    },
+    {
+      "question": "Can I use a pet or fictional character?",
+      "answer": "Yes. The prompt preserves the subject’s species and recognizable appearance, adapting the motion to their anatomy. Review the result for consistency."
+    },
+    {
+      "question": "How long is the video and what does it cost?",
+      "answer": "The reference is 15 seconds. Credit prices are 100 for 480P, 250 for 720P and 700 for 1080P. The One-Time Pass supports one 720P generation under the existing pass rules."
+    }
+  ]
+},
+
+"pimpwalk-entrance-ai": {
+  "heading": "What Is the Pimpwalk Entrance AI Trend?",
+  "paragraphs": [
+    "Pimpwalk Entrance AI turns two photos into a playful doorway scene: one subject holds the door open while the other makes a slow, low entrance. The routine builds from a relaxed approach into bent knees, a backward lean and an exaggerated dip, before the entrant rises into a close-up. It is also known as the hold-the-door trend or the Pimpwalk entrance meme. On FaceOnTrend, Image 1 defines the person entering and Image 2 defines the friend at the door. Both photos are required, and the two identities keep their roles throughout the scene.",
+    "The supplied reference shows a restaurant doorway and runs for approximately 13.6 seconds in a vertical frame. Generation follows that complete sequence, while pricing uses the fourteen-second tier. Choose 480P, 720P or 1080P with Credits, or use a One-Time Pass at 720P. You do not need to learn the walk, record a real entrance or edit the shots yourself. Clear full-body photos help with the crouch, balance and rising movement, while unobstructed faces help the final close-up. People, pets and fictional characters can guide either role, with actions adapted to their anatomy. Review the generated movement and identity consistency before sharing."
+  ],
+  "aliases": [
+    "Pimpwalk Entrance AI",
+    "Hold the door trend",
+    "Pimp walk entrance meme",
+    "Pimpwalk AI video"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Pimpwalk Entrance AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Person Entering",
+          "paragraph": "Add Image 1 for the subject making the low swagger entrance. Choose a clear, well-lit photo with useful face and body details; a full-body image is helpful."
+        },
+        {
+          "heading": "2. Upload the Door Holder",
+          "paragraph": "Add Image 2 for the friend keeping the door open. The two uploaded photos define separate roles, not two alternative versions of the same person."
+        },
+        {
+          "heading": "3. Choose Quality and Generate",
+          "paragraph": "Choose a supported resolution and review the exact quote. The template follows the approximately 13.6-second source using a 14-second pricing tier, then lets you preview and download the completed video."
+        }
+      ]
+    },
+    {
+      "heading": "One Entrance, Two Clear Roles",
+      "paragraphs": [
+        "Image 1 follows the entering performer shown in blue stripes in the reference. Image 2 follows the person in pink holding the door. The prompt keeps each uploaded identity assigned to the same role throughout the entrance and close-up.",
+        "Your uploaded subjects replace the two source identities. Their own recognizable appearance and clothing guide the result; the reference supplies the doorway, camera sequence and movement."
+      ]
+    },
+    {
+      "heading": "The Slow, Low Pimpwalk",
+      "paragraphs": [
+        "The visual joke comes from the unhurried entrance: a backward lean, deeply bent knees and a low dip before the close-up. A clear body silhouette gives the AI more information for those movements.",
+        "Pets and fictional characters can take either role, with anatomy-appropriate movement. The generated walk, hands, paws and facial details may vary, so inspect the finished clip before posting."
+      ]
+    },
+    {
+      "heading": "Two Examples of the Doorway Scene",
+      "paragraphs": [
+        "Both uploaded show videos are previews of the same format. They are presented at equal size; they are not separate references or different output-duration options."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for Pimpwalk Entrance?",
+      "answer": "FaceOnTrend offers a dedicated Pimpwalk Entrance AI template with two clearly labeled photo positions, example videos and a quote before generation. Upload the entrant first and the door holder second."
+    },
+    {
+      "question": "Which photo enters and which holds the door?",
+      "answer": "Image 1 is the entering person. Image 2 is the door holder. Both photos are required and retain those assignments through the complete scene."
+    },
+    {
+      "question": "Can I use a pet or fictional character?",
+      "answer": "Yes. Upload clear photos of subjects you are authorized to use. The prompt preserves species and recognizable features while adapting the entrance and door-holding actions."
+    },
+    {
+      "question": "How long is the video and what does it cost?",
+      "answer": "The reference is approximately 13.6 seconds in 9:16, billed at the 14-second tier: 93 Credits for 480P, 233 for 720P or 653 for 1080P. The One-Time Pass uses 720P under the existing pass rules."
+    },
+    {
+      "question": "Is this the same as the hold-the-door trend?",
+      "answer": "Yes. Hold-the-door describes the supporting friend’s role, while Pimpwalk Entrance describes the exaggerated low entrance. This template combines both in one scene."
+    }
+  ]
+},
+
+"babydoll-dance-ai": {
+  "heading": "What Is the Babydoll Dance AI Trend?",
+  "paragraphs": [
+    "Babydoll Dance AI puts your uploaded subject into an upbeat two-step routine with forward bounces, swinging arms, side steps and playful flourishes. The format is inspired by the Babydoll dance associated with Jamie Miller’s song. Instead of filming the choreography yourself, you provide a clear photo and the AI follows the selected reference’s movement, timing and changing camera angles. On FaceOnTrend, choose the street Duo version for one or two photos, or the Group version for one to six. In Duo, Image 1 takes the suit-and-cap dancer’s role and optional Image 2 replaces the partner. In Group, uploaded subjects become distinct lead dancers across close-ups and wider shots.",
+    "Choose ten, twenty or thirty seconds. The shorter references use the opening of the full thirty-second routine, keeping the original sequence rather than stretching a short loop. Credits offer 480P, 720P and 1080P; a One-Time Pass supports 720P at the shortest ten-second tier. People, pets and fictional characters can guide the lead, with motion adapted to their anatomy. Other dancers are newly generated fictional people rather than copied reference identities. Use a well-lit image that shows useful body and clothing details, then check the completed dance for movement, identity consistency and audio before sharing."
+  ],
+  "aliases": [
+    "Babydoll dance AI",
+    "Babydoll two-step",
+    "Baby doll dance challenge",
+    "Jamie Miller Babydoll dance"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Babydoll Dance AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Lead",
+          "paragraph": "Choose a clear JPG, PNG or WebP photo. A full-body image helps the AI interpret the bouncing steps and arm movements."
+        },
+        {
+          "heading": "2. Choose Your Clip",
+          "paragraph": "Select 10, 20 or 30 seconds, then pick a supported resolution. Review the quote before generating."
+        },
+        {
+          "heading": "3. Preview and Download",
+          "paragraph": "Check the lead subject, dance rhythm and continuity, then download the completed clip through your account or guest order."
+        }
+      ]
+    },
+    {
+      "heading": "The Bouncy Babydoll Two-Step",
+      "paragraphs": [
+        "The template follows the reference’s forward steps, rhythmic bounces and expressive arm flourishes. Close-ups and wider shots stay in the same sequence, so the lead needs to remain recognizable through every cut.",
+        "The Duo version follows the two-person street reference. The Group version follows the larger ensemble outside the pub. Both offer separate 10, 20 and 30-second references."
+      ]
+    },
+    {
+      "heading": "Photo Tips for People and Pets",
+      "paragraphs": [
+        "Show the subject clearly, ideally from head to toe, with good lighting and unobstructed features. Avoid heavy filters and large screenshot borders.",
+        "Pets retain their species and distinctive features. AI movement, hands, paws and facial details can vary; inspect the result before posting."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for the Babydoll dance?",
+      "answer": "FaceOnTrend offers a dedicated Babydoll Dance AI template with a photo upload and 10, 20 or 30-second options. The reference handles the routine while your photo defines the lead."
+    },
+    {
+      "question": "What dance does the template follow?",
+      "answer": "It follows the upbeat Babydoll two-step, including forward bounces, side steps, arm swings and flourishes in the supplied street-dance reference."
+    },
+    {
+      "question": "Can a pet be the lead?",
+      "answer": "Yes. Upload a clear pet photo. The prompt preserves species and recognizable features while adapting the dance motion to the subject."
+    },
+    {
+      "question": "Which durations and resolutions can I choose?",
+      "answer": "Credits support 10, 20 and 30 seconds at 480P, 720P or 1080P. The One-Time Pass is 720P and uses the shortest 10-second tier."
+    },
+    {
+      "question": "Do the people from the reference stay in my video?",
+      "answer": "In Duo, upload one or two photos. In Group, upload one to six. Every unassigned dancer is prompted as a new fictional person, so uploading fewer people must not preserve any reference identity. Review the result for consistency."
+    }
+  ]
+},
+
+"need-for-speed-ai": {
+  "heading": "What Is the Need for Speed AI Trend?",
+  "paragraphs": [
+    "Need for Speed AI turns a photo of your ride into a cinematic street-chase edit. The reference supplies the changing road views, close tracking shots and dramatic corners. Your uploaded subject replaces the featured black Mustang across the full sequence, rather than being pasted onto a single frame.",
+    "On FaceOnTrend, the idea goes beyond cars, trucks and SUVs. Choose a bicycle, tractor, go-kart, flying broomstick or even running on foot. Upload one clear photo of the intended replacement, then choose the transport or movement that matches your idea. The AI adapts motion to the subject instead of giving every replacement car wheels or a car body. Choose ten, twenty or thirty seconds; the shorter cuts use the start of the full reference to keep the chase sequence together, with horizontal framing and sound. Choose a resolution and check the Credits quote before starting, or use a One-Time Pass at 720P. You do not need to film a driving sequence yourself. Good lighting and a complete view of the uploaded subject help keep the replacement recognizable when the camera changes angle. Results may vary, so review movement and consistency before sharing."
+  ],
+  "aliases": [
+    "Need for Speed AI",
+    "Need for Speed AI car swap",
+    "NFS AI video",
+    "Need 4 Speed AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Need for Speed AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload Your Ride or Runner",
+          "paragraph": "Use one JPG, PNG or WebP photo with the full vehicle or subject clearly visible. A front three-quarter or side view helps show shape and distinguishing details. For running on foot, upload a person photo."
+        },
+        {
+          "heading": "2. Pick Your Transport",
+          "paragraph": "Keep Use my photo to follow the uploaded subject, or choose from 21 options including cars, motorcycles, bicycles, tractors, flying objects and running. Match the selection to your photo for clearer results."
+        },
+        {
+          "heading": "3. Generate and Review",
+          "paragraph": "Create a 10, 20 or 30-second video in 480P, 720P or 1080P using Credits. The One-Time Pass uses 720P and the shortest 10-second tier. Check the quote before generating, then preview and download the result."
+        }
+      ]
+    },
+    {
+      "heading": "Your Subject Replaces the Black Mustang",
+      "paragraphs": [
+        "The replacement target is the featured black Mustang, including its front, side and rear views. Background vehicles are not the upload target. The prompt asks for consistent color, proportions and details through every cut, with no original Mustang left behind.",
+        "A bicycle should be pedaled, a runner should use natural strides and a broomstick should hover. AI consistency and motion can vary, especially for unusual transport choices; inspect the finished clip before sharing."
+      ]
+    },
+    {
+      "heading": "Photo Tips for a Better Chase",
+      "paragraphs": [
+        "Use a clear, well-lit image with one main subject. Avoid tightly cropped wheels, obscured bodies and screenshots with large borders. Pick a photo that already shows the transport you want whenever possible.",
+        "This is an AI entertainment template. It is not affiliated with or endorsed by the Need for Speed film, game publishers or vehicle manufacturers."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for the Need for Speed trend?",
+      "answer": "FaceOnTrend offers a dedicated Need for Speed AI template with one photo upload, 21 transport choices and 10, 20 and 30-second chase options. Preview the example and choose the mode that fits your idea."
+    },
+    {
+      "question": "Can I use a bicycle, tractor or flying broomstick?",
+      "answer": "Yes. Choose the corresponding option and upload a clear photo of the intended subject. The prompt adapts the movement to pedaling, heavy wheels or hovering instead of copying car mechanics."
+    },
+    {
+      "question": "Can I replace the car with someone running?",
+      "answer": "Yes. Upload a person photo and select Running on foot. The prompt removes the Mustang and asks the person to follow the chase using running strides, without a vehicle."
+    },
+    {
+      "question": "How long is the video and what resolutions are available?",
+      "answer": "Choose 10, 20 or 30 seconds in 16:9. Credits support 480P, 720P and 1080P. A One-Time Pass supports one 720P generation at the shortest 10-second tier."
+    },
+    {
+      "question": "Will the black Mustang still appear?",
+      "answer": "The prompt explicitly replaces the featured black Mustang across every shot. AI results can still vary, so review the finished edit for consistency."
+    }
+  ]
+},
+
 "bigxthaplug-give-it-all-ai": {
   "heading": "What Is the BigXthaPlug Give It All AI Trend?",
   "paragraphs": [

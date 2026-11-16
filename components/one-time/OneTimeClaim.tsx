@@ -1,4 +1,6 @@
 "use client";
+import { SpeedTransportOptions } from "@/components/generator/SpeedTransportOptions";
+import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { loadPhotoDraft, savePhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
 import { PAYMENT_TERMINAL, shouldPollClaim, submissionFailure } from "@/lib/one-time/claimState";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
@@ -56,11 +58,12 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   const [files, setFiles] = useState<File[]>([]);
   const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null, null, null]);
   const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
+  const [speedTransport, setSpeedTransport] = useState<SpeedTransport>("photo");
   const [fishCaption, setFishCaption] = useFishCaption(status.templateId === "fish-cutting-meme-ai");
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
   const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
   const roleAwarePajama = status.templateId === "christmas-pajama-dance-ai" || status.templateId === "hey-boo-come-slide-with-me-ai";
-  const roleAwareHotline = status.templateId === "drake-hotline-bling-ai";
+  const roleAwareHotline = status.templateId === "drake-hotline-bling-ai" || status.templateId === "pimpwalk-entrance-ai";
   const roleAware58thFloor = status.templateId === "58th-floor-ai";
   const wassupTrio = status.templateId === "wassup-in-a-minute-ai-v5";
   const husband = status.templateId === "husband-emporium-ai";
@@ -181,6 +184,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
     if (selectedFiles.reduce((sum, item) => sum + item.file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
     await savePhotoDraft(orderId, { templateId: status.templateId ?? "", files: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? roleFiles : (roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama) ? dancerFiles : files, mode: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? "roles" : (roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama) ? "dancers" : "files" });
     const form = new FormData();
+    if (status.templateId === "need-for-speed-ai") form.set("speedTransport", speedTransport);
     if (status.templateId === "fish-cutting-meme-ai") appendFishCaption(form, fishCaption);
     form.set("photo", selectedFiles[0].file);
     selectedFiles.slice(1).forEach((item) => form.append("additionalPhotos", item.file));
@@ -210,7 +214,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
     {(wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       draftDirty.current = true; setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
     }} /> : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama ? <div className="grid gap-4 sm:grid-cols-2">
-      {(roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
+      {(roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
         <span className="upload-role-label">
           {roleAwareEndOfWatch && <Image src={`/posters/end-of-watch-role-${index + 1}.webp`} alt={`${label} reference role`} width={40} height={40} className="upload-role-avatar" />}
           <span>{label}{roleAwareEndOfWatch && <span className="upload-role-description">{index === 0 ? "Bald character" : "Other character"}</span>}</span>
@@ -222,6 +226,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
     </label>}
     {roleAwareJisoo && <p className="text-xs text-zinc-400">Upload either dancer or both. At least one photo is required; an empty dancer role is left unchanged.</p>}
     <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
+    {status.templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
     {status.templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
     <UploadAuthorizationNotice />
     <button type="button" disabled={busy || !selectedFiles.length} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>

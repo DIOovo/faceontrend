@@ -14,7 +14,7 @@ import { requireOneTimeTemplate } from "../lib/one-time/validation.ts";
 const parent = generationTemplates.find(t => t.id === "wassup-in-a-minute-ai")!;
 test("four exact reference IDs bind preview, model input, framing and the same server quote", () => {
   assert.equal(parent.referenceVersions?.length, 5);
-  for (const [index, version] of parent.referenceVersions!.slice(0,4).entries()) {
+  for (const [index, version] of parent.referenceVersions!.filter(v => v.id !== "wassup-in-a-minute-ai-v5").entries()) {
     const t = getTemplate(version.id)!;
     assert.ok(videoConfigurationReady(version.id));
     assert.equal(t.referenceByDuration[4], `WassupinaMinute/WassupinaMinutereference${index + 1}.mp4`);
@@ -35,7 +35,7 @@ test("a paid guest order and its single-use job retain the selected reference ID
   const db = new PGlite();
   try {
     await db.exec(await readFile(new URL("../neon/migrations/0001_faceontrend.sql", import.meta.url), "utf8"));
-    const orderId = randomUUID(), jobId = randomUUID(), session = "a".repeat(64), selected = parent.referenceVersions![3].id;
+    const orderId = randomUUID(), jobId = randomUUID(), session = "a".repeat(64), selected = parent.referenceVersions!.find(v => v.id === "wassup-in-a-minute-ai-v4")!.id;
     await db.query("insert into faceontrend.one_time_orders(id,anonymous_session_hash,waffo_buyer_identity,product_key,product_id,amount_cents,currency,valid_days,template_id,duration_seconds,resolution,aspect_ratio,upload_after_payment,delivery_mode,checkout_expires_at) values($1,$2,'test-buyer','generate-once','test-product',999,'USD',0,$3,4,'720P','16:9',true,'browser',now()+interval '1 day')", [orderId, session, selected]);
     await db.query("select faceontrend.fulfill_one_time_order($1,'test-gateway')", [orderId]);
     await db.query("select * from faceontrend.claim_uploaded_one_time_generation($1,$2,$3,'r2:test/photo.webp')", [orderId, session, jobId]);

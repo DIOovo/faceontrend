@@ -257,3 +257,14 @@
   html:has(.mobile-generator-bar) { scroll-padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
   .template-detail.template-detail .generator-uploads button { scroll-margin-block: 100px 180px; }
 }
+
+.template-detail.template-detail .generator-version-preview--outdoor { width: 100%; }
+.template-detail.template-detail .generator-version-preview--outdoor video { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+@media (min-width: 768px) {
+  .template-detail .template-example-gallery[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.template-detail.template-detail .template-example-gallery[data-count="2"] { width: min(100%, 760px); margin-inline: auto; }
+.template-detail.template-detail .template-example-gallery[data-count="2"] video { aspect-ratio: 9 / 16; max-height: none; }
+
+.template-detail.template-detail .template-example-gallery[data-template="pretend-drive-ai"] video { aspect-ratio: 9 / 16; max-height: none; }

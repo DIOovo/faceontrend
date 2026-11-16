@@ -1,3 +1,4 @@
+import { parseSpeedTransport, withSpeedTransport } from "../generation/speedTransport";
 import { parseFishCaption, withFishCaption } from "../generation/fishCaption";
 import crypto from "node:crypto";
 import { requireGuestModeration, validateGuestFiles } from "./validation";
@@ -17,7 +18,8 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   if (order.entitlementStatus !== "available") throw new Error("ENTITLEMENT_NOT_AVAILABLE");
   const config = await requirePurchasableTemplate(order.templateId, order.durationSeconds, "720P", order.aspectRatio);
   const caption = parseFishCaption(config.id, form.get("fishCaption"), form.get("fishCaptionSubject"), form.get("fishCaptionPronoun"));
-  const template = withFishCaption(getTemplate(config.id)!, caption);
+  const transport = parseSpeedTransport(config.id, form.get("speedTransport"));
+  const template = withSpeedTransport(withFishCaption(getTemplate(config.id)!, caption), transport);
   const values = [form.get("photo"), ...form.getAll("additionalPhotos")];
   if (values.some((value) => !(value instanceof File))) throw new Error("NO_FILE");
   const files = values as File[];
@@ -31,7 +33,7 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
     photoSlots.length !== files.length ||
     photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > template.maxPhotos) ||
     new Set(photoSlots).size !== photoSlots.length ||
-    (template.id !== "wassup-in-a-minute-ai-v5" && template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && template.id !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
+    (template.id !== "babydoll-dance-ai" && template.id !== "wassup-in-a-minute-ai-v5" && template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && template.id !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
     (template.id === "husband-emporium-ai" && photoSlots.some((slot,i) => i > 0 && slot <= photoSlots[i-1])) ||
     (template.id === "tiny-desk-ai" && (photoSlots[0] !== 1 || photoSlots.some((slot, i) => i > 0 && slot <= photoSlots[i - 1])))
   ) {
@@ -59,5 +61,5 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   }
   // Once claimed, provider ambiguity is handled by the existing action-required
   // mechanism. Do not delete an input that may already be in use by the provider.
-  return startOneTimeGeneration(orderId, sessionHash, encodePhotoStorageRefsWithSlots(refs, photoSlots), caption);
+  return startOneTimeGeneration(orderId, sessionHash, encodePhotoStorageRefsWithSlots(refs, photoSlots), caption, transport);
 }

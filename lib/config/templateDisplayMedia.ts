@@ -1,3 +1,4 @@
+import { showDisplayUrl } from "./showDisplayUrl.ts";
 import { localDemoMedia } from "./localDemoMedia.ts";
 import type { TemplateCatalogItem } from "./templateCatalog.ts";
 
@@ -15,7 +16,7 @@ export function resolveTemplateDisplayMedia(template: TemplateCatalogItem): Temp
   }
 
   if (template.showFile) {
-    const showUrl = `/api/show/${template.showFile}`;
+    const showUrl = showDisplayUrl(template.showFile);
     return {
       ...template,
       previewVideoUrl: showUrl,

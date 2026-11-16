@@ -1,3 +1,4 @@
+import { withSpeedTransport, type SpeedTransport } from "../generation/speedTransport";
 import { providerAspectRatio } from "../config/aspectRatios.ts";
 import type { AspectRatio } from "../config/aspectRatios.ts";
 import { reportGeneration } from "../analytics/pvuv";
@@ -21,6 +22,7 @@ async function submitClaimedGeneration(
   created: boolean,
   provider?: VideoProvider,
   caption: string | null = null,
+  transport: SpeedTransport | null = null,
 ) {
   const order = await getOneTimeOrder(orderId);
   if (!order) throw new Error("ORDER_NOT_FOUND");
@@ -34,7 +36,7 @@ async function submitClaimedGeneration(
   await store.update(job.id, { provider: provider.name });
 
   const configured = getTemplate(order.templateId);
-  const template = configured ? withFishCaption(configured, caption) : undefined;
+  const template = configured ? withSpeedTransport(withFishCaption(configured, caption), transport) : undefined;
   const { refs: photoRefs, slots: photoSlots } = decodePhotoStorageBundle(order.photoStorageRef);
   const photos = await Promise.all(photoRefs.map((ref) => getObject(ref)));
   const photo = photos[0];
@@ -91,7 +93,7 @@ async function submitClaimedGeneration(
   return (await store.get(job.id)) ?? job;
 }
 
-export async function startOneTimeGeneration(orderId: string, sessionHash: string, validatedPhotoRef?: string, caption: string | null = null) {
+export async function startOneTimeGeneration(orderId: string, sessionHash: string, validatedPhotoRef?: string, caption: string | null = null, transport: SpeedTransport | null = null) {
   const order = await getOwnedOneTimeOrder(orderId, sessionHash);
   if (!order || order.deliveryMode !== "browser") throw new Error("ORDER_NOT_FOUND");
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
@@ -119,7 +121,7 @@ export async function startOneTimeGeneration(orderId: string, sessionHash: strin
     throw error;
   }
   if (!claimed.created && validatedPhotoRef) await Promise.all(decodePhotoStorageRefs(validatedPhotoRef).map((ref) => deleteObject(ref).catch(() => {})));
-  return submitClaimedGeneration(orderId, claimed.jobId, claimed.created, provider, caption);
+  return submitClaimedGeneration(orderId, claimed.jobId, claimed.created, provider, caption, transport);
 }
 
 export async function startLegacyEmailOneTimeGeneration(orderId: string, sessionHash: string, rawEmail: string) {

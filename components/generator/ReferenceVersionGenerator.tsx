@@ -1,10 +1,11 @@
 "use client";
 
+import { showDisplayUrl } from "@/lib/config/showDisplayUrl";
 import { useState, useSyncExternalStore, type ComponentProps } from "react";
 import { GeneratorTool } from "./GeneratorTool";
 import { TemplatePreviewVideo } from "@/components/templates/TemplatePreviewVideo";
 
-type VersionOption = { id: string; label: string; src: string; poster: string; duration: number; measuredSeconds: number; minPhotos?: number; maxPhotos?: number; aspectRatio?: "9:16" | "16:9"; examples?: readonly {showFile:string;posterUrl:string}[] };
+type VersionOption = { id: string; label: string; src: string; poster: string; duration: number; supportedDurations?: readonly number[]; measuredSeconds: number; minPhotos?: number; maxPhotos?: number; aspectRatio?: "9:16" | "16:9"; examples?: readonly {showFile:string;posterUrl:string}[] };
 function subscribeToReferenceChange(listener: () => void) {
   window.addEventListener("storage", listener);
   window.addEventListener("reference-version-change", listener);
@@ -13,7 +14,7 @@ function subscribeToReferenceChange(listener: () => void) {
 export function ReferenceVersionGenerator({ versions, ...generatorProps }: Omit<ComponentProps<typeof GeneratorTool>, "onBusyChange"> & { versions: VersionOption[] }) {
   const [busy, setBusy] = useState(false);
   const promptOnly = generatorProps.templateId === "my-ride-is-here-ai";
-  const storageKey = `faceontrend:${generatorProps.templateId}:reference`;
+  const storageKey = `faceontrend:${generatorProps.templateId}:reference${generatorProps.templateId === "wassup-in-a-minute-ai" ? ":outdoor-first" : ""}`;
   const selectedId = useSyncExternalStore(subscribeToReferenceChange, () => {
     const saved = sessionStorage.getItem(storageKey);
     return versions.some(version => version.id === saved) ? saved! : versions[0].id;
@@ -29,14 +30,14 @@ export function ReferenceVersionGenerator({ versions, ...generatorProps }: Omit<
           {versions.map(version => <option key={version.id} value={version.id}>{version.label}</option>)}
         </select>
       </label>
-      <p className="mt-3 text-xs leading-relaxed text-zinc-400">{promptOnly ? `Choose your scene before adding a photo. Output: ${selected.duration}s · choose your aspect ratio below. The example is a preview only; generation uses your photo and the selected scene prompt, with no reference video.` : `Choose your reference before adding a photo. ${generatorProps.templateId === "aint-you-my-gangsta-b-ai" ? `Choose Yes or No. Image 1 asks; Image 2 answers. Output: 10s · 9:16. Reference: ${selected.measuredSeconds}s.` : `The reference measures ${selected.measuredSeconds}s. Output frame: ${selected.aspectRatio ?? generatorProps.aspectRatio}. Pricing uses the ${selected.duration}-second tier. ${selected.maxPhotos === 3 ? "Upload 1–3 photos for Left, Center and Right. Unfilled roles do not appear; no source people are retained." : "Upload one photo for the illustrated subject."}`}`}</p>
+      <p className="mt-3 text-xs leading-relaxed text-zinc-400">{generatorProps.templateId === "babydoll-dance-ai" ? `Choose Duo (1–2 photos) or Group (1–6 photos), then 10, 20 or 30 seconds below. Upload the lead first, followed by additional dancers. Unfilled positions become new fictional AI dancers; no reference identities are retained.` : promptOnly ? `Choose your scene before adding a photo. Output: ${selected.duration}s · choose your aspect ratio below. The example is a preview only; generation uses your photo and the selected scene prompt, with no reference video.` : `Choose your reference before adding a photo. ${generatorProps.templateId === "aint-you-my-gangsta-b-ai" ? `Choose Yes or No. Image 1 asks; Image 2 answers. Output: 10s · 9:16. Reference: ${selected.measuredSeconds}s.` : `The reference measures ${selected.measuredSeconds}s. Output frame: ${selected.aspectRatio ?? generatorProps.aspectRatio}. Pricing uses the ${selected.duration}-second tier. ${selected.maxPhotos === 3 ? "Upload 1–3 photos for Left, Center and Right. Unfilled roles do not appear; no source people are retained." : "Upload one photo for the illustrated subject."}`}`}</p>
 
     </div>
-    <GeneratorTool key={selected.id} {...generatorProps} templateId={selected.id} duration={selected.duration} supportedDurations={[selected.duration]} minPhotos={selected.minPhotos ?? generatorProps.minPhotos} maxPhotos={selected.maxPhotos ?? generatorProps.maxPhotos} aspectRatio={selected.aspectRatio ?? generatorProps.aspectRatio} supportedAspectRatios={generatorProps.supportedAspectRatios} nativeAspectRatios={promptOnly ? generatorProps.nativeAspectRatios : [selected.aspectRatio ?? generatorProps.aspectRatio]} onBusyChange={setBusy}/>
+    <GeneratorTool key={selected.id} {...generatorProps} templateId={selected.id} duration={selected.duration} supportedDurations={selected.supportedDurations ?? [selected.duration]} minPhotos={selected.minPhotos ?? generatorProps.minPhotos} maxPhotos={selected.maxPhotos ?? generatorProps.maxPhotos} aspectRatio={selected.aspectRatio ?? generatorProps.aspectRatio} supportedAspectRatios={generatorProps.supportedAspectRatios} nativeAspectRatios={promptOnly ? generatorProps.nativeAspectRatios : [selected.aspectRatio ?? generatorProps.aspectRatio]} onBusyChange={setBusy}/>
       <div className={selected.examples?.length ? "grid gap-4 md:grid-cols-3" : ""}>
-        {(selected.examples ?? [{showFile:"",posterUrl:selected.poster}]).map((example,i)=><figure key={example.showFile} className="generator-version-preview">
+        {(selected.examples ?? [{showFile:"",posterUrl:selected.poster}]).map((example,i)=><figure key={example.showFile} className={`generator-version-preview${selected.examples?.length ? " generator-version-preview--outdoor" : ""}`}>
           <figcaption>{selected.label}{selected.examples?.length ? ` · Example ${i+1}` : ""}</figcaption>
-          <TemplatePreviewVideo src={example.showFile ? `/api/show/${example.showFile}` : selected.src} poster={example.posterUrl}/>
+          <TemplatePreviewVideo src={example.showFile ? showDisplayUrl(example.showFile) : selected.src} poster={example.posterUrl}/>
         </figure>)}
       </div>
   </div>;

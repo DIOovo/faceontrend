@@ -30,7 +30,7 @@ export type TemplateDisplayDefinition = {
   showFile?: string;
 };
 
-export type ReferenceVersion = { id: string; label: string; reference?: string; prompt?: string; showFile: string; posterUrl: string; duration: number; measuredSeconds: number; minPhotos?: number; maxPhotos?: number; aspectRatio?: "9:16" | "16:9"; examples?: readonly { showFile: string; posterUrl: string }[] };
+export type ReferenceVersion = { id: string; label: string; reference?: string; prompt?: string; showFile: string; posterUrl: string; duration: number; supportedDurations?: readonly number[]; referenceByDuration?: Readonly<Partial<Record<number, string>>>; measuredSeconds: number; minPhotos?: number; maxPhotos?: number; aspectRatio?: "9:16" | "16:9"; examples?: readonly { showFile: string; posterUrl: string }[] };
 export type RegisteredVideoTemplate = VideoTemplate & { display: TemplateDisplayDefinition; referenceVersions?: readonly ReferenceVersion[] };
 
 export const generationTemplates: readonly RegisteredVideoTemplate[] = [
@@ -944,15 +944,15 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
       "pageTitle": "Wassup in a Minute AI Video Generator",
       "seoTitle": "Wassup in a Minute AI Video Generator | FaceOnTrend",
       "seoDescription": "Create a Wassup in a Minute AI video from one photo. Choose an anime solo or outdoor trio reference, with 1–3 photos and 480P–1080P output.",
-      "heroDescription": "Bring your photo into a Wassup in a Minute anime sway. Choose an illustrated solo or outdoor trio and bring your selected subjects into the scene.",
+      "heroDescription": "Create the Wassup in a Minute outdoor dance with your chosen subjects. Upload 1–3 photos for Left, Center and Right, or explore the illustrated solo versions.",
       "shortTitle": "WM",
-      "category": "Anime sway",
-      "description": "One uploaded subject becomes an illustrated sway in one of four short reference versions.",
+      "category": "Outdoor dance",
+      "description": "Create an outdoor dance with 1–3 photos, or explore four illustrated solo versions.",
       "collection": "Dance & music",
       "tone": "blue",
-      "posterUrl": "/posters/wassup-in-a-minute-ai-1.webp",
-      "showFile": "WassupinaMinute1.mp4",
-      "previewHasSidebars": true
+      "posterUrl": "/posters/wassup-outdoor-5.webp",
+      "showFile": "WassupinaMinute5.mp4",
+      "previewHasSidebars": false
     },
     "title": {
       "en": "Wassup in a Minute",
@@ -984,6 +984,18 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     "minPhotos": 1,
     "maxPhotos": 1,
     "referenceVersions": [
+      {
+        id: WASSUP_REFERENCE_IDS[4], label: "Outdoor · Recommended · Left / Center / Right",
+        reference: "WassupinaMinute/WassupinaMinutereference5.mp4",
+        showFile: "WassupinaMinute5.mp4", posterUrl: "/posters/wassup-outdoor-5.webp",
+        duration: 15, measuredSeconds: 15, minPhotos: 1, maxPhotos: 3, aspectRatio: "9:16",
+        prompt: "Create a new Wassup in a Minute outdoor dance video. Use @Video1 only for movement, timing, camera framing and outdoor scenery. The available roles are viewer-left, center and viewer-right. Uploaded photos define only their assigned dancers. Show exactly the number of uploaded subjects. Leave every unfilled role absent throughout all shots; recompose the group naturally without adding any people. Never show or retain any person, face, identity or likeness from the source video. Do not clone uploaded subjects into empty roles. Preserve each uploaded subject's recognizable features, species and anatomy consistently. No extra dancers, background people, text or logos.",
+        examples: [
+          { showFile: "WassupinaMinute5.mp4", posterUrl: "/posters/wassup-outdoor-5.webp" },
+          { showFile: "WassupinaMinute6.mp4", posterUrl: "/posters/wassup-outdoor-6.webp" },
+          { showFile: "WassupinaMinute7.mp4", posterUrl: "/posters/wassup-outdoor-7.webp" }
+        ]
+      },
       {
         "id": WASSUP_REFERENCE_IDS[0],
         "label": "Version 1 · Standing · cash pose",
@@ -1020,18 +1032,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
         "duration": 4,
         "measuredSeconds": 3.52
       }
-      ,{
-        id: WASSUP_REFERENCE_IDS[4], label: "Version 5 · Outdoor trio · Left / Center / Right",
-        reference: "WassupinaMinute/WassupinaMinutereference5.mp4",
-        showFile: "WassupinaMinute5.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-5.webp",
-        duration: 15, measuredSeconds: 15, minPhotos: 1, maxPhotos: 3, aspectRatio: "9:16",
-        prompt: "Create a new Wassup in a Minute outdoor dance video. Use @Video1 only for movement, timing, camera framing and outdoor scenery. The available roles are viewer-left, center and viewer-right. Uploaded photos define only their assigned dancers. Show exactly the number of uploaded subjects. Leave every unfilled role absent throughout all shots; recompose the group naturally without adding any people. Never show or retain any person, face, identity or likeness from the source video. Do not clone uploaded subjects into empty roles. Preserve each uploaded subject's recognizable features, species and anatomy consistently. No extra dancers, background people, text or logos.",
-        examples: [
-          { showFile: "WassupinaMinute5.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-5.webp" },
-          { showFile: "WassupinaMinute6.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-6.webp" },
-          { showFile: "WassupinaMinute7.mp4", posterUrl: "/posters/wassup-in-a-minute-ai-7.webp" }
-        ]
-      }
+
     ]
   },
 {
@@ -2448,6 +2449,260 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     "10": "giveitall/giveitallreference10s.mp4",
     "20": "giveitall/giveitallreference20s.mp4",
     "30": "giveitall/giveitallreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "need-for-speed-ai",
+  "display": {
+    "order": 54,
+    "publishedAt": "2026-11-16T11:00:00+08:00",
+    "updatedAt": "2026-11-16T11:00:00+08:00",
+    "title": "Need for Speed AI",
+    "pageTitle": "Need for Speed AI Video Generator",
+    "seoTitle": "Need for Speed AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Need for Speed AI chase from one photo. Replace the black Mustang with your car, bicycle, tractor, flying broomstick or runner in a 10, 20 or 30-second video.",
+    "heroDescription": "Your ride takes the Mustang’s place. Turn one photo into a fast-moving street chase, from sports cars and tractors to flying broomsticks or running on foot.",
+    "shortTitle": "NFS",
+    "category": "Vehicle chase",
+    "description": "Swap the black Mustang for your own ride, object or runner. One photo, 21 transport choices, a full street chase.",
+    "collection": "Cinematic",
+    "tone": "amber",
+    "posterUrl": "/posters/need-for-speed-ai.webp",
+    "showFile": "NeedforSpeedshow.mp4"
+  },
+  "title": {
+    "en": "Need for Speed",
+    "es": "Need for Speed",
+    "de": "Need for Speed",
+    "it": "Need for Speed"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a Need for Speed cinematic street-chase video. @Image1 defines the replacement hero vehicle, object or runner. @Video1 is only a motion, editing, camera, road and timing reference. Replace the featured black Ford Mustang in every shot, including front, rear, side, tracking, cornering and drifting shots. Keep the uploaded subject recognizable with consistent color, shape, markings and proportions across all angles. Preserve the reference sequence, dynamic camera motion, street setting, speed and original audio. Never leave the source Mustang visible, even in distant shots, reflections or transition frames. Other road traffic is background only, not the replacement target. Adapt all movement physically to the selected transport, without morphing it into the source car. For a pet, animal or fictional character, preserve its species and anatomy; never force a human body onto a non-human subject. Keep any visible subject’s species and anatomy consistent. Do not add captions, interface graphics, logos or watermarks.",
+  "durationSeconds": [10, 20, 30],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "NeedforSpeed/NeedforSpeedreference10s.mp4",
+    "20": "NeedforSpeed/NeedforSpeedreference20s.mp4",
+    "30": "NeedforSpeed/NeedforSpeedreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "babydoll-dance-ai",
+  "display": {
+    "order": 55,
+    "publishedAt": "2026-11-16T11:10:00+08:00",
+    "updatedAt": "2026-11-16T11:10:00+08:00",
+    "title": "Babydoll Dance AI",
+    "pageTitle": "Babydoll Dance AI Video Generator",
+    "seoTitle": "Babydoll Dance AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create the Babydoll dance AI trend from your photo. Follow the bouncy two-step in 10, 20 or 30 seconds with 480P, 720P or 1080P output.",
+    "heroDescription": "Step into the Babydoll dance with its bouncing footwork, swinging arms and playful street performance. Your photo brings a new lead to the routine.",
+    "shortTitle": "Babydoll",
+    "category": "Two-step dance",
+    "description": "Your photo leads the upbeat Babydoll two-step. Choose 10, 20 or 30 seconds.",
+    "collection": "Dance & music",
+    "tone": "rose",
+    "posterUrl": "/posters/babydoll-dance-ai.webp",
+    "showFile": "BabydollDanceshow.mp4"
+  },
+  "title": {
+    "en": "Babydoll Dance",
+    "es": "Babydoll Dance",
+    "de": "Babydoll Dance",
+    "it": "Babydoll Dance"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a Babydoll dance video using @Video1 only for the choreography, shot sequence, street scenery, camera movement, timing and audio. Uploaded images replace only their explicitly assigned dancer roles, in every wide shot and close-up. The available positions are the suit-and-cap dancer and the black-outfit partner. Preserve the uploaded subject’s recognizable appearance, clothing, species and natural anatomy. A pet, animal or fictional character must remain that species, with the dance gestures adapted naturally. Follow the forward bounces, two-step footwork, side steps, arm swings and flourishes throughout the selected reference. Never copy any source dancer’s face or identity. Any dancer without an uploaded replacement must be a newly generated fictional person, not a source person and not a clone of the lead. Keep all subjects stable across cuts. Do not reproduce the reference captions or add new text, logos or watermarks.",
+  "durationSeconds": [
+    10,
+    20,
+    30
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "BabydollDance/BabydollDancereference10s.mp4",
+    "20": "BabydollDance/BabydollDancereference20s.mp4",
+    "30": "BabydollDance/BabydollDancereference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 2,
+"referenceVersions": [
+{ id: "babydoll-dance-ai", label: "Duo · 1–2 photos", showFile: "BabydollDanceduoshow.mp4", posterUrl: "/posters/babydoll-duo.webp", duration: 10, measuredSeconds: 30.03, supportedDurations: [10,20,30], minPhotos: 1, maxPhotos: 2, aspectRatio: "9:16" },
+{ id: "babydoll-dance-ai-group", label: "Group · 1–6 photos", showFile: "BabydollDanceshow.mp4", posterUrl: "/posters/babydoll-dance-ai.webp", duration: 10, measuredSeconds: 30.083, supportedDurations: [10,20,30], minPhotos: 1, maxPhotos: 6, aspectRatio: "9:16", referenceByDuration: { 10: "BabydollDance/BabydollDancereference2-10s.mp4", 20: "BabydollDance/BabydollDancereference2-20s.mp4", 30: "BabydollDance/BabydollDancereference2.mp4" }, prompt: "Create a Babydoll group dance using @Video1 only for group choreography, camera moves, scene timing and audio. Every uploaded photo defines a distinct lead dancer. Preserve recognizable appearance, clothing, species and natural anatomy, including for a pet, animal or fictional character. Keep every uploaded identity stable through close-ups, group shots and cuts. Never retain any source person's face or identity, even when fewer photos than reference dancers are uploaded. Replace every unassigned performer with a new fictional AI dancer, unrelated to all source people and uploaded subjects. Do not duplicate an uploaded subject into another position. Follow the bouncy two-step, forward steps, arm swings and flourishes, with anatomy-appropriate motion. Do not reproduce reference captions or add text, logos or watermarks." }
+]
+},
+{
+  "id": "pimpwalk-entrance-ai",
+  "display": {
+    "order": 56,
+    "publishedAt": "2026-11-16T11:30:00+08:00",
+    "updatedAt": "2026-11-16T11:30:00+08:00",
+    "title": "Pimpwalk Entrance AI",
+    "pageTitle": "Pimpwalk Entrance AI Video Generator",
+    "seoTitle": "Pimpwalk Entrance AI Video Generator | FaceOnTrend",
+    "seoDescription": "Make a Pimpwalk Entrance AI video with two photos: one walks through the door and one holds it open. Create the low swagger entrance in 480P, 720P or 1080P.",
+    "heroDescription": "One friend holds the door. The other makes an entrance. Turn two photos into the slow, low Pimpwalk Entrance routine and its final close-up.",
+    "shortTitle": "Pimpwalk",
+    "category": "Hold the door entrance",
+    "description": "Two photos become the swaggering entrant and the friend holding the door.",
+    "collection": "Comedy",
+    "tone": "amber",
+    "posterUrl": "/posters/pimpwalk-entrance-ai.webp",
+    "showFile": "PimpWalkEntranceshow1.mp4"
+  },
+  "title": {
+    "en": "Pimpwalk Entrance",
+    "es": "Pimpwalk Entrance",
+    "de": "Pimpwalk Entrance",
+    "it": "Pimpwalk Entrance"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Pimpwalk Entrance video using @Video1 only as the reference for the doorway scene, shot sequence, movement, timing, camera framing and audio. @Image1 replaces only the entering performer, shown wearing blue stripes in the reference: approach the open door, perform the low bent-knee swagger walk, lean back, dip close to the floor and rise into the close-up. @Image2 replaces only the person holding the door, shown wearing pink in the reference: keep the door open, react and move with the rhythm at the doorway. Keep the two uploaded identities distinct and fixed to these roles throughout every shot. Preserve recognizable facial features, clothing and body appearance from each uploaded photo rather than copying source identities or outfits. A pet, animal or fictional character retains its species and natural anatomy; adapt the walking, balancing and door-holding actions appropriately. Never retain either source person’s face or identity, and do not swap or duplicate the uploaded subjects. Preserve the restaurant doorway setting, opening action, gradual low entrance and final close-up. Do not reproduce the reference captions or add text, logos or watermarks.",
+  "durationSeconds": [
+    14
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "14": "PimpWalkEntrance/PimpWalkEntrancereference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "pretend-drive-ai",
+  "display": {
+    "order": 57,
+    "publishedAt": "2026-11-16T11:45:00+08:00",
+    "updatedAt": "2026-11-16T11:45:00+08:00",
+    "title": "Pretend Drive AI",
+    "pageTitle": "Pretend Drive AI Video Generator",
+    "seoTitle": "Pretend Drive AI Video Generator | FaceOnTrend",
+    "seoDescription": "Make a Pretend Drive AI video from one photo. Your subject crouches, steers an invisible car and glides down the road in a 15-second driving meme.",
+    "heroDescription": "No car. Just total commitment. Turn one photo into a crouching, invisible-car ride down the road with the Pretend Drive AI template.",
+    "shortTitle": "Pretend Drive",
+    "category": "Invisible car meme",
+    "description": "One photo becomes the driver of an invisible car, crouching and gliding along the road.",
+    "collection": "Comedy",
+    "tone": "blue",
+    "posterUrl": "/posters/pretend-drive-ai.webp",
+    "showFile": "PretendDriveshow1.mp4",
+    "previewHasSidebars": false
+  },
+  "title": {
+    "en": "Pretend Drive",
+    "es": "Pretend Drive",
+    "de": "Pretend Drive",
+    "it": "Pretend Drive"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Pretend Drive invisible-car meme with the single subject from @Image1 replacing the reference performer in @Video1. Use @Video1 for the road setting, highway structures, camera tracking, cuts, timing, crouched pretend-driving motion and audio only. Preserve the uploaded subject’s recognizable face, hair, clothing and body appearance in front, side and rear views. Never retain the source performer’s identity or likeness. The subject floats in a low seated squat with knees bent and hands held forward, miming steering while gliding quickly along the road. Reproduce the reference movement, comic balance and changing camera perspectives. There is no visible car: do not generate a car body, seat, wheels, physical steering wheel, motorcycle or other vehicle around or beneath the subject. The invisible vehicle effect is essential. Preserve coherent limbs and stable identity across all shots. A pet, animal or fictional character retains its species and natural anatomy, with the crouching and steering gestures adapted appropriately rather than forcing a human body. Show only one lead subject. Do not add extra performers, captions, logos or watermarks.",
+  "durationSeconds": [
+    15
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "15": "PretendDrive/PretendDrivereference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "king-jin-ai",
+  "display": {
+    "order": 58,
+    "publishedAt": "2026-11-16T12:00:00+08:00",
+    "updatedAt": "2026-11-16T12:00:00+08:00",
+    "title": "King Jin AI",
+    "pageTitle": "King Jin AI Trend Video Generator",
+    "seoTitle": "King Jin AI Trend Video Generator | FaceOnTrend",
+    "seoDescription": "Create a King Jin AI trend video from one photo. Take the lead in a night-street entrance, lollipop close-up, blue corridor walk and city skyline finish.",
+    "heroDescription": "Make the King Jin entrance your own. One photo takes the lead through a night street, the lollipop moment, a blue corridor and the skyline finish.",
+    "shortTitle": "King Jin",
+    "category": "Night-street entrance",
+    "description": "One photo leads the King Jin night-street entrance, lollipop moment and corridor walk.",
+    "collection": "Cinematic",
+    "tone": "blue",
+    "posterUrl": "/posters/king-jin-ai.webp",
+    "showFile": "KingJinAIshow1.mp4"
+  },
+  "title": {
+    "en": "King Jin",
+    "es": "King Jin",
+    "de": "King Jin",
+    "it": "King Jin"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new King Jin entrance video. @Image1 is the only source of the foreground star’s identity, recognizable face, hair, build and clothing. Replace only the featured lead in @Video1 throughout every shot, never retaining the source lead’s face or likeness. Use @Video1 for the night street, surrounding bowing crowd, choreography, editing, camera pushes, timing, audio, blue-lit corridor and skyline setting. Preserve the exact shot order and small lollipop gesture: the lead brings a lollipop near the mouth, takes it away and gives a confident expression, then walks through the blue corridor and finishes against the city skyline. The prop must remain a lollipop, not a cigarette, straw or weapon. Keep uploaded identity stable between wide shots and close-ups. Supporting people stay supporting people; do not copy the uploaded subject into the crowd or promote a background figure to the lead. A pet, animal or fictional character retains its species, distinguishing features and natural anatomy, with walking and the small prop gesture adapted appropriately rather than forcing a human body. Do not add new captions, readable signs, logos or watermarks.",
+  "durationSeconds": [
+    10
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "10": "KingJinAI/KingJinAIreference.mp4"
   },
   "trustedReferenceUrlPrefixes": [],
   "generationMode": "reference-edit",

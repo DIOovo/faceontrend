@@ -3,6 +3,23 @@
  * Chipmunks was re-audited after its show object was restored on 2026-11-05.
  */
 const DEMO_DURATION_SECONDS: Readonly<Record<string, number>> = {
+  "/api/show/KingJinAIshow1.mp4": 10,
+  "/api/show/KingJinAIshow2.mp4": 9.978,
+  "/api/show/KingJinAIshow3.mp4": 10.04,
+  "/demos/pretend-drive-1.mp4": 15,
+  "/demos/pretend-drive-2.mp4": 15,
+  "/demos/pretend-drive-3.mp4": 15,
+  "/api/show/PretendDriveshow1.mp4": 15,
+  "/api/show/PretendDriveshow2.mp4": 15,
+  "/api/show/PretendDriveshow3.mp4": 15,
+  "/api/show/PimpWalkEntranceshow1.mp4": 13.567,
+  "/api/show/PimpWalkEntranceshow2.mp4": 13.605,
+  "/api/show/BabydollDanceduoshow.mp4": 10.01,
+  "/api/show/BabydollDanceshow.mp4": 30.083,
+  "/api/show/NeedforSpeedshow.mp4": 30,
+  "/demos/wassup-outdoor-5.mp4": 14.76,
+  "/demos/wassup-outdoor-6.mp4": 15,
+  "/demos/wassup-outdoor-7.mp4": 14.933333,
   "/api/show/WassupinaMinute5.mp4": 14.76,
   "/api/show/WassupinaMinute6.mp4": 15,
   "/api/show/WassupinaMinute7.mp4": 14.933333,

@@ -1,3 +1,4 @@
+import { withSpeedTransport } from "../generation/speedTransport";
 import { needsOutputPadding, providerAspectRatio, isAspectRatio } from "../config/aspectRatios.ts";
 import { assertVideoEncoderAvailable, padOutputVideo } from "../video/reframe";
 import { reportGeneration } from "../analytics/pvuv";
@@ -57,6 +58,7 @@ const store = getJobStore();
 export interface CreateGenerationInput {
   userId: string;
   templateId: string | null;
+  speedTransport?: unknown;
   fishCaptionEnabled?: unknown;
   fishCaptionSubject?: unknown;
   fishCaptionPronoun?: unknown;
@@ -80,7 +82,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     ? getTemplate(input.templateId)
     : getActiveTemplate();
   if (!template) throw new AppError("TEMPLATE_INACTIVE");
-  try { template = withFishCaption(template, parseFishCaption(template.id, input.fishCaptionEnabled, input.fishCaptionSubject, input.fishCaptionPronoun)); }
+  try { template = withSpeedTransport(template, input.speedTransport); template = withFishCaption(template, parseFishCaption(template.id, input.fishCaptionEnabled, input.fishCaptionSubject, input.fishCaptionPronoun)); }
   catch (error) { throw new AppError(error instanceof Error ? error.message : "INVALID_CAPTION"); }
   const photos = [input.photo, ...(input.additionalPhotos ?? [])];
   if (photos.length < template.minPhotos) throw new AppError("NOT_ENOUGH_PHOTOS");
@@ -91,7 +93,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     photoSlots.length !== photos.length ||
     photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > template.maxPhotos) ||
     new Set(photoSlots).size !== photoSlots.length ||
-    (template.id !== "wassup-in-a-minute-ai-v5" && template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && template.id !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
+    (template.id !== "babydoll-dance-ai" && template.id !== "wassup-in-a-minute-ai-v5" && template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && template.id !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
     (template.id === "husband-emporium-ai" && photoSlots.some((slot,i) => i > 0 && slot <= photoSlots[i-1])) ||
     (template.id === "tiny-desk-ai" && (photoSlots[0] !== 1 || photoSlots.some((slot, i) => i > 0 && slot <= photoSlots[i - 1])))
   ) {
