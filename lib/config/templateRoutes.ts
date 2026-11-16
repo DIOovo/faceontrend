@@ -16,7 +16,7 @@ export function resolveTemplatePathname(pathname: string):
   | { kind: "not-found" } {
   const match = pathname.match(/^\/templates\/([^/]+)\/?$/);
   if (!match) return { kind: "not-found" };
-  const slug = match[1];
+  const slug = match[1] === "the-office-car-ai" ? "careless-whisper-car-ai" : match[1];
   // Exactly two lookups: the requested slug, then that same slug plus -ai.
   const canonical = canonicalTemplateRoutes.get(slug) ?? canonicalTemplateRoutes.get(`${slug}-ai`);
   if (!canonical) return { kind: "not-found" };

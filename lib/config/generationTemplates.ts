@@ -1645,7 +1645,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "maxPhotos": 3
 },
 {
-  "id": "the-office-car-ai",
+  "id": "careless-whisper-car-ai",
   "display": {
     "order": 38,
     "publishedAt": "2026-11-10T00:00:02+08:00",
@@ -2464,7 +2464,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     "title": "Need for Speed AI",
     "pageTitle": "Need for Speed AI Video Generator",
     "seoTitle": "Need for Speed AI Video Generator | FaceOnTrend",
-    "seoDescription": "Create a Need for Speed AI chase from one photo. Replace the black Mustang with your car, bicycle, tractor, flying broomstick or runner in a 10, 20 or 30-second video.",
+    "seoDescription": "Create a Need for Speed AI video from one photo. Swap the Mustang for your car, bike, tractor or runner. Choose 10, 20 or 30 seconds.",
     "heroDescription": "Your ride takes the Mustang’s place. Turn one photo into a fast-moving street chase, from sports cars and tractors to flying broomsticks or running on foot.",
     "shortTitle": "NFS",
     "category": "Vehicle chase",

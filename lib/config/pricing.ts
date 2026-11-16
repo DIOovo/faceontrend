@@ -120,7 +120,7 @@ const RESOLUTION_CREDIT_TIERS: Record<
   "dito-ang-tingin-ai": { durationSeconds: [14], creditsByResolution: { "480P": 93, "720P": 233, "1080P": 653 } },
   "aint-you-my-gangsta-b-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "shut-up-stormzy-ai": { durationSeconds: [26], creditsByResolution: { "480P": 173, "720P": 433, "1080P": 1213 } },
-  "the-office-car-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
+  "careless-whisper-car-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
   "schooling-seniors-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "manchester-united-locker-room-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "can-i-ride-dance-ai": {

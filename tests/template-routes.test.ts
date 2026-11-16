@@ -60,3 +60,11 @@ test("related links, inline links and structured breadcrumb items target only ca
     assert.ok(paths.has(new URL(breadcrumbs.itemListElement[2].item).pathname));
   }
 });
+
+test("Careless Whisper has one canonical route and redirects its historical Office address",()=>{
+ const canonical=canonicalTemplateRoutes.get("careless-whisper-car-ai")!;
+ assert.ok(canonical);assert.equal(canonicalTemplateRoutes.has("the-office-car-ai"),false);
+ for(const path of ["/templates/the-office-car-ai","/templates/the-office-car-ai/"])assert.deepEqual(resolveTemplatePathname(path),{kind:"redirect",canonical});
+ assert.equal(resolveTemplatePathname(canonical.pathname).kind,"render");
+ assert.equal(getTemplateBySlug(canonical.slug)?.seoTitle,"Careless Whisper Car AI Video Generator | FaceOnTrend");
+});

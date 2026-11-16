@@ -68,7 +68,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   const wassupTrio = status.templateId === "wassup-in-a-minute-ai-v5";
   const husband = status.templateId === "husband-emporium-ai";
   const tinyDesk = status.templateId === "tiny-desk-ai";
-  const officeCar = status.templateId === "the-office-car-ai";
+  const officeCar = status.templateId === "careless-whisper-car-ai" || status.templateId === "the-office-car-ai";
   const lockerRoom = status.templateId === "manchester-united-locker-room-ai";
   const hombro = status.templateId === "dame-hombro-ai";
   const noScrubs = status.templateId === "no-scrubs-ai";

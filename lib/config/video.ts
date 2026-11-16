@@ -139,6 +139,10 @@ export function getDemoVideoUrls(config: {
 }
 
 export function getTemplate(id: string | null | undefined): VideoTemplate | undefined {
+  if (id === "the-office-car-ai") {
+    const current = getTemplate("careless-whisper-car-ai");
+    return current ? { ...current, id } : undefined;
+  }
   const template = videoConfig.templates.find(item => item.id === id && item.display.publicPage !== false);
   if (template) return template;
   const resolved = findReferenceVersion(id);

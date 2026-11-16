@@ -9,7 +9,7 @@ export const POPULAR_TEMPLATE_SLUGS: readonly string[] = [
   "first-time-in-a-fancy-cafe-ai",
   "fish-cutting-meme-ai",
   "manchester-united-locker-room-ai",
-  "the-office-car-ai",
+  "careless-whisper-car-ai",
   "dame-hombro-ai",
   "tiny-desk-ai",
   "vossi-bop-ai",

@@ -1807,7 +1807,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     }
   ]
 },
-"the-office-car-ai": {
+"careless-whisper-car-ai": {
   "heading": "What Is the Careless Whisper Car AI Trend?",
   "paragraphs": [
     "Careless Whisper Car AI turns three photos into a dashboard-view comedy about a missing snack bag and an awkward stare. The front passenger has the chips, the driver reaches across for a bite and the back-seat friend takes the bag away. A mistaken reach toward the passenger’s lap turns into a brief, non-explicit misunderstanding as the cast reacts. The joke comes from the pause, the glances and the fixed camera rather than elaborate scenery. Also known as the car staring contest, this format lets you cast your own trio without filming inside a parked car. Your uploaded reference guides the movement and timing while the photos define the three subjects.",

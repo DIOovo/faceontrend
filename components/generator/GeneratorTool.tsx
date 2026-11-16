@@ -96,7 +96,7 @@ export function GeneratorTool({
   const [file, setFile] = useState<File | null>(null);
   const wassupTrio = templateId === "wassup-in-a-minute-ai-v5";
   const noScrubs = templateId === "no-scrubs-ai";
-  const officeCar = templateId === "the-office-car-ai";
+  const officeCar = templateId === "careless-whisper-car-ai" || templateId === "the-office-car-ai";
   const lockerRoom = templateId === "manchester-united-locker-room-ai";
   const husband = templateId === "husband-emporium-ai";
   const tinyDesk = templateId === "tiny-desk-ai";
