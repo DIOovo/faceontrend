@@ -23,6 +23,282 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"jingle-bell-brazil-dance-ai": {
+  "heading": "What Is the Jingle Bell Brazil Dance AI Trend?",
+  "paragraphs": [
+    "Jingle Bell Brazil Dance AI brings a Christmas dance crew into a blue-lit room for a synchronized routine. Three positions share the frame as the dancers move from a still opening into crossed arms, chest taps, hand-to-mouth gestures and bouncing steps. The trend combines festive Santa hats with Brazilian-funk-style rhythm, creating a playful holiday edit for friends, partners or a small crew. On FaceOnTrend, you can upload one, two or three photos and assign them to the Left, Center and Right positions as seen by the viewer.",
+    "Every position is optional, but at least one photo is required. If you leave a position empty, the prompt creates a new fictional AI dancer there rather than keeping the person from the reference or duplicating one of your uploaded subjects. The photos define the recognizable identities; the reference supplies the choreography, lighting, scene and timing. People, pets and fictional characters can guide the cast, with festive clothing and movements adapted to their anatomy. The reference is approximately 15.07 seconds in a portrait frame, billed at the fifteen-second tier. Choose 480P, 720P or 1080P with Credits, or use a One-Time Pass at 720P. Review the roles, faces and synchronized movements before downloading and sharing."
+  ],
+  "aliases": [
+    "Jingle Bell Brazil Dance AI",
+    "Brazilian Christmas dance AI",
+    "Jingle Bell funk dance",
+    "Christmas dance crew AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Jingle Bell Brazil Dance AI Video",
+      "subsections": [
+        {
+          "heading": "1. Choose Your Dancers",
+          "paragraph": "Add 1–3 clear photos in the Left, Center and Right positions. All positions are optional, but at least one photo must be uploaded."
+        },
+        {
+          "heading": "2. Review the Cast and Quality",
+          "paragraph": "Empty positions become new fictional AI dancers. Choose a supported resolution and check the price before generating."
+        },
+        {
+          "heading": "3. Preview the Christmas Crew",
+          "paragraph": "Check the assigned identities, synchronized gestures and blue-lit scene, then download the completed clip through your account or guest order."
+        }
+      ]
+    },
+    {
+      "heading": "No Reference Dancers in Empty Positions",
+      "paragraphs": [
+        "The source dancers are not fallback characters. Whether you upload one, two or three photos, the prompt explicitly excludes every original reference identity.",
+        "Unfilled positions become distinct fictional AI dancers. Uploaded subjects must not be cloned into multiple positions, and masks from the reference must not hide their recognizable faces."
+      ]
+    },
+    {
+      "heading": "Blue Lights and Synchronized Christmas Steps",
+      "paragraphs": [
+        "The reference controls the still opening, arm crosses, chest taps and rhythmic bounces. The scene keeps the festive Santa-hat idea while adapting clothing and gestures to the cast.",
+        "AI can still vary in facial detail, hands, timing and crowded frames. Inspect the result for stable roles and consistent identities before sharing."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for Jingle Bell Brazil Dance?",
+      "answer": "FaceOnTrend offers a dedicated template with 1–3 photo uploads, separate Left, Center and Right roles and a visible quote before generation. Your photos define the cast while the reference supplies the routine."
+    },
+    {
+      "question": "Do I need three photos?",
+      "answer": "No. Upload one, two or three photos in the positions you want. At least one photo is required."
+    },
+    {
+      "question": "What happens to the roles I leave empty?",
+      "answer": "They become new fictional AI dancers. The prompt forbids keeping the original reference dancers or cloning your uploaded subjects into empty positions."
+    },
+    {
+      "question": "Can pets join the dance?",
+      "answer": "Yes. The prompt preserves species and distinctive features while adapting festive outfits and movements to the subject’s anatomy."
+    },
+    {
+      "question": "How long is the video and what does it cost?",
+      "answer": "The reference is approximately 15.07 seconds, billed at the 15-second tier: 100 Credits for 480P, 250 for 720P or 700 for 1080P. A One-Time Pass supports one 720P generation."
+    }
+  ]
+},
+
+"te-he-perdido-ai": {
+  "heading": "What Is the Te He Perdido AI Trend?",
+  "paragraphs": [
+    "Te He Perdido AI recreates a cinematic moment of finding someone in a crowded club. One person stands above the dance floor, resting their hands on a balcony rail and looking down. The camera follows their gaze into the blue-lit crowd, where a spotlight picks out the second subject looking up. Also associated with the phrase La Tormenta de Arena, the format works as a romantic reunion, a playful friendship edit or a dramatic found-you-in-the-crowd scene. On FaceOnTrend, the first photo is assigned to the balcony and the second photo to the featured person on the dance floor.",
+    "Both photos are required, because the scene depends on the exchange between two distinct subjects. Choose clear images with unobstructed features and enough hair, clothing and body detail to support changing camera angles. The prompt keeps each uploaded identity in its assigned location, rather than swapping the roles during the transition or repeating the same person across the crowd. The reference supplies the club atmosphere, camera movement, spotlight and timing; your photos define the two featured subjects. People, pets and fictional characters can guide either role, with posture and movement adapted to their anatomy. Review the balcony close-up, over-the-shoulder transition and dance-floor reveal for consistent identities before sharing."
+  ],
+  "aliases": [
+    "Te He Perdido AI",
+    "La Tormenta de Arena AI",
+    "Club balcony spotlight AI",
+    "Found you in the crowd AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Te He Perdido AI Video",
+      "subsections": [
+        {
+          "heading": "1. Add the Balcony Subject",
+          "paragraph": "Upload Image 1 for the person watching from the elevated railing. Choose a clear photo with recognizable features and useful upper-body detail."
+        },
+        {
+          "heading": "2. Add the Dance-Floor Subject",
+          "paragraph": "Upload Image 2 for the featured person below, standing among the club crowd and looking up. Both photos are required."
+        },
+        {
+          "heading": "3. Review the Scene and Generate",
+          "paragraph": "Review the available specifications and exact price before generating. Check the completed role assignments and spotlight reveal, then download through your account or guest order."
+        }
+      ]
+    },
+    {
+      "heading": "Balcony First, Dance Floor Second",
+      "paragraphs": [
+        "Image 1 takes the elevated balcony role shown behind the railing. Image 2 takes the featured dance-floor role singled out from the crowd. The two assignments remain fixed through the cuts and camera changes.",
+        "The reference crowd and supporting figures are not replacement targets. The prompt avoids duplicating either uploaded subject into background positions and removes the two original featured identities."
+      ]
+    },
+    {
+      "heading": "A Look Across the Crowd",
+      "paragraphs": [
+        "The effect depends on the connection between the person above and the person below. The balcony reaction, camera transition and upward look on the dance floor should feel like one continuous exchange.",
+        "AI results can still vary in facial detail, hands, railings and crowded scenes. Preview the finished video for stable identities and a coherent line of sight before posting."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for Te He Perdido?",
+      "answer": "FaceOnTrend provides a dedicated two-photo Te He Perdido setup with separate balcony and dance-floor roles. The reference supplies the club sequence while your photos define the two featured subjects."
+    },
+    {
+      "question": "Do I need two photos?",
+      "answer": "Yes. Image 1 is the balcony subject and Image 2 is the person on the dance floor. Both are required."
+    },
+    {
+      "question": "Which photo goes on the balcony?",
+      "answer": "The first photo is always the balcony subject. The second photo is always the featured person in the dance-floor spotlight. Swap the photos if you want to swap their roles."
+    },
+    {
+      "question": "Can I use a friend or pet instead of a partner?",
+      "answer": "Yes. The scene can feature friends, people, pets or fictional characters you are authorized to use. The prompt adapts the posture and movement to their anatomy."
+    },
+    {
+      "question": "Do the original featured characters stay in the video?",
+      "answer": "The two featured reference characters are replacement targets. Your uploaded subjects should keep those roles across the scene, without being copied into the surrounding crowd. Review the result for consistency."
+    }
+  ]
+},
+
+"never-let-her-pay-ai": {
+  "heading": "What Is the Never Let Her Pay AI Trend?",
+  "paragraphs": [
+    "Never Let Her Pay AI turns one uploaded photo into a restaurant comedy with an unexpected way to settle the bill. The diner stops his date from paying, confidently opens a small black pouch and reveals a kitchen sponge instead of a payment card. The waiter’s reaction leads to the punchline: a trip to the kitchen to wash dishes. Also called the sponge wallet meme or the I got this sponge trend, the format depends on the contrast between the polished dinner setting and the practical cleaning tool inside the pouch.",
+    "On FaceOnTrend, your photo replaces only the seated diner in the white jacket, not the waiter or the date. The same uploaded identity follows the character from the table through the pouch reveal and into the kitchen. Use a clear, well-lit photo with unobstructed features; the prompt adapts the dinner jacket and movements to your subject. People, pets and fictional characters can take the role while keeping their own species and distinctive appearance. The supplied reference is approximately 11.25 seconds in a portrait frame, billed at the eleven-second tier. Choose 480P, 720P or 1080P with Credits, or generate once at 720P with a One-Time Pass. Review the sponge, pouch and character continuity before sharing."
+  ],
+  "aliases": [
+    "Never Let Her Pay AI",
+    "Sponge wallet meme",
+    "I got this sponge trend",
+    "Restaurant sponge payment AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Never Let Her Pay AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Diner Photo",
+          "paragraph": "Choose one clear JPG, PNG or WebP photo for the diner in the white jacket. The waiter and date remain supporting roles."
+        },
+        {
+          "heading": "2. Choose Your Quality",
+          "paragraph": "The template follows the full reference sequence. Pick 480P, 720P or 1080P with Credits and check the quote, or use a One-Time Pass at 720P."
+        },
+        {
+          "heading": "3. Review the Sponge Reveal",
+          "paragraph": "Check the diner identity, pouch, sponge and final kitchen scene, then preview and download the finished video."
+        }
+      ]
+    },
+    {
+      "heading": "Only the White-Jacket Diner Is Replaced",
+      "paragraphs": [
+        "Your subject takes the seated diner’s role at the restaurant table and keeps it through each close-up and kitchen shot. The prompt explicitly excludes the waiter and date from the replacement.",
+        "The reference supplies the scene and timing, while your photo supplies the diner’s identity. The white dinner jacket is adapted to the new subject rather than retaining the source actor’s face."
+      ]
+    },
+    {
+      "heading": "The Sponge Is the Punchline",
+      "paragraphs": [
+        "The small yellow-and-green sponge needs to remain recognizable when the pouch opens. It replaces the expected payment card and connects the restaurant scene to the dishwashing ending.",
+        "AI can still change small props, hands and fine facial details. Inspect the completed clip rather than assuming that every interaction will match the example."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for Never Let Her Pay?",
+      "answer": "FaceOnTrend has a dedicated Never Let Her Pay AI template with one photo upload, three examples and a quote before generation. Your subject takes the white-jacket diner’s role throughout the scene."
+    },
+    {
+      "question": "Which character does my photo replace?",
+      "answer": "Only the seated diner wearing the white jacket. The waiter and date are not replacement targets."
+    },
+    {
+      "question": "What happens in the sponge wallet meme?",
+      "answer": "The diner stops his date from paying, opens his pouch and reveals a kitchen sponge instead of a card. The scene ends with him being directed to wash dishes."
+    },
+    {
+      "question": "Can a pet play the diner?",
+      "answer": "Yes. The prompt preserves species and recognizable features while adapting the dinner jacket and gestures. Review the result for coherent anatomy and prop interactions."
+    },
+    {
+      "question": "How long is the video and what does it cost?",
+      "answer": "The reference is approximately 11.25 seconds, billed at the 11-second tier: 73 Credits for 480P, 183 for 720P or 513 for 1080P. A One-Time Pass supports one 720P generation."
+    }
+  ]
+},
+
+"dancing-with-santa-ai": {
+  "heading": "What Is the Dancing with Santa AI Trend?",
+  "paragraphs": [
+    "Dancing with Santa AI puts your uploaded subject next to Santa Claus in a cozy Christmas room. The routine combines cheerful side steps, small knee lifts, swaying and arm gestures, with holiday lights, wrapped gifts and a wintry window completing the scene. Also known as Dance with Santa or Bailando con Santa, the format lets you make a festive dance video without filming a performance or arranging a Christmas set. On FaceOnTrend, your single photo replaces the dancer in the red-and-white striped top on the viewer’s right. Santa stays on the left as the dance partner.",
+    "Use a clear photo that shows useful face, hair and body details. The prompt keeps the uploaded identity in the same dancer role throughout the routine, with the striped festive outfit adapted to the new subject. People, pets and fictional characters can join Santa, with movement adjusted to their anatomy. The uploaded reference is approximately 15.28 seconds in a portrait frame and uses the fifteen-second pricing tier. Choose 480P, 720P or 1080P with Credits, or generate once at 720P with a One-Time Pass. Review the dance for identity continuity, coherent hands or paws and stable positioning beside Santa before downloading and sharing."
+  ],
+  "aliases": [
+    "Dancing with Santa AI",
+    "Dance with Santa",
+    "Bailando con Santa",
+    "Christmas Santa dance AI"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Dancing with Santa AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Dancer Photo",
+          "paragraph": "Add one clear JPG, PNG or WebP photo. The subject replaces the red-shirt dancer on the right, not Santa. Good lighting and unobstructed features help preserve identity."
+        },
+        {
+          "heading": "2. Choose Your Video Quality",
+          "paragraph": "The template uses the complete reference routine. Select 480P, 720P or 1080P with Credits and review the price; a One-Time Pass uses 720P."
+        },
+        {
+          "heading": "3. Preview Your Christmas Dance",
+          "paragraph": "Check the subject’s appearance, the partner positions and the dance motion, then download through your account or guest order."
+        }
+      ]
+    },
+    {
+      "heading": "Your Dancer, With Santa as the Partner",
+      "paragraphs": [
+        "Only the dancer in the red-and-white striped top is replaced. The prompt keeps Santa, his red suit and white beard, and the festive setting in place. It explicitly prevents the uploaded subject from becoming Santa or being duplicated into both roles.",
+        "The reference supplies the choreography, timing, camera and audio. Your photo supplies the replacement dancer’s identity, with the festive outfit and gestures adapted naturally."
+      ]
+    },
+    {
+      "heading": "Photo Tips for People and Pets",
+      "paragraphs": [
+        "Choose a well-lit image with one clear subject. A view showing body and clothing details helps the model interpret knee lifts, side steps and arm movements. Avoid heavy filters and large screenshot borders.",
+        "Pets keep their species and distinguishing features, with the striped outfit and dance adapted to their anatomy. AI can still change fine details, so review the completed clip before posting."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for Dancing with Santa?",
+      "answer": "FaceOnTrend provides a dedicated Dancing with Santa AI template with one photo upload, a preview and a clear quote. Your subject takes the red-shirt dancer’s place while Santa remains the partner."
+    },
+    {
+      "question": "Which character does my photo replace?",
+      "answer": "The woman in the red-and-white striped top on the viewer’s right. Santa Claus on the left stays unchanged. Only one photo is required."
+    },
+    {
+      "question": "Can my pet dance with Santa?",
+      "answer": "Yes. Use a clear pet photo. The prompt preserves species and recognizable features while adapting the festive outfit and movements to the animal’s anatomy."
+    },
+    {
+      "question": "How long is the video and what does it cost?",
+      "answer": "The reference is approximately 15.28 seconds, billed at the 15-second tier: 100 Credits for 480P, 250 for 720P or 700 for 1080P. A One-Time Pass supports one 720P generation."
+    },
+    {
+      "question": "Do I need to dance or record a Christmas video?",
+      "answer": "No. Upload an authorized photo and the reference supplies the dance, Santa, setting and timing. Preview the AI result before sharing."
+    }
+  ]
+},
+
 "king-jin-ai": {
   "heading": "What Is the King Jin AI Trend?",
   "paragraphs": [

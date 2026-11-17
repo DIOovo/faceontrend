@@ -20,3 +20,15 @@ test('sparse uploads retain exact Left Center Right mapping and exclude empty ro
  }
  for(const slots of [[],[0],[4],[1,1]])assert.throws(()=>nanoApiPromptForTemplate({id,wan3Prompt:t.prompt},slots));
 });
+test('Jingle Bell sparse roles use uploaded identities and new fictional dancers only',()=>{
+ const id='jingle-bell-brazil-dance-ai',t=getTemplate(id)!;
+ assert.equal(t.minPhotos,1);assert.equal(t.maxPhotos,3);assert.deepEqual(t.durationSeconds,[15]);
+ for(const slots of [[1],[2],[3],[1,3],[2,3],[1,2,3]]){
+  const p=nanoApiPromptForTemplate({id,wan3Prompt:t.prompt},slots)!;
+  const roles=['viewer-left dancer','center dancer','viewer-right dancer'];
+  slots.forEach((slot,i)=>assert.ok(p.includes(`@Image${i+1} is only the ${roles[slot-1]}`)));
+  roles.forEach((role,i)=>{if(!slots.includes(i+1))assert.ok(p.includes(`The ${role} is a new fictional AI dancer`));});
+  assert.match(p,/Never retain a reference-video person/);
+ }
+ for(const slots of [[],[4],[1,1]])assert.throws(()=>nanoApiPromptForTemplate({id,wan3Prompt:t.prompt},slots));
+});

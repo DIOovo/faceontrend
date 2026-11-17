@@ -35,6 +35,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "te-he-perdido-ai": { first: "Image 1 · Balcony", second: "Image 2 · Dance floor" },
   "pimpwalk-entrance-ai": { first: "Image 1 · Entering person", second: "Image 2 · Door holder" },
   "gangstas-paradise-ai": { first: "Lead performer", second: "Second performer" },
   "hey-boo-come-slide-with-me-ai": { first: "Left dancer", second: "Right dancer" },
@@ -56,6 +57,9 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "te-he-perdido-ai": "Both photos are required: Image 1 is the person behind the balcony railing; Image 2 is the featured person on the dance floor. Roles stay fixed across all cuts. The approximately 14.93-second portrait reference uses the 15-second tier.",
+  "never-let-her-pay-ai": "Upload one photo for the seated diner in the white jacket. The waiter and date are not upload targets. The 11.25-second 9:16 reference uses the 11-second pricing tier. Your subject stays in this role through the sponge reveal and kitchen scene.",
+  "dancing-with-santa-ai": "Upload one photo for the red-and-white-shirt dancer on the viewer’s right. Santa remains unchanged on the left. The reference is approximately 15.28 seconds in a 576×1026 portrait frame, using the 15-second pricing tier.",
   "king-jin-ai": "Upload one clear photo of the foreground star. Preserve the night-street entrance, lollipop gesture, blue corridor and skyline sequence. The supplied reference is about 10.04 seconds in a 16:9 container; pricing uses the 10-second tier. The three shows are examples, not duration options.",
   "pretend-drive-ai": "Upload one clear photo for the only performer. The subject mimes driving while crouching and gliding down the road, without a visible vehicle. The supplied reference is exactly 15 seconds in a 16:9 file with portrait content and sidebars. Display examples are cropped for viewing; the generation reference is unchanged.",
   "pimpwalk-entrance-ai": "Both photos are required. Image 1 replaces the entrant in blue stripes; Image 2 replaces the door holder in pink. The approximately 13.6-second 9:16 reference uses the 14-second pricing tier. Both shows are display examples of the same generation format.",
@@ -101,6 +105,7 @@ function templateUploadGuidance(template: (typeof generationTemplates)[number]):
   if (template.id === "drake-hotline-bling-ai") return "Upload two photos: Main position for the opening performer, Supporting position for the alternate performer. Roles stay consistent through the reference cuts. The approximately 18.04-second reference uses an 18-second, 16:9 tier at 480P / 720P / 1080P.";
   if (template.id === "no-scrubs-ai") return "Upload three photos in group-shot role order: Center, Left, Right. Keep each performer assigned to the same role across close-ups and group shots. The approximately 21.9-second reference uses the 22-second tier at 480P / 720P / 1080P.";
   if (template.id === "aint-you-my-gangsta-b-ai") return "Upload exactly two photos. Image 1 is the asker and Image 2 is the answerer. Choose Yes or No; each uses its own approximately 10.2-second reference. Output uses the 10-second tier at 480P / 720P / 1080P in 9:16.";
+  if (template.id === "jingle-bell-brazil-dance-ai") return "Upload 1–3 photos in the optional Left, Center and Right positions. At least one is required. Empty positions become new fictional AI dancers; no source people or duplicated uploaded subjects should appear. The approximately 15.07-second portrait reference uses the 15-second pricing tier.";
   if (template.id === "babydoll-dance-ai") return "Choose Duo for 1–2 photos or Group for 1–6 photos, then 10, 20 or 30 seconds at 480P / 720P / 1080P. Unfilled dancer positions become new fictional AI people; no original reference identities are retained.";
   if (template.id === "dito-ang-tingin-ai") return "Upload exactly two photos. Image 1 is the seated foreground lead; Image 2 is the partner who leans in behind them after the hand-cover reveal. The reference is approximately 14.19 seconds; generation uses the 14-second tier at 480P / 720P / 1080P in 9:16.";
   const min = template.minPhotos ?? 1;
@@ -192,6 +197,9 @@ export default async function TemplatePage({
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
   const examplePrefixes: Record<string, string> = {
+    "jingle-bell-brazil-dance-ai": "JingleBellBrazilDanceshow",
+    "te-he-perdido-ai": "TeHePerdidoshow",
+    "never-let-her-pay-ai": "NeverLetHerPayshow",
     "king-jin-ai": "KingJinAIshow",
     "pretend-drive-ai": "PretendDriveshow",
     "pimpwalk-entrance-ai": "PimpWalkEntranceshow",

@@ -2709,4 +2709,200 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 1
 },
+{
+  "id": "dancing-with-santa-ai",
+  "display": {
+    "order": 59,
+    "publishedAt": "2026-11-17T12:00:00+08:00",
+    "updatedAt": "2026-11-17T12:00:00+08:00",
+    "title": "Dancing with Santa AI",
+    "pageTitle": "Dancing with Santa AI Video Generator",
+    "seoTitle": "Dancing with Santa AI Video Generator | FaceOnTrend",
+    "seoDescription": "Dance with Santa from one photo. Replace the red-shirt dancer beside Santa in a festive room with lights and gifts. Create a 15-second Christmas AI video.",
+    "heroDescription": "Your photo joins Santa for a Christmas dance. Take the red-shirt dancer’s place, with the holiday lights, gifts and cheerful side-by-side routine.",
+    "shortTitle": "Santa Dance",
+    "category": "Christmas dance",
+    "description": "One photo replaces the red-shirt dancer while Santa stays as your festive dance partner.",
+    "collection": "Dance & music",
+    "tone": "rose",
+    "posterUrl": "/posters/dancing-with-santa-ai.webp",
+    "showFile": "DancingWithSantashow.mp4"
+  },
+  "title": {
+    "en": "Dancing with Santa",
+    "es": "Dancing with Santa",
+    "de": "Dancing with Santa",
+    "it": "Dancing with Santa"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Dancing with Santa video. @Image1 replaces only the woman wearing the red-and-white striped top and pale jeans on the viewer-right in @Video1. Keep this exact role assignment through every step and shot. Do not replace Santa Claus on the viewer-left, do not swap the roles and do not duplicate the uploaded subject as Santa. Preserve the uploaded subject’s recognizable face, hair, build and distinctive features while fitting the festive red-and-white striped outfit and dance role naturally. Never retain the original woman’s face or identity. Keep Santa’s red suit, white beard and partner choreography. Use @Video1 for the bouncy steps, knee lifts, arm gestures, swaying, timing, camera framing, audio and cozy Christmas room with lights, tree, gifts and wintry window. Keep both dancers coherent and visible throughout. For a pet, animal or fictional character, preserve species and natural anatomy, adapting the outfit and steps appropriately rather than forcing a human body. Do not add other cast, captions, logos or watermarks.",
+  "durationSeconds": [
+    15
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "15": "DancingWithSanta/DancingWithSantareference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "never-let-her-pay-ai",
+  "display": {
+    "order": 60,
+    "publishedAt": "2026-11-17T12:10:00+08:00",
+    "updatedAt": "2026-11-17T12:10:00+08:00",
+    "title": "Never Let Her Pay AI",
+    "pageTitle": "Never Let Her Pay AI Video Generator",
+    "seoTitle": "Never Let Her Pay AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create the Never Let Her Pay AI meme from one photo. Replace the white-jacket diner who reveals a sponge instead of paying, then heads to wash the dishes.",
+    "heroDescription": "“I got this.” Your photo plays the diner who stops the payment, reveals a dish sponge and ends up in the kitchen. One photo, one very different way to pay.",
+    "shortTitle": "Never Let Her Pay",
+    "category": "Sponge wallet comedy",
+    "description": "One photo becomes the white-jacket diner who pays for dinner with a dish sponge.",
+    "collection": "Comedy",
+    "tone": "amber",
+    "posterUrl": "/posters/never-let-her-pay-ai.webp",
+    "showFile": "NeverLetHerPayshow1.mp4"
+  },
+  "title": {
+    "en": "Never Let Her Pay",
+    "es": "Never Let Her Pay",
+    "de": "Never Let Her Pay",
+    "it": "Never Let Her Pay"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a Never Let Her Pay restaurant comedy using @Video1 for the exact shot sequence, camera framing, restaurant and kitchen scenery, supporting cast, action timing and audio. @Image1 replaces only the seated male diner wearing the white dinner jacket, holding the black pouch and reacting to the waiter in the reference. Do not replace the waiter, the date, her hand holding the payment card or any other supporting person. Keep the uploaded identity assigned only to the white-jacket diner throughout every close-up, table shot, pouch reveal and kitchen shot. Preserve the uploaded subject’s recognizable face, hair, features and build, adapting the white dinner jacket naturally. Never retain the original diner’s face or identity. Follow the sequence: stop the date from paying, confidently offer to pay, open the black pouch, reveal the yellow-and-green kitchen sponge instead of a card, show it to the waiter and move to the kitchen to wash dishes. Keep the sponge, pouch, plate and hand interactions coherent; the sponge is not money or a credit card. A pet, animal or fictional character retains its species and natural anatomy with adapted jacket and gestures. Do not duplicate the uploaded subject into supporting roles. Do not reproduce source captions or add new text, logos or watermarks.",
+  "durationSeconds": [
+    11
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "11": "NeverLetHerPay/NeverLetHerPayreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "te-he-perdido-ai",
+  "display": {
+    "order": 61,
+    "publishedAt": "2026-11-17T13:00:00+08:00",
+    "updatedAt": "2026-11-17T13:00:00+08:00",
+    "title": "Te He Perdido AI",
+    "pageTitle": "Te He Perdido AI Video Generator",
+    "seoTitle": "Te He Perdido AI Video Generator | FaceOnTrend",
+    "seoDescription": "Make a Te He Perdido AI video with two photos: one on the balcony, one in the dance-floor spotlight. Create the club reunion scene in a 15-second clip.",
+    "heroDescription": "Find your person in the crowd. Two photos become the watcher at the balcony rail and the person looking up from the dance-floor spotlight.",
+    "shortTitle": "Te He Perdido",
+    "category": "Balcony and spotlight",
+    "description": "Two photos take the balcony and dance-floor roles in a dramatic club reunion.",
+    "collection": "Cinematic",
+    "tone": "blue",
+    "posterUrl": "/posters/te-he-perdido-ai.webp",
+    "showFile": "TeHePerdidoshow1.mp4"
+  },
+  "title": {
+    "en": "Te He Perdido",
+    "es": "Te He Perdido",
+    "de": "Te He Perdido",
+    "it": "Te He Perdido"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Te He Perdido club encounter using @Video1 only for scene timing, camera positions and transitions, night-club lighting, crowd atmosphere and audio. @Image1 replaces only the featured person standing on the elevated balcony behind the metal railing, shown wearing a cap and black shirt in the reference. @Image2 replaces only the featured person on the dance floor, shown in the red-and-blue suit under the spotlight in the reference. Both uploaded subjects are required. Keep Image1 on the balcony and Image2 on the dance floor in every shot; never swap or merge their identities. Preserve the uploaded subjects’ own recognizable facial features, hairstyles, clothing and appearance, rather than copying source faces, outfits or character costumes. Follow the reference sequence: balcony reaction and railing shot, over-the-shoulder look toward the crowded blue-lit dance floor, spotlight reveal and upward look from the floor. Keep each identity coherent in wide shots and close-ups. Neither original featured person may remain. Background club guests remain supporting figures; never duplicate either uploaded subject into the crowd. A pet, animal or fictional character retains its species and natural anatomy, with posture and gestures adapted appropriately. Keep the balcony, railing and dance-floor positions coherent. Do not reproduce source captions or add new text, logos or watermarks.",
+  "durationSeconds": [
+    15
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "15": "TeHePerdido/TeHePerdidoreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 2,
+  "maxPhotos": 2
+},
+{
+  "id": "jingle-bell-brazil-dance-ai",
+  "display": {
+    "order": 62,
+    "publishedAt": "2026-11-17T13:30:00+08:00",
+    "updatedAt": "2026-11-17T13:30:00+08:00",
+    "title": "Jingle Bell Brazil Dance AI",
+    "pageTitle": "Jingle Bell Brazil Dance AI Video Generator",
+    "seoTitle": "Jingle Bell Brazil Dance AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Jingle Bell Brazil Dance AI video with 1–3 photos. Cast Left, Center and Right for the synchronized Christmas routine under blue lights.",
+    "heroDescription": "Bring your own crew to the blue-lit Christmas dance. Upload 1–3 photos for Left, Center and Right, then follow the Jingle Bell Brazil routine together.",
+    "shortTitle": "Jingle Bell Brazil",
+    "category": "Christmas funk dance",
+    "description": "Up to three photos become a synchronized Christmas dance crew under blue lights.",
+    "collection": "Dance & music",
+    "tone": "blue",
+    "posterUrl": "/posters/jingle-bell-brazil-dance-ai.webp",
+    "showFile": "JingleBellBrazilDanceshow1.mp4"
+  },
+  "title": {
+    "en": "Jingle Bell Brazil Dance",
+    "es": "Jingle Bell Brazil Dance",
+    "de": "Jingle Bell Brazil Dance",
+    "it": "Jingle Bell Brazil Dance"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a new Jingle Bell Brazil Christmas dance using @Video1 only for choreography, timing, audio, camera framing, blue LED lighting and festive scene. There are three dance positions: viewer-left, center and viewer-right. Uploaded images define only their explicitly assigned dancers. Preserve every uploaded subject’s recognizable face, hair, appearance, species and natural anatomy. Adapt festive Santa hats and clothing naturally, but do not copy the source dancers’ identities, black face masks or hidden faces. Show uploaded identities clearly. Any position without an uploaded photo must be occupied by a new fictional AI dancer unrelated to every source person and uploaded subject. Never retain a reference-video person, face, mask-covered source identity or likeness, even when only one or two photos are provided. Do not clone uploaded subjects into unfilled positions. Follow the still opening pose, synchronized arm crosses, chest taps, hand-to-mouth gestures and rhythmic bounces. Keep each identity and position stable throughout. A pet, animal or fictional character remains its own species, with anatomy-appropriate dance motions. Do not add extra dancers beyond the three positions, text, logos or watermarks.",
+  "durationSeconds": [
+    15
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "15": "JingleBellBrazilDance/JingleBellBrazilDancereference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 3
+},
 ];

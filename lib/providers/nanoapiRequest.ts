@@ -12,6 +12,14 @@ export function nanoApiPromptForTemplate(
   photoSlots: readonly number[],
 ): string | undefined {
   if (template.id === "aint-you-my-gangsta-b-ai" || template.id === "aint-you-my-gangsta-b-ai-no") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "jingle-bell-brazil-dance-ai") {
+    const roles=["viewer-left dancer","center dancer","viewer-right dancer"];
+    if(!photoSlots.length || photoSlots.length>3 || new Set(photoSlots).size!==photoSlots.length || photoSlots.some(slot=>!Number.isInteger(slot)||slot<1||slot>3)) throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    return `${template.wan3Prompt?.trim() ?? ""} ${photoSlots.map((slot,i)=>`@Image${i+1} is only the ${roles[slot-1]}.`).join(" ")} ${roles.filter((_,i)=>!photoSlots.includes(i+1)).map(role=>`The ${role} is a new fictional AI dancer, never the reference person or a duplicate of any uploaded subject.`).join(" ")}`;
+  }
+  if (template.id === "te-he-perdido-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "never-let-her-pay-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "dancing-with-santa-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "king-jin-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "pretend-drive-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "pimpwalk-entrance-ai") return template.wan3Prompt?.trim() || undefined;

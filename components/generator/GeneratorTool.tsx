@@ -94,7 +94,7 @@ export function GeneratorTool({
   const generatorRoot = useRef<HTMLElement>(null);
   const supportedAspects = (supportedAspectRatios ?? [aspectRatio]).map(id => ({ id, enabled: true }));
   const [file, setFile] = useState<File | null>(null);
-  const wassupTrio = templateId === "wassup-in-a-minute-ai-v5";
+  const wassupTrio = templateId === "wassup-in-a-minute-ai-v5" || templateId === "jingle-bell-brazil-dance-ai";
   const noScrubs = templateId === "no-scrubs-ai";
   const officeCar = templateId === "careless-whisper-car-ai" || templateId === "the-office-car-ai";
   const lockerRoom = templateId === "manchester-united-locker-room-ai";

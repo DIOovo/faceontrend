@@ -1,5 +1,15 @@
 // Generated from actual public images by scripts/update-poster-dimensions.mjs.
 const posterDimensions: Record<string, { width: number; height: number }> = {
+  "/posters/jingle-bell-brazil-dance-ai.webp": { width: 720, height: 1280 },
+  "/posters/jingle-bell-brazil-dance-ai-2.webp": { width: 720, height: 1280 },
+  "/posters/jingle-bell-brazil-dance-ai-3.webp": { width: 576, height: 1024 },
+  "/posters/te-he-perdido-ai.webp": { width: 480, height: 854 },
+  "/posters/te-he-perdido-ai-2.webp": { width: 576, height: 1028 },
+  "/posters/te-he-perdido-ai-3.webp": { width: 576, height: 1028 },
+  "/posters/never-let-her-pay-ai.webp": { width: 720, height: 1280 },
+  "/posters/never-let-her-pay-ai-2.webp": { width: 720, height: 1280 },
+  "/posters/never-let-her-pay-ai-3.webp": { width: 540, height: 964 },
+  "/posters/dancing-with-santa-ai.webp": { width: 576, height: 1026 },
   "/posters/king-jin-ai.webp": { width: 960, height: 540 },
   "/posters/king-jin-ai-2.webp": { width: 960, height: 540 },
   "/posters/king-jin-ai-3.webp": { width: 960, height: 540 },
