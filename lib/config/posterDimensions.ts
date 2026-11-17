@@ -1,5 +1,6 @@
 // Generated from actual public images by scripts/update-poster-dimensions.mjs.
 const posterDimensions: Record<string, { width: number; height: number }> = {
+  "/posters/lil-yachty-walkout-ai.webp": { width: 576, height: 914 },
   "/posters/jingle-bell-brazil-dance-ai.webp": { width: 720, height: 1280 },
   "/posters/jingle-bell-brazil-dance-ai-2.webp": { width: 720, height: 1280 },
   "/posters/jingle-bell-brazil-dance-ai-3.webp": { width: 576, height: 1024 },

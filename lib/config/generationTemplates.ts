@@ -2905,4 +2905,53 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 3
 },
+{
+  "id": "lil-yachty-walkout-ai",
+  "display": {
+    "order": 63,
+    "publishedAt": "2026-11-17T14:00:00+08:00",
+    "updatedAt": "2026-11-17T14:00:00+08:00",
+    "title": "Lil Yachty Walkout AI",
+    "pageTitle": "Lil Yachty Walkout AI Video Generator",
+    "seoTitle": "Lil Yachty Walkout AI Video Generator | FaceOnTrend",
+    "seoDescription": "Create a Lil Yachty Walkout AI video from one photo. Replace the white-clad lead in a festival stage entrance, mic raise and runway walk toward the crowd.",
+    "heroDescription": "Your photo takes the white-clad lead’s place. Walk out from backstage, raise the mic and stride down the festival runway with the crowd ahead.",
+    "shortTitle": "Lil Yachty",
+    "category": "Festival stage walkout",
+    "description": "One photo becomes the foreground performer making a confident festival stage walkout.",
+    "collection": "Cinematic",
+    "tone": "blue",
+    "posterUrl": "/posters/lil-yachty-walkout-ai.webp",
+    "showFile": "LilYachtyWalkoutshow.mp4"
+  },
+  "title": {
+    "en": "Lil Yachty Walkout",
+    "es": "Lil Yachty Walkout",
+    "de": "Lil Yachty Walkout",
+    "it": "Lil Yachty Walkout"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Create a Lil Yachty festival walkout video using @Video1 only for choreography, performance timing, cuts, camera movement, backstage curtains, stage runway, festival crowd and audio. @Image1 replaces only the foreground lead performer in the white shirt and pale ripped trousers, wearing a dark bucket hat in the reference. Do not replace the black-clad person following behind, crew members or audience. Keep the uploaded identity assigned to this lead throughout the backstage entrance, microphone raise, high-stepping runway walk and side or rear views facing the crowd. Preserve the uploaded subject’s recognizable face, hair, build, clothing and distinguishing features rather than inheriting the source lead’s face, identity, outfit graphics or hairstyle. Never retain the original lead’s likeness in any shot, and never copy the uploaded subject into the entourage or audience. Reproduce the confident pacing, rhythmic steps, arm gestures and microphone handling only as shown in the reference. Keep the performer coherent across camera angles and maintain natural stage perspective. A pet, animal or fictional character retains its species and natural anatomy, with performance gestures adapted appropriately rather than forcing a human body. Do not add extra lead performers, captions, logos or watermarks.",
+  "durationSeconds": [
+    24
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "9:16"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "24": "LilYachtyWalkout/LilYachtyWalkoutreference9x16.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
 ];

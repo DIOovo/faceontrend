@@ -100,6 +100,7 @@ const RESOLUTION_CREDIT_TIERS: Record<
     creditsByDuration?: Partial<Record<number, ResolutionCreditMap>>;
   }
 > = {
+  "lil-yachty-walkout-ai": { durationSeconds: [24], creditsByResolution: { "480P": 160, "720P": 400, "1080P": 1120 } },
   "jingle-bell-brazil-dance-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
   "te-he-perdido-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
   "never-let-her-pay-ai": { durationSeconds: [11], creditsByResolution: { "480P": 73, "720P": 183, "1080P": 513 } },

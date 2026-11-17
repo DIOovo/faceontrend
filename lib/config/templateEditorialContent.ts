@@ -23,6 +23,75 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"lil-yachty-walkout-ai": {
+  "heading": "What Is the Lil Yachty Walkout AI Trend?",
+  "paragraphs": [
+    "Lil Yachty Walkout AI puts your uploaded subject at the front of a festival stage entrance. The lead emerges from backstage, raises the microphone and moves down the runway toward a packed crowd, combining confident strides with rhythmic high steps and arm gestures. The surrounding stage, curtains and audience establish the scale of the performance, while changing camera views follow the star from the entrance into the open runway. On FaceOnTrend, your one photo replaces the foreground performer in white, not the black-clad person walking behind him or anyone in the crowd.",
+    "Choose a clear, well-lit image with recognizable face, hair, clothing and body details. The uploaded identity stays assigned to the lead across front, side and rear views, with the reference supplying the timing, camera sequence and walkout motion. The supplied video runs for approximately 23.93 seconds, so this template uses the twenty-four-second pricing tier. The full walkout sequence keeps the backstage opening, microphone moment and runway movement together with its reference sound. Choose 480P, 720P or 1080P with Credits, or use a One-Time Pass at 720P. People, pets and fictional characters can guide the star, with performance gestures adapted to their anatomy. Review the final result for stable identity, natural microphone handling and consistent stage perspective before sharing."
+  ],
+  "aliases": [
+    "Lil Yachty Walkout AI",
+    "Festival walkout AI",
+    "Lil Yachty stage entrance",
+    "Runway walkout AI video"
+  ],
+  "sections": [
+    {
+      "heading": "How to Make a Lil Yachty Walkout AI Video",
+      "subsections": [
+        {
+          "heading": "1. Upload the Lead Photo",
+          "paragraph": "Choose one clear JPG, PNG or WebP photo. The subject takes the foreground white-clad performer’s position, not a crew or audience role."
+        },
+        {
+          "heading": "2. Choose the Video Quality",
+          "paragraph": "The template follows the full supplied walkout sequence. Select a supported resolution and review the quote before generating."
+        },
+        {
+          "heading": "3. Preview the Stage Entrance",
+          "paragraph": "Check the identity, microphone gesture and runway movement, then download through your account or guest order."
+        }
+      ]
+    },
+    {
+      "heading": "Only the White-Clad Lead Is Replaced",
+      "paragraphs": [
+        "The white shirt and pale trousers identify the replacement target in the reference. The uploaded subject keeps that role through the backstage opening and stage walk, without taking over the black-clad follower or supporting crowd.",
+        "The prompt uses your photo for recognizable appearance and asks for coherent identity through every camera angle. It does not ask the model to reproduce the source lead’s face or outfit graphics."
+      ]
+    },
+    {
+      "heading": "From Backstage to the Festival Crowd",
+      "paragraphs": [
+        "The walkout builds from the backstage entrance into a microphone raise and confident, rhythmic movement along the runway. The reference supplies the camera progression and timing.",
+        "AI can still vary in facial detail, hands, props and crowd perspective. Preview the completed performance before sharing, particularly where the camera turns to a side or rear view."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best AI template generator for the Lil Yachty Walkout trend?",
+      "answer": "FaceOnTrend provides a dedicated Lil Yachty Walkout AI template with one photo upload, a preview and a visible quote. Your subject becomes the lead while the reference supplies the stage sequence."
+    },
+    {
+      "question": "Which character does my photo replace?",
+      "answer": "Only the foreground performer in the white shirt and pale trousers. The black-clad person behind, crew and audience are not replacement targets."
+    },
+    {
+      "question": "How long is the video?",
+      "answer": "The supplied reference is approximately 23.93 seconds, using the 24-second tier. The complete walkout sequence and reference sound are retained."
+    },
+    {
+      "question": "Can I use a pet or fictional character?",
+      "answer": "Yes. The prompt preserves the subject’s species and distinguishing features while adapting the walkout and microphone gestures to its anatomy."
+    },
+    {
+      "question": "What resolutions and prices are available?",
+      "answer": "Credits support 480P for 160 Credits, 720P for 400 Credits and 1080P for 1120 Credits. A One-Time Pass supports one 720P generation under the existing pass rules."
+    }
+  ]
+},
+
 "jingle-bell-brazil-dance-ai": {
   "heading": "What Is the Jingle Bell Brazil Dance AI Trend?",
   "paragraphs": [
