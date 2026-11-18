@@ -212,6 +212,7 @@ export function GeneratorTool({
     let alive=true,timer:ReturnType<typeof setTimeout>|undefined,attempt=0;
     queueMicrotask(() => {
     if (!alive) return;
+    setPaymentMode("one_time");
     setPaymentPending(true);
     try {
       const saved = JSON.parse(sessionStorage.getItem(`faceontrend:checkout:${orderId}`) ?? "null");
