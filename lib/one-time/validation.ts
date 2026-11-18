@@ -1,7 +1,12 @@
+import { createHash } from "node:crypto";
 import { isAspectRatio } from "../config/aspectRatios.ts";
 import { getTemplate, requiresReferenceVideo } from "../config/video.ts";
 import { MAX_GUEST_UPLOAD_BYTES } from "./uploadLimits.ts";
 export { MAX_GUEST_UPLOAD_BYTES, MAX_GUEST_REQUEST_BYTES } from "./uploadLimits.ts";
+
+export function paidUploadRateKey(sessionHash: string): string {
+  return createHash("sha256").update(`paid-upload:${sessionHash}`).digest("hex");
+}
 
 // Shared by checkout and paid upload. Homepage visibility is not purchase readiness.
 export function requireOneTimeTemplate(templateId: string, duration: number, resolution: string, aspectRatio: string) {

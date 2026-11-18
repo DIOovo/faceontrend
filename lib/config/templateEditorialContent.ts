@@ -23,6 +23,84 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+"skibidi-babidi-boo-freestyle-ai": {
+  "heading": "What Is the Skibidi Babidi Boo Freestyle AI Trend?",
+  "paragraphs": [
+    "The Skibidi Babidi Boo Freestyle trend turns an expressive recording-booth performance into a one-photo remix. The silver microphone and dark booth frame the performer as the rhythm moves between close-up expressions and hand gestures. The joke comes from the commitment of the delivery: a held expression can do as much as the fast hand movements. You may see the same freestyle called Hibidi Skibidi or Skibidi Babidi Boo AI. On this page, both names refer to the recording booth scene in the preview.",
+    "Pick a clear photo with one visible face. The reference drives the rap timing, camera and gestures. Your photo defines the solo performer in the 30-second horizontal generation. A sharp photo with an unobstructed mouth and eyes gives the model a clearer starting point for the performance. Watch the show clip to see the pacing before you generate. You can check your preferred resolution and its price on the page, then preview the mouth movements and gestures before sharing the finished video."
+  ],
+  "aliases": [
+    "Hibidi Skibidi AI",
+    "Skibidi Babidi Boo AI",
+    "Studio rap freestyle"
+  ],
+  "faqs": [
+    {
+      "question": "What photo should I use for Skibidi Babidi Boo Freestyle?",
+      "answer": "Choose a clear, well-lit JPG, PNG or WebP photo of one subject. Keep the subject’s face visible and free from heavy shadows."
+    },
+    {
+      "question": "What video settings are available?",
+      "answer": "The template uses the 30-second 16:9 tier. Choose 480P, 720P or 1080P with Credits. A One-Time Pass covers 720P."
+    },
+    {
+      "question": "How do I make and download the video?",
+      "answer": "Upload your photo, choose your generation option and preview the result. Download it from My Videos or your guest order once it is ready."
+    }
+  ]
+},
+"gta-5-goodbye-ai": {
+  "heading": "What Is the GTA 5 Goodbye AI Trend?",
+  "paragraphs": [
+    "The GTA 5 Goodbye trend stages a farewell to Los Santos on a pier at sunset. A departing guest shares a few final moments with the three game characters before leaving in a pink sports car. The scene moves from a wide shot with the cast together to tighter views of the farewell, a parting gift and the drive along the beach. The close-up is where the face in your photo has the most room to read. The rest of the scene puts that reaction in context.",
+    "Upload one clear photo for the guest on the far right of the opening group shot. That assignment follows the guest through the handshake, close-up and drive away. The three other roles stay with the existing cast in the reference. For a clearer result, use a well-lit portrait of one person with the face in focus. The picture can have its own background because the uploaded reference supplies the pier and car sequence. Watch the demo to see the role you’ll take, then check your result through the switch from the group shot to the close-up. The generation uses a 30-second horizontal frame."
+  ],
+  "aliases": [
+    "Goodbye Los Santos",
+    "GTA 5 farewell",
+    "Sunset pier farewell"
+  ],
+  "faqs": [
+    {
+      "question": "What photo should I use for GTA 5 Goodbye?",
+      "answer": "Choose a clear, well-lit JPG, PNG or WebP photo of one subject. It goes in the departing guest’s role at the far right of the opening group shot."
+    },
+    {
+      "question": "What video settings are available?",
+      "answer": "The template uses the 30-second 16:9 tier. Choose 480P, 720P or 1080P with Credits. A One-Time Pass covers 720P."
+    },
+    {
+      "question": "How do I make and download the video?",
+      "answer": "Upload your photo, choose your generation option and preview the result. Download it from My Videos or your guest order once it is ready."
+    }
+  ]
+},
+"james-bond-reveal-ai": {
+  "heading": "What Is the James Bond Reveal AI Trend?",
+  "paragraphs": [
+    "The James Bond Reveal AI trend takes its look from a spy teaser. A nearly black frame gives way to a tuxedo and a close-up, with a narrow pool of warm light revealing the lead a little at a time. The gradual change is the center of the scene. It gives the viewer a moment to find the silhouette before the light reaches the face. The FaceOnTrend version uses your photo for the lead and follows the lighting and pacing of the supplied reference. It works as a short dramatic intro or a playful reveal for someone who likes spy films.",
+    "A sharp, well-lit photo from the shoulders up gives the model enough detail to keep the face recognizable in shadow. The horizontal reference supplies the reveal sequence and pacing for the 26-second tier. Use a portrait with little motion blur and leave some room around the hair and shoulders. The template styles the subject in a tuxedo, so you can start with a photo taken in everyday clothes. Preview the clip to see how the face reads as the light changes, then download the version you want to keep."
+  ],
+  "aliases": [
+    "New James Bond Reveal",
+    "007 reveal",
+    "Secret agent reveal AI"
+  ],
+  "faqs": [
+    {
+      "question": "What photo should I use for James Bond Reveal?",
+      "answer": "Choose a clear, well-lit JPG, PNG or WebP photo of one subject. Keep the subject’s face visible and free from heavy shadows."
+    },
+    {
+      "question": "What video settings are available?",
+      "answer": "The template uses the 26-second 16:9 tier. Choose 480P, 720P or 1080P with Credits. A One-Time Pass covers 720P."
+    },
+    {
+      "question": "How do I make and download the video?",
+      "answer": "Upload your photo, choose your generation option and preview the result. Download it from My Videos or your guest order once it is ready."
+    }
+  ]
+},
 "lil-yachty-walkout-ai": {
   "heading": "What Is the Lil Yachty Walkout AI Trend?",
   "paragraphs": [

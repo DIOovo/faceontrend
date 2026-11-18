@@ -2954,4 +2954,151 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "minPhotos": 1,
   "maxPhotos": 1
 },
+{
+  "id": "skibidi-babidi-boo-freestyle-ai",
+  "display": {
+    "order": 64,
+    "publishedAt": "2026-11-18T11:34:10+08:00",
+    "updatedAt": "2026-11-18T11:34:10+08:00",
+    "title": "Skibidi Babidi Boo Freestyle AI",
+    "pageTitle": "Skibidi Babidi Boo Freestyle AI Video Generator",
+    "seoTitle": "Skibidi Babidi Boo Freestyle AI Generator | FaceOnTrend",
+    "seoDescription": "Make a Skibidi Babidi Boo Freestyle AI video from one photo. Take the studio mic and perform the Hibidi Skibidi rap in a 30-second clip.",
+    "heroDescription": "Take the mic for the Hibidi Skibidi freestyle. Your photo becomes the studio performer, from the exaggerated expressions to the beat-matched hand gestures.",
+    "shortTitle": "Skibidi Babidi Boo Freestyle",
+    "category": "Studio freestyle",
+    "description": "One photo takes the studio mic for the Skibidi Babidi Boo freestyle.",
+    "collection": "Dance & music",
+    "tone": "cyan",
+    "posterUrl": "/posters/skibidi-babidi-boo-freestyle-ai.webp",
+    "showFile": "SkibidiBabidiBooshow.mp4"
+  },
+  "title": {
+    "en": "Skibidi Babidi Boo Freestyle",
+    "es": "Skibidi Babidi Boo Freestyle",
+    "de": "Skibidi Babidi Boo Freestyle",
+    "it": "Skibidi Babidi Boo Freestyle"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Use @Video1 for the studio microphone, booth lighting, camera framing, original sound and performance timing. @Image1 replaces the single teal-shirted performer throughout the freestyle. Preserve the uploaded subject’s recognizable facial features, hair, outfit and proportions. Follow the visible mouth rhythm, expressive cheeks, temple taps and hand gestures, adapting them to the uploaded subject. Keep the same identity through close-ups and head turns. Leave the microphone and booth in place. Do not add extra performers, captions or watermarks. If the subject is a pet or fictional character, preserve its species and anatomy and adapt the gestures naturally.",
+  "durationSeconds": [
+    30
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "30": "SkibidiBabidiBoo/SkibidiBabidiBooreference-30s.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "gta-5-goodbye-ai",
+  "display": {
+    "order": 65,
+    "publishedAt": "2026-11-18T11:34:10+08:00",
+    "updatedAt": "2026-11-18T11:34:10+08:00",
+    "title": "GTA 5 Goodbye AI",
+    "pageTitle": "GTA 5 Goodbye AI Video Generator",
+    "seoTitle": "GTA 5 Goodbye AI Video Generator | FaceOnTrend",
+    "seoDescription": "Make a GTA 5 Goodbye AI video from one photo. Take the departing character’s role on the sunset pier while the three GTA 5 leads stay in place.",
+    "heroDescription": "Step onto the sunset pier for a farewell to Los Santos. Your photo takes the place of the departing character at the far right of the opening group shot.",
+    "shortTitle": "GTA 5 Goodbye",
+    "category": "Sunset pier farewell",
+    "description": "One photo takes the departing role in a golden-hour farewell on the pier.",
+    "collection": "Cinematic",
+    "tone": "amber",
+    "posterUrl": "/posters/gta-5-goodbye-ai.webp",
+    "showFile": "GTA5Goodbyeshow.mp4"
+  },
+  "title": {
+    "en": "GTA 5 Goodbye",
+    "es": "GTA 5 Goodbye",
+    "de": "GTA 5 Goodbye",
+    "it": "GTA 5 Goodbye"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Edit only the departing young guest in the user-supplied @Video1. Identify him as the person on the far right of the opening group shot, with dark hair, a teal shirt and tan trousers. @Image1 replaces this same person through the handshakes, gift exchange, emotional close-up and sports-car departure, even when his screen position changes. Preserve the three other figures in the supplied footage as background cast, in their existing roles and positions. Never apply the uploaded identity to those figures. Use the photo for the guest’s recognizable face, hair, outfit and proportions. Keep the pier, car, warm lighting, audio and editorial timing coherent. Do not add titles or watermarks. If the uploaded subject is a pet or fictional character, keep its species and anatomy and adapt the farewell actions naturally.",
+  "durationSeconds": [
+    30
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "30": "GTA5Goodbye/GTA5Goodbyereference-30s-16x9.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
+{
+  "id": "james-bond-reveal-ai",
+  "display": {
+    "order": 66,
+    "publishedAt": "2026-11-18T11:34:10+08:00",
+    "updatedAt": "2026-11-18T11:34:10+08:00",
+    "title": "James Bond Reveal AI",
+    "pageTitle": "James Bond Reveal AI Video Generator",
+    "seoTitle": "James Bond Reveal AI Video Generator | FaceOnTrend",
+    "seoDescription": "Make a James Bond Reveal AI video from one photo. Put your subject in a black tuxedo for a shadowy 007-style reveal with dramatic side lighting.",
+    "heroDescription": "A single light finds your subject in a dark frame. Upload one photo for a tuxedo reveal that builds to a sharp, half-lit close-up.",
+    "shortTitle": "James Bond Reveal",
+    "category": "Secret agent reveal",
+    "description": "One portrait becomes the lead of a tuxedo reveal under a narrow beam of light.",
+    "collection": "Cinematic",
+    "tone": "slate",
+    "posterUrl": "/posters/james-bond-reveal-ai.webp",
+    "showFile": "NewJamesBondRevealshow.mp4"
+  },
+  "title": {
+    "en": "James Bond Reveal",
+    "es": "James Bond Reveal",
+    "de": "James Bond Reveal",
+    "it": "James Bond Reveal"
+  },
+  "model": "wan3.0-video",
+  "provider": "nanoapi",
+  "prompt": "Use @Video1 for the dark opening, sparse sound, tuxedo styling, reveal timing and high-contrast camera framing. @Image1 is the only identity for the featured agent. Fit the uploaded subject into a black tuxedo, white shirt and bow tie while preserving recognizable face, hairstyle and natural proportions. Build from near darkness into the reference’s warm sidelight and hold the calm close-up. Keep the emphasis on the face, silhouette and shifting light. Do not copy the source performer’s identity or add announcement text, logos or watermarks. For a pet or fictional character, preserve its species and anatomy and adapt the tuxedo and pose to fit.",
+  "durationSeconds": [
+    26
+  ],
+  "resolutions": [
+    "480P",
+    "720P",
+    "1080P"
+  ],
+  "aspectRatios": [
+    "16:9"
+  ],
+  "audio": true,
+  "promptExtend": false,
+  "referenceByDuration": {
+    "26": "NewJamesBondReveal/NewJamesBondRevealreference.mp4"
+  },
+  "trustedReferenceUrlPrefixes": [],
+  "generationMode": "reference-edit",
+  "minPhotos": 1,
+  "maxPhotos": 1
+},
 ];

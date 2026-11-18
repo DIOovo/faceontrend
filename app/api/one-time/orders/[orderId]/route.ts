@@ -75,9 +75,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ord
     const code = error instanceof Error ? error.message : "INTERNAL_ERROR";
     const status = ["INVALID_TRANSPORT","TRANSPORT_NOT_SUPPORTED","INVALID_CAPTION","CAPTION_NOT_SUPPORTED","INVALID_EMAIL","NO_FILE","NO_CONSENT","BAD_FILE_TYPE","NOT_ENOUGH_PHOTOS","TOO_MANY_PHOTOS","PHOTO_SLOT_UNSUPPORTED","UPLOAD_REQUIRED","IMAGE_NOT_ALLOWED","PROMPT_NOT_ALLOWED"].includes(code) ? 400
       : code === "FILE_TOO_LARGE" ? 413
+      : code === "RATE_LIMITED" ? 429
       : code.startsWith("SEEAPI_") || ["PAYMENT_NOT_CONFIRMED","ENTITLEMENT_NOT_AVAILABLE","TEMPLATE_NOT_READY","ENTITLEMENT_EXPIRED","PROVIDER_SPEC_NOT_SUPPORTED"].includes(code) ? 409
-        : ["GENERATION_TEMPORARILY_UNAVAILABLE","MODERATION_UNAVAILABLE","PROMPT_REVIEW_REQUIRED","VIDEO_PROVIDER_NOT_CONFIGURED","GENERATION_STATE_UNCERTAIN"].includes(code) ? 503
+        : ["GENERATION_TEMPORARILY_UNAVAILABLE","MODERATION_UNAVAILABLE","PROMPT_REVIEW_REQUIRED","VIDEO_PROVIDER_NOT_CONFIGURED","GENERATION_STATE_UNCERTAIN","REFERENCE_UNAVAILABLE"].includes(code) ? 503
           : 500;
-    return privateNoStoreJson({ error: code }, { status });
+    const safeCode = /^[A-Z][A-Z0-9_]{2,79}$/.test(code) ? code : "INTERNAL_ERROR";
+    console.warn("one_time_submission_failed", { orderId, templateId: result.order.templateId, code: safeCode, status });
+    return privateNoStoreJson({ error: safeCode }, { status });
   }
 }

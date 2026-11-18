@@ -18,6 +18,7 @@ export function nanoApiPromptForTemplate(
     return `${template.wan3Prompt?.trim() ?? ""} ${photoSlots.map((slot,i)=>`@Image${i+1} is only the ${roles[slot-1]}.`).join(" ")} ${roles.filter((_,i)=>!photoSlots.includes(i+1)).map(role=>`The ${role} is a new fictional AI dancer, never the reference person or a duplicate of any uploaded subject.`).join(" ")}`;
   }
   if (template.id === "te-he-perdido-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "skibidi-babidi-boo-freestyle-ai" || template.id === "gta-5-goodbye-ai" || template.id === "james-bond-reveal-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "lil-yachty-walkout-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "never-let-her-pay-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "dancing-with-santa-ai") return template.wan3Prompt?.trim() || undefined;

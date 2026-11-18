@@ -57,6 +57,7 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "gta-5-goodbye-ai": "Upload one photo for the person on the far right in the opening group shot. The other three GTA 5 characters keep their roles.",
   "lil-yachty-walkout-ai": "Upload one photo for the foreground white-clad lead, not the black-clad person behind. The supplied reference is approximately 23.93 seconds; pricing uses the 24-second tier.",
   "te-he-perdido-ai": "Both photos are required: Image 1 is the person behind the balcony railing; Image 2 is the featured person on the dance floor. Roles stay fixed across all cuts. The approximately 14.93-second portrait reference uses the 15-second tier.",
   "never-let-her-pay-ai": "Upload one photo for the seated diner in the white jacket. The waiter and date are not upload targets. The 11.25-second 9:16 reference uses the 11-second pricing tier. Your subject stays in this role through the sponge reveal and kitchen scene.",

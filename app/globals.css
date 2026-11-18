@@ -253,7 +253,7 @@ svg { flex-shrink: 0; }
   .site-header { min-height: 76px; padding: 0 22px; gap: 12px; }
   .wordmark { font-size: 15px; }
   .wordmark-symbol { height: 30px; width: 30px; margin-right: 8px; }
-  .header-nav { gap: 16px; }
+  .header-nav { flex-wrap: wrap; justify-content: flex-end; gap: 8px 16px; }
   .header-link--browse { display: none; }
   .account-link { padding: 10px; font-size: 11px; gap: 8px; }
   .header-link { font-size: 12px; }
@@ -546,7 +546,7 @@ body:has(.home-shell--paper) { background: #eae9e4; }
 @media (max-width: 767px) {
   .home-shell--paper .site-header { position: relative; display: block; padding-top: 20px; padding-bottom: 10px; }
   .home-shell--paper .wordmark { width: fit-content; max-width: calc(100% - 106px); }
-  .home-shell--paper .header-nav { display: flex; justify-content: space-between; gap: 20px; width: 100%; margin-top: 14px; }
+  .home-shell--paper .header-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; width: 100%; margin-top: 14px; }
   .home-shell--paper .header-link { white-space: nowrap; padding: 8px 0; font-size: 12px; line-height: 1.5; }
   .home-shell--paper .account-link { position: absolute; right: 22px; top: 15px; white-space: nowrap; font-size: 11px; line-height: 1.5; padding: 10px 12px; }
   .home-shell--paper .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 44px; padding-bottom: 40px; }

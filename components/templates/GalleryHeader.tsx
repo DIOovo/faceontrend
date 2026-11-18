@@ -1,3 +1,4 @@
+import { CreditsBadge } from "@/components/auth/CreditsBadge";
 import { OneTimePassBadge } from "@/components/auth/OneTimePassBadge";
 import Link from "next/link";
 import { ArrowUpRight, Layers2 } from "lucide-react";
@@ -13,7 +14,9 @@ export function GalleryHeader() {
         <Link className="header-link header-link--browse" href="/#templates">Explore templates</Link>
         <Link className="header-link" href="/templates">All AI video templates</Link>
         <Link className="header-link" href="/pricing">Pricing</Link>
-        <OneTimePassBadge/><Link className="account-link" href="/account">My account <ArrowUpRight size={15} /></Link>
+        <CreditsBadge lang="en" />
+        <OneTimePassBadge />
+        <Link className="account-link" href="/account">My account <ArrowUpRight size={15} /></Link>
       </nav>
     </header>
   );

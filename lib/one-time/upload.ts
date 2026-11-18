@@ -1,7 +1,7 @@
 import { parseSpeedTransport, withSpeedTransport } from "../generation/speedTransport";
 import { parseFishCaption, withFishCaption } from "../generation/fishCaption";
 import crypto from "node:crypto";
-import { requireGuestModeration, validateGuestFiles } from "./validation";
+import { paidUploadRateKey, requireGuestModeration, validateGuestFiles } from "./validation";
 import { getOwnedOneTimeOrder, consumeAnonymousUploadLimit } from "./store";
 import { runNsfwDetection } from "../moderation/falNsfw";
 import { sniffImageContentType } from "../moderation/adminTest";
@@ -39,7 +39,7 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   ) {
     throw new Error("PHOTO_SLOT_UNSUPPORTED");
   }
-  if (!(await consumeAnonymousUploadLimit(`paid-upload:${sessionHash}`))) throw new Error("RATE_LIMITED");
+  if (!(await consumeAnonymousUploadLimit(paidUploadRateKey(sessionHash)))) throw new Error("RATE_LIMITED");
   const photos = await Promise.all(files.map(async (file) => {
     const data = Buffer.from(await file.arrayBuffer());
     const contentType = sniffImageContentType(data);

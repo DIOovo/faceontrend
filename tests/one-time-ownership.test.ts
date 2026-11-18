@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {attachBrowserOrdersSql,ownsOneTimeOrder,availablePassSql} from '../lib/one-time/ownership.ts';
+import {paidUploadRateKey} from '../lib/one-time/validation.ts';
 test('account ownership takes precedence over a shared browser; guests require exact session proof',()=>{
  assert.equal(ownsOneTimeOrder({ownerUserId:'a',sessionHash:'s'},'a',null),true);
  assert.equal(ownsOneTimeOrder({ownerUserId:'a',sessionHash:'s'},'b','s'),false);
@@ -38,4 +39,21 @@ test('real claim RPC reserves separate passes idempotently without touching acco
  const remaining=await db.query<{n:number}>(`select count(*)::int n from faceontrend.one_time_orders where owner_user_id='pass-owner' and ${availablePassSql()}`);assert.equal(remaining.rows[0].n,1);
  const jobs=await db.query<{purchase_mode:string;credits_charged:number;user_id:string|null}>('select purchase_mode,credits_charged,user_id from faceontrend.generation_jobs');assert.deepEqual(jobs.rows,[{purchase_mode:'one_time',credits_charged:0,user_id:null}]);
  }finally{await db.close();}
+});
+
+test('paid uploads use a valid database rate key and still enforce the request limit', async () => {
+  const db = new PGlite();
+  try {
+    await db.exec(await readFile(new URL('../neon/migrations/0001_faceontrend.sql', import.meta.url), 'utf8'));
+    const sessionHash = 'a'.repeat(64);
+    const sql = 'select faceontrend.consume_one_time_upload_limit($1, 5, 3600) as allowed';
+    await assert.rejects(db.query(sql, [`paid-upload:${sessionHash}`]), /INVALID_RATE_LIMIT_INPUT/);
+    const key = paidUploadRateKey(sessionHash);
+    for (let attempt = 1; attempt <= 6; attempt++) {
+      const result = await db.query<{ allowed: boolean }>(sql, [key]);
+      assert.equal(result.rows[0].allowed, attempt <= 5);
+    }
+  } finally {
+    await db.close();
+  }
 });

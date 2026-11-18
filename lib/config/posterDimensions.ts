@@ -1,5 +1,8 @@
 // Generated from actual public images by scripts/update-poster-dimensions.mjs.
 const posterDimensions: Record<string, { width: number; height: number }> = {
+  "/posters/skibidi-babidi-boo-freestyle-ai.webp": { width: 640, height: 360 },
+  "/posters/gta-5-goodbye-ai.webp": { width: 576, height: 492 },
+  "/posters/james-bond-reveal-ai.webp": { width: 640, height: 360 },
   "/posters/lil-yachty-walkout-ai.webp": { width: 576, height: 914 },
   "/posters/jingle-bell-brazil-dance-ai.webp": { width: 720, height: 1280 },
   "/posters/jingle-bell-brazil-dance-ai-2.webp": { width: 720, height: 1280 },

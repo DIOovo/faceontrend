@@ -6,6 +6,8 @@ export function submissionFailure(code?: string) {
   if (code === "INVALID_CAPTION") return "Enter a subject of up to 40 letters, numbers, spaces, hyphens or apostrophes and choose he or she.";
   if (code === "INVALID_EMAIL") return "Enter a valid email address.";
   if (code === "FILE_TOO_LARGE") return "Choose smaller photos. The combined upload must be 4 MiB or less.";
+  if (code === "BAD_FILE_TYPE") return "Choose a JPG, PNG or WebP photo that opens correctly on your device.";
+  if (code === "REFERENCE_UNAVAILABLE") return "This template’s reference video is temporarily unavailable. Your pass remains available.";
   if (["NOT_ENOUGH_PHOTOS", "NO_FILE", "UPLOAD_REQUIRED"].includes(code ?? "")) return "Choose the required photos in subject order, then submit again.";
   if (code === "RATE_LIMITED") return "Too many upload attempts. Wait a while before trying again. Your pass is still available.";
   if (["IMAGE_NOT_ALLOWED", "PROMPT_NOT_ALLOWED", "MODERATION_UNAVAILABLE"].includes(code ?? "")) return "The safety check could not approve these photos. No generation was started. Choose authorized photos or try again later; your pass remains available.";

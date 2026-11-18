@@ -14,9 +14,9 @@ import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } fr
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 63);
+  assert.equal(generationTemplates.length, 66);
   assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
-  assert.equal(templateCatalog.length, 62);
+  assert.equal(templateCatalog.length, 65);
   for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -50,6 +50,9 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
+    ["skibidi-babidi-boo-freestyle-ai", "Skibidi Babidi Boo Freestyle AI Generator | FaceOnTrend"],
+    ["gta-5-goodbye-ai", "GTA 5 Goodbye AI Video Generator | FaceOnTrend"],
+    ["james-bond-reveal-ai", "James Bond Reveal AI Video Generator | FaceOnTrend"],
     ["lil-yachty-walkout-ai", "Lil Yachty Walkout AI Video Generator | FaceOnTrend"],
     ["jingle-bell-brazil-dance-ai", "Jingle Bell Brazil Dance AI Video Generator | FaceOnTrend"],
     ["te-he-perdido-ai", "Te He Perdido AI Video Generator | FaceOnTrend"],
@@ -114,7 +117,7 @@ test("all public template pages expose distinct SEO copy", () => {
     ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
     ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
   ]);
-  assert.equal(templateCatalog.length, 62);
+  assert.equal(templateCatalog.length, 65);
   assert.equal(new Set(templateCatalog.map(template => template.seoTitle)).size, templateCatalog.length);
   for (const template of templateCatalog) {
     assert.ok(template.seoTitle.length <= 60, `${template.slug} exceeds the 60-character title limit`);
