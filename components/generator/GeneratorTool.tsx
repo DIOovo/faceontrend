@@ -1,4 +1,6 @@
 "use client";
+import { useRouter } from "next/navigation";
+import { loadCreationDraft, saveCreationDraft, clearCreationDraft } from "@/lib/client/creationDraft";
 import { useOneTimePasses, refreshOneTimePasses } from "@/lib/client/useOneTimePasses";
 import { OneTimeClaim } from "@/components/one-time/OneTimeClaim";
 import { submissionFailure } from "@/lib/one-time/claimState";
@@ -7,7 +9,7 @@ import { SpeedTransportOptions } from "@/components/generator/SpeedTransportOpti
 import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { createClientRequestId } from "@/lib/client/requestId";
 import { MobileGeneratorBar } from "./MobileGeneratorBar";
-import { savePhotoDraft, loadPhotoDraft } from "@/lib/one-time/photoDraft";
+import { savePhotoDraft, loadPhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
 import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
@@ -16,7 +18,7 @@ import { NO_SCRUBS_PHOTO_ROLES } from "@/lib/config/noScrubsPhotoRoles";
 import { HUSBAND_PHOTO_ROLES } from "@/lib/config/husbandPhotoRoles";
 import { TINY_DESK_PHOTO_ROLES } from "@/lib/config/tinyDeskPhotoRoles";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { RolePhotoUploads } from "./RolePhotoUploads";
@@ -61,6 +63,8 @@ export function GeneratorTool({
   oneTimePrice,
   oneTimeDuration,
   creditPackReference,
+  examplePreview,
+  uploadGuide,
   onBusyChange,
 }: {
   lang: Lang;
@@ -92,11 +96,19 @@ export function GeneratorTool({
   oneTimePrice?: { amountCents: number; currency: string };
   /** Server-computed credit-pack reference for the USD equivalence estimate. */
   creditPackReference?: { packLabel: string; priceUsd: number; packCredits: number };
+  examplePreview?: ReactNode;
+  uploadGuide?: ReactNode;
   onBusyChange?: (busy: boolean) => void;
 }) {
   const t = getDict(lang);
+  const router = useRouter();
   const generatorRoot = useRef<HTMLElement>(null);
+  const skipDraftSave = useRef(false);
   const supportedAspects = (supportedAspectRatios ?? [aspectRatio]).map(id => ({ id, enabled: true }));
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftNotice, setDraftNotice] = useState("");
+  const [paymentMode, setPaymentMode] = useState<"credits" | "one_time">("credits");
+  const [authState, setAuthState] = useState<"loading" | "in" | "out" | "error">("loading");
   const [file, setFile] = useState<File | null>(null);
   const wassupTrio = templateId === "wassup-in-a-minute-ai-v5" || templateId === "jingle-bell-brazil-dance-ai";
   const noScrubs = templateId === "no-scrubs-ai";
@@ -152,6 +164,48 @@ export function GeneratorTool({
     : null;
   const storagePrefix = `faceontrend:${templateId}`;
 
+  const roleBased = wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs;
+  useEffect(() => {
+    let alive = true;
+    if (new URLSearchParams(window.location.search).has("one_time_order")) {
+      queueMicrotask(() => { if (alive) setDraftReady(true); });
+    } else void loadCreationDraft(templateId).then(draft => {
+      if (!alive) return;
+      if (draft) {
+        if (roleBased) setRoleFiles(draft.files);
+        else { if (draft.files[0]) { setFile(draft.files[0]); setFileUrl(URL.createObjectURL(draft.files[0])); } if (draft.files[1]) { setFile2(draft.files[1]); setFileUrl2(URL.createObjectURL(draft.files[1])); } setAdditionalFiles(draft.files.slice(2).filter((f): f is File => Boolean(f))); }
+        if (durationOptions.includes(draft.duration)) setSelectedDuration(draft.duration);
+        if (resolutionOptions.includes(draft.resolution as ResolutionId)) setSelectedResolution(draft.resolution as ResolutionId);
+        if (supportedAspects.some(a => a.id === draft.aspect)) setAspect(draft.aspect as AspectRatio);
+        setPaymentMode(draft.mode === "one_time" ? "one_time" : "credits");
+        if (draft.speedTransport) setSpeedTransport(draft.speedTransport as SpeedTransport);
+        setDraftNotice("Your photos and settings were restored on this device.");
+      }
+      setDraftReady(true);
+    });
+    return () => { alive = false; };
+    // The generator is keyed by template/version; restore once before saving edits.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [templateId]);
+  useEffect(() => {
+    if (!draftReady) return;
+    if (skipDraftSave.current) { skipDraftSave.current = false; return; }
+    void saveCreationDraft({ templateId, files: roleBased ? roleFiles : [file, file2, ...additionalFiles], duration: selectedDuration, resolution: selectedResolution, aspect, mode: paymentMode, speedTransport, savedAt: Date.now() }).then(saved => { if (!saved) setDraftNotice("Draft storage is unavailable or full. Keep this page open to retain your photos."); });
+  }, [draftReady, templateId, roleBased, roleFiles, file, file2, additionalFiles, selectedDuration, selectedResolution, aspect, paymentMode, speedTransport]);
+  useEffect(() => {
+    let alive = true;
+    const check = async () => {
+      try { const r = await fetch("/api/auth/me", { cache: "no-store" }); const data = await r.json(); if (alive) setAuthState(data.error || !r.ok ? "error" : data.loggedIn ? "in" : "out"); }
+      catch { if (alive) setAuthState("error"); }
+    };
+    void check(); window.addEventListener("focus", check);
+    return () => { alive = false; window.removeEventListener("focus", check); };
+  }, []);
+  function openNextPhoto() {
+    const inputs = Array.from(generatorRoot.current?.querySelectorAll<HTMLInputElement>('.generator-uploads input[type="file"]') ?? []);
+    const input = inputs.find(i => !i.files?.length) ?? inputs[0];
+    input?.click();
+  }
   useEffect(()=>{
     const orderId=new URLSearchParams(window.location.search).get("one_time_order");
     if(!orderId || !/^[a-f0-9-]{36}$/i.test(orderId))return;
@@ -215,8 +269,14 @@ export function GeneratorTool({
   }
 
   function reset() {
+    skipDraftSave.current = true;
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     if (fileUrl2) URL.revokeObjectURL(fileUrl2);
+    setRoleFiles([null, null, null, null, null, null]);
+    setDraftNotice("");
+    void clearCreationDraft(templateId);
+    const checkoutOrder = new URLSearchParams(window.location.search).get("one_time_order");
+    if (checkoutOrder) void deletePhotoDraft(checkoutOrder);
     setFile(null);
     setFile2(null);
     setAdditionalFiles([]);
@@ -235,7 +295,7 @@ export function GeneratorTool({
     if (code === "NOT_ENOUGH_PHOTOS") return `Please upload ${minPhotos} photos in subject order.`;
     if (code === "NO_CONSENT") return t.toolErrorNoConsent;
     if (code === "INSUFFICIENT_CREDITS") return t.toolErrorInsufficient;
-    if (code === "AUTH_REQUIRED") return t.toolErrorAuth;
+    if (code === "AUTH_REQUIRED") return "Sign in to generate with Credits. Your draft stays on this device.";
     if (code === "GENERATION_TEMPORARILY_UNAVAILABLE") return "Video generation is temporarily unavailable. Please try again later.";
     if (code === "VIDEO_PROVIDER_NOT_CONFIGURED") return "Video generation is temporarily unavailable. Please try again later or contact support.";
     if (code === "PROVIDER_CREATE_FAILED") return "The video provider could not accept this request. No generation task was started, and your credits were refunded.";
@@ -425,6 +485,7 @@ export function GeneratorTool({
 
   async function generate(mode: "credits" | "one_time" = "credits") {
     const usePass=mode === "one_time";
+    if (!usePass && authState !== "in" && !devUnlimited) { router.push(`/account?next=${encodeURIComponent(window.location.pathname)}`); return; }
     if (usePass && passSubmitting.current) return;
     if (usePass && !usablePass) return setErrorMsg("No pass is available for this generation.");
     if (!generationEnabled) {
@@ -596,8 +657,26 @@ export function GeneratorTool({
     !passSpecSupported || (usablePass ? !generationEnabled : !oneTimePurchaseAvailable);
   useEffect(() => { onBusyChange?.(busy); }, [busy, onBusyChange]);
 
+  const uploadPermissions = (
+    <div className="generator-permissions">
+      <div className="generator-consents"><UploadAuthorizationNotice /></div>
+      <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-3">
+        <p className="mb-1 text-xs font-semibold text-zinc-300">{t.toolProhibitedTitle}</p>
+        <p className="text-[11px] leading-relaxed text-zinc-500">
+          {t.toolProhibitedNote}{" "}
+          <Link href="/acceptable-use-policy" className="text-lime-400 underline">{t.toolProhibitedAupLink}</Link>
+        </p>
+      </div>
+    </div>
+  );
+
   return (
-    <section ref={generatorRoot} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>
+    <section ref={generatorRoot} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-payment-mode={paymentMode} data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>
+      {draftNotice && <p className="creation-draft-notice" role="status">{draftNotice}</p>}
+      {!activePassId && phase !== "done" && !busy && <div className="creation-draft-controls">
+        <p>Photos and settings stay on this device for up to 24 hours. Clear the draft on shared devices.</p>
+        <button type="button" className="creation-clear-draft" onClick={reset}>Clear photos and draft</button>
+      </div>}
       {activePassId ? <div className="space-y-4"><h3 className="text-lg font-bold">Your One-Time Pass video</h3><OneTimeClaim orderId={activePassId} templates={[]} inline /><button type="button" onClick={()=>{setActivePassId(null);refreshOneTimePasses();}} className="text-sm underline">Back to generator</button></div> : phase === "done" && result ? (
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-lg font-bold text-lime-400">{t.toolProgressDone}</h3>
@@ -644,6 +723,7 @@ export function GeneratorTool({
         </div>
       ) : (
         <div className="generator-form flex flex-col gap-5">
+          {examplePreview}
           <div className="generator-uploads" tabIndex={-1}>
           {(wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
@@ -731,7 +811,7 @@ export function GeneratorTool({
               </div>
             </div>
           ) : (
-            <div>
+            <div className="generator-upload-single">
               <label className="mb-1 block text-sm font-semibold text-zinc-200">{templateId === "need-for-speed-ai" ? "Upload your vehicle, object or runner" : t.toolUploadLabel}</label>
               <input
                 ref={inputRef}
@@ -775,39 +855,26 @@ export function GeneratorTool({
           )}
 
           </div>
-          <div className="generator-permissions">
-          <div className="generator-consents"><UploadAuthorizationNotice /></div>
-
-          <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-3">
-            <p className="mb-1 text-xs font-semibold text-zinc-300">{t.toolProhibitedTitle}</p>
-            <p className="text-[11px] leading-relaxed text-zinc-500">
-              {t.toolProhibitedNote}{" "}
-              <Link href="/acceptable-use-policy" className="text-lime-400 underline">
-                {t.toolProhibitedAupLink}
-              </Link>
-            </p>
-          </div>
-
-          </div>
+          {examplePreview ? null : uploadPermissions}
           <div className="generator-settings">
           <div className="grid gap-3 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 sm:grid-cols-2">
             <label className="text-sm font-semibold text-zinc-200">
               {t.toolDurationLabel}
-              <select data-template-change="template_duration_change" value={selectedDuration} disabled={busy} onChange={(event) => setSelectedDuration(Number(event.target.value))} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
+              <select data-template-change="template_duration_change" value={paymentMode === "one_time" ? passDuration : selectedDuration} disabled={busy || paymentMode === "one_time"} onChange={(event) => setSelectedDuration(Number(event.target.value))} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
                 {durationOptions.map((item) => <option key={item} value={item}>{durationVerified ? (resolutionPricing ? `${item}s` : `${item}s · ${getGenerationCredits(item)} ${t.toolCredits}`) : "Pending verification"}</option>)}
               </select>
             </label>
             <label className="text-sm font-semibold text-zinc-200">
               Resolution
-              <select data-template-change="template_resolution_change" value={selectedResolution} disabled={busy} onChange={(event) => setSelectedResolution(event.target.value as ResolutionId)} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
+              <select data-template-change="template_resolution_change" value={paymentMode === "one_time" ? "720P" : selectedResolution} disabled={busy || paymentMode === "one_time"} onChange={(event) => setSelectedResolution(event.target.value as ResolutionId)} className="mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100">
                 {resolutionOptions.map((item) => {
                   const priced = activePricing?.find((entry) => entry.id === item);
-                  return <option key={item} value={item}>{priced ? `${priced.label} — ${priced.credits} ${t.toolCredits}` : item}</option>;
+                  return <option key={item} value={item}>{priced && paymentMode === "credits" ? `${priced.label} — ${priced.credits} ${t.toolCredits}` : item}</option>;
                 })}
               </select>
             </label>
             <p className="text-xs text-zinc-400 sm:col-span-2">
-              {durationVerified ? <>{selectedDuration}s · <strong className="text-lime-400">{cost} {t.toolCredits}</strong></> : "Output duration pending verification"}
+              {durationVerified ? paymentMode === "one_time" ? <>{passDuration}s · 720P · {usablePass ? "1 pass" : oneTimePriceLabel}</> : <>{selectedDuration}s · <strong className="text-lime-400">{cost} {t.toolCredits}</strong></> : "Output duration pending verification"}
             </p>
           </div>
 
@@ -912,10 +979,15 @@ export function GeneratorTool({
 
           {templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
           {templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
-          <div data-generator-purchase-options tabIndex={-1} className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
+          <div data-generator-purchase-options data-payment-mode={paymentMode} tabIndex={-1} className="flex flex-col gap-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3">
+            {!busy && <div role="group" aria-label="Payment method" className="creation-payment-method flex flex-wrap gap-2">
+              <button type="button" aria-pressed={paymentMode === "credits"} onClick={() => setPaymentMode("credits")}>Use Credits</button>
+              <button type="button" aria-pressed={paymentMode === "one_time"} onClick={() => setPaymentMode("one_time")}>One-Time Pass</button>
+            </div>}
+            {paymentMode === "one_time" ? <>
               <p className="font-bold text-zinc-100">Generate Once</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">720P · Shortest available duration ({passDuration}s) · {usablePass ? "Use one pass with the photos above" : "Buy a pass to generate once"} · Preview and download on this page</p>
+              <p className="text-[11px] leading-relaxed text-zinc-500">Your other settings are kept for Credits mode.</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
                 Failed generations may be retried. Payment refunds are subject to our{" "}
                 <Link href="/refund" className="text-lime-400 underline">
@@ -933,12 +1005,11 @@ export function GeneratorTool({
                 {passActionLabel}
               </button>
 
-            </div>
-            <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
-              <p className="font-bold text-zinc-100">Use Credits</p>
+            </> : <>
+              <p className="font-bold text-zinc-100">Generate with Credits</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">Sign in required · Use your credit balance · Access videos from account history</p>
-              <button data-template-event="template_generate_click" type="button" onClick={() => void generate("credits")} disabled={!generationEnabled || busy} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : `⚡ ${t.toolGenerate}`}</button>
-            </div>
+              <button data-template-event="template_generate_click" type="button" onClick={() => void generate("credits")} disabled={!generationEnabled || busy || authState === "loading"} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : authState === "in" || devUnlimited ? `⚡ ${t.toolGenerate}` : authState === "loading" ? "Checking sign-in…" : "Sign in to generate"}</button>
+            </>}
           </div>
 
           {!generationEnabled && (
@@ -980,11 +1051,17 @@ export function GeneratorTool({
             </p>
           )}
           </div>
+          {uploadGuide}
+          {examplePreview ? uploadPermissions : null}
         </div>
       )}
-      {!activePassId && <MobileGeneratorBar root={generatorRoot} phase={phase} cost={cost} duration={selectedDuration} resolution={selectedResolution} aspect={aspect}
+      {!activePassId && <MobileGeneratorBar root={generatorRoot} phase={phase} cost={cost} duration={paymentMode === "one_time" ? passDuration : selectedDuration} resolution={paymentMode === "one_time" ? "720P" : selectedResolution} aspect={aspect}
         photoCount={wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs ? roleFiles.filter(Boolean).length : Number(Boolean(file)) + Number(Boolean(file2)) + additionalFiles.length}
         minPhotos={minPhotos} passCount={usablePass && !passWallet.error && passSpecSupported && generationEnabled ? passWallet.availableCount : 0} oneTimeLabel={oneTimePurchaseAvailable && passSpecSupported ? oneTimePriceLabel : null} oneTimeDuration={passDuration} available={generationEnabled || oneTimePurchaseAvailable}
+        onAddPhoto={openNextPhoto} actionLabel={paymentMode === "one_time" ? passActionLabel : authState === "in" || devUnlimited ? "Generate video" : "Sign in to generate"}
+        quoteLabel={paymentMode === "one_time" ? usablePass ? "Use 1 pass" : oneTimePriceLabel ?? "One-Time Pass" : `${cost} credits`}
+        onAction={() => { if (paymentMode === "one_time") { if (usablePass) void generate("one_time"); else void checkoutOneTime(); } else void generate("credits"); }}
+        actionDisabled={paymentMode === "one_time" ? passActionDisabled : !generationEnabled || authState === "loading"}
         error={errorMsg} resultUrl={result?.audioUrl} />}
     </section>
   );

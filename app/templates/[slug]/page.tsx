@@ -1,3 +1,4 @@
+import { TemplateHero } from "@/components/templates/TemplateHero";
 import { showDisplayUrl } from "@/lib/config/showDisplayUrl";
 import { OUTPUT_ASPECT_RATIOS } from "@/lib/config/aspectRatios";
 import "./template-detail.css";
@@ -5,6 +6,7 @@ import { standardOneTimeSpec } from "@/lib/one-time/policy";
 import type { Metadata } from "next";
 import { site } from "@/lib/config/site";
 import { getDemoDurationSeconds } from "@/lib/config/demoVideoMetadata";
+import { getPosterDimensions } from "@/lib/config/posterDimensions";
 import { RelatedTemplates } from "@/components/templates/RelatedTemplates";
 import { TemplateStructuredData } from "@/components/templates/TemplateStructuredData";
 import Link from "next/link";
@@ -17,7 +19,7 @@ import { getTemplateBySlug } from "@/lib/config/templateCatalog";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
 import Image from "next/image";
-import { ArrowLeft, Film } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { ReferenceVersionGenerator } from "@/components/generator/ReferenceVersionGenerator";
 import { GeneratorTool } from "@/components/generator/GeneratorTool";
@@ -195,31 +197,35 @@ export default async function TemplatePage({
     templateProviderReady(generationTemplate.providerOverride)
   );
   const editorialContent = getTemplateEditorialContent(template.slug);
-  const demoDurationSeconds = getDemoDurationSeconds(template.demoVideoUrl ?? template.previewVideoUrl);
+  const previewVideo = template.demoVideoUrl ?? template.previewVideoUrl;
+  const demoDurationSeconds = getDemoDurationSeconds(previewVideo);
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
-  const examplePrefixes: Record<string, string> = {
-    "jingle-bell-brazil-dance-ai": "JingleBellBrazilDanceshow",
-    "te-he-perdido-ai": "TeHePerdidoshow",
-    "never-let-her-pay-ai": "NeverLetHerPayshow",
-    "king-jin-ai": "KingJinAIshow",
-    "pretend-drive-ai": "PretendDriveshow",
-    "pimpwalk-entrance-ai": "PimpWalkEntranceshow",
-    "la-mujer-del-pelotero-ai": "LaMujerdelPeloteroshow",
-    "misanthropy-meme-ai": "MisanthropyMemeshow",
-    "gangstas-paradise-ai": "Gangsta'sParadiseAIshow",
-    "christmas-pajama-dance-ai": "ChristmasPajamaDanceshow",
-    "drake-hotline-bling-ai": "hotlineblingshow",
-    "no-scrubs-ai": "NoScrubsshow",
-    "aint-you-my-gangsta-b-ai": "Ain’tYouMyGangstaBshow",
-    "shut-up-stormzy-ai": "shutupshow",
-    "fish-cutting-meme-ai": "FishCutting", "vossi-bop-ai": "VossiBopshow",
-    "shoulder-carry-ai": "Imtheoneshow", "i-love-the-smiths-ai": "ILoveTheSmithsshow",
-    "can-i-ride-dance-ai": "CanIRideDanceshow", "schooling-seniors-ai": "schoolingseniorsshow",
-    "manchester-united-locker-room-ai": "ManchesterUnitedLockerRoomshow",
-  };
-  const examplePrefix = examplePrefixes[template.slug];
+  const heroFrame = (registeredTemplate.referenceVersions?.length || ["dog-grooming-time-ai", "epic-dunk-ai", "burning-bridges-ai", "shoulder-carry-ai"].includes(registeredTemplate.id) || aspectRatio === "16:9") ? "landscape" : "portrait";
+  const examplePoster = template.posterUrl ? getPosterDimensions(template.posterUrl) : undefined;
+  const exampleFrame = examplePoster ? (examplePoster.height > examplePoster.width ? "portrait" : "landscape") : heroFrame;
 
+  const guideSteps = [
+    { title: registeredTemplate.referenceVersions?.length ? "Choose your version and add your photos" : "Add your character photos", description: uploadGuidance },
+    { title: "Review the output and price", description: `For ${template.title}, choose from the duration and resolution options shown in the generator. Review the exact credit cost or One-Time Pass price, then confirm the required photo permissions. Examples show the format; your result uses your uploaded subjects.` },
+    { title: "Generate, review and download", description: "Choose Credits to generate with your account balance, or purchase a One-Time Pass. Account videos appear in My history here; One-Time Pass videos are available through One-Time Pass orders. Review the finished video before downloading the MP4. Failed credit generations are refunded automatically." },
+  ];
+
+  const examplePreview = (
+    <section className="generator-preview" aria-labelledby="template-example-title">
+      <h3 id="template-example-title">Example video</h3>
+      <div className="template-detail__video-wrap" data-frame={exampleFrame} data-template-video="hero" data-duration={demoDurationSeconds}>
+        {previewVideo ? (
+          <TemplatePreviewVideo src={previewVideo} poster={template.posterUrl ?? ""} />
+        ) : (
+          <div className="template-detail__empty">
+            {template.posterUrl ? <Image src={template.posterUrl} alt="" fill sizes="(max-width: 900px) 100vw, 520px" /> : <div className="template-detail__placeholder" aria-hidden="true">{template.shortTitle}</div>}
+            <p>Video preview is coming soon. The template page is ready to explore.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
 
   const generatorProps = {
     lang: "en" as const,
@@ -244,78 +250,51 @@ export default async function TemplatePage({
     oneTimeDuration: standardOneTimeSpec(template.slug).duration,
     oneTimePrice: oneTime ? { amountCents: oneTime.amountCents, currency: oneTime.currency } : undefined,
     creditPackReference: getCreditPackReference(),
+    uploadGuide: (
+      <section className="generator-guide" aria-labelledby="template-guide-title">
+        <h3 id="template-guide-title">How it works</h3>
+        <ol>
+          {guideSteps.map(({ title, description }) => (
+            <li key={title}>
+              <h4>{title}</h4>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ),
   };
   return (
     <>
     <TemplateStructuredData template={template} editorialContent={editorialContent} siteUrl={site.url} demoDurationSeconds={demoDurationSeconds} />
     {["jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.slug) && <TemplateAnalytics templateId={template.slug} />}
     <GalleryHeader />
-    <main className="template-detail">
+    <main className="template-detail template-detail--cinematic">
+      <div className="template-creation">
       <nav className="template-detail__nav" aria-label="Template page navigation">
         <Link className="back-link" href="/templates">
           <ArrowLeft size={15} /> All AI video templates
         </Link>
         <TemplateSwitcher currentSlug={template.slug} templates={templateCatalog.map(({ slug, title, collection, posterUrl }) => ({ slug, title, collection, posterUrl }))} />
       </nav>
-
-      <header className="template-detail__heading">
-        <div className="template-detail__copy">
-          <p className="detail-category"><Film size={15} />{template.category}</p>
-          <h1>{template.pageTitle}</h1>
-          <p className="template-detail__description">{template.heroDescription ?? template.seoDescription}</p>
-          <div className="template-detail__facts">
+      <TemplateHero key={template.slug} src={previewVideo} poster={template.posterUrl} title={template.title} description={template.description} frame={heroFrame}>
+        <span>{minPhotos === maxPhotos ? `${minPhotos} ${minPhotos === 1 ? "photo" : "photos"}` : `${minPhotos}–${maxPhotos} photos`}</span>
             <span>{modelLabel}</span>
             <span>{registeredTemplate.id === "aint-you-my-gangsta-b-ai" ? "Yes / No · 10s output" : registeredTemplate.id === "my-ride-is-here-ai" ? "6s Crash / 12s Car output" : registeredTemplate.id === "babydoll-dance-ai" ? "10 / 20 / 30s · Duo / Group" : registeredTemplate.referenceVersions?.length ? "4s solo / 15s trio" : `${registeredTemplate.durationSeconds.join(" / ")}s output`}</span>
             <span>{resolutionPricing
               ? `${resolutionPricing[0].id}–${resolutionPricing[resolutionPricing.length - 1].id} · From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`
               : "Server-priced output tier"}</span>
-          </div>
-        </div>
-
-      </header>
-      <div className="template-workspace">
+      </TemplateHero>
       <section className="template-generator" aria-labelledby="template-generator-title">
         <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>
-          <p className="detail-category">FaceOnTrend generator</p>
           <h2 id="template-generator-title">Create with this template</h2>
           <p className="template-generator__guidance">{uploadGuidance}</p>
 
         </div>
-        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: showDisplayUrl(version.showFile), poster: version.posterUrl, duration: version.duration, supportedDurations: version.supportedDurations, measuredSeconds: version.measuredSeconds, minPhotos: version.minPhotos, maxPhotos: version.maxPhotos, aspectRatio: version.aspectRatio, examples: version.examples }))}/> : <GeneratorTool {...generatorProps}/>}
+        {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: showDisplayUrl(version.showFile), poster: version.posterUrl, duration: version.duration, supportedDurations: version.supportedDurations, measuredSeconds: version.measuredSeconds, minPhotos: version.minPhotos, maxPhotos: version.maxPhotos, aspectRatio: version.aspectRatio, examples: version.examples }))}/> : <GeneratorTool key={template.slug} {...generatorProps} examplePreview={examplePreview}/>}
       </section>
-        <TemplateWorkspace key={template.slug} templateSlug={template.slug} title={template.title}
-          titles={Object.fromEntries(generationTemplates.flatMap(item => [[item.id, item.display.title], ...(item.referenceVersions ?? []).map(version => [version.id, `${item.display.title} · ${version.label}`])]))}
-          steps={[
-            { title: registeredTemplate.referenceVersions?.length ? "Choose your version and add your photos" : "Add your character photos", description: uploadGuidance },
-            { title: "Review the output and price", description: `For ${template.title}, choose from the duration and resolution options shown in the generator. Review the exact credit cost or One-Time Pass price, then confirm the required photo permissions. Examples show the format; your result uses your uploaded subjects.` },
-            { title: "Generate, review and download", description: "Choose Credits to generate with your account balance, or purchase a One-Time Pass. Account videos appear in My history here; One-Time Pass videos are available through One-Time Pass orders. Review the finished video before downloading the MP4. Failed credit generations are refunded automatically." },
-          ]}>
-        <div className="template-stage">
-        {examplePrefix ? <div className="template-example-gallery" data-template={template.slug} data-count={template.slug === "pimpwalk-entrance-ai" ? 2 : 3} aria-label="Example videos">
-          {(template.slug === "pimpwalk-entrance-ai" ? [1, 2] : [1, 2, 3]).map(number => <figure key={number}>
-            <figcaption>Example {number}</figcaption>
-            <div data-template-video={number === 1 ? "hero" : `example-${number}`} data-duration={getDemoDurationSeconds(showDisplayUrl(`${examplePrefix}${number}.mp4`))}>
-              <TemplatePreviewVideo src={showDisplayUrl(`${examplePrefix}${number}.mp4`)} poster={`/posters/${template.slug}${number === 1 ? "" : `-${number}`}.webp`} />
-            </div>
-          </figure>)}
-        </div> : <>
-
-        <div className="template-detail__video-wrap" data-frame={(registeredTemplate.referenceVersions?.length || registeredTemplate.id === "dog-grooming-time-ai" || registeredTemplate.id === "epic-dunk-ai" || registeredTemplate.id === "burning-bridges-ai" || registeredTemplate.id === "shoulder-carry-ai" || aspectRatio === "16:9") ? "landscape" : "portrait"} data-template-video="hero" data-duration={demoDurationSeconds}>
-          {template.previewVideoUrl ? (
-            <TemplatePreviewVideo
-              src={template.demoVideoUrl ?? template.previewVideoUrl}
-              poster={template.posterUrl ?? ""}
-            />
-          ) : (
-            <div className="template-detail__empty">
-              {template.posterUrl ? <Image src={template.posterUrl} alt="" fill sizes="(max-width: 767px) 100vw, 45vw" /> : <div className="template-detail__placeholder" aria-hidden="true">{template.shortTitle}</div>}
-              <p>Video preview is coming soon. The template page is ready to explore.</p>
-            </div>
-          )}
-        </div>
-        </>}
-      </div>
-      </TemplateWorkspace>
+        <TemplateWorkspace key={template.slug} templateSlug={template.slug}
+          titles={Object.fromEntries(generationTemplates.flatMap(item => [[item.id, item.display.title], ...(item.referenceVersions ?? []).map(version => [version.id, `${item.display.title} · ${version.label}`])]))} />
       </div>
       {editorialContent ? <TemplateEditorialContent content={editorialContent} currentSlug={template.slug} /> : null}
       <RelatedTemplates slug={template.slug} />

@@ -18,6 +18,11 @@ type Props = {
   available: boolean;
   error: string | null;
   resultUrl?: string;
+  onAddPhoto: () => void;
+  onAction: () => void;
+  actionLabel: string;
+  actionDisabled: boolean;
+  quoteLabel: string;
 };
 
 /** A shortcut to review existing actions; it never submits a paid request. */
@@ -53,11 +58,11 @@ export function MobileGeneratorBar(props: Props) {
   return <aside className="mobile-generator-bar" aria-label="Video creation shortcuts" hidden={editing || actionsVisible && !busy && !done}>
     <div className="mobile-generator-bar__row">
       <div className="mobile-generator-bar__quote" aria-live="polite">
-        <strong>{done ? "Your video is ready" : busy ? "Creating your video…" : `${props.cost} credits`}</strong>
+        <strong>{done ? "Your video is ready" : busy ? "Creating your video…" : props.quoteLabel}</strong>
         <span>{props.duration}s · {props.resolution} · {props.aspect}</span>
       </div>
-      {done ? <a href={props.resultUrl} download className="mobile-generator-bar__action"><Download size={17} /> Download</a> : <button type="button" className="mobile-generator-bar__action" disabled={!props.available && !busy} onClick={() => jump(busy ? "[data-generator-progress]" : needsPhotos ? ".generator-uploads" : "[data-generator-purchase-options]")}>
-        {busy ? <><LoaderCircle size={16} className="mobile-generator-bar__spinner" /> View progress</> : <>{needsPhotos ? "Add photos" : "Review & create"}<ArrowRight size={17} /></>}
+      {done ? <a href={props.resultUrl} download className="mobile-generator-bar__action"><Download size={17} /> Download</a> : <button type="button" className="mobile-generator-bar__action" disabled={!busy && (needsPhotos ? !props.available : props.actionDisabled)} onClick={() => busy ? jump("[data-generator-progress]") : needsPhotos ? props.onAddPhoto() : props.onAction()}>
+        {busy ? <><LoaderCircle size={16} className="mobile-generator-bar__spinner" /> View progress</> : <>{needsPhotos ? "Add photos" : props.actionLabel}<ArrowRight size={17} /></>}
       </button>}
     </div>
     {!busy && !done && <div className="mobile-generator-bar__note"><button type="button" onClick={() => jump(".generator-uploads")}>{props.photoCount < props.minPhotos ? `${props.photoCount} / ${props.minPhotos} required photos` : `${props.photoCount} ${props.photoCount === 1 ? "photo" : "photos"} added`}</button>{(props.passCount || props.oneTimeLabel) ? <button type="button" onClick={() => jump("[data-generator-purchase-options]")}>{props.passCount ? `Use a pass · ${props.passCount} available` : `Or ${props.oneTimeLabel} once`} · 720P · {props.oneTimeDuration}s</button> : null}</div>}
