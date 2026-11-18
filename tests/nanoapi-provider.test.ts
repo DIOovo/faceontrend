@@ -15,6 +15,7 @@ import {
   templateProviderReady,
 } from "../lib/providers/providerSelection.ts";
 import { generationTemplates } from "../lib/config/generationTemplates.ts";
+import { getTemplate } from "../lib/config/templates.ts";
 import { CREDITS_PER_OUTPUT_SECOND, calculateCreditsRequired } from "../lib/config/creditPolicy.ts";
 import { getTemplateGenerationCredits } from "../lib/config/pricing.ts";
 import { fetchNanoApiWithRetry } from "../lib/providers/nanoapiRetry.ts";
@@ -42,6 +43,75 @@ test("Genjutsu motion_control maps two signed photos by position plus the signed
   assert.deepEqual(body.image_urls, [IMAGE_A, IMAGE_B]);
   assert.equal(body.video_url, REFERENCE);
   assert.equal(body.resolution, "720p");
+});
+
+test("GTA Goodbye sends one guest photo followed by ordered cast and game case references", () => {
+  const template = getTemplate("gta-5-goodbye-ai");
+  assert.ok(template);
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.deepEqual(template.nanoApiFixedReferenceImages, [
+    "GTA5Goodbye/Trevor.png",
+    "GTA5Goodbye/Michael.png",
+    "GTA5Goodbye/Franklin.png",
+    "GTA5Goodbye/gta5.png",
+    "GTA5Goodbye/gta6.png",
+  ]);
+  const fixedImageUrls = template.nanoApiFixedReferenceImages!.map(
+    (path) => `https://example.r2.cloudflarestorage.com/${path}?X-Amz-Signature=fixed`,
+  );
+  const body = buildNanoApiRequestBody({
+    imageUrls: [IMAGE_A],
+    fixedImageUrls,
+    videoUrl: REFERENCE,
+    resolution: "720P",
+    prompt: nanoApiPromptForTemplate(template, [1]),
+    minImages: template.minPhotos,
+    maxImages: template.maxPhotos,
+  });
+  assert.deepEqual(body.image_urls, [IMAGE_A, ...fixedImageUrls]);
+  assert.equal(body.video_url, REFERENCE);
+  const prompt = body.prompt ?? "";
+  const roles = ["departing", "Trevor", "Michael", "Franklin", "PS4 GTA V game case", "PS5 GTA VI game case"];
+  for (const [index, role] of roles.entries()) {
+    const image = `@Image${index + 1}`;
+    const rule = new RegExp(`${image}\\b[^.!?\\n]*\\b${role}\\b|\\b${role}\\b[^.!?\\n]*${image}\\b`, "i");
+    assert.match(prompt, rule);
+  }
+
+  const rules = prompt.split("\n");
+  const handoff = rules.find((rule) => /\b4\s*[-–]\s*6\b/.test(rule));
+  assert.ok(handoff, "The handoff needs a 4–6 second rule");
+  assert.match(handoff, /\bone blue PS5 GTA VI case\b/i);
+  assert.match(handoff, /@Image6\b/);
+  assert.doesNotMatch(handoff, /@Image5\b|\bPS4 GTA V case\b/i);
+
+  const carSeat = rules.find((rule) => /\b24\s*[-–]\s*26\b/.test(rule));
+  assert.ok(carSeat, "The stacked cases need a 24–26 second rule");
+  assert.match(carSeat, /\bPS5 GTA VI case on top of the PS4 GTA V case\b/i);
+  assert.match(carSeat, /\bGTA V case underneath\b[^.]*\bback left\b/i);
+  assert.match(carSeat, /\bGTA VI case on top\b[^.]*\bfront right\b/i);
+  assert.match(carSeat, /@Image5\b[^.]*\blower PS4 GTA V case\b/i);
+  assert.match(carSeat, /@Image6\b[^.]*\bupper PS5 GTA VI case\b/i);
+});
+
+test("fixed references do not count toward allowed user uploads or bypass the total image limit", () => {
+  const input = {
+    videoUrl: REFERENCE,
+    resolution: "720P",
+    minImages: 1,
+    maxImages: 1,
+    fixedImageUrls: ["Trevor", "Michael", "Franklin", "gta5", "gta6"].map((key) => `https://example.com/${key}.png`),
+  };
+
+  for (const imageUrls of [[], [IMAGE_A, IMAGE_B]]) {
+    assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  }
+  assert.throws(() => buildNanoApiRequestBody({
+    ...input,
+    imageUrls: [IMAGE_A],
+    fixedImageUrls: Array.from({ length: 10 }, (_, index) => `https://example.com/fixed-${index}.png`),
+  }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
 });
 
 test("Genjutsu request bodies omit an optional prompt and Wan-only fields when not provided", () => {

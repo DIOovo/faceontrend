@@ -148,6 +148,7 @@ export function assertPublicMediaUrl(value: string, field: string): string {
 
 export function buildNanoApiRequestBody(input: {
   imageUrls: readonly string[];
+  fixedImageUrls?: readonly string[];
   videoUrl: string;
   resolution: string;
   prompt?: string;
@@ -159,14 +160,16 @@ export function buildNanoApiRequestBody(input: {
   if (input.imageUrls.length < minImages || input.imageUrls.length > maxImages) {
     throw new Error("NANOAPI_PHOTO_COUNT_UNSUPPORTED");
   }
-  if (input.imageUrls.some((url) => !url)) throw new Error("NANOAPI_IMAGE_URL_MISSING");
+  const imageUrls = [...input.imageUrls, ...(input.fixedImageUrls ?? [])];
+  if (imageUrls.length > 10) throw new Error("NANOAPI_PHOTO_COUNT_UNSUPPORTED");
+  if (imageUrls.some((url) => !url)) throw new Error("NANOAPI_IMAGE_URL_MISSING");
   const prompt = input.prompt?.trim();
   if (prompt && prompt.length > 5000) throw new Error("NANOAPI_PROMPT_TOO_LONG");
   return {
     model: GENJUTSU_MODEL,
     mode: GENJUTSU_MODE,
-    // Order is load-bearing: image_urls[0] is Character A (left), image_urls[1] is Character B (right).
-    image_urls: input.imageUrls.map((url) => assertPublicMediaUrl(url, "IMAGE")),
+    // @Image indices follow the request order, with template assets after uploads.
+    image_urls: imageUrls.map((url) => assertPublicMediaUrl(url, "IMAGE")),
     video_url: assertPublicMediaUrl(input.videoUrl, "VIDEO"),
     resolution: toNanoApiResolution(input.resolution),
     ...(prompt ? { prompt } : {}),

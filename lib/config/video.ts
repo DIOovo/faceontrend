@@ -26,6 +26,8 @@ export interface VideoTemplate {
   /** Binds one template to a non-default provider. Templates without it keep the site-wide SeeAPI/Bailian choice. */
   provider?: "nanoapi";
   nanoApiModel?: "seedance-2.5";
+  /** Private R2 template images, appended after customer uploads in this order. */
+  nanoApiFixedReferenceImages?: readonly string[];
   generationMode?: GenerationMode;
   minPhotos?: number;
   maxPhotos?: number;

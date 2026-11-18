@@ -125,6 +125,7 @@ export const nanoApiVideoProvider: VideoProvider = {
     if (!referencePath) throw new Error("NANOAPI_REFERENCE_MISSING");
     buildNanoApiRequestBody({
       imageUrls: Array.from({ length: input.photoCount }, (_, index) => `https://input.invalid/image-${index + 1}.png`),
+      fixedImageUrls: input.template.nanoApiFixedReferenceImages?.map((_, index) => `https://input.invalid/fixed-${index + 1}.png`),
       videoUrl: "https://input.invalid/reference.mp4",
       resolution: input.resolution,
       prompt: nanoApiPromptForTemplate(
@@ -162,8 +163,11 @@ export const nanoApiVideoProvider: VideoProvider = {
     // registered reference clip (API motion_control sources can be up to 30s;
     // its minimum billed length is 4s, including shorter source clips);
     // FaceOnTrend bills its own duration-based credit tier regardless.
-    const [imageUrls, videoUrl] = await Promise.all([
+    const [imageUrls, fixedImageUrls, videoUrl] = await Promise.all([
       Promise.all(photoRefs.map((ref) => signedInputUrl(ref!))),
+      Promise.all((input.template.nanoApiFixedReferenceImages ?? []).map(
+        (path) => signedInputUrl(privateObjectRef(BUCKETS.templates, path)),
+      )),
       !reference ? Promise.resolve(undefined) : reference.type === "https"
         ? Promise.resolve(reference.url)
         : signedInputUrl(privateObjectRef(BUCKETS.templates, reference.path)),
@@ -174,6 +178,7 @@ export const nanoApiVideoProvider: VideoProvider = {
       resolution, aspectRatio: input.aspectRatio ?? "9:16", audio: input.template.audio,
     }) : buildNanoApiRequestBody({
       imageUrls,
+      fixedImageUrls,
       videoUrl: videoUrl!,
       resolution,
       prompt: nanoApiPromptForTemplate(

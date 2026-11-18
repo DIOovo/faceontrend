@@ -29,6 +29,7 @@ export interface VideoTemplate {
   wan3TrustedReferenceUrlPrefixes: readonly string[];
   providerOverride?: "nanoapi";
   nanoApiModel?: "seedance-2.5";
+  nanoApiFixedReferenceImages?: readonly string[];
 }
 
 function materialize(template: ConfiguredVideoTemplate | undefined): VideoTemplate | undefined {
@@ -55,6 +56,7 @@ function materialize(template: ConfiguredVideoTemplate | undefined): VideoTempla
     wan3TrustedReferenceUrlPrefixes: template.trustedReferenceUrlPrefixes ?? videoConfig.trustedReferenceUrlPrefixes,
     providerOverride: template.provider,
     nanoApiModel: template.nanoApiModel,
+    nanoApiFixedReferenceImages: template.nanoApiFixedReferenceImages,
   };
 }
 

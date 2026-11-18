@@ -52,6 +52,7 @@ export interface CreateProviderJobInput {
     /** Registry-declared provider binding for this template. Only NanoAPI is bound per-template today. */
     providerOverride?: "nanoapi";
     nanoApiModel?: "seedance-2.5";
+    nanoApiFixedReferenceImages?: readonly string[];
     generationMode?: GenerationMode;
     minPhotos?: number;
     maxPhotos?: number;

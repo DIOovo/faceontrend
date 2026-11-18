@@ -22,7 +22,7 @@ import { getJobStore, type JobRecord, type ProviderUsage } from "./store";
 import { commitCredits, holdCredits, refundCredits } from "./credits";
 import { databaseConfigured } from "../database";
 import { r2Configured } from "../r2";
-import { BUCKETS, contentTypeToExt, deleteObject, objectExists, privateObjectRef, putObject, putResponseObject } from "../storage";
+import { BUCKETS, contentTypeToExt, deleteObject, objectExists, privateObjectRef, putObject, putResponseObject, requireTemplateReferenceImages } from "../storage";
 import {
   runRecoveryBatch,
   type RecoveryBatchSummary,
@@ -156,6 +156,10 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio: providerAspectRatio(template, aspectRatio), photoCount: photos.length, photoSlots });
   } catch (error) {
     throw new AppError(error instanceof Error ? error.message : "PROVIDER_SPEC_NOT_SUPPORTED", 409);
+  }
+  if (!provider.mock && template.nanoApiFixedReferenceImages?.length) {
+    try { await requireTemplateReferenceImages(template.nanoApiFixedReferenceImages); }
+    catch { throw new AppError("REFERENCE_UNAVAILABLE", 503); }
   }
 
   // Image moderation must succeed before storage, credit reservation or a paid job.

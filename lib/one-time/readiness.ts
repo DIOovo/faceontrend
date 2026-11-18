@@ -5,7 +5,7 @@ import type { AspectRatio } from "../config/aspectRatios.ts";
 import { HeadObjectCommand } from "@aws-sdk/client-s3";
 import { requiresReferenceVideo, resolveReferenceVideoSource } from "../config/video";
 import { R2_PRIVATE_BUCKET, r2Client } from "../r2";
-import { BUCKETS, scopedStoragePath } from "../storage";
+import { BUCKETS, requireTemplateReferenceImages, scopedStoragePath } from "../storage";
 import { requireOneTimeTemplate } from "./validation";
 import { getProvider, VideoProviderConfigurationError } from "../providers";
 import { moderationConfigured } from "../moderation/falNsfw";
@@ -32,6 +32,7 @@ export async function requirePurchasableTemplate(templateId: string, duration: n
         promptExtend: template.promptExtend,
         wan3Prompt: template.prompt,
         nanoApiModel: template.nanoApiModel,
+        nanoApiFixedReferenceImages: template.nanoApiFixedReferenceImages,
         wan3ReferenceByDuration: template.referenceByDuration,
         wan3TrustedReferenceUrlPrefixes: template.trustedReferenceUrlPrefixes,
         generationMode: template.generationMode,
@@ -48,6 +49,7 @@ export async function requirePurchasableTemplate(templateId: string, duration: n
   } catch (error) {
     throw new Error(error instanceof Error ? error.message : "PROVIDER_SPEC_NOT_SUPPORTED");
   }
+  await requireTemplateReferenceImages(template.nanoApiFixedReferenceImages);
   if (requiresReferenceVideo(template.generationMode)) {
     const reference = resolveReferenceVideoSource(template.referenceByDuration[duration]!, template.trustedReferenceUrlPrefixes ?? []);
     try {

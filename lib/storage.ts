@@ -75,6 +75,22 @@ export async function objectExists(bucket: BucketName, objectPath: string): Prom
   return fs.access(path.join(MOCK_ROOT, physicalBucket, key)).then(() => true, () => false);
 }
 
+export async function requireTemplateReferenceImages(paths?: readonly string[]): Promise<void> {
+  if (!paths?.length) return;
+  const abortSignal = AbortSignal.timeout(8000);
+  try {
+    await Promise.all(paths.map(async (imagePath) => {
+      const object = await r2Client().send(new HeadObjectCommand({
+        Bucket: R2_PRIVATE_BUCKET,
+        Key: scopedStoragePath(BUCKETS.templates, imagePath),
+      }), { abortSignal });
+      if (!object.ContentLength) throw new Error("REFERENCE_UNAVAILABLE");
+    }));
+  } catch {
+    throw new Error("REFERENCE_UNAVAILABLE");
+  }
+}
+
 function parseRef(ref: string) {
   const [kind, bucket, ...rest] = ref.split(":");
   return { kind, bucket, key: rest.join(":") };

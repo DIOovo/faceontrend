@@ -57,6 +57,18 @@ for (const template of generationTemplates) {
   if (!Number.isInteger(minPhotos) || minPhotos < 1 || minPhotos > template.maxPhotos) {
     fail(id, "minPhotos must be between 1 and maxPhotos");
   }
+  const fixedImages = template.nanoApiFixedReferenceImages ?? [];
+  if (fixedImages.length) {
+    if (template.provider !== "nanoapi" || template.nanoApiModel === "seedance-2.5" || template.generationMode !== "reference-edit") {
+      fail(id, "fixed reference images require a Genjutsu reference-edit template");
+    }
+    if (template.maxPhotos + fixedImages.length > 10 || new Set(fixedImages).size !== fixedImages.length) {
+      fail(id, "fixed reference images must be unique and fit within the total image limit");
+    }
+    if (fixedImages.some(image => !/^(?:[\w-]+\/)+[\w.-]+\.(?:png|jpe?g|webp)$/i.test(image))) {
+      fail(id, "fixed reference images must be relative paths in the private template folder");
+    }
+  }
   if (template.generationMode === "image-scene" && template.maxPhotos !== 1) {
     fail(id, "image-scene accepts exactly one photo");
   }
