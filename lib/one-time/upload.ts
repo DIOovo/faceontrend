@@ -2,21 +2,38 @@ import { parseSpeedTransport, withSpeedTransport } from "../generation/speedTran
 import { parseFishCaption, withFishCaption } from "../generation/fishCaption";
 import crypto from "node:crypto";
 import { paidUploadRateKey, requireGuestModeration, validateGuestFiles } from "./validation";
-import { getOwnedOneTimeOrder, consumeAnonymousUploadLimit } from "./store";
+import { consumeAnonymousUploadLimit, type OneTimeOrder } from "./store";
 import { runNsfwDetection } from "../moderation/falNsfw";
 import { sniffImageContentType } from "../moderation/adminTest";
 import { getTemplate } from "../config/templates";
 import { BUCKETS, contentTypeToExt, deleteObject, putObject } from "../storage";
 import { encodePhotoStorageRefsWithSlots } from "../generation/inputPhotos";
-import { startOneTimeGeneration } from "./generation";
+import { startUploadedOneTimeGeneration } from "./generation";
 import { requirePurchasableTemplate } from "./readiness";
+import { isAspectRatio } from "../config/aspectRatios";
+import { standardOneTimeSpec } from "./policy";
+import { isUnassignedOneTime } from "./universal";
 
-export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHash: string, form: FormData) {
-  const order = await getOwnedOneTimeOrder(orderId, sessionHash);
-  if (!order || !order.uploadAfterPayment || order.deliveryMode !== "browser") throw new Error("ORDER_NOT_FOUND");
+export async function uploadAndStartOneTimeGeneration(order: OneTimeOrder, form: FormData) {
+  if (!order.uploadAfterPayment || order.deliveryMode !== "browser") throw new Error("ORDER_NOT_FOUND");
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
   if (order.entitlementStatus !== "available") throw new Error("ENTITLEMENT_NOT_AVAILABLE");
-  const config = await requirePurchasableTemplate(order.templateId, order.durationSeconds, "720P", order.aspectRatio);
+  if (order.expiresAt && Date.parse(order.expiresAt) <= Date.now()) throw new Error("ENTITLEMENT_EXPIRED");
+
+  // Claim-page submissions omit the template and use the existing order spec.
+  const requestedTemplate = form.get("templateId");
+  let { templateId, durationSeconds, aspectRatio } = order;
+  if (requestedTemplate !== null) {
+    if (typeof requestedTemplate !== "string" || isUnassignedOneTime(requestedTemplate)) throw new Error("SPEC_NOT_AVAILABLE");
+    const requestedAspect = form.get("aspectRatio");
+    if (!isAspectRatio(requestedAspect)) throw new Error("SPEC_NOT_AVAILABLE");
+    templateId = requestedTemplate;
+    durationSeconds = standardOneTimeSpec(templateId).duration;
+    aspectRatio = requestedAspect;
+  } else if (isUnassignedOneTime(templateId)) {
+    throw new Error("TEMPLATE_SELECTION_REQUIRED");
+  }
+  const config = await requirePurchasableTemplate(templateId, durationSeconds, "720P", aspectRatio);
   const caption = parseFishCaption(config.id, form.get("fishCaption"), form.get("fishCaptionSubject"), form.get("fishCaptionPronoun"));
   const transport = parseSpeedTransport(config.id, form.get("speedTransport"));
   const template = withSpeedTransport(withFishCaption(getTemplate(config.id)!, caption), transport);
@@ -39,7 +56,7 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   ) {
     throw new Error("PHOTO_SLOT_UNSUPPORTED");
   }
-  if (!(await consumeAnonymousUploadLimit(paidUploadRateKey(sessionHash)))) throw new Error("RATE_LIMITED");
+  if (!(await consumeAnonymousUploadLimit(paidUploadRateKey(order.sessionHash)))) throw new Error("RATE_LIMITED");
   const photos = await Promise.all(files.map(async (file) => {
     const data = Buffer.from(await file.arrayBuffer());
     const contentType = sniffImageContentType(data);
@@ -54,12 +71,12 @@ export async function uploadAndStartOneTimeGeneration(orderId: string, sessionHa
   const attempt = crypto.randomUUID();
   const refs: string[] = [];
   try {
-    for (const [index, photo] of photos.entries()) refs.push(await putObject(BUCKETS.uploads, `one-time/${orderId}/${attempt}-${index}.${contentTypeToExt(photo.contentType)}`, photo.data, photo.contentType));
+    for (const [index, photo] of photos.entries()) refs.push(await putObject(BUCKETS.uploads, `one-time/${order.id}/${attempt}-${index}.${contentTypeToExt(photo.contentType)}`, photo.data, photo.contentType));
   } catch (error) {
     await Promise.all(refs.map((ref) => deleteObject(ref).catch(() => {})));
     throw error;
   }
   // Once claimed, provider ambiguity is handled by the existing action-required
   // mechanism. Do not delete an input that may already be in use by the provider.
-  return startOneTimeGeneration(orderId, sessionHash, encodePhotoStorageRefsWithSlots(refs, photoSlots), caption, transport);
+  return startUploadedOneTimeGeneration(order, { templateId, durationSeconds, aspectRatio }, encodePhotoStorageRefsWithSlots(refs, photoSlots), caption, transport);
 }

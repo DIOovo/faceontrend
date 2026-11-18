@@ -60,7 +60,7 @@ export function MobileGeneratorBar(props: Props) {
         {busy ? <><LoaderCircle size={16} className="mobile-generator-bar__spinner" /> View progress</> : <>{needsPhotos ? "Add photos" : "Review & create"}<ArrowRight size={17} /></>}
       </button>}
     </div>
-    {!busy && !done && <div className="mobile-generator-bar__note"><button type="button" onClick={() => jump(".generator-uploads")}>{props.photoCount < props.minPhotos ? `${props.photoCount} / ${props.minPhotos} required photos` : `${props.photoCount} ${props.photoCount === 1 ? "photo" : "photos"} added`}</button>{props.oneTimeLabel && <button type="button" onClick={() => jump("[data-generator-purchase-options]")}>{props.passCount ? `Use a pass · ${props.passCount} available` : `Or ${props.oneTimeLabel} once`} · 720P · {props.oneTimeDuration}s</button>}</div>}
+    {!busy && !done && <div className="mobile-generator-bar__note"><button type="button" onClick={() => jump(".generator-uploads")}>{props.photoCount < props.minPhotos ? `${props.photoCount} / ${props.minPhotos} required photos` : `${props.photoCount} ${props.photoCount === 1 ? "photo" : "photos"} added`}</button>{(props.passCount || props.oneTimeLabel) ? <button type="button" onClick={() => jump("[data-generator-purchase-options]")}>{props.passCount ? `Use a pass · ${props.passCount} available` : `Or ${props.oneTimeLabel} once`} · 720P · {props.oneTimeDuration}s</button> : null}</div>}
     {props.error && <button type="button" className="mobile-generator-bar__error" onClick={() => jump('[data-generator-error]')}>View message <ArrowRight size={13} /></button>}
     {!props.available && !busy && !done && <p className="mobile-generator-bar__note">Generation is temporarily unavailable.</p>}
   </aside>;

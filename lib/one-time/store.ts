@@ -1,8 +1,8 @@
 import { attachBrowserOrdersSql, availablePassSql } from "./ownership";
-import { normalizeOneTimeResolutionSql, bindUniversalPassSql, UNASSIGNED_ONE_TIME_TEMPLATE } from "./universal";
+import { normalizeOneTimeResolutionSql, bindUniversalPassSql, selectUploadedPassSql, UNASSIGNED_ONE_TIME_TEMPLATE } from "./universal";
 import "server-only";
 import crypto from "node:crypto";
-import { callDatabaseFunction, query, table } from "../database";
+import { callDatabaseFunction, query, table, transaction } from "../database";
 
 export interface OneTimeOrder {
   id: string;
@@ -106,15 +106,33 @@ export async function claimOneTimeGeneration(orderId: string, sessionHash: strin
   if (!row) throw new Error("ONE_TIME_CLAIM_FAILED");
   return { jobId: row.job_id, created: row.created };
 }
-export async function claimBrowserOneTimeGeneration(orderId: string, sessionHash: string, photoStorageRef?: string) {
+export async function claimBrowserOneTimeGeneration(orderId: string, sessionHash: string) {
   await query(normalizeOneTimeResolutionSql(table("one_time_orders")), [orderId, sessionHash]);
   const jobId = crypto.randomUUID();
-  const result = photoStorageRef
-    ? await callDatabaseFunction<{ job_id: string; created: boolean }>("claim_uploaded_one_time_generation", [orderId, sessionHash, jobId, photoStorageRef])
-    : await callDatabaseFunction<{ job_id: string; created: boolean }>("claim_browser_one_time_generation", [orderId, sessionHash, jobId]);
+  const result = await callDatabaseFunction<{ job_id: string; created: boolean }>("claim_browser_one_time_generation", [orderId, sessionHash, jobId]);
   const row = result.rows[0];
   if (!row) throw new Error("ONE_TIME_CLAIM_FAILED");
   return { jobId: row.job_id, created: row.created };
+}
+
+export async function claimUploadedOneTimeGeneration(
+  order: OneTimeOrder,
+  spec: Pick<OneTimeOrder, "templateId" | "durationSeconds" | "aspectRatio">,
+  photoStorageRef: string,
+) {
+  return transaction(async (client) => {
+    const selected = await query(selectUploadedPassSql(table("one_time_orders"), table("generation_jobs")), [
+      order.id, order.sessionHash, order.ownerUserId,
+      spec.templateId, spec.durationSeconds, spec.aspectRatio,
+      order.templateId, order.durationSeconds, order.aspectRatio, order.currentGenerationJobId,
+    ], client);
+    if (!selected.rows.length) throw new Error("ENTITLEMENT_NOT_AVAILABLE");
+    const { rows: [claim] } = await callDatabaseFunction<{ job_id: string; created: boolean }>(
+      "claim_uploaded_one_time_generation", [order.id, order.sessionHash, crypto.randomUUID(), photoStorageRef], client,
+    );
+    if (!claim?.created) throw new Error("ENTITLEMENT_NOT_AVAILABLE");
+    return claim.job_id;
+  });
 }
 export async function completeOneTimeGeneration(jobId: string) {
   const result = await callDatabaseFunction<{ complete_one_time_generation: boolean }>("complete_one_time_generation", [jobId]);

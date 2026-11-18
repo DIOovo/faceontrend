@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {attachBrowserOrdersSql,ownsOneTimeOrder,availablePassSql} from '../lib/one-time/ownership.ts';
 import {paidUploadRateKey} from '../lib/one-time/validation.ts';
+import {selectUploadedPassSql} from '../lib/one-time/universal.ts';
 test('account ownership takes precedence over a shared browser; guests require exact session proof',()=>{
  assert.equal(ownsOneTimeOrder({ownerUserId:'a',sessionHash:'s'},'a',null),true);
  assert.equal(ownsOneTimeOrder({ownerUserId:'a',sessionHash:'s'},'b','s'),false);
@@ -53,6 +54,65 @@ test('paid uploads use a valid database rate key and still enforce the request l
       const result = await db.query<{ allowed: boolean }>(sql, [key]);
       assert.equal(result.rows[0].allowed, attempt <= 5);
     }
+  } finally {
+    await db.close();
+  }
+});
+
+test('a paid pass changes templates only when its validated upload is claimed', async () => {
+  const db = new PGlite();
+  try {
+    await db.exec(await readFile(new URL('../neon/migrations/0001_faceontrend.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('../neon/migrations/0005_one_time_account_ownership.sql', import.meta.url), 'utf8'));
+    await db.exec("insert into faceontrend.users(id,email) values('buyer','buyer@example.test')");
+    const orderId = '10000000-0000-4000-8000-000000000001';
+    const sessionHash = 'a'.repeat(64);
+    const firstJobId = '20000000-0000-4000-8000-000000000001';
+    const secondJobId = '20000000-0000-4000-8000-000000000002';
+    await db.query(`insert into faceontrend.one_time_orders(
+      id,owner_user_id,anonymous_session_hash,waffo_buyer_identity,product_key,product_id,
+      amount_cents,currency,valid_days,payment_status,entitlement_status,workflow_status,
+      template_id,duration_seconds,resolution,aspect_ratio,delivery_mode,upload_after_payment,checkout_expires_at
+    ) values($1,'buyer',$2,'fixture','once','fixture',999,'USD',0,'paid','available','awaiting_upload',
+      'no-scrubs-ai',22,'720P','16:9','browser',true,now()+interval '1 day')`, [orderId, sessionHash]);
+
+    const selection = selectUploadedPassSql('faceontrend.one_time_orders', 'faceontrend.generation_jobs');
+    const args = [orderId, sessionHash, 'buyer', 'gta-5-goodbye-ai', 30, '16:9', 'no-scrubs-ai', 22, '16:9', null];
+    const claim = 'select * from faceontrend.claim_uploaded_one_time_generation($1,$2,$3,$4)';
+    assert.equal((await db.query(selection, [orderId, sessionHash, null, ...args.slice(3)])).rows.length, 0);
+
+    await assert.rejects(db.transaction(async tx => {
+      assert.equal((await tx.query(selection, args)).rows.length, 1);
+      await tx.query(claim, [orderId, sessionHash, firstJobId, '']);
+    }), /UPLOAD_REQUIRED/);
+    const order = 'select template_id,entitlement_status,amount_cents from faceontrend.one_time_orders where id=$1';
+    assert.deepEqual((await db.query(order, [orderId])).rows, [
+      { template_id: 'no-scrubs-ai', entitlement_status: 'available', amount_cents: 999 },
+    ]);
+
+    await db.transaction(async tx => {
+      assert.equal((await tx.query(selection, args)).rows.length, 1);
+      assert.deepEqual((await tx.query(claim, [orderId, sessionHash, firstJobId, 'private/first'])).rows, [
+        { job_id: firstJobId, created: true },
+      ]);
+    });
+    const competing = [orderId, sessionHash, 'buyer', 'gta-5-goodbye-ai', 30, '16:9', 'gta-5-goodbye-ai', 30, '16:9', null];
+    assert.equal((await db.query(selection, competing)).rows.length, 0);
+    assert.deepEqual((await db.query(`select template_id,quality,duration_seconds,credits_charged
+      from faceontrend.generation_jobs where id=$1`, [firstJobId])).rows, [
+      { template_id: 'gta-5-goodbye-ai', quality: '720P', duration_seconds: 30, credits_charged: 0 },
+    ]);
+
+    await db.query("update faceontrend.generation_jobs set status='failed' where id=$1", [firstJobId]);
+    await db.query("select faceontrend.release_one_time_generation($1)", [firstJobId]);
+    assert.equal((await db.query(selection, competing)).rows.length, 0);
+    await db.transaction(async tx => {
+      assert.equal((await tx.query(selection, [orderId, sessionHash, 'buyer', 'misanthropy-meme-ai', 8, '9:16',
+        'gta-5-goodbye-ai', 30, '16:9', firstJobId])).rows.length, 1);
+      assert.deepEqual((await tx.query(claim, [orderId, sessionHash, secondJobId, 'private/second'])).rows, [
+        { job_id: secondJobId, created: true },
+      ]);
+    });
   } finally {
     await db.close();
   }

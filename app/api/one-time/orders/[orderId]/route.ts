@@ -63,7 +63,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ord
         chunks.push(value);
       }
       const form = await new Response(Buffer.concat(chunks), { headers: { "Content-Type": req.headers.get("content-type")! } }).formData();
-      job = await uploadAndStartOneTimeGeneration(orderId, result.sessionHash, form);
+      job = await uploadAndStartOneTimeGeneration(result.order, form);
     } else {
       const body = await req.json().catch(() => null) as { email?: unknown } | null;
       job = result.order.deliveryMode === "email"
@@ -73,10 +73,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ord
     return privateNoStoreJson({ jobId: job.id, status: job.status });
   } catch (error) {
     const code = error instanceof Error ? error.message : "INTERNAL_ERROR";
-    const status = ["INVALID_TRANSPORT","TRANSPORT_NOT_SUPPORTED","INVALID_CAPTION","CAPTION_NOT_SUPPORTED","INVALID_EMAIL","NO_FILE","NO_CONSENT","BAD_FILE_TYPE","NOT_ENOUGH_PHOTOS","TOO_MANY_PHOTOS","PHOTO_SLOT_UNSUPPORTED","UPLOAD_REQUIRED","IMAGE_NOT_ALLOWED","PROMPT_NOT_ALLOWED"].includes(code) ? 400
+    const status = ["INVALID_TRANSPORT","TRANSPORT_NOT_SUPPORTED","INVALID_CAPTION","CAPTION_NOT_SUPPORTED","INVALID_EMAIL","NO_FILE","NO_CONSENT","BAD_FILE_TYPE","NOT_ENOUGH_PHOTOS","TOO_MANY_PHOTOS","PHOTO_SLOT_UNSUPPORTED","UPLOAD_REQUIRED","IMAGE_NOT_ALLOWED","PROMPT_NOT_ALLOWED","SPEC_NOT_AVAILABLE"].includes(code) ? 400
       : code === "FILE_TOO_LARGE" ? 413
       : code === "RATE_LIMITED" ? 429
-      : code.startsWith("SEEAPI_") || ["PAYMENT_NOT_CONFIRMED","ENTITLEMENT_NOT_AVAILABLE","TEMPLATE_NOT_READY","ENTITLEMENT_EXPIRED","PROVIDER_SPEC_NOT_SUPPORTED"].includes(code) ? 409
+      : code.startsWith("SEEAPI_") || ["PAYMENT_NOT_CONFIRMED","ENTITLEMENT_NOT_AVAILABLE","TEMPLATE_NOT_READY","ENTITLEMENT_EXPIRED","PROVIDER_SPEC_NOT_SUPPORTED","TEMPLATE_SELECTION_REQUIRED"].includes(code) ? 409
         : ["GENERATION_TEMPORARILY_UNAVAILABLE","MODERATION_UNAVAILABLE","PROMPT_REVIEW_REQUIRED","VIDEO_PROVIDER_NOT_CONFIGURED","GENERATION_STATE_UNCERTAIN","REFERENCE_UNAVAILABLE"].includes(code) ? 503
           : 500;
     const safeCode = /^[A-Z][A-Z0-9_]{2,79}$/.test(code) ? code : "INTERNAL_ERROR";

@@ -41,7 +41,11 @@ type Status = {
   resolution?: string;
 };
 
-export function OneTimeClaim({ orderId, templates }: { orderId: string; templates: ComponentProps<typeof OneTimeTemplateSelection>["templates"] }) {
+export function OneTimeClaim({ orderId, templates, inline = false }: {
+  orderId: string;
+  templates: ComponentProps<typeof OneTimeTemplateSelection>["templates"];
+  inline?: boolean;
+}) {
   const [status, setStatus] = useState<Status>({});
   const [email, setEmail] = useState("");
   const [requestBusy, setBusy] = useState(false);
@@ -143,14 +147,14 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   }, [orderId, pollRevision]);
 
   useEffect(() => {
-    if (status.paymentStatus === "paid" && !status.uploadAfterPayment && status.deliveryMode === "browser" && status.workflowStatus === "awaiting_submission" && !autoStarted.current) {
+    if (!inline && status.paymentStatus === "paid" && !status.uploadAfterPayment && status.deliveryMode === "browser" && status.workflowStatus === "awaiting_submission" && !autoStarted.current) {
       autoStarted.current = true;
       void startGeneration(undefined, undefined, "automatic");
     }
-  }, [startGeneration, status.deliveryMode, status.workflowStatus, status.uploadAfterPayment, status.paymentStatus]);
+  }, [inline, startGeneration, status.deliveryMode, status.workflowStatus, status.uploadAfterPayment, status.paymentStatus]);
 
   useEffect(() => {
-    if (!status.templateId || draftLoaded.current === `${orderId}:${status.templateId}`) return;
+    if (inline || !status.templateId || draftLoaded.current === `${orderId}:${status.templateId}`) return;
     const templateId = status.templateId;
     let active = true;
     void loadPhotoDraft(orderId, templateId).then(draft => {
@@ -163,7 +167,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
       setRestoredPhotos(true);
     });
     return () => { active = false; };
-  }, [orderId, status.templateId, roleAwareJisoo, roleAwareEndOfWatch, roleAware58thFloor, roleAwareHotline, roleAwarePajama]);
+  }, [inline, orderId, status.templateId, roleAwareJisoo, roleAwareEndOfWatch, roleAware58thFloor, roleAwareHotline, roleAwarePajama]);
 
   useEffect(() => {
     if (status.result || PAYMENT_TERMINAL.has(status.paymentStatus ?? "")) void deletePhotoDraft(orderId);
@@ -196,9 +200,16 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   }
 
   function content() {
+  if (inline && !status.paymentStatus && !status.error) return <p role="status" className="text-sm text-zinc-300">Checking your generation…</p>;
   if (status.error === "NOT_FOUND") return <p className="text-sm text-zinc-400">This order cannot be accessed in this browser. The order ID alone is not an access credential. If the browser session was cleared, contact support with your payment receipt.</p>;
   if (PAYMENT_TERMINAL.has(status.paymentStatus ?? "")) return <p role="status" className="text-sm text-amber-200">Payment status: {status.paymentStatus}. This pass cannot start a new generation. Check Guest orders or contact support with your receipt before purchasing again.</p>;
   if (status.paymentStatus !== "paid") return <p className="text-sm text-zinc-400">We’re waiting for confirmation from the payment provider. Please do not pay again. You can safely leave this page and return from <Link href="/one-time/orders" className="text-lime-400 underline">Guest orders</Link> in this browser.</p>;
+
+  if (inline && status.entitlementStatus === "available") return <p role="status" className="text-sm text-amber-200">
+    {status.workflowStatus === "generation_failed"
+      ? "Generation failed. Your pass is available to retry with your selected photos."
+      : "No active generation is recorded yet. If this status persists, return to the generator to retry with your selected photos."}
+  </p>;
 
   // Compatibility path for orders created before browser delivery was introduced.
   if (status.deliveryMode === "email" && status.workflowStatus === "awaiting_email") {
@@ -246,7 +257,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
   return <p role="status" className="text-sm text-zinc-300">{status.jobStatus === "queued" || status.workflowStatus === "queued" ? "Your video is queued." : "Your video is being generated."} No need to submit again.  You can leave this page and return from <Link href="/one-time/orders" className="text-lime-400 underline">Guest orders</Link> in this browser.</p>;
   }
   return <div className="space-y-5">
-    <p className="text-xs text-zinc-400">Order {orderId} · <Link href="/one-time/orders" className="underline">Guest orders</Link></p>
+    {!inline && <p className="text-xs text-zinc-400">Order {orderId} · <Link href="/one-time/orders" className="underline">Guest orders</Link></p>}
     {status.paymentStatus === "paid" && <p role="status" className="text-sm text-lime-400">Payment confirmed · One-Time Pass{status.templateId ? ` · ${status.templateId}` : ""}{status.durationSeconds ? ` · ${status.durationSeconds}s ${status.resolution ?? ""}` : ""}</p>}
     {statusError && <div role="alert" className="text-sm text-amber-200">{statusError} <button type="button" className="underline" onClick={() => setPollRevision(v => v + 1)}>Check order now</button></div>}
     {content()}

@@ -10,7 +10,7 @@ import { getProvider, VideoProviderConfigurationError } from "../providers";
 import type { VideoProvider } from "../providers";
 import { deleteObject, getObject } from "../storage";
 import { getJobStore } from "../jobs/store";
-import { claimBrowserOneTimeGeneration, claimOneTimeGeneration, getOneTimeOrder, getOwnedOneTimeOrder, markOneTimeWorkflow, releaseOneTimeGeneration, requireOneTimeAction } from "./store";
+import { claimBrowserOneTimeGeneration, claimOneTimeGeneration, claimUploadedOneTimeGeneration, getOneTimeOrder, getOwnedOneTimeOrder, markOneTimeWorkflow, releaseOneTimeGeneration, requireOneTimeAction, type OneTimeOrder } from "./store";
 import { decodePhotoStorageBundle, decodePhotoStorageRefs } from "../generation/inputPhotos";
 import { PROVIDER_CREATE_OUTCOME_UNKNOWN } from "../providers/types";
 
@@ -93,35 +93,55 @@ async function submitClaimedGeneration(
   return (await store.get(job.id)) ?? job;
 }
 
-export async function startOneTimeGeneration(orderId: string, sessionHash: string, validatedPhotoRef?: string, caption: string | null = null, transport: SpeedTransport | null = null) {
+async function getOneTimeProvider(templateId: string) {
+  try {
+    const provider = await getProvider(getTemplate(templateId)?.providerOverride);
+    if (provider.mock) throw new Error("VIDEO_PROVIDER_NOT_CONFIGURED");
+    return provider;
+  } catch (error) {
+    if (error instanceof VideoProviderConfigurationError) throw new Error("VIDEO_PROVIDER_NOT_CONFIGURED");
+    throw error;
+  }
+}
+
+export async function startUploadedOneTimeGeneration(
+  order: OneTimeOrder,
+  spec: Pick<OneTimeOrder, "templateId" | "durationSeconds" | "aspectRatio">,
+  validatedPhotoRef: string,
+  caption: string | null,
+  transport: SpeedTransport | null,
+) {
+  let provider: VideoProvider;
+  let jobId: string;
+  try {
+    provider = await getOneTimeProvider(spec.templateId);
+    jobId = await claimUploadedOneTimeGeneration(order, spec, validatedPhotoRef);
+  } catch (error) {
+    // A lost transaction response can follow a committed claim. Keep its inputs
+    // if the order references them or if the database is temporarily unreadable.
+    const current = await getOwnedOneTimeOrder(order.id, order.sessionHash).catch(() => null);
+    if (current && current.photoStorageRef !== validatedPhotoRef) {
+      await Promise.all(decodePhotoStorageRefs(validatedPhotoRef).map((ref) => deleteObject(ref).catch(() => {})));
+    }
+    throw error;
+  }
+  return submitClaimedGeneration(order.id, jobId, true, provider, caption, transport);
+}
+
+export async function startOneTimeGeneration(orderId: string, sessionHash: string) {
   const order = await getOwnedOneTimeOrder(orderId, sessionHash);
   if (!order || order.deliveryMode !== "browser") throw new Error("ORDER_NOT_FOUND");
   if (order.paymentStatus !== "paid") throw new Error("PAYMENT_NOT_CONFIRMED");
   if (isUnassignedOneTime(order.templateId)) throw new Error("TEMPLATE_SELECTION_REQUIRED");
-  if (order.uploadAfterPayment && !validatedPhotoRef) throw new Error("UPLOAD_REQUIRED");
+  if (order.uploadAfterPayment) throw new Error("UPLOAD_REQUIRED");
   const store = getJobStore();
   if (order.currentGenerationJobId) {
     const existing = await store.get(order.currentGenerationJobId);
     if (existing && ["queued", "processing", "succeeded"].includes(existing.status)) return existing;
   }
-  let provider: VideoProvider;
-  try { provider = await getProvider(getTemplate(order.templateId)?.providerOverride); }
-  catch (error) {
-    if (error instanceof VideoProviderConfigurationError) throw new Error("VIDEO_PROVIDER_NOT_CONFIGURED");
-    throw error;
-  }
-  if (provider.mock) throw new Error("VIDEO_PROVIDER_NOT_CONFIGURED");
-  let claimed;
-  try { claimed = await claimBrowserOneTimeGeneration(orderId, sessionHash, validatedPhotoRef); }
-  catch (error) {
-    // A lost DB response may follow a committed claim. Re-read before deleting
-    // any input, and retain it if claim ownership cannot be determined safely.
-    const current = await getOwnedOneTimeOrder(orderId, sessionHash).catch(() => null);
-    if (validatedPhotoRef && current && current.photoStorageRef !== validatedPhotoRef) await Promise.all(decodePhotoStorageRefs(validatedPhotoRef).map((ref) => deleteObject(ref).catch(() => {})));
-    throw error;
-  }
-  if (!claimed.created && validatedPhotoRef) await Promise.all(decodePhotoStorageRefs(validatedPhotoRef).map((ref) => deleteObject(ref).catch(() => {})));
-  return submitClaimedGeneration(orderId, claimed.jobId, claimed.created, provider, caption, transport);
+  const provider = await getOneTimeProvider(order.templateId);
+  const claimed = await claimBrowserOneTimeGeneration(orderId, sessionHash);
+  return submitClaimedGeneration(orderId, claimed.jobId, claimed.created, provider);
 }
 
 export async function startLegacyEmailOneTimeGeneration(orderId: string, sessionHash: string, rawEmail: string) {
@@ -135,13 +155,7 @@ export async function startLegacyEmailOneTimeGeneration(orderId: string, session
     const existing = await store.get(order.currentGenerationJobId);
     if (existing && ["queued", "processing", "succeeded"].includes(existing.status)) return existing;
   }
-  let provider: VideoProvider;
-  try { provider = await getProvider(getTemplate(order.templateId)?.providerOverride); }
-  catch (error) {
-    if (error instanceof VideoProviderConfigurationError) throw new Error("VIDEO_PROVIDER_NOT_CONFIGURED");
-    throw error;
-  }
-  if (provider.mock) throw new Error("VIDEO_PROVIDER_NOT_CONFIGURED");
+  const provider = await getOneTimeProvider(order.templateId);
   const claimed = await claimOneTimeGeneration(orderId, sessionHash, email);
   return submitClaimedGeneration(orderId, claimed.jobId, claimed.created, provider);
 }

@@ -2,7 +2,17 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ACCOUNT_STATE_EVENT } from "./accountEvents";
-export type PassRecord={orderId:string;createdAt:string;paymentStatus:string;entitlementStatus:string;workflowStatus:string;templateId:string;available:boolean};
+export type PassRecord = {
+  orderId: string;
+  createdAt: string;
+  paymentStatus: string;
+  entitlementStatus: string;
+  workflowStatus: string;
+  templateId: string;
+  available: boolean;
+  deliveryMode: "browser" | "email";
+  uploadAfterPayment: boolean;
+};
 export const PASS_EVENT="faceontrend:passes-changed";
 export function refreshOneTimePasses(){window.dispatchEvent(new Event(PASS_EVENT));}
 export function useOneTimePasses(){

@@ -3,6 +3,8 @@ export function shouldPollClaim(status: { paymentStatus?: string; workflowStatus
   return status.error !== "NOT_FOUND" && !PAYMENT_TERMINAL.has(status.paymentStatus ?? "") && !["completed", "delivered", "generation_failed", "action_required", "expired"].includes(status.workflowStatus ?? "");
 }
 export function submissionFailure(code?: string) {
+  if (code === "SPEC_NOT_AVAILABLE" || code === "TEMPLATE_NOT_READY") return "This template’s One-Time Pass settings are unavailable. Your pass remains available.";
+  if (code === "PROVIDER_CREATE_OUTCOME_UNKNOWN" || code === "SEEAPI_CREATE_OUTCOME_UNKNOWN") return submissionFailure("GENERATION_STATE_UNCERTAIN");
   if (code === "INVALID_CAPTION") return "Enter a subject of up to 40 letters, numbers, spaces, hyphens or apostrophes and choose he or she.";
   if (code === "INVALID_EMAIL") return "Enter a valid email address.";
   if (code === "FILE_TOO_LARGE") return "Choose smaller photos. The combined upload must be 4 MiB or less.";

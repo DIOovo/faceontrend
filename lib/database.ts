@@ -55,8 +55,8 @@ const DATABASE_FUNCTIONS = new Set([
   "claim_uploaded_one_time_generation",
 ]);
 
-export async function callDatabaseFunction<T extends QueryResultRow = QueryResultRow>(name: string, values: readonly unknown[]) {
+export async function callDatabaseFunction<T extends QueryResultRow = QueryResultRow>(name: string, values: readonly unknown[], client?: PoolClient) {
   if (!DATABASE_FUNCTIONS.has(name)) throw new Error("DATABASE_FUNCTION_NOT_ALLOWED");
   const parameters = values.map((_, index) => `$${index + 1}`).join(",");
-  return query<T>(`select * from "${DATABASE_SCHEMA}"."${name}"(${parameters})`, values);
+  return query<T>(`select * from "${DATABASE_SCHEMA}"."${name}"(${parameters})`, values, client);
 }

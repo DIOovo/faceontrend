@@ -57,7 +57,9 @@ test("anonymous checkout accepts only a template spec; moderation happens after 
   assert.ok(upload.indexOf('paymentStatus !== "paid"') < upload.indexOf("file.arrayBuffer"));
   assert.ok(upload.indexOf("requireGuestModeration(images)") > 0);
   assert.ok(upload.indexOf("requireGuestModeration(images)") < upload.indexOf("putObject(BUCKETS.uploads"));
-  assert.ok(upload.indexOf("requireGuestModeration(images)") < upload.indexOf("return startOneTimeGeneration"));
+  const moderation = upload.indexOf("requireGuestModeration(images)");
+  const claim = upload.indexOf("return startUploadedOneTimeGeneration");
+  assert.ok(moderation >= 0 && claim > moderation);
   assert.match(upload, /for \(const photo of photos\) images\.push\(await runNsfwDetection\(photo\)\)/);
   assert.doesNotMatch(upload, /Promise\.all\(photos\.map\(\(photo\) => runNsfwDetection\(photo\)\)\)/);
 });

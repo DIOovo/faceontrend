@@ -19,6 +19,7 @@ export async function GET(req: NextRequest) {
       entitlementStatus: order.expiresAt && Date.parse(order.expiresAt)<=Date.now() && order.entitlementStatus === "available" ? "expired" : order.entitlementStatus,
       workflowStatus: order.workflowStatus,
       deliveryMode: order.deliveryMode,
+      uploadAfterPayment: order.uploadAfterPayment,
       jobStatus: job?.status ?? null,
       ready: order.entitlementStatus === "consumed" && job?.status === "succeeded" && Boolean(job.resultAudioRef),
     };

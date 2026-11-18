@@ -18,6 +18,23 @@ export function isUnassignedOneTime(templateId: string) {
   return templateId === UNASSIGNED_ONE_TIME_TEMPLATE || templateId === STANDARD_ONE_TIME_TEMPLATE;
 }
 
+/** Run in the same transaction as claim_uploaded_one_time_generation. */
+export function selectUploadedPassSql(orders: string, jobs: string) {
+  return `update ${orders} o
+    set template_id=$4,duration_seconds=$5,aspect_ratio=$6,resolution='720P',updated_at=now()
+    where o.id=$1 and o.anonymous_session_hash=$2 and o.owner_user_id is not distinct from $3
+      and o.payment_status='paid' and o.entitlement_status='available'
+      and o.upload_after_payment and o.delivery_mode='browser'
+      and (o.entitlement_expires_at is null or o.entitlement_expires_at>now())
+      and o.template_id=$7 and o.duration_seconds=$8 and o.aspect_ratio=$9
+      and o.current_generation_job_id is not distinct from $10
+      and (o.current_generation_job_id is null or exists (
+        select 1 from ${jobs} j where j.id=o.current_generation_job_id
+          and j.one_time_order_id=o.id and j.status='failed'
+      ))
+    returning o.id`;
+}
+
 /** Normalize unused owned passes before the existing atomic generation claim.
  * Never alter a reserved, completed, refunded or expired entitlement. */
 export function normalizeOneTimeResolutionSql(relation: string) {
