@@ -1,3 +1,4 @@
+import { attachBrowserOrdersSql, availablePassSql } from "./ownership";
 import { normalizeOneTimeResolutionSql, bindUniversalPassSql, UNASSIGNED_ONE_TIME_TEMPLATE } from "./universal";
 import "server-only";
 import crypto from "node:crypto";
@@ -5,6 +6,8 @@ import { callDatabaseFunction, query, table } from "../database";
 
 export interface OneTimeOrder {
   id: string;
+  ownerUserId: string | null;
+  expiresAt: string | null;
   sessionHash: string;
   productKey: string;
   productId: string;
@@ -32,7 +35,7 @@ export interface OneTimeOrder {
 type Row = Record<string, unknown>;
 function mapOrder(row: Row): OneTimeOrder {
   return {
-    id: String(row.id), sessionHash: String(row.anonymous_session_hash),
+    expiresAt: row.entitlement_expires_at == null ? null : new Date(String(row.entitlement_expires_at)).toISOString(), id: String(row.id), ownerUserId: row.owner_user_id == null ? null : String(row.owner_user_id), sessionHash: String(row.anonymous_session_hash),
     productKey: String(row.product_key), productId: String(row.product_id),
     amountCents: Number(row.amount_cents), currency: String(row.currency), validDays: Number(row.valid_days),
     buyerIdentity: String(row.waffo_buyer_identity),
@@ -54,11 +57,13 @@ export async function consumeAnonymousUploadLimit(rateKey: string): Promise<bool
   return result.rows[0]?.consume_one_time_upload_limit === true;
 }
 export async function insertOneTimeOrder(input: {
+  ownerUserId?: string | null;
   id: string; sessionHash: string; buyerIdentity: string; productKey: string; productId: string;
   amountCents: number; currency: string; templateId: string; durationSeconds: number;
   resolution: string; aspectRatio: string; photoStorageRef: string | null; validDays: number;
 }) {
   const row = {
+    owner_user_id: input.ownerUserId ?? null,
     id: input.id, anonymous_session_hash: input.sessionHash, waffo_buyer_identity: input.buyerIdentity,
     product_key: input.productKey, product_id: input.productId, amount_cents: input.amountCents,
     currency: input.currency, template_id: input.templateId, duration_seconds: input.durationSeconds,
@@ -149,4 +154,21 @@ export async function finishDelivery(orderId: string, workerToken: string, succe
 export async function bindUniversalPass(orderId: string, sessionHash: string, spec: { templateId: string; duration: number; resolution: string; aspectRatio: string }, pendingTemplate = UNASSIGNED_ONE_TIME_TEMPLATE) {
   const result = await query(bindUniversalPassSql(table("one_time_orders")), [orderId, sessionHash, spec.templateId, spec.duration, spec.resolution, spec.aspectRatio, pendingTemplate]);
   return result.rows.length === 1;
+}
+
+export async function attachBrowserOrders(userId: string, sessionHash: string) {
+  await query(attachBrowserOrdersSql(table("one_time_orders")),[userId,sessionHash]);
+}
+export async function listAccessibleOneTimeOrders(userId:string|null,sessionHash:string|null) {
+  const result=await query(`select * from ${table("one_time_orders")} where (owner_user_id=$1 or (owner_user_id is null and anonymous_session_hash=$2)) order by case when payment_status='paid' and entitlement_status='available' and (entitlement_expires_at is null or entitlement_expires_at>now()) then 0 else 1 end, created_at desc limit 100`,[userId,sessionHash]);
+  return result.rows.map(mapOrder);
+}
+export async function accountPassCount(userId:string) {
+  const result=await query(`select count(*)::int as count from ${table("one_time_orders")} where owner_user_id=$1 and ${availablePassSql()}`,[userId]);
+  return result.rows[0].count as number;
+}
+
+export async function accessiblePassCount(userId:string|null,sessionHash:string|null) {
+  const result=await query(`select count(*)::int as count from ${table("one_time_orders")} where (owner_user_id=$1 or (owner_user_id is null and anonymous_session_hash=$2)) and ${availablePassSql()}`,[userId,sessionHash]);
+  return result.rows[0].count as number;
 }

@@ -1,6 +1,7 @@
+import { accessibleOneTimeOrder } from "@/lib/one-time/access";
 import { NextRequest, NextResponse } from "next/server";
-import { getOneTimeOrder, getOwnedOneTimeOrder } from "@/lib/one-time/store";
-import { readOneTimeSession, verifyDownloadToken } from "@/lib/one-time/session";
+import { getOneTimeOrder } from "@/lib/one-time/store";
+import { verifyDownloadToken } from "@/lib/one-time/session";
 import { getJobStore } from "@/lib/jobs/store";
 import { createDownloadRedirect, getObject } from "@/lib/storage";
 import { site } from "@/lib/config/site";
@@ -10,8 +11,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ orde
   const { orderId } = await params;
   const order = await getOneTimeOrder(orderId);
   const jobId = order?.currentGenerationJobId;
-  const sessionHash = readOneTimeSession(req);
-  const sessionOwned = sessionHash ? Boolean(await getOwnedOneTimeOrder(orderId, sessionHash)) : false;
+  const sessionOwned = Boolean(await accessibleOneTimeOrder(req, orderId));
   const legacyTokenValid = order?.deliveryMode === "email" && jobId ? verifyDownloadToken(orderId, jobId, req.nextUrl.searchParams.get("token")) : false;
   if (!order || !jobId || !canAccessOneTimeResult(order, sessionOwned, legacyTokenValid)) {
     return new NextResponse("Not found", { status: 404 });

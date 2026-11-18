@@ -79,17 +79,19 @@ test("the shared Waffo webhook verifies first and branches without crediting ano
   assert.doesNotMatch(branch, /purchaseCredits/);
 });
 
-test("one-time status, history and downloads require the anonymous session or a legacy token", async () => {
+test("one-time status, history and downloads use verified ownership or a bounded legacy token", async () => {
   const status = await source("app/api/one-time/orders/[orderId]/route.ts");
   const history = await source("app/api/one-time/orders/route.ts");
   const download = await source("app/api/one-time/download/[orderId]/route.ts");
   const session = await source("lib/one-time/session.ts");
-  assert.match(status, /readOneTimeSession/);
-  assert.match(status, /getOwnedOneTimeOrder/);
-  assert.match(history, /readOneTimeSession/);
-  assert.match(history, /listOwnedOneTimeOrders/);
-  assert.match(download, /readOneTimeSession/);
-  assert.match(download, /getOwnedOneTimeOrder/);
+  const access = await source("lib/one-time/access.ts");
+  assert.match(status, /accessibleOneTimeOrder/);
+  assert.match(history, /oneTimeIdentity/);
+  assert.match(history, /listAccessibleOneTimeOrders/);
+  assert.match(download, /accessibleOneTimeOrder/);
+  assert.match(access, /readOneTimeSession/);
+  assert.match(access, /getVerifiedAuthUser/);
+  assert.match(access, /ownsOneTimeOrder/);
   assert.match(download, /verifyDownloadToken/);
   assert.match(download, /canAccessOneTimeResult/);
   assert.match(session, /DOWNLOAD_TOKEN_TTL_SECONDS/);

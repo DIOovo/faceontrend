@@ -1,3 +1,4 @@
+import { OneTimePassBadge } from "@/components/auth/OneTimePassBadge";
 import { GeneratorChoiceFaq } from "@/components/content/GeneratorChoiceFaq";
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n/dictionaries";
@@ -12,7 +13,7 @@ export function Header({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   return <header className="paper-ui sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur"><div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
     <Link href={seoConfig.localeHomes.en} className="flex shrink-0 items-center gap-2 font-black tracking-tight"><span className="flex h-7 min-w-7 items-center justify-center rounded bg-lime-400 px-1 text-sm text-zinc-950">{site.shortBrand}</span><span className="hidden text-lg min-[480px]:inline">{site.brand}<span className="text-lime-400">.</span></span></Link>
-    <nav className="flex min-w-0 items-center gap-2 text-sm sm:gap-4"><Link href={seoConfig.localeHomes.en} className="hidden text-zinc-300 hover:text-lime-400 sm:inline">{t.navHome}</Link><Link href="/pricing" className="hidden text-zinc-300 hover:text-lime-400 sm:inline">{t.navPricing}</Link><CreditsBadge lang={lang}/><AccountLink lang={lang}/><LanguageMenu lang={lang}/></nav>
+    <nav className="flex min-w-0 items-center gap-2 text-sm sm:gap-4"><Link href={seoConfig.localeHomes.en} className="hidden text-zinc-300 hover:text-lime-400 sm:inline">{t.navHome}</Link><Link href="/pricing" className="hidden text-zinc-300 hover:text-lime-400 sm:inline">{t.navPricing}</Link><CreditsBadge lang={lang}/><OneTimePassBadge/><AccountLink lang={lang}/><LanguageMenu lang={lang}/></nav>
   </div></header>;
 }
 

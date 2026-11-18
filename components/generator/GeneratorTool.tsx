@@ -1,9 +1,11 @@
 "use client";
+import { useOneTimePasses, refreshOneTimePasses } from "@/lib/client/useOneTimePasses";
+import { OneTimeClaim } from "@/components/one-time/OneTimeClaim";
 import { SpeedTransportOptions } from "@/components/generator/SpeedTransportOptions";
 import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { createClientRequestId } from "@/lib/client/requestId";
 import { MobileGeneratorBar } from "./MobileGeneratorBar";
-import { savePhotoDraft } from "@/lib/one-time/photoDraft";
+import { savePhotoDraft, loadPhotoDraft } from "@/lib/one-time/photoDraft";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
 import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
@@ -14,6 +16,7 @@ import { TINY_DESK_PHOTO_ROLES } from "@/lib/config/tinyDeskPhotoRoles";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { RolePhotoUploads } from "./RolePhotoUploads";
 import { getDict, type Lang } from "@/lib/i18n/dictionaries";
@@ -91,6 +94,7 @@ export function GeneratorTool({
   onBusyChange?: (busy: boolean) => void;
 }) {
   const t = getDict(lang);
+  const router = useRouter();
   const generatorRoot = useRef<HTMLElement>(null);
   const supportedAspects = (supportedAspectRatios ?? [aspectRatio]).map(id => ({ id, enabled: true }));
   const [file, setFile] = useState<File | null>(null);
@@ -110,6 +114,10 @@ export function GeneratorTool({
   const [aspect, setAspect] = useState<AspectRatio>(aspectRatio);
   const [selectedDuration, setSelectedDuration] = useState<DurationSeconds>(duration);
   const [selectedResolution, setSelectedResolution] = useState<ResolutionId>(resolution);
+  const passWallet=useOneTimePasses();
+  const usablePass=passWallet.orders.find(p=>p.available && (p.templateId.startsWith("__unassigned_one_time") || p.templateId===templateId));
+  const [activePassId,setActivePassId]=useState<string|null>(null);
+  const [paymentPending,setPaymentPending]=useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<ResultPayload | null>(null);
@@ -140,6 +148,35 @@ export function GeneratorTool({
       )
     : null;
   const storagePrefix = `faceontrend:${templateId}`;
+
+  useEffect(()=>{
+    const orderId=new URLSearchParams(window.location.search).get("one_time_order");
+    if(!orderId || !/^[a-f0-9-]{36}$/i.test(orderId))return;
+    let alive=true,timer:ReturnType<typeof setTimeout>|undefined,attempt=0;
+    queueMicrotask(() => {
+    if (!alive) return;
+    setPaymentPending(true);
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(`faceontrend:checkout:${orderId}`) ?? "null");
+      if (saved?.templateId === templateId) {
+        if (durationOptions.includes(saved.duration)) setSelectedDuration(saved.duration);
+        if (resolutionOptions.includes(saved.resolution)) setSelectedResolution(saved.resolution);
+        if (supportedAspects.some(item => item.id === saved.aspect)) setAspect(saved.aspect);
+        if (typeof saved.speedTransport === "string") setSpeedTransport(saved.speedTransport);
+      }
+    } catch { /* Storage may be disabled; the purchased pass remains accessible. */ }
+    });
+    void loadPhotoDraft(orderId,templateId).then(draft=>{
+      if(!alive||!draft)return;
+      if(draft.mode==='roles')setRoleFiles(current=>current.map((_,i)=>draft.files[i]??null));
+      else if(draft.mode==='dancers'){if(draft.files[0])pickFile(draft.files[0]);if(draft.files[1])pickFile2(draft.files[1]);}
+      else {const [first,...rest]=draft.files.filter((f):f is File=>Boolean(f));if(first)pickFile(first);if(templateId === "babydoll-dance-ai-group"){if(rest[0])pickFile2(rest[0]);setAdditionalFiles(rest.slice(1));}else setAdditionalFiles(rest);}
+    });
+    const poll=async()=>{try{const r=await fetch(`/api/one-time/orders/${orderId}`,{cache:'no-store'});if(!r.ok)throw Error();const order=await r.json();if(!alive)return;if(order.paymentStatus==='paid'){setPaymentPending(false);refreshOneTimePasses();return;}if(order.paymentStatus!=='pending'){setPaymentPending(false);setErrorMsg('Payment was not completed. Your passes have not changed.');return;}setPaymentPending(true);}catch{if(alive)setPaymentPending(true);}if(alive&&++attempt<45)timer=setTimeout(poll,2000);else if(alive){setPaymentPending(true);setErrorMsg('Payment confirmation is still pending. Check your pass records before buying again.');}};
+    void poll();return()=>{alive=false;if(timer)clearTimeout(timer);};
+  // Restore only once per template; file helpers intentionally use the initial empty state.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[templateId]);
 
   function pickFile(f: File | null) {
     if (!f) return;
@@ -383,7 +420,9 @@ export function GeneratorTool({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function generate() {
+  async function generate(mode: "credits" | "one_time" = "credits") {
+    const usePass=mode === "one_time";
+    if(usePass && !usablePass)return setErrorMsg("No usable pass is available. Refresh your pass records.");
     if (!generationEnabled) {
       setErrorMsg(t.toolComingSoonNote);
       return;
@@ -438,6 +477,24 @@ export function GeneratorTool({
       fd.set("aspectRatio", aspect);
       fd.set("consent", "true");
 
+      if(usePass && usablePass){
+        const passId=usablePass.orderId;
+        const spec={templateId,duration:oneTimeDuration ?? Math.min(...durationOptions),resolution:"720P",aspectRatio:aspect};
+        if(usablePass.templateId.startsWith("__unassigned_one_time")){
+          const selection=await fetch(`/api/one-time/orders/${passId}/selection`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(spec)});
+          if(!selection.ok){refreshOneTimePasses();setPhase('error');return setErrorMsg('This pass could not be selected. Check your pass records and try again.');}
+        }
+        fd.set('duration',String(spec.duration));fd.set('resolution','720P');
+        trackTemplateEvent('generate_click',{template:templateId,purchase_mode:'one_time',duration:spec.duration,resolution:'720P'});
+        // Existing order claim is the idempotency boundary. A lost response must
+        // open that same order, never switch to credits or choose another pass.
+        const submission = await fetch(`/api/one-time/orders/${passId}`,{method:'POST',body:fd}).catch(()=>null);
+        if (submission && !submission.ok) {
+          const rejected = await submission.json().catch(() => ({}));
+          refreshOneTimePasses();setPhase('error');setErrorMsg(mapError(String(rejected.error || 'UNKNOWN')));return;
+        }
+        refreshOneTimePasses();setActivePassId(passId);setPhase('idle');return;
+      }
       const res = await fetch("/api/generate", {
         method: "POST",
         body: fd,
@@ -484,19 +541,21 @@ export function GeneratorTool({
   }
 
   async function checkoutOneTime() {
+    if(passWallet.availableCount>0 && !usablePass){router.push(passWallet.signedIn ? "/account#one-time-passes" : "/one-time/orders");return;}
     if (!oneTimePurchaseAvailable) return setErrorMsg("One-time purchase is temporarily unavailable.");
     if (busy) return setErrorMsg(t.toolBusy);
     setErrorMsg(null); setPhase("submitting");
     try {
       const response = await fetch("/api/one-time/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ templateId, duration: oneTimeDuration ?? Math.min(...durationOptions), resolution: "720P", aspectRatio: aspect }),
+        body: JSON.stringify({ templateId, duration: oneTimeDuration ?? Math.min(...durationOptions), resolution: "720P", aspectRatio: aspect, returnPath: window.location.pathname }),
       });
       const body = await response.json().catch(() => ({}));
       if (response.ok && typeof body.url === "string") {
         if (typeof body.orderId === "string") {
           const roles = wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs;
           const dancers = maxPhotos === 2;
+          try { sessionStorage.setItem(`faceontrend:checkout:${body.orderId}`, JSON.stringify({ templateId, duration: selectedDuration, resolution: selectedResolution, aspect, speedTransport })); } catch { /* Optional local draft. */ }
           await savePhotoDraft(body.orderId, { templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: roles ? roleFiles : dancers ? [file, file2] : templateId === "babydoll-dance-ai-group" ? [file, file2, ...additionalFiles] : [file, ...additionalFiles] });
         }
         trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: "720P", duration: oneTimeDuration ?? Math.min(...durationOptions) }); window.location.href = body.url; return; }
@@ -509,7 +568,7 @@ export function GeneratorTool({
 
   return (
     <section ref={generatorRoot} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>
-      {phase === "done" && result ? (
+      {activePassId ? <div className="space-y-4"><h3 className="text-lg font-bold">Your One-Time Pass video</h3><OneTimeClaim orderId={activePassId} templates={[]}/><button type="button" onClick={()=>{setActivePassId(null);refreshOneTimePasses();}} className="text-sm underline">Back to template</button></div> : phase === "done" && result ? (
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-lg font-bold text-lime-400">{t.toolProgressDone}</h3>
           <video
@@ -834,13 +893,13 @@ export function GeneratorTool({
                 </Link>
                 .
               </p>
-              <button data-template-event="template_one_time_click" type="button" onClick={checkoutOneTime} disabled={!oneTimePurchaseAvailable || busy || !resolutionOptions.includes("720P") || !durationOptions.includes(oneTimeDuration ?? Math.min(...durationOptions))} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{busy ? t.toolGenerating : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
+              <button data-template-event="template_one_time_click" type="button" onClick={()=>usablePass ? void generate("one_time") : void checkoutOneTime()} disabled={passWallet.loading || passWallet.error || paymentPending || !oneTimePurchaseAvailable || busy || !resolutionOptions.includes("720P") || !durationOptions.includes(oneTimeDuration ?? Math.min(...durationOptions))} className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500">{paymentPending ? "Confirming payment…" : passWallet.loading ? "Checking passes…" : passWallet.error ? "Pass status unavailable" : busy ? t.toolGenerating : usablePass ? `Generate with pass · ${passWallet.availableCount} available` : passWallet.availableCount>0 ? "View available passes" : oneTimePurchaseAvailable ? `Buy One-Time Pass${oneTimePriceLabel ? ` · ${oneTimePriceLabel}` : ""}` : "Unavailable"}</button>
 
             </div>
             <div className="rounded-xl border border-zinc-700 bg-zinc-950 p-3">
               <p className="font-bold text-zinc-100">Use Credits</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">Sign in required · Use your credit balance · Access videos from account history</p>
-              <button data-template-event="template_generate_click" type="button" onClick={generate} disabled={!generationEnabled || busy} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : `⚡ ${t.toolGenerate}`}</button>
+              <button data-template-event="template_generate_click" type="button" onClick={() => void generate("credits")} disabled={!generationEnabled || busy} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : `⚡ ${t.toolGenerate}`}</button>
             </div>
           </div>
 
@@ -887,7 +946,7 @@ export function GeneratorTool({
       )}
       <MobileGeneratorBar root={generatorRoot} phase={phase} cost={cost} duration={selectedDuration} resolution={selectedResolution} aspect={aspect}
         photoCount={wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs ? roleFiles.filter(Boolean).length : Number(Boolean(file)) + Number(Boolean(file2)) + additionalFiles.length}
-        minPhotos={minPhotos} oneTimeLabel={oneTimePurchaseAvailable ? oneTimePriceLabel : null} oneTimeDuration={oneTimeDuration ?? Math.min(...durationOptions)} available={generationEnabled || oneTimePurchaseAvailable}
+        minPhotos={minPhotos} passCount={passWallet.error || passWallet.loading ? 0 : passWallet.availableCount} oneTimeLabel={oneTimePurchaseAvailable ? oneTimePriceLabel : null} oneTimeDuration={oneTimeDuration ?? Math.min(...durationOptions)} available={generationEnabled || oneTimePurchaseAvailable}
         error={errorMsg} resultUrl={result?.audioUrl} />
     </section>
   );

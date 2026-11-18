@@ -1,8 +1,7 @@
+import { accessibleOneTimeOrder } from "@/lib/one-time/access";
 import { isUnassignedOneTime, STANDARD_ONE_TIME_TEMPLATE } from "@/lib/one-time/universal";
 import { NextRequest } from "next/server";
 import { privateNoStoreJson } from "@/lib/http/privateNoStoreJson";
-import { readOneTimeSession } from "@/lib/one-time/session";
-import { getOwnedOneTimeOrder } from "@/lib/one-time/store";
 import { startLegacyEmailOneTimeGeneration, startOneTimeGeneration } from "@/lib/one-time/generation";
 import { getJobStore } from "@/lib/jobs/store";
 import { uploadAndStartOneTimeGeneration } from "@/lib/one-time/upload";
@@ -11,15 +10,9 @@ import { getTemplate } from "@/lib/config/templates";
 
 export const maxDuration = 120;
 
-async function owned(req: NextRequest, orderId: string) {
-  const sessionHash = readOneTimeSession(req);
-  if (!sessionHash) return null;
-  const order = await getOwnedOneTimeOrder(orderId, sessionHash);
-  return order ? { order, sessionHash } : null;
-}
 export async function GET(req: NextRequest, { params }: { params: Promise<{ orderId: string }> }) {
   const { orderId } = await params;
-  const result = await owned(req, orderId);
+  const result = await accessibleOneTimeOrder(req, orderId);
   if (!result) return privateNoStoreJson({ error: "NOT_FOUND" }, { status: 404 });
   const { order } = result;
   const job = order.currentGenerationJobId ? await getJobStore().get(order.currentGenerationJobId) : null;
@@ -50,7 +43,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ orde
 }
 export async function POST(req: NextRequest, { params }: { params: Promise<{ orderId: string }> }) {
   const { orderId } = await params;
-  const result = await owned(req, orderId);
+  const result = await accessibleOneTimeOrder(req, orderId);
   if (!result) return privateNoStoreJson({ error: "NOT_FOUND" }, { status: 404 });
   if (result.order.paymentStatus !== "paid") return privateNoStoreJson({ error: "PAYMENT_NOT_CONFIRMED" }, { status: 409 });
   try {

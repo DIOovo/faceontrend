@@ -1,4 +1,5 @@
 "use client";
+import { PassWallet } from "@/components/one-time/PassWallet";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -29,7 +30,7 @@ interface Summary {
   orders: OrderRow[];
 }
 
-export function AccountClient({ lang }: { lang: Lang }) {
+export function AccountClient({ lang, passPriceLabel = "" }: { lang: Lang; passPriceLabel?: string }) {
   const t = getDict(lang);
   const params = useSearchParams();
 
@@ -344,6 +345,7 @@ export function AccountClient({ lang }: { lang: Lang }) {
         </div>
       </div>
 
+      <PassWallet priceLabel={passPriceLabel}/>
       <div className="mt-8">
         <h2 className="text-lg font-black tracking-tight">{t.acctOrders}</h2>
         {s.orders.length === 0 ? (

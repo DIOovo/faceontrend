@@ -1,6 +1,6 @@
+import { accessibleOneTimeOrder } from "@/lib/one-time/access";
 import { NextRequest } from "next/server";
-import { readOneTimeSession } from "@/lib/one-time/session";
-import { getOwnedOneTimeOrder, bindUniversalPass } from "@/lib/one-time/store";
+import { bindUniversalPass } from "@/lib/one-time/store";
 import { isUnassignedOneTime, STANDARD_ONE_TIME_TEMPLATE } from "@/lib/one-time/universal";
 import { requirePurchasableTemplate } from "@/lib/one-time/readiness";
 import { normalizeDuration, normalizeResolution, normalizeAspectRatio } from "@/lib/config/credits";
@@ -8,8 +8,9 @@ import { privateNoStoreJson } from "@/lib/http/privateNoStoreJson";
 import { requireStandardOneTimeSpec } from "@/lib/one-time/policy";
 export async function POST(req: NextRequest, { params }: { params: Promise<{ orderId: string }> }) {
   const { orderId } = await params;
-  const session = readOneTimeSession(req);
-  const order = session ? await getOwnedOneTimeOrder(orderId, session) : null;
+  const accessible = await accessibleOneTimeOrder(req, orderId);
+  const order = accessible?.order;
+  const session = accessible?.sessionHash;
   if (!order || !session) return privateNoStoreJson({error: "NOT_FOUND"}, {status: 404});
   if (order.paymentStatus !== "paid" || order.entitlementStatus !== "available" || !isUnassignedOneTime(order.templateId)) return privateNoStoreJson({error: "SELECTION_NOT_AVAILABLE"}, {status: 409});
   const body = await req.json().catch(() => null);

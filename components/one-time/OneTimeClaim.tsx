@@ -1,4 +1,5 @@
 "use client";
+import { refreshOneTimePasses } from "@/lib/client/useOneTimePasses";
 import { SpeedTransportOptions } from "@/components/generator/SpeedTransportOptions";
 import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { loadPhotoDraft, savePhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
@@ -96,6 +97,7 @@ export function OneTimeClaim({ orderId, templates }: { orderId: string; template
     } else {
       setStatus((current) => ({ ...current, jobId: body.jobId, entitlementStatus: body.status === "succeeded" ? "consumed" : "reserved", workflowStatus: body.status ?? "queued", jobStatus: body.status ?? "queued", hasEmail: legacyEmail ? true : current.hasEmail }));
     }
+    refreshOneTimePasses();
     // Refresh after every outcome, including a lost response after server acceptance.
     awaitingOrder.current = true;
     setCheckingOrder(true);
