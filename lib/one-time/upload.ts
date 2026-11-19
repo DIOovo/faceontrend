@@ -11,7 +11,7 @@ import { encodePhotoStorageRefsWithSlots } from "../generation/inputPhotos";
 import { startUploadedOneTimeGeneration } from "./generation";
 import { requirePurchasableTemplate } from "./readiness";
 import { isAspectRatio } from "../config/aspectRatios";
-import { standardOneTimeSpec } from "./policy";
+import { oneTimeUploadDuration, standardOneTimeSpec } from "./policy";
 import { isUnassignedOneTime } from "./universal";
 
 export async function uploadAndStartOneTimeGeneration(order: OneTimeOrder, form: FormData) {
@@ -20,9 +20,10 @@ export async function uploadAndStartOneTimeGeneration(order: OneTimeOrder, form:
   if (order.entitlementStatus !== "available") throw new Error("ENTITLEMENT_NOT_AVAILABLE");
   if (order.expiresAt && Date.parse(order.expiresAt) <= Date.now()) throw new Error("ENTITLEMENT_EXPIRED");
 
-  // Claim-page submissions omit the template and use the existing order spec.
+  // Claim-page submissions omit the template and use the order's upload spec.
   const requestedTemplate = form.get("templateId");
-  let { templateId, durationSeconds, aspectRatio } = order;
+  let { templateId, aspectRatio } = order;
+  let durationSeconds = oneTimeUploadDuration(order);
   if (requestedTemplate !== null) {
     if (typeof requestedTemplate !== "string" || isUnassignedOneTime(requestedTemplate)) throw new Error("SPEC_NOT_AVAILABLE");
     const requestedAspect = form.get("aspectRatio");

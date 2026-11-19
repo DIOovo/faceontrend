@@ -7,6 +7,7 @@ import { getJobStore } from "@/lib/jobs/store";
 import { uploadAndStartOneTimeGeneration } from "@/lib/one-time/upload";
 import { MAX_GUEST_REQUEST_BYTES } from "@/lib/one-time/validation";
 import { getTemplate } from "@/lib/config/templates";
+import { oneTimeUploadDuration } from "@/lib/one-time/policy";
 
 export const maxDuration = 120;
 
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ orde
     deliveryStatus: order.deliveryStatus,
     hasEmail: Boolean(order.contactEmail),
     uploadAfterPayment: order.uploadAfterPayment,
-    durationSeconds: order.durationSeconds,
+    durationSeconds: oneTimeUploadDuration(order),
     resolution: order.resolution,
     templateId: isUnassignedOneTime(order.templateId) ? undefined : order.templateId,
     standardOneTime: order.templateId === STANDARD_ONE_TIME_TEMPLATE,

@@ -79,7 +79,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   "heading": "What Is the James Bond Reveal AI Trend?",
   "paragraphs": [
     "The James Bond Reveal AI trend takes its look from a spy teaser. A nearly black frame gives way to a tuxedo and a close-up, with a narrow pool of warm light revealing the lead a little at a time. The gradual change is the center of the scene. It gives the viewer a moment to find the silhouette before the light reaches the face. The FaceOnTrend version uses your photo for the lead and follows the lighting and pacing of the supplied reference. It works as a short dramatic intro or a playful reveal for someone who likes spy films.",
-    "A sharp, well-lit photo from the shoulders up gives the model enough detail to keep the face recognizable in shadow. The horizontal reference supplies the reveal sequence and pacing for the 26-second tier. Use a portrait with little motion blur and leave some room around the hair and shoulders. The template styles the subject in a tuxedo, so you can start with a photo taken in everyday clothes. Preview the clip to see how the face reads as the light changes, then download the version you want to keep."
+    "A sharp, well-lit photo from the shoulders up gives the model enough detail to keep the face recognizable in shadow. The horizontal reference supplies the reveal sequence and pacing for the 10-second tier. Use a portrait with little motion blur and leave some room around the hair and shoulders. The template styles the subject in a tuxedo, so you can start with a photo taken in everyday clothes. Preview the clip to see how the face reads as the light changes, then download the version you want to keep."
   ],
   "aliases": [
     "New James Bond Reveal",
@@ -93,7 +93,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What video settings are available?",
-      "answer": "The template uses the 26-second 16:9 tier. Choose 480P, 720P or 1080P with Credits. A One-Time Pass covers 720P."
+      "answer": "The template uses the 10-second 16:9 tier. Choose 480P, 720P or 1080P with Credits. A One-Time Pass covers 720P."
     },
     {
       "question": "How do I make and download the video?",

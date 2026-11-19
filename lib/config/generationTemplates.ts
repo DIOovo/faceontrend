@@ -3058,7 +3058,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "display": {
     "order": 66,
     "publishedAt": "2026-11-18T11:34:10+08:00",
-    "updatedAt": "2026-11-18T11:34:10+08:00",
+    "updatedAt": "2026-11-19T10:50:16+08:00",
     "title": "James Bond Reveal AI",
     "pageTitle": "James Bond Reveal AI Video Generator",
     "seoTitle": "James Bond Reveal AI Video Generator | FaceOnTrend",
@@ -3082,7 +3082,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "provider": "nanoapi",
   "prompt": "Use @Video1 for the dark opening, sparse sound, tuxedo styling, reveal timing and high-contrast camera framing. @Image1 is the only identity for the featured agent. Fit the uploaded subject into a black tuxedo, white shirt and bow tie while preserving recognizable face, hairstyle and natural proportions. Build from near darkness into the reference’s warm sidelight and hold the calm close-up. Keep the emphasis on the face, silhouette and shifting light. Do not copy the source performer’s identity or add announcement text, logos or watermarks. For a pet or fictional character, preserve its species and anatomy and adapt the tuxedo and pose to fit.",
   "durationSeconds": [
-    26
+    10
   ],
   "resolutions": [
     "480P",
@@ -3095,7 +3095,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "audio": true,
   "promptExtend": false,
   "referenceByDuration": {
-    "26": "NewJamesBondReveal/NewJamesBondRevealreference.mp4"
+    "10": "NewJamesBondReveal/NewJamesBondRevealreference.mp4"
   },
   "trustedReferenceUrlPrefixes": [],
   "generationMode": "reference-edit",

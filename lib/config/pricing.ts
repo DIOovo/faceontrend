@@ -102,7 +102,7 @@ const RESOLUTION_CREDIT_TIERS: Record<
 > = {
   "skibidi-babidi-boo-freestyle-ai": { durationSeconds: [30], creditsByResolution: { "480P": 200, "720P": 500, "1080P": 1400 } },
   "gta-5-goodbye-ai": { durationSeconds: [30], creditsByResolution: { "480P": 200, "720P": 500, "1080P": 1400 } },
-  "james-bond-reveal-ai": { durationSeconds: [26], creditsByResolution: { "480P": 173, "720P": 433, "1080P": 1213 } },
+  "james-bond-reveal-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "lil-yachty-walkout-ai": { durationSeconds: [24], creditsByResolution: { "480P": 160, "720P": 400, "1080P": 1120 } },
   "jingle-bell-brazil-dance-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
   "te-he-perdido-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
