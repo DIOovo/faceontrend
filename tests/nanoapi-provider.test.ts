@@ -503,11 +503,13 @@ test("Pet Taxi sends ordered passenger and taxi references to Seedance for a fiv
   assert.deepEqual(template.supportedDurationSeconds, [5]);
   assert.deepEqual(template.supportedResolutions, ["480P", "720P"]);
   assert.deepEqual(template.wan3ReferenceByDuration, {});
-  assert.match(template.wan3Prompt, /@Image1[^.]*passenger/);
-  assert.match(template.wan3Prompt, /@Image2[^.]*taxi/);
+  const prompt = nanoApiPromptForTemplate(template, [1, 2])!;
+  assert.match(prompt, /@Image1[^.]*passenger/);
+  assert.match(prompt, /@Image2[^.]*taxi/);
+  assert.ok(prompt.endsWith(template.wan3Prompt));
   const input = {
     imageUrls: [IMAGE_A, IMAGE_B],
-    prompt: template.wan3Prompt,
+    prompt,
     duration: template.durationSeconds,
     resolution: "480P",
     aspectRatio: "9:16" as const,

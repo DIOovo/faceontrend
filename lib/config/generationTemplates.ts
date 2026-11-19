@@ -3108,7 +3108,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   display: {
     order: 67,
     publishedAt: "2026-11-19T14:46:50+08:00",
-    updatedAt: "2026-11-19T14:46:50+08:00",
+    updatedAt: "2026-11-19T16:50:51+08:00",
     title: "Pet Taxi AI",
     pageTitle: "Pet Taxi AI Video Generator",
     seoTitle: "Pet Taxi AI Video Generator | FaceOnTrend",
@@ -3120,12 +3120,24 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     collection: "Comedy",
     tone: "amber",
     defaultResolution: "480P",
+    posterUrl: "/posters/pet-taxi-ai.webp",
+    showFile: "peitaxishow.mp4",
   },
   title: { en: "Pet Taxi AI", es: "Pet Taxi AI", de: "Pet Taxi AI", it: "Pet Taxi AI" },
   model: "wan3.0-video",
   provider: "nanoapi",
   nanoApiModel: "seedance-2.5",
-  prompt: "Create a 5-second live-action fantasy comedy in one continuous, wide tracking shot on a clean sidewalk beside a modern Japanese city street. @Image1 is the only passenger. @Image2 is the only taxi character, usually a pet. Preserve each subject's identity, clothing or fur markings, colors and natural anatomy. The taxi is the same subject scaled large enough to carry the passenger on its back. In the first second the passenger stands by the curb and raises one hand to hail a ride. The taxi runs into frame along the sidewalk, slows beside the passenger and lowers its body to the ground. Clearly show the passenger climbing onto the taxi's back while the taxi holds still. Then the taxi stands and runs away down the sidewalk with the passenger securely seated on its back. End with both receding together. Keep the two subjects distinct, with the mounting and ride visible in frame. Use natural street ambience and footsteps. No vehicle replaces the taxi character, no extra riders, no overlays or watermarks.",
+  prompt: `Create a 5-second vertical photorealistic comedy clip in one continuous shot. Show exactly one human and one giant orange tabby cat in the entire video. The Japanese city sidewalk is empty. Keep all storefronts and windows free of visible people, reflections of people, and human figures.
+
+0–1s: Film from behind the only person, an adult in a navy jacket. They stand at the curb with their back to the camera and raise one hand. A giant orange tabby runs toward the camera from down the sidewalk. When standing, the cat’s shoulders are higher than the person’s head.
+
+1–3.3s: The cat stops beside that same person, turns to face down the street, and crouches. In full view, follow the person stepping away from the curb and climbing onto the cat’s back. Once they are seated, the spot where they were standing is empty.
+
+3.3–4.2s: The same rider, still seated on the cat, looks back over their shoulder directly at the camera, smiles, and raises two fingers in a clear peace sign.
+
+4.2–5s: The cat stands and runs away with the rider on its back. Keep the curb empty as both recede together.
+
+Track the same person continuously from the opening wave through the mount, the peace sign, and the departure. Keep their clothing and appearance consistent. At every moment, there is only one human body in the frame.`,
   durationSeconds: [5],
   resolutions: ["480P", "720P"],
   aspectRatios: OUTPUT_ASPECT_RATIOS,

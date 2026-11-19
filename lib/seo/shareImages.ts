@@ -7,15 +7,16 @@ import { templateImageAlt } from "./templateImageAlt.ts";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
-/** The home gallery starts with the newest registry entry in reverse order. */
+/** Use the newest template with a poster for the home share card. */
 export function homeShareTemplate(): TemplateCatalogItem {
-  const template = templateCatalog.at(-1);
+  const template = templateCatalog.filter((item) => item.posterUrl).at(-1);
   if (!template) throw new Error("HOME_SHARE_TEMPLATE_MISSING");
   return template;
 }
 
 export function shareTemplate(slug: string): TemplateCatalogItem | undefined {
-  return getTemplateBySlug(slug);
+  const template = getTemplateBySlug(slug);
+  return template?.posterUrl ? template : undefined;
 }
 
 export function shareImageMetadata(template: TemplateCatalogItem) {
@@ -64,14 +65,14 @@ async function pageShareImageBytes(key: import("./pageShareImages").PageShareKey
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#eeede5"/><rect x="56" y="52" width="178" height="36" rx="6" fill="#272c22"/><text x="70" y="77" font-family="sans-serif" font-weight="700" font-size="23" fill="#eeede5">FaceOnTrend</text><path d="M56 120H1144" stroke="#bfc2b5"/><text x="56" y="${collage ? 191 : 254}" font-family="sans-serif" font-weight="700" font-size="${collage ? 52 : 68}" fill="#272c22">${escape(title[0])}</text>${title[1] ? `<text x="56" y="337" font-family="sans-serif" font-weight="700" font-size="68" fill="#272c22">${escape(title[1])}</text>` : ""}<text x="56" y="${collage ? 235 : 410}" font-family="sans-serif" font-size="27" fill="#525c49">${escape(card.subtitle)}</text><text x="56" y="580" font-family="sans-serif" font-size="23" fill="#525c49">faceontrend.com${key === "home" ? "" : collage ? "/templates" : `/${key}`}</text><circle cx="1128" cy="574" r="17" fill="#bddb83"/></svg>`);
   const overlays: OverlayOptions[] = [];
   if (collage) {
-    const picks = key === "home"
+    const posterUrls = key === "home"
       ? HOME_SHARE_POSTER_SLUGS.map(slug => {
           const template = getTemplateBySlug(slug);
           if (!template?.posterUrl) throw new Error("HOME_SHARE_POSTER_MISSING");
-          return template;
+          return template.posterUrl;
         })
-      : [...templateCatalog].reverse().slice(0, 5);
-    const posters = await Promise.all(picks.map(async template => sharp(await readFile(path.join(process.cwd(), "public", template.posterUrl!))).resize(204, 262, { fit: "cover" }).toBuffer()));
+      : templateCatalog.flatMap(template => template.posterUrl ? [template.posterUrl] : []).reverse().slice(0, 5);
+    const posters = await Promise.all(posterUrls.map(async posterUrl => sharp(await readFile(path.join(process.cwd(), "public", posterUrl))).resize(204, 262, { fit: "cover" }).toBuffer()));
     posters.forEach((input, index) => overlays.push({ input, left: 56 + index * 220, top: 270 }));
   }
   const image = await sharp(svg).composite(overlays).jpeg({ quality: 88 }).toBuffer();

@@ -11,6 +11,11 @@ export function nanoApiPromptForTemplate(
   template: { id: string; wan3Prompt?: string; nanoApiModel?: "seedance-2.5" },
   photoSlots: readonly number[],
 ): string | undefined {
+  if (template.id === "pet-taxi-ai") {
+    const prompt = template.wan3Prompt?.trim();
+    if (!prompt) return undefined;
+    return `@Image1 supplies the passenger and @Image2 supplies the taxi. Use the storyboard below for action, staging and giant scale. Preserve the passenger's actual appearance and clothes from @Image1 and the pet or taxi character's actual species, shape and markings from @Image2 in place of the storyboard's sample wardrobe and orange tabby.\n\n${prompt}`;
+  }
   if (template.id === "aint-you-my-gangsta-b-ai" || template.id === "aint-you-my-gangsta-b-ai-no") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "jingle-bell-brazil-dance-ai") {
     const roles=["viewer-left dancer","center dancer","viewer-right dancer"];

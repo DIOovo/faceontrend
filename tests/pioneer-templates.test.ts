@@ -12,6 +12,7 @@ import {
 } from "../lib/generation/inputPhotos.ts";
 import { buildWan3DanceEditPrompt, buildWan3RequestBody, getFinalWan3Prompt } from "../lib/providers/wan3Request.ts";
 import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductionReadiness.ts";
+import { nanoApiPromptForTemplate } from "../lib/providers/nanoapiRequest.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
   assert.equal(generationTemplates.length, 67);
@@ -332,13 +333,16 @@ test("every registered final prompt supports non-human subjects without changing
     // These NanoAPI prompts only map uploaded subjects to roles in the
     // reference video; they add no scene or species-transformation instructions.
     if (["my-ride-is-here-ai", "2027-new-year-ai-trend", "chipmunks-dance-ai", "end-of-watch-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"].includes(template.id)) continue;
+    const finalPrompt = template.id === "pet-taxi-ai"
+      ? nanoApiPromptForTemplate({ id: template.id, wan3Prompt: template.prompt }, [1, 2])!
+      : template.prompt;
     assert.match(
-      template.prompt,
+      finalPrompt,
       /pet|animal|cartoon character|fictional character/i,
       `${template.id} must describe at least one supported non-human subject`,
     );
     assert.match(
-      template.prompt,
+      finalPrompt,
       /species|anatomy|non-human|animal/i,
       `${template.id} must preserve or adapt non-human anatomy`,
     );
