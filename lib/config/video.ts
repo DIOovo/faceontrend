@@ -29,6 +29,7 @@ export interface VideoTemplate {
   /** Private R2 template images, appended after customer uploads in this order. */
   nanoApiFixedReferenceImages?: readonly string[];
   generationMode?: GenerationMode;
+  generationPaused?: boolean;
   minPhotos?: number;
   maxPhotos?: number;
   trustedReferenceUrlPrefixes?: readonly string[];
@@ -160,7 +161,7 @@ export function getActiveTemplate(): VideoTemplate | undefined {
 export function videoConfigurationReady(templateId?: string): boolean {
   const template = templateId ? getTemplate(templateId) : getActiveTemplate();
   return Boolean(
-    template &&
+    template && !template.generationPaused &&
       (template.provider === "nanoapi" || template.prompt.trim()) &&
       (!requiresReferenceVideo(template.generationMode) ||
         template.durationSeconds.every((duration) => Boolean(template.referenceByDuration[duration])))

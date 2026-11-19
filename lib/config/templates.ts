@@ -29,6 +29,7 @@ export interface VideoTemplate {
   wan3TrustedReferenceUrlPrefixes: readonly string[];
   providerOverride?: "nanoapi";
   nanoApiModel?: "seedance-2.5";
+  generationPaused?: boolean;
   nanoApiFixedReferenceImages?: readonly string[];
 }
 
@@ -44,6 +45,7 @@ function materialize(template: ConfiguredVideoTemplate | undefined): VideoTempla
     supportedResolutions: template.resolutions,
     supportedAspectRatios: OUTPUT_ASPECT_RATIOS,
     generationMode: template.generationMode ?? "reference-edit",
+    generationPaused: template.generationPaused,
     minPhotos: template.minPhotos ?? 1,
     maxPhotos: template.maxPhotos ?? 1,
     width: portrait ? 720 : 1280,

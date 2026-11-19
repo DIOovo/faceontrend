@@ -11,6 +11,7 @@ export function paidUploadRateKey(sessionHash: string): string {
 // Shared by checkout and paid upload. Homepage visibility is not purchase readiness.
 export function requireOneTimeTemplate(templateId: string, duration: number, resolution: string, aspectRatio: string) {
   const template = getTemplate(templateId);
+  if (template?.generationPaused) throw new Error("GENERATION_TEMPORARILY_UNAVAILABLE");
   if (!template || !template.prompt.trim() ||
       !template.durationSeconds.includes(duration) ||
       !template.resolutions.some((item) => item === resolution) ||

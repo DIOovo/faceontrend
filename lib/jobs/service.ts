@@ -82,6 +82,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     ? getTemplate(input.templateId)
     : getActiveTemplate();
   if (!template) throw new AppError("TEMPLATE_INACTIVE");
+  if (template.generationPaused) throw new AppError("GENERATION_TEMPORARILY_UNAVAILABLE", 503);
   try { template = withSpeedTransport(template, input.speedTransport); template = withFishCaption(template, parseFishCaption(template.id, input.fishCaptionEnabled, input.fishCaptionSubject, input.fishCaptionPronoun)); }
   catch (error) { throw new AppError(error instanceof Error ? error.message : "INVALID_CAPTION"); }
   const photos = [input.photo, ...(input.additionalPhotos ?? [])];

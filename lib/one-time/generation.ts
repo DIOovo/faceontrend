@@ -94,8 +94,10 @@ async function submitClaimedGeneration(
 }
 
 async function getOneTimeProvider(templateId: string) {
+  const template = getTemplate(templateId);
+  if (template?.generationPaused) throw new Error("GENERATION_TEMPORARILY_UNAVAILABLE");
   try {
-    const provider = await getProvider(getTemplate(templateId)?.providerOverride);
+    const provider = await getProvider(template?.providerOverride);
     if (provider.mock) throw new Error("VIDEO_PROVIDER_NOT_CONFIGURED");
     return provider;
   } catch (error) {

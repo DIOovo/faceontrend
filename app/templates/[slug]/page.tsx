@@ -281,12 +281,18 @@ export default async function TemplatePage({
               : "Server-priced output tier"}</span>
       </TemplateHero>
       <section className={previewVideo ? "template-generator" : "template-generator template-generator--without-preview"} aria-labelledby="template-generator-title">
+        {registeredTemplate.generationPaused ? <div className="template-generator__intro">
+          <h2 id="template-generator-title">Generation temporarily paused</h2>
+          <p className="template-generator__guidance">You can still watch the example video below.</p>
+          {examplePreview}
+        </div> : <>
         <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>
           <h2 id="template-generator-title">Create with this template</h2>
           <p className="template-generator__guidance">{uploadGuidance}</p>
 
         </div>
         {registeredTemplate.referenceVersions?.length ? <ReferenceVersionGenerator {...generatorProps} versions={registeredTemplate.referenceVersions.map(version => ({ id: version.id, label: version.label, src: showDisplayUrl(version.showFile), poster: version.posterUrl, duration: version.duration, supportedDurations: version.supportedDurations, measuredSeconds: version.measuredSeconds, minPhotos: version.minPhotos, maxPhotos: version.maxPhotos, aspectRatio: version.aspectRatio, examples: version.examples }))}/> : <GeneratorTool key={template.slug} {...generatorProps} examplePreview={examplePreview}/>}
+        </>}
       </section>
         <TemplateWorkspace key={template.slug} templateSlug={template.slug}
           titles={Object.fromEntries(generationTemplates.flatMap(item => [[item.id, item.display.title], ...(item.referenceVersions ?? []).map(version => [version.id, `${item.display.title} · ${version.label}`])]))} />

@@ -23,12 +23,14 @@ test("active templates with configured technical specs are purchasable", () => {
   }
 });
 
-test("One-Time supports every public template's configured resolution and duration", () => {
+test("One-Time supports configured specs for public templates with generation enabled", () => {
   for (const template of generationTemplates.filter(item => item.display.publicPage !== false)) {
     for (const duration of template.durationSeconds) {
       for (const resolution of template.resolutions) {
         for (const aspect of template.aspectRatios) {
-          assert.equal(requireOneTimeTemplate(template.id, duration, resolution, aspect).id, template.id);
+          const requireTemplate = () => requireOneTimeTemplate(template.id, duration, resolution, aspect);
+          if (template.generationPaused) assert.throws(requireTemplate, /GENERATION_TEMPORARILY_UNAVAILABLE/);
+          else assert.equal(requireTemplate().id, template.id);
         }
       }
     }

@@ -34,8 +34,8 @@ test("reference-led templates and versions keep their own server-owned frame", (
   assert.equal(normalizeAspectRatio("auto"), null);
 });
 
-test("every public template accepts all six delivery frames without changing its native registry frame", () => {
-  for (const template of generationTemplates.filter(item => item.display.publicPage !== false)) {
+test("every enabled public template accepts all six delivery frames without changing its native registry frame", () => {
+  for (const template of generationTemplates.filter(item => item.display.publicPage !== false && !item.generationPaused)) {
     for (const ratio of OUTPUT_ASPECT_RATIOS) {
       assert.equal(requireOneTimeTemplate(template.id, template.durationSeconds[0], "720P", ratio).id, template.id);
     }
