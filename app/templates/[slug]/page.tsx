@@ -18,7 +18,6 @@ import { templateCatalog } from "@/lib/config/templateCatalog";
 import { getTemplateBySlug } from "@/lib/config/templateCatalog";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
-import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { ReferenceVersionGenerator } from "@/components/generator/ReferenceVersionGenerator";
@@ -37,6 +36,7 @@ import { TemplateEditorialContent } from "@/components/templates/TemplateEditori
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "pet-taxi-ai": { first: "Passenger", second: "Taxi" },
   "te-he-perdido-ai": { first: "Image 1 · Balcony", second: "Image 2 · Dance floor" },
   "pimpwalk-entrance-ai": { first: "Image 1 · Entering person", second: "Image 2 · Door holder" },
   "gangstas-paradise-ai": { first: "Lead performer", second: "Second performer" },
@@ -59,6 +59,7 @@ const NANOAPI_MODEL_LABEL = "Genjutsu 1.0";
 
 /** Upload-order constraints that the registry itself does not express as text. */
 const PHOTO_ORDER_NOTES: Record<string, string> = {
+  "pet-taxi-ai": "Use a clear photo of the rider for Passenger and a separate photo of the pet or character that gives the ride for Taxi.",
   "gta-5-goodbye-ai": "Upload one photo for the person on the far right in the opening group shot. The other three GTA 5 characters keep their roles.",
   "lil-yachty-walkout-ai": "Upload one photo for the foreground white-clad lead, not the black-clad person behind. The supplied reference is approximately 23.93 seconds; pricing uses the 24-second tier.",
   "te-he-perdido-ai": "Both photos are required: Image 1 is the person behind the balcony railing; Image 2 is the featured person on the dance floor. Roles stay fixed across all cuts. The approximately 14.93-second portrait reference uses the 15-second tier.",
@@ -181,7 +182,8 @@ export default async function TemplatePage({
   const resolutionPricing = getTemplateResolutionPricing(template.slug, supportedDurations[0]);
   const resolutionPricingByDuration = getTemplateResolutionPricingByDuration(template.slug);
   const initialResolution = (
-    resolutionPricing?.some((item) => item.id === "720P") ? "720P" : supportedResolutions[0]
+    registeredTemplate.display.defaultResolution ??
+      (resolutionPricing?.some((item) => item.id === "720P") ? "720P" : supportedResolutions[0])
   ) as ResolutionId;
   const minPhotos = generationTemplate?.minPhotos ?? registeredTemplate.minPhotos ?? 1;
   const maxPhotos = generationTemplate?.maxPhotos ?? registeredTemplate.maxPhotos ?? 1;
@@ -207,25 +209,18 @@ export default async function TemplatePage({
 
   const guideSteps = [
     { title: registeredTemplate.referenceVersions?.length ? "Choose your version and add your photos" : "Add your character photos", description: uploadGuidance },
-    { title: "Review the output and price", description: `For ${template.title}, choose from the duration and resolution options shown in the generator. Review the exact credit cost or One-Time Pass price, then confirm the required photo permissions. Examples show the format; your result uses your uploaded subjects.` },
+    { title: "Review the output and price", description: `For ${template.title}, choose from the duration and resolution options shown in the generator. Review the exact credit cost or One-Time Pass price, then confirm the required photo permissions.${previewVideo ? " Examples show the format; your result uses your uploaded subjects." : ""}` },
     { title: "Generate, review and download", description: "Choose Credits to generate with your account balance, or purchase a One-Time Pass. Account videos appear in My history here; One-Time Pass videos are available through One-Time Pass orders. Review the finished video before downloading the MP4. Failed credit generations are refunded automatically." },
   ];
 
-  const examplePreview = (
+  const examplePreview = previewVideo ? (
     <section className="generator-preview" aria-labelledby="template-example-title">
       <h3 id="template-example-title">Example video</h3>
       <div className="template-detail__video-wrap" data-frame={exampleFrame} data-template-video="hero" data-duration={demoDurationSeconds}>
-        {previewVideo ? (
-          <TemplatePreviewVideo src={previewVideo} poster={template.posterUrl ?? ""} />
-        ) : (
-          <div className="template-detail__empty">
-            {template.posterUrl ? <Image src={template.posterUrl} alt="" fill sizes="(max-width: 900px) 100vw, 520px" /> : <div className="template-detail__placeholder" aria-hidden="true">{template.shortTitle}</div>}
-            <p>Video preview is coming soon. The template page is ready to explore.</p>
-          </div>
-        )}
+        <TemplatePreviewVideo src={previewVideo} poster={template.posterUrl ?? ""} />
       </div>
     </section>
-  );
+  ) : undefined;
 
   const generatorProps = {
     lang: "en" as const,
@@ -285,7 +280,7 @@ export default async function TemplatePage({
               ? `${resolutionPricing[0].id}–${resolutionPricing[resolutionPricing.length - 1].id} · From ${Math.min(...resolutionPricing.map((item) => item.credits))} Credits`
               : "Server-priced output tier"}</span>
       </TemplateHero>
-      <section className="template-generator" aria-labelledby="template-generator-title">
+      <section className={previewVideo ? "template-generator" : "template-generator template-generator--without-preview"} aria-labelledby="template-generator-title">
         <div className={`template-generator__intro${template.slug === "jisoo-addicted-dance-ai" ? " template-generator__intro--with-demo" : ""}`}>
           <h2 id="template-generator-title">Create with this template</h2>
           <p className="template-generator__guidance">{uploadGuidance}</p>

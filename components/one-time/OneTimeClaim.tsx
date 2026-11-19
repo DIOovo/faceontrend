@@ -65,6 +65,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
   const [speedTransport, setSpeedTransport] = useState<SpeedTransport>("photo");
   const [fishCaption, setFishCaption] = useFishCaption(status.templateId === "fish-cutting-meme-ai");
+  const petTaxi = status.templateId === "pet-taxi-ai";
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
   const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
   const roleAwarePajama = status.templateId === "christmas-pajama-dance-ai" || status.templateId === "hey-boo-come-slide-with-me-ai";
@@ -78,9 +79,10 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const hombro = status.templateId === "dame-hombro-ai";
   const noScrubs = status.templateId === "no-scrubs-ai";
   const chipmunks = status.templateId === "chipmunks-dance-ai";
+  const usesTwoPhotoSlots = roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama || petTaxi;
   const selectedFiles = wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro
     ? roleFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
-    : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama
+    : usesTwoPhotoSlots
     ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : files.map((file, index) => ({ file, slot: index + 1 }));
 
@@ -162,12 +164,12 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
       draftLoaded.current = `${orderId}:${templateId}`;
       if (!draft) return;
       if (draft.mode === "roles") setRoleFiles(draft.files);
-      else if (draft.mode === "dancers" && (roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama)) setDancerFiles([draft.files[0] ?? null, draft.files[1] ?? null]);
+      else if (draft.mode === "dancers" && (usesTwoPhotoSlots)) setDancerFiles([draft.files[0] ?? null, draft.files[1] ?? null]);
       else setFiles(draft.files.filter((f): f is File => Boolean(f)));
       setRestoredPhotos(true);
     });
     return () => { active = false; };
-  }, [inline, orderId, status.templateId, roleAwareJisoo, roleAwareEndOfWatch, roleAware58thFloor, roleAwareHotline, roleAwarePajama]);
+  }, [inline, orderId, status.templateId, usesTwoPhotoSlots]);
 
   useEffect(() => {
     if (status.result || PAYMENT_TERMINAL.has(status.paymentStatus ?? "")) void deletePhotoDraft(orderId);
@@ -176,19 +178,20 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   useEffect(() => {
     if (status.paymentStatus !== "paid" || status.entitlementStatus !== "available" || !status.templateId || !draftDirty.current) return;
     const roles = wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro;
-    const dancers = roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama;
+    const dancers = usesTwoPhotoSlots;
     const selected = roles ? roleFiles : dancers ? dancerFiles : files;
     if (!selected.some(Boolean)) return;
     void savePhotoDraft(orderId, { templateId: status.templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: selected });
-  }, [orderId, status.paymentStatus, status.entitlementStatus, status.templateId, roleFiles, dancerFiles, files, wassupTrio, husband, chipmunks, tinyDesk, noScrubs, officeCar, lockerRoom, hombro, roleAwareJisoo, roleAwareEndOfWatch, roleAware58thFloor, roleAwareHotline, roleAwarePajama]);
+  }, [orderId, status.paymentStatus, status.entitlementStatus, status.templateId, roleFiles, dancerFiles, files, wassupTrio, husband, chipmunks, tinyDesk, noScrubs, officeCar, lockerRoom, hombro, usesTwoPhotoSlots]);
 
   async function submitPhotos() {
     if (busy) return;
+    if (petTaxi && dancerFiles.some((file) => !file)) return setMessage("Upload both required photos: Passenger first, then Taxi.");
     if (tinyDesk && !roleFiles[0]) return setMessage("Please upload the Lead photo. Band seats are optional.");
     if (chipmunks && roleFiles.slice(0, 3).some((file) => !file)) return setMessage("Upload the Center, Left and Right photos. Background is optional.");
     if (selectedFiles.length < (status.minPhotos ?? 1) || selectedFiles.length > (status.maxPhotos ?? 1)) return setMessage("Choose the supported number of photos.");
     if (selectedFiles.reduce((sum, item) => sum + item.file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
-    await savePhotoDraft(orderId, { templateId: status.templateId ?? "", files: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? roleFiles : (roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama) ? dancerFiles : files, mode: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? "roles" : (roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama) ? "dancers" : "files" });
+    await savePhotoDraft(orderId, { templateId: status.templateId ?? "", files: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? roleFiles : (usesTwoPhotoSlots) ? dancerFiles : files, mode: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? "roles" : (usesTwoPhotoSlots) ? "dancers" : "files" });
     const form = new FormData();
     if (status.templateId === "need-for-speed-ai") form.set("speedTransport", speedTransport);
     if (status.templateId === "fish-cutting-meme-ai") appendFishCaption(form, fishCaption);
@@ -226,13 +229,14 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     {selectedFiles.length > 0 && <p className="text-xs text-zinc-300">{selectedFiles.length} photo(s) selected: {selectedFiles.map(item => item.file.name).join(", ")} <button type="button" disabled={busy} className="underline" onClick={() => { draftDirty.current = true; setFiles([]); setRoleFiles([null,null,null,null,null,null]); setDancerFiles([null,null]); setRestoredPhotos(false); void deletePhotoDraft(orderId); }}>Clear selected photos</button></p>}
     {(wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       draftDirty.current = true; setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
-    }} /> : roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama ? <div className="grid gap-4 sm:grid-cols-2">
-      {(roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
+    }} /> : usesTwoPhotoSlots ? <div className="grid gap-4 sm:grid-cols-2">
+      {(petTaxi ? ["Image 1 · Passenger (required)", "Image 2 · Taxi (required)"] : roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
         <span className="upload-role-label">
           {roleAwareEndOfWatch && <Image src={`/posters/end-of-watch-role-${index + 1}.webp`} alt={`${label} reference role`} width={40} height={40} className="upload-role-avatar" />}
           <span>{label}{roleAwareEndOfWatch && <span className="upload-role-description">{index === 0 ? "Bald character" : "Other character"}</span>}</span>
         </span>
-        <input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={(event) => { draftDirty.current = true; const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
+        {petTaxi && dancerFiles[index] && <span className="mt-2 block break-all text-xs text-zinc-400">Selected: {dancerFiles[index]?.name}</span>}
+        <input type="file" accept="image/jpeg,image/png,image/webp" required={petTaxi} disabled={busy} onChange={(event) => { draftDirty.current = true; const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
       </label>)}
     </div> : <label className="block text-sm text-zinc-300">Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple={(status.maxPhotos ?? 1) > 1} disabled={busy} onChange={(event) => { draftDirty.current = true; setFiles(Array.from(event.target.files ?? [])); setMessage(""); }} className="mt-2 block w-full text-sm"/>
@@ -242,7 +246,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     {status.templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
     {status.templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
     <UploadAuthorizationNotice />
-    <button type="button" disabled={busy || !selectedFiles.length} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
+    <button type="button" disabled={busy || !selectedFiles.length || (petTaxi && dancerFiles.some((file) => !file))} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
     {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}
     <Link href="/one-time/orders" className="text-sm text-zinc-400 underline">Guest orders</Link>
   </div>;

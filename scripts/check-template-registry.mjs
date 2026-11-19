@@ -85,6 +85,9 @@ for (const template of generationTemplates) {
   if (!template.resolutions.length || template.resolutions.some((value) => !allowedResolutions.has(value))) {
     fail(id, "resolutions must contain 480P, 720P and/or 1080P");
   }
+  if (template.display.defaultResolution && !template.resolutions.includes(template.display.defaultResolution)) {
+    fail(id, "display.defaultResolution must be a supported resolution");
+  }
   if (template.resolutions.includes("1080P") && template.provider !== "nanoapi") {
     fail(id, "1080P is only supported by the nanoapi provider");
   }

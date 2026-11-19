@@ -8,26 +8,34 @@ import { buildTemplateStructuredData, serializeJsonLd } from "../lib/seo/templat
 
 const siteUrl = "https://faceontrend.com";
 
-test("all public templates describe their visible video, breadcrumbs and exact FAQ text", () => {
+test("public templates describe their available video, breadcrumbs and exact FAQ text", () => {
   for (const entry of templateCatalog) {
     const template = resolveTemplateDisplayMedia(entry);
     const editorialContent = getTemplateEditorialContent(template.slug)!;
     const src = template.demoVideoUrl ?? template.previewVideoUrl;
     const seconds = getDemoDurationSeconds(src);
-    assert.ok(seconds, template.slug);
     const nodes = buildTemplateStructuredData({ template, editorialContent, siteUrl, demoDurationSeconds: seconds });
-    assert.equal(nodes.length, 3, template.slug);
-    const [breadcrumbs, video, faq] = nodes;
+    const [breadcrumbs] = nodes;
+    const faq = nodes.at(-1)!;
+    const video = nodes.find(node => "contentUrl" in node);
     assert.ok("itemListElement" in breadcrumbs);
     assert.deepEqual(breadcrumbs.itemListElement.map(item => item.position), [1, 2, 3]);
     assert.equal(breadcrumbs.itemListElement[2].item, `${siteUrl}/templates/${template.slug}`);
-    assert.ok("contentUrl" in video);
-    assert.equal(video.name, template.pageTitle);
-    assert.equal(video.description, template.heroDescription ?? template.seoDescription);
-    assert.equal(video.thumbnailUrl, new URL(template.posterUrl!, siteUrl).href);
-    assert.equal(video.contentUrl, new URL(src!, siteUrl).href);
-    assert.equal(video.uploadDate, template.publishedAt);
-    assert.equal(video.duration, `PT${seconds}S`);
+    if (template.slug === "pet-taxi-ai") {
+      assert.equal(src, undefined);
+      assert.equal(video, undefined);
+      assert.equal(nodes.length, 2);
+    } else {
+      assert.ok(seconds, template.slug);
+      assert.ok(video, template.slug);
+      assert.equal(nodes.length, 3, template.slug);
+      assert.equal(video.name, template.pageTitle);
+      assert.equal(video.description, template.heroDescription ?? template.seoDescription);
+      assert.equal(video.thumbnailUrl, new URL(template.posterUrl!, siteUrl).href);
+      assert.equal(video.contentUrl, new URL(src!, siteUrl).href);
+      assert.equal(video.uploadDate, template.publishedAt);
+      assert.equal(video.duration, `PT${seconds}S`);
+    }
     assert.ok("mainEntity" in faq);
     assert.deepEqual(faq.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text })), editorialContent.faqs);
     assert.deepEqual(JSON.parse(serializeJsonLd(nodes)), nodes);

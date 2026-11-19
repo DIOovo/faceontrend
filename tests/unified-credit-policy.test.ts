@@ -7,6 +7,7 @@ import {
 } from "../lib/config/creditPolicy.ts";
 import { getGenerationCredits, getTemplateGenerationCredits, getTemplateResolutionPricing, normalizeDuration } from "../lib/config/pricing.ts";
 import { templateCatalog } from "../lib/config/templateCatalog.ts";
+import { getTemplate } from "../lib/config/video.ts";
 
 test("PioneerTemplate charges exactly ten credits per submitted output second", () => {
   assert.equal(CREDITS_PER_OUTPUT_SECOND, 10);
@@ -24,20 +25,21 @@ test("credit pricing is independent of resolution and rejects invalid durations"
   }
 });
 
-test("every catalog template exposes its three resolution price tiers", () => {
+test("every catalog template prices exactly its supported resolutions", () => {
   for (const template of templateCatalog) {
     assert.ok(template.supportedDurationSeconds.length > 0, template.slug);
     const pricing = getTemplateResolutionPricing(template.slug, template.supportedDurationSeconds[0]);
     assert.deepEqual(
       pricing?.map((item) => item.id),
-      ["480P", "720P", "1080P"],
+      getTemplate(template.slug)?.resolutions,
       template.slug,
     );
   }
 });
 
 test("every active template quotes server-side tiers scaled from its duration and rejects unsold combinations", () => {
-  const singleDurationPrices: Record<string, { duration: number; prices: [number, number, number] }> = {
+  const singleDurationPrices: Record<string, { duration: number; prices: [number, number, number | null] }> = {
+    "pet-taxi-ai": { duration: 5, prices: [33, 83, null] },
     "window-peeper-ai": { duration: 14, prices: [93, 233, 653] },
     "jme-ai-video": { duration: 14, prices: [93, 233, 653] },
     "halloween-dance-ai": { duration: 12, prices: [80, 200, 560] },

@@ -114,6 +114,9 @@
   gap: 24px 36px;
   align-items: start;
 }
+.template-detail .template-generator--without-preview .generator-form {
+  grid-template-areas: "uploads settings" "guide settings" "permissions permissions";
+}
 .generator-preview { grid-area: preview; min-width: 0; }
 .generator-guide { grid-area: guide; min-width: 0; }
 .generator-preview > h3 { margin: 0 0 10px; font-size: 12px; font-weight: 600; line-height: 1.5; }
@@ -154,6 +157,7 @@
 }
 @media (max-width: 900px) {
   .template-detail.template-detail .generator-form { grid-template-columns: minmax(0, 1fr); grid-template-areas: "preview" "uploads" "settings" "guide" "permissions"; }
+  .template-detail .template-generator--without-preview .generator-form { grid-template-areas: "uploads" "settings" "guide" "permissions"; }
 }
 @media (max-width: 560px) {
   .template-detail.template-detail .generator-consents > div,

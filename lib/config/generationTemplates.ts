@@ -28,6 +28,7 @@ export type TemplateDisplayDefinition = {
   legacySlugs?: readonly string[];
   localDemo?: { sourceFile: string; posterSeconds: number };
   showFile?: string;
+  defaultResolution?: VideoTemplate["resolutions"][number];
 };
 
 export type ReferenceVersion = { id: string; label: string; reference?: string; prompt?: string; showFile: string; posterUrl: string; duration: number; supportedDurations?: readonly number[]; referenceByDuration?: Readonly<Partial<Record<number, string>>>; measuredSeconds: number; minPhotos?: number; maxPhotos?: number; aspectRatio?: "9:16" | "16:9"; examples?: readonly { showFile: string; posterUrl: string }[] };
@@ -3101,5 +3102,39 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "generationMode": "reference-edit",
   "minPhotos": 1,
   "maxPhotos": 1
+},
+{
+  id: "pet-taxi-ai",
+  display: {
+    order: 67,
+    publishedAt: "2026-11-19T14:46:50+08:00",
+    updatedAt: "2026-11-19T14:46:50+08:00",
+    title: "Pet Taxi AI",
+    pageTitle: "Pet Taxi AI Video Generator",
+    seoTitle: "Pet Taxi AI Video Generator | FaceOnTrend",
+    seoDescription: "Create a Pet Taxi AI video from two photos. Cast a passenger and turn your pet into a giant ride in a five-second pickup on a Japanese city street.",
+    heroDescription: "Turn two photos into a five-second Pet Taxi video. Your passenger waves down a giant pet on a Japanese city street and rides off on its back.",
+    shortTitle: "Pet Taxi",
+    category: "Pet comedy",
+    description: "Hail a giant pet, climb aboard and race down a Japanese city street.",
+    collection: "Comedy",
+    tone: "amber",
+    defaultResolution: "480P",
+  },
+  title: { en: "Pet Taxi AI", es: "Pet Taxi AI", de: "Pet Taxi AI", it: "Pet Taxi AI" },
+  model: "wan3.0-video",
+  provider: "nanoapi",
+  nanoApiModel: "seedance-2.5",
+  prompt: "Create a 5-second live-action fantasy comedy in one continuous, wide tracking shot on a clean sidewalk beside a modern Japanese city street. @Image1 is the only passenger. @Image2 is the only taxi character, usually a pet. Preserve each subject's identity, clothing or fur markings, colors and natural anatomy. The taxi is the same subject scaled large enough to carry the passenger on its back. In the first second the passenger stands by the curb and raises one hand to hail a ride. The taxi runs into frame along the sidewalk, slows beside the passenger and lowers its body to the ground. Clearly show the passenger climbing onto the taxi's back while the taxi holds still. Then the taxi stands and runs away down the sidewalk with the passenger securely seated on its back. End with both receding together. Keep the two subjects distinct, with the mounting and ride visible in frame. Use natural street ambience and footsteps. No vehicle replaces the taxi character, no extra riders, no overlays or watermarks.",
+  durationSeconds: [5],
+  resolutions: ["480P", "720P"],
+  aspectRatios: OUTPUT_ASPECT_RATIOS,
+  audio: true,
+  promptExtend: false,
+  referenceByDuration: {},
+  trustedReferenceUrlPrefixes: [],
+  generationMode: "reference-images",
+  minPhotos: 2,
+  maxPhotos: 2,
 },
 ];

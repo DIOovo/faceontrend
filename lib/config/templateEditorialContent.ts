@@ -23,6 +23,22 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "pet-taxi-ai": {
+    heading: "What Is the Pet Taxi AI Trend?",
+    paragraphs: [
+      "Pet Taxi AI turns a roadside pickup into a ride on the back of a giant pet. In FaceOnTrend’s five-second take, your passenger signals for a ride on a modern Japanese street. The taxi approaches, lowers itself so the passenger can climb aboard, then races away with them. Cast your cat or dog as the taxi to see how its familiar markings look at a much bigger scale.",
+      "Use two separate photos. The Passenger photo supplies the person who signals and climbs aboard. The Taxi photo supplies the subject that comes to pick them up, usually a pet. For the passenger, choose a well-lit shot with a visible face. For the taxi, choose a photo that shows the pet’s face, body and distinctive markings. A full-body view gives the model more detail for the moment the passenger climbs on. The template creates the Japanese roadside setting, so you can use photos taken anywhere.",
+    ],
+    aliases: ["Cat Taxi AI", "Giant pet taxi", "Pet ride AI"],
+    faqHeading: "Pet Taxi AI FAQ",
+    faqs: [
+      { question: "Which photos do I need for Pet Taxi AI?", answer: "Upload one photo in Passenger and one in Taxi. The Passenger takes the ride. The Taxi, usually your pet, picks them up and carries them away." },
+      { question: "Can I use a dog for the Pet Taxi video?", answer: "Yes. Add a clear photo of your dog to the Taxi slot. A cat works in the same slot. Choose an image where the animal’s face and markings are easy to see." },
+      { question: "Do my photos need to be taken outside?", answer: "You can use indoor or outdoor photos. Pick well-lit images with one clearly visible subject in each. The template supplies the modern Japanese street." },
+      { question: "How long is the Pet Taxi AI video?", answer: "The finished video runs for five seconds, from the passenger’s signal to the taxi racing off with them aboard." },
+      { question: "What quality can I choose?", answer: "Use Credits for 480P or 720P. A One-Time Pass covers a five-second clip at 720P." },
+    ],
+  },
 "skibidi-babidi-boo-freestyle-ai": {
   "heading": "What Is the Skibidi Babidi Boo Freestyle AI Trend?",
   "paragraphs": [
