@@ -1,5 +1,6 @@
 // Generated from actual public images by scripts/update-poster-dimensions.mjs.
 const posterDimensions: Record<string, { width: number; height: number }> = {
+  "/posters/oh-my-carne-asada-ai.webp": { width: 576, height: 1024 },
   "/posters/pet-taxi-ai.webp": { width: 640, height: 368 },
   "/posters/skibidi-babidi-boo-freestyle-ai.webp": { width: 640, height: 360 },
   "/posters/gta-5-goodbye-ai.webp": { width: 576, height: 492 },

@@ -23,6 +23,32 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "oh-my-carne-asada-ai": {
+    heading: "What Is the Oh My Carne Asada AI Trend?",
+    paragraphs: [
+      "The Oh My Carne Asada meme is all in the delivery. A little chihuahua tilts its head back and holds a howl long enough to sound like a singer taking a solo. Then it looks straight into the camera, eyes wide and mouth moving with the next sounds. The last grin turns the dramatic performance into a reaction clip. FaceOnTrend lets a familiar face deliver those same beats. Try a dog that already looks ready to make a speech, a cat with an unusually serious stare, or a photo of yourself.",
+      "Start with one clear photo and choose a subject whose eyes, mouth and chest are visible. Those details help the AI keep a pet’s markings and make the move from howl to stare easy to read. A couch, kitchen or other familiar setting in the photo can guide the background. The reference supplies the movements, pacing and audio cues. When the photo has little background detail, the prompt calls for a softly lit room in neutral tones. The clip is vertical and runs about 13 seconds. Watch the expressions and listen to the sound before you download.",
+    ],
+    aliases: ["Singing chihuahua meme", "Oh My Carne Asada dog", "Singing dog AI"],
+    sections: [
+      {
+        heading: "How to Make an Oh My Carne Asada AI Video",
+        subsections: [
+          { heading: "Choose the singer", paragraph: "Upload one sharp photo of your pet or yourself. Face the camera and keep the mouth and eyes visible so the howl and stare read clearly." },
+          { heading: "Pick a resolution", paragraph: "Choose 480P, 720P or 1080P for the vertical clip. The generator shows the cost for the selected quality before you start." },
+          { heading: "Watch and download", paragraph: "Play the finished clip with sound to check the timing, then download the MP4." },
+        ],
+      },
+    ],
+    faqHeading: "Oh My Carne Asada AI FAQ",
+    faqs: [
+      { question: "How many photos do I need?", answer: "One. Choose a clear photo of the singer with their head and chest visible." },
+      { question: "Can I use a cat or a photo of myself?", answer: "Yes. The template works with a dog, cat or a photo of yourself. The movement is adapted to fit the subject’s features." },
+      { question: "What background will my video have?", answer: "The photo guides the setting. The prompt calls for natural lighting and a neutral room when the photo has little background detail." },
+      { question: "Will the video have sound?", answer: "The reference sound guides the timing of the howl and mouth movements. Exact sound reproduction and timing may vary." },
+      { question: "How long is the Oh My Carne Asada AI video?", answer: "The template runs about 13 seconds in a vertical 9:16 frame. Choose 480P, 720P or 1080P with Credits, or use a One-Time Pass at 720P." },
+    ],
+  },
   "pet-taxi-ai": {
     heading: "What Is the Pet Taxi AI Trend?",
     paragraphs: [
