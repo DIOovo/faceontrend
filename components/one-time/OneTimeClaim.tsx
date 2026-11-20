@@ -1,6 +1,7 @@
 "use client";
 import { refreshOneTimePasses } from "@/lib/client/useOneTimePasses";
 import { SpeedTransportOptions } from "@/components/generator/SpeedTransportOptions";
+import { GenerationPixelTrail } from "@/components/generator/GenerationPixelTrail";
 import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { loadPhotoDraft, savePhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
 import { PAYMENT_TERMINAL, shouldPollClaim, submissionFailure } from "@/lib/one-time/claimState";
@@ -260,10 +261,17 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   if (status.workflowStatus === "awaiting_submission" || busy) return <p className="text-sm text-zinc-300">Payment confirmed. Starting your video generation now—no account or delivery email is required.</p>;
   return <p role="status" className="text-sm text-zinc-300">{status.jobStatus === "queued" || status.workflowStatus === "queued" ? "Your video is queued." : "Your video is being generated."} No need to submit again.  You can leave this page and return from <Link href="/one-time/orders" className="text-lime-400 underline">Guest orders</Link> in this browser.</p>;
   }
+  const generationStatus = status.jobStatus ?? status.workflowStatus;
+  const hasActiveJob = shouldPollClaim(status) && status.workflowStatus !== "awaiting_delivery" &&
+    (generationStatus === "queued" || generationStatus === "processing");
+  const showGenerationTrail = status.paymentStatus === "paid" && !status.result && !statusError && !status.error &&
+    (requestBusy || hasActiveJob);
+
   return <div className="space-y-5">
     {!inline && <p className="text-xs text-zinc-400">Order {orderId} · <Link href="/one-time/orders" className="underline">Guest orders</Link></p>}
     {status.paymentStatus === "paid" && <p role="status" className="text-sm text-lime-400">Payment confirmed · One-Time Pass{status.templateId ? ` · ${status.templateId}` : ""}{status.durationSeconds ? ` · ${status.durationSeconds}s ${status.resolution ?? ""}` : ""}</p>}
     {statusError && <div role="alert" className="text-sm text-amber-200">{statusError} <button type="button" className="underline" onClick={() => setPollRevision(v => v + 1)}>Check order now</button></div>}
     {content()}
+    {showGenerationTrail && <GenerationPixelTrail />}
   </div>;
 }

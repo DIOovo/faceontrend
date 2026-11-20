@@ -9,6 +9,7 @@ import { SpeedTransportOptions } from "@/components/generator/SpeedTransportOpti
 import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { createClientRequestId } from "@/lib/client/requestId";
 import { MobileGeneratorBar } from "./MobileGeneratorBar";
+import { GenerationPixelTrail } from "./GenerationPixelTrail";
 import { savePhotoDraft, loadPhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
 import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
@@ -32,7 +33,7 @@ import {
   type ResolutionId,
 } from "@/lib/config/credits";
 
-type Phase = "idle" | "submitting" | "running" | "done" | "error";
+type Phase = "idle" | "checkout" | "submitting" | "running" | "done" | "error";
 
 interface ResultPayload {
   audioUrl: string;
@@ -493,7 +494,7 @@ export function GeneratorTool({
       setErrorMsg(t.toolComingSoonNote);
       return;
     }
-    if (phase === "submitting" || phase === "running") {
+    if (busy) {
       setErrorMsg(t.toolBusy);
       return;
     }
@@ -625,7 +626,7 @@ export function GeneratorTool({
   async function checkoutOneTime() {
     if (!oneTimePurchaseAvailable) return setErrorMsg("One-time purchase is temporarily unavailable.");
     if (busy) return setErrorMsg(t.toolBusy);
-    setErrorMsg(null); setPhase("submitting");
+    setErrorMsg(null); setPhase("checkout");
     try {
       const response = await fetch("/api/one-time/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -644,7 +645,8 @@ export function GeneratorTool({
     } catch { setPhase("error"); setErrorMsg(t.toolErrorGeneric); }
   }
 
-  const busy = phase === "submitting" || phase === "running";
+  const generationInProgress = phase === "submitting" || phase === "running";
+  const busy = generationInProgress || phase === "checkout";
   let passActionLabel = "Unavailable";
   if (paymentPending) passActionLabel = "Confirming payment…";
   else if (passWallet.loading) passActionLabel = "Checking passes…";
@@ -919,20 +921,21 @@ export function GeneratorTool({
           )}
 
           {busy && (
-            <div data-generator-progress tabIndex={-1}>
+            <div data-generator-progress tabIndex={-1} className="space-y-3">
               <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
                 <div
                   className="h-full rounded-full bg-lime-400 transition-all duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <p className="mt-2 text-center text-xs text-zinc-400">
+              <p className="text-center text-xs text-zinc-400">
                 {progress < 25
                   ? t.toolProgressQueued
                   : progress < 90
                     ? t.toolProgressProcessing
                     : t.toolProgressFinishing}
               </p>
+              {generationInProgress && <GenerationPixelTrail />}
             </div>
           )}
 
@@ -1056,7 +1059,7 @@ export function GeneratorTool({
           {examplePreview ? uploadPermissions : null}
         </div>
       )}
-      {!activePassId && <MobileGeneratorBar root={generatorRoot} phase={phase} cost={cost} duration={paymentMode === "one_time" ? passDuration : selectedDuration} resolution={paymentMode === "one_time" ? "720P" : selectedResolution} aspect={aspect}
+      {!activePassId && <MobileGeneratorBar root={generatorRoot} phase={phase === "checkout" ? "submitting" : phase} cost={cost} duration={paymentMode === "one_time" ? passDuration : selectedDuration} resolution={paymentMode === "one_time" ? "720P" : selectedResolution} aspect={aspect}
         photoCount={wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs ? roleFiles.filter(Boolean).length : Number(Boolean(file)) + Number(Boolean(file2)) + additionalFiles.length}
         minPhotos={minPhotos} passCount={usablePass && !passWallet.error && passSpecSupported && generationEnabled ? passWallet.availableCount : 0} oneTimeLabel={oneTimePurchaseAvailable && passSpecSupported ? oneTimePriceLabel : null} oneTimeDuration={passDuration} available={generationEnabled || oneTimePurchaseAvailable}
         onAddPhoto={openNextPhoto} actionLabel={paymentMode === "one_time" ? passActionLabel : authState === "in" || devUnlimited ? "Generate video" : "Sign in to generate"}
