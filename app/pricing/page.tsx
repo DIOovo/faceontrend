@@ -30,11 +30,11 @@ export default function PricingPage() {
     .filter((item): item is { template: typeof item.template; pricing: NonNullable<typeof item.pricing>; pricingByDuration: typeof item.pricingByDuration } => Boolean(item.pricing));
   return (
     <PageShell lang="en">
-      <div className="mx-auto max-w-4xl px-4 py-12">
+      <div className="zine-pricing mx-auto max-w-4xl px-4 py-12">
         <Suspense fallback={null}><CheckoutReturnNotice lang="en"/></Suspense>
         <h1 className="text-3xl font-black">Pricing and credits</h1>
         <p className="mt-3 text-sm text-zinc-400">Credits are reserved when a generation starts and returned automatically when it fails. Current prices and generation costs are shown below.</p>
-        <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+        <section className="zine-pass-plan mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
           <h2 className="text-xl font-bold">Generate Once</h2>
           <p className="mt-2 text-sm text-zinc-400">No account required. Pay once, then upload your authorized photos, generate, preview and download in this browser.</p>
           {oneTime && <p className="mt-3 text-2xl font-black text-lime-400">{new Intl.NumberFormat("en-US", { style: "currency", currency: oneTime.currency }).format(oneTime.amountCents / 100)}</p>}

@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./site-zine.css";
 import { site } from "@/lib/config/site";
 import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION } from "@/lib/config/homeSeo";
 import { FilmNoise } from "@/components/FilmNoise";

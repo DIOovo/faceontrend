@@ -95,11 +95,13 @@ test("balance requests use no-store and all API response statuses are private", 
   }
 });
 
-test("mobile header hides wide links and prevents flex overflow at 375px", async () => {
+test("mobile header keeps pricing and templates accessible alongside account controls", async () => {
   const source = await readFile(new URL("../components/layout/chrome.tsx", import.meta.url), "utf8");
-  assert.match(source, /hidden text-zinc-300 hover:text-lime-400 sm:inline/);
-  assert.match(source, /hidden text-lg min-\[480px\]:inline/);
-  assert.match(source, /flex min-w-0 items-center/);
+  assert.match(source, /site-header--utility/);
+  assert.match(source, /<Link href="\/templates" className="header-link">/);
+  assert.match(source, /<Link href="\/pricing" className="header-link">/);
+  assert.match(source, /<CreditsBadge lang=\{lang\} \/>/);
+  assert.match(source, /<OneTimePassBadge \/>/);
   const languageMenu = await readFile(
     new URL("../components/layout/LanguageMenu.tsx", import.meta.url),
     "utf8"

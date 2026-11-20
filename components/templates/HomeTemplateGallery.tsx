@@ -5,7 +5,7 @@ import Image from "next/image";
 import { getPosterDimensions } from "@/lib/config/posterDimensions";
 import { templateImageAlt } from "@/lib/seo/templateImageAlt";
 import Link from "next/link";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Search, Volume2, VolumeX } from "lucide-react";
 import type { TemplateCatalogItem } from "@/lib/config/templateCatalog";
 import { getLatestTemplates, getPopularTemplates } from "@/lib/config/homeCollections";
 
@@ -33,6 +33,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
   const [now, setNow] = useState(initialTime);
   const [collection, setCollection] = useState<(typeof collections)[number]>("Latest");
   const [filter, setFilter] = useState<(typeof filters)[number]>("All templates");
+  const [query, setQuery] = useState("");
   const [centerSlug, setCenterSlug] = useState(catalog[0]?.slug);
   const [muted, setMuted] = useState(true);
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
@@ -50,7 +51,11 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
   const latest = getLatestTemplates(catalog, now);
   const popular = getPopularTemplates(catalog);
   const collectionItems = collection === "Latest" ? latest : collection === "Popular picks" ? popular : catalog;
-  const templates = collectionItems.filter((item) => filter === "All templates" || item.collection === filter);
+  const search = query.trim().toLowerCase();
+  const templates = collectionItems.filter((item) =>
+    (filter === "All templates" || item.collection === filter) &&
+    (!search || `${item.title} ${item.slug} ${item.category}`.toLowerCase().includes(search))
+  );
   const centerIndex = Math.max(0, templates.findIndex((item) => item.slug === centerSlug));
   const centered = templates[centerIndex];
 
@@ -89,6 +94,12 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
         {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item}
           onClick={() => { setFilter(item); setPlayingSlug(null); }}>{item}</button>)}
       </div>
+      <label className="zine-search">
+        <Search size={16} aria-hidden="true" />
+        <span className="sr-only">Search this collection</span>
+        <input type="search" placeholder="Search this collection" value={query}
+          onChange={event => { setQuery(event.target.value); setPlayingSlug(null); }} />
+      </label>
       <span className="gallery-count">{templates.length} templates · Click a card to play</span>
     </div>
     {centered ? <>
@@ -108,6 +119,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
         const style = {
           "--direction": Math.sign(offset),
           "--column": column,
+          "--distance": Math.abs(offset),
           "--row": Math.abs(offset) % 2 === 1 ? -1 : 1,
         } as CSSProperties;
         return <article key={template.slug} className="film-wall__card" style={style}
@@ -145,9 +157,9 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
       <button type="button" className="film-wall__arrow" aria-label="Preview next template" onClick={() => step(1)}><ChevronRight size={18} /></button>
     </div>
     </> : <div className="film-wall__empty" id="home-collection-gallery" role="status">
-      <p>{collectionItems.length ? "No templates match this filter." : collection === "Latest" ? "No new templates this week." : "No templates in this collection yet."}</p>
+      <p>{collectionItems.length ? "No templates match your search and filters." : collection === "Latest" ? "No new templates this week." : "No templates in this collection yet."}</p>
       <button type="button" className="film-wall__create" onClick={() => {
-        setCollection("All templates"); setFilter("All templates"); setPlayingSlug(null); setCenterSlug(catalog[0]?.slug);
+        setCollection("All templates"); setFilter("All templates"); setQuery(""); setPlayingSlug(null); setCenterSlug(catalog[0]?.slug);
       }}>Explore all templates <ArrowUpRight size={18} /></button>
     </div>}
     <p className="gallery-browse-all"><Link href="/templates">Browse all templates <ArrowUpRight size={13} /></Link></p>
