@@ -23,6 +23,32 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "riding-lion-ai": {
+    heading: "What Is the Riding Lion AI Trend?",
+    paragraphs: [
+      "The Riding Lion AI trend is a nighttime encounter with an unexpected ending. A person walks along a dark road holding a bottle. A lion comes up beside them, and the person turns to greet it before climbing onto its back. They ride toward the camera as calmly as if their usual ride had just pulled up. The joke is in the reaction: the driver is a full-grown lion, and the rider barely breaks stride. With FaceOnTrend, a single photo supplies the face and appearance of the person in that role.",
+      "Choose an authorized photo with one person in clear light. A knees-up or full-body image is useful because the video switches from walking to sitting astride the lion, with the rider’s legs visible during the ride. The reference guides the approach, the mount and the shot down the road. The lion stays in the scene while your subject takes over the human role from the first frame. Generate in a vertical format, then watch the transition and the final ride with sound before downloading the clip.",
+    ],
+    aliases: ["Riding Lion AI Trend", "Lion Ride AI", "AI lion riding video"],
+    sections: [
+      {
+        heading: "How to Make a Riding Lion AI Video",
+        subsections: [
+          { heading: "Choose the rider", paragraph: "Upload one clear photo of the person you want to place in the scene. Keep their face visible and include their outfit and legs if you can." },
+          { heading: "Set the quality", paragraph: "Choose 480P, 720P or 1080P with Credits. The generator shows the quote before you start." },
+          { heading: "Preview the ride", paragraph: "Watch the rider approach and mount the lion, then download your finished vertical MP4." },
+        ],
+      },
+    ],
+    faqHeading: "Riding Lion AI FAQ",
+    faqs: [
+      { question: "How many photos do I need?", answer: "One photo of the rider. A well-lit image that shows their face and most of their body works best." },
+      { question: "Who does the photo replace?", answer: "It supplies the identity for the person walking beside the lion and riding on its back. The reference supplies the lion and the nighttime scene." },
+      { question: "Can I change the lion?", answer: "This template has one upload slot for the rider. The lion’s appearance and action follow the reference." },
+      { question: "How long is the Riding Lion AI video?", answer: "It is about five seconds in vertical 9:16. Credits support 480P, 720P and 1080P. A One-Time Pass uses 720P." },
+      { question: "Will the video have sound?", answer: "The reference includes sound and guides the audio cues. Listen to the generated video before sharing because audio details can vary." },
+    ],
+  },
   "oh-my-carne-asada-ai": {
     heading: "What Is the Oh My Carne Asada AI Trend?",
     paragraphs: [

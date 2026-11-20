@@ -11,7 +11,7 @@ export function nanoApiPromptForTemplate(
   template: { id: string; wan3Prompt?: string; nanoApiModel?: "seedance-2.5" },
   photoSlots: readonly number[],
 ): string | undefined {
-  if (template.id === "oh-my-carne-asada-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "oh-my-carne-asada-ai" || template.id === "riding-lion-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "pet-taxi-ai") {
     const prompt = template.wan3Prompt?.trim();
     if (!prompt) return undefined;

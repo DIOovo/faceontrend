@@ -269,7 +269,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 68);
+  assert.equal(nanoTemplates.length, 69);
   for (const template of nanoTemplates) {
     if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
@@ -307,7 +307,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai", "careless-whisper-car-ai", "shut-up-stormzy-ai", "aint-you-my-gangsta-b-ai", "dito-ang-tingin-ai", "no-scrubs-ai", "drake-hotline-bling-ai", "christmas-pajama-dance-ai", "dancing-dog-pool-party-ai", "celebrity-red-carpet-ai", "hey-boo-come-slide-with-me-ai", "husband-emporium-ai", "gangstas-paradise-ai", "misanthropy-meme-ai", "la-mujer-del-pelotero-ai", "dog-grooming-time-ai", "bigxthaplug-give-it-all-ai", "need-for-speed-ai", "babydoll-dance-ai", "pimpwalk-entrance-ai", "pretend-drive-ai", "king-jin-ai", "dancing-with-santa-ai", "never-let-her-pay-ai", "te-he-perdido-ai", "jingle-bell-brazil-dance-ai", "lil-yachty-walkout-ai", "skibidi-babidi-boo-freestyle-ai", "gta-5-goodbye-ai", "james-bond-reveal-ai", "pet-taxi-ai", "oh-my-carne-asada-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai", "careless-whisper-car-ai", "shut-up-stormzy-ai", "aint-you-my-gangsta-b-ai", "dito-ang-tingin-ai", "no-scrubs-ai", "drake-hotline-bling-ai", "christmas-pajama-dance-ai", "dancing-dog-pool-party-ai", "celebrity-red-carpet-ai", "hey-boo-come-slide-with-me-ai", "husband-emporium-ai", "gangstas-paradise-ai", "misanthropy-meme-ai", "la-mujer-del-pelotero-ai", "dog-grooming-time-ai", "bigxthaplug-give-it-all-ai", "need-for-speed-ai", "babydoll-dance-ai", "pimpwalk-entrance-ai", "pretend-drive-ai", "king-jin-ai", "dancing-with-santa-ai", "never-let-her-pay-ai", "te-he-perdido-ai", "jingle-bell-brazil-dance-ai", "lil-yachty-walkout-ai", "skibidi-babidi-boo-freestyle-ai", "gta-5-goodbye-ai", "james-bond-reveal-ai", "pet-taxi-ai", "oh-my-carne-asada-ai", "riding-lion-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");
@@ -576,6 +576,58 @@ test("Oh My Carne Asada sends the neutral motion reference with a new-scene prom
     getTemplateGenerationCredits(template.id, 13, resolution),
   );
   assert.deepEqual(credits, [87, 217, 607]);
+});
+
+test("Riding Lion sends one rider photo and preserves the lion from the reference", () => {
+  const entry = generationTemplates.find(({ id }) => id === "riding-lion-ai");
+  assert.ok(entry);
+  const template = getTemplate(entry.id);
+  assert.ok(template);
+  assert.equal(template.providerOverride, "nanoapi");
+  assert.equal(template.nanoApiModel, undefined);
+  assert.equal(template.generationMode, "reference-edit");
+  assert.deepEqual(template.supportedDurationSeconds, [5]);
+  assert.deepEqual(entry.aspectRatios, ["9:16"]);
+  assert.equal(template.audio, true);
+  assert.equal(template.minPhotos, 1);
+  assert.equal(template.maxPhotos, 1);
+  assert.equal(template.nanoApiFixedReferenceImages, undefined);
+  assert.equal(entry.display.order, 69);
+  assert.equal(entry.display.showFile, "RidingLionshow.mp4");
+  const reference = template.wan3ReferenceByDuration[5];
+  assert.equal(reference, "RidingLion/RidingLionreference.mp4");
+
+  const prompt = nanoApiPromptForTemplate(template, [1]);
+  assert.ok(prompt);
+  assert.equal(prompt, template.wan3Prompt);
+  assert.match(prompt, /@Image1\b[^.!?]*\bonly identity\b[^.!?]*\b(?:rider|human performer)\b/i);
+  assert.match(prompt, /\breplace only (?:that|the) (?:person|rider)\b/i);
+  assert.match(prompt, /\b(?:preserve|keep|retain)\b[^.!?]*\blion\b[^.!?]*@Video1\b/i);
+  assert.match(prompt, /\bone rider and one lion\b/i);
+  assert.match(prompt, /\b(?:remove|exclude)\b[^.!?]*\b(?:original|source|reference)\b[^.!?]*\b(?:person|rider)\b[^.!?]*\bidentity\b/i);
+
+  const input = {
+    imageUrls: [IMAGE_A],
+    videoUrl: `https://example.r2.cloudflarestorage.com/private/templates/${reference}?X-Amz-Signature=ccc`,
+    resolution: "720P",
+    minImages: template.minPhotos,
+    maxImages: template.maxPhotos,
+    prompt,
+  };
+  assert.deepEqual(buildNanoApiRequestBody(input), {
+    model: GENJUTSU_MODEL,
+    mode: GENJUTSU_MODE,
+    image_urls: [IMAGE_A],
+    video_url: input.videoUrl,
+    resolution: "720p",
+    prompt,
+  });
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.throws(() => buildNanoApiRequestBody({ ...input, imageUrls: [IMAGE_A, IMAGE_B] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+  assert.deepEqual(
+    (["480P", "720P", "1080P"] as const).map(resolution => getTemplateGenerationCredits(template.id, 5, resolution)),
+    [33, 83, 233],
+  );
 });
 
 test("Hop Hop Hop preserves opening-frame roles and sends two images to NanoAPI", () => {

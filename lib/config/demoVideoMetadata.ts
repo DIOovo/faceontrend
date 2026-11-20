@@ -3,6 +3,7 @@
  * Chipmunks was re-audited after its show object was restored on 2026-11-05.
  */
 const DEMO_DURATION_SECONDS: Readonly<Record<string, number>> = {
+  "/api/show/RidingLionshow.mp4": 4.96,
   "/api/show/OhMyCarneAsadashow1.mp4": 13.267,
   "/api/show/peitaxishow.mp4": 5.088,
   "/api/show/SkibidiBabidiBooshow.mp4": 30.083,

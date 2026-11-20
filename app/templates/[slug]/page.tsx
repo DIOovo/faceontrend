@@ -97,6 +97,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === "riding-lion-ai") return "Upload one clear photo for the person who walks beside the lion and climbs onto its back. A knees-up or full-body photo gives the ride more detail. The lion stays in its original role.";
   if (template.id === "oh-my-carne-asada-ai") return "Upload one clear, front-facing photo of your pet or yourself. The photo supplies the singer and setting. Choose 480P, 720P or 1080P for the roughly 13-second vertical clip.";
   if (template.id === "la-mujer-del-pelotero-ai") return "Upload one clear photo. Generate the 11-second 9:16 scene at 480P / 720P / 1080P. Review the quote before generation.";
   if (template.id === "bigxthaplug-give-it-all-ai") return "Upload one photo for the lead singer at the hanging microphone. A new fictional crowd is styled to fit your subject. Choose 10, 20 or 30 seconds in 16:9 at 480P / 720P / 1080P.";
