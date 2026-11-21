@@ -3,6 +3,7 @@ import { resolveRequestIdentity } from "@/lib/auth";
 import { getOwnedJob } from "@/lib/jobs/service";
 import { isDevTestUser } from "@/lib/config/dev";
 import { getBalance } from "@/lib/jobs/credits";
+import { jobResult } from "@/lib/jobs/history";
 
 export const maxDuration = 300;
 
@@ -56,11 +57,7 @@ export async function GET(
     payload.balance = await getBalance(userId);
   }
   if (job.status === "succeeded") {
-    payload.result = {
-      audioUrl: `/api/download/${job.id}?v=audio`,
-      silentUrl: job.resultSilentRef ? `/api/download/${job.id}?v=silent` : null,
-      posterUrl: job.posterRef ? `/api/download/${job.id}?v=poster` : null,
-    };
+    payload.result = jobResult(job);
   }
   return NextResponse.json(payload);
 }

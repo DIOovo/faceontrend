@@ -17,7 +17,7 @@ export function useUploadAuthorization(lang: Lang) {
     accepted,
     checked,
     setItem,
-    selectAll: () => setChecked(items.map(() => true)),
+    setAll: (value: boolean) => setChecked(items.map(() => value)),
     reset: () => setChecked([]),
   };
 }
@@ -35,17 +35,16 @@ export function UploadAuthorizationNotice({ lang, authorization, disabled }: {
     className="min-w-0 border-t border-[var(--paper-border)] pt-1 text-[0.75rem] leading-[1.4] text-[var(--muted)]"
   >
     <legend className="sr-only">{t.toolConsentTitle}</legend>
-    <div className="flex flex-wrap items-center justify-between gap-x-3">
-      <p aria-hidden="true" className="font-semibold text-[var(--foreground)]">{t.toolConsentTitle}</p>
-      <button
-        type="button"
-        disabled={authorization.accepted}
-        onClick={authorization.selectAll}
-        className="min-h-7 px-1 font-semibold text-[var(--accent-text)] underline underline-offset-2 disabled:opacity-60"
-      >
-        {t.toolConsentSelectAll}
-      </button>
-    </div>
+    <p aria-hidden="true" className="font-semibold text-[var(--foreground)]">{t.toolConsentTitle}</p>
+    <label className="flex min-h-6 cursor-pointer items-start gap-2 py-1 font-semibold text-[var(--foreground)]">
+      <input
+        type="checkbox"
+        checked={authorization.accepted}
+        onChange={(event) => authorization.setAll(event.target.checked)}
+        className="mt-0.5 size-3.5 shrink-0"
+      />
+      <span>{t.toolConsentConfirmAll}</span>
+    </label>
     {t.toolConsentItems.map((item, index) => (
       <label key={item} className="flex min-h-6 cursor-pointer items-start gap-2 py-1">
         <input

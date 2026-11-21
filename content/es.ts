@@ -15,7 +15,7 @@ export const content = {
   toolUploadButton: "Elegir foto",
   toolUploadReplace: "Cambiar foto",
   toolConsentTitle: "Antes de continuar",
-  toolConsentSelectAll: "Seleccionar todo",
+  toolConsentConfirmAll: "He leído y confirmo las declaraciones que figuran a continuación.",
   toolConsentTerms: "Términos",
   toolConsentPrivacy: "Política de Privacidad",
   toolConsentItems: [

@@ -23,6 +23,32 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "dropped-truck-gta-6-ai": {
+    heading: "What Is the Dropped Truck GTA 6 AI Trend?",
+    paragraphs: [
+      "The Dropped Truck GTA 6 trend is a fan-made car edit that follows a lowered black pickup through a sunlit downtown. The camera starts behind the truck, then cuts around it as it swings sideways and sends smoke across the road. Wider shots put the slide in the middle of the city, and tighter angles show off the wheels, paint and bodywork. In the name, ‘dropped’ refers to the truck’s lowered ride height. On FaceOnTrend, you can put your own truck, car, SUV or van in that featured vehicle’s place with a single photo.",
+      "Start with a sharp daylight photo taken from a front corner so the grille, side profile and wheels are all visible. Keep the entire vehicle in frame and use a photo you have permission to upload. Your photo supplies the featured vehicle, while the reference guides the street, camera angles and timing. Background cars stay in their existing roles. The finished edit is a 10-second horizontal clip. Watch the wide and close shots in your preview to see how faithfully the video carries the same paint and bodywork between cuts.",
+    ],
+    aliases: ["Dropped Truck GTA 6 AI Trend", "GTA 6 truck burnout", "Lowered pickup AI edit"],
+    sections: [
+      {
+        heading: "How to Make a Dropped Truck GTA 6 AI Video",
+        subsections: [
+          { heading: "Upload your vehicle", paragraph: "Choose one well-lit photo of your car, truck, SUV or van. A front three-quarter view shows the lights, wheels and side together." },
+          { heading: "Choose your video quality", paragraph: "Set 480P, 720P or 1080P when using Credits. The generator displays the price before you start." },
+          { heading: "Preview and download", paragraph: "Play the 10-second edit to check your vehicle in the wide shots and close-ups, then download the MP4." },
+        ],
+      },
+    ],
+    faqHeading: "Dropped Truck GTA 6 AI FAQ",
+    faqs: [
+      { question: "Which vehicle does my photo replace?", answer: "Your photo replaces the black lowered pickup in the foreground across the clip. The reference supplies the background cars and downtown scene." },
+      { question: "Can I use a car instead of a pickup?", answer: "Yes. You can upload a photo of a car, SUV or van. Pick a photo that shows the whole vehicle clearly." },
+      { question: "How many photos should I upload?", answer: "Upload one vehicle photo. A well-lit front three-quarter view with the wheels visible gives the model more detail to work with." },
+      { question: "What are the video length and format?", answer: "The template generates a 10-second horizontal 16:9 MP4. Choose 480P, 720P or 1080P with Credits. A One-Time Pass uses 720P." },
+      { question: "Is this footage from GTA 6?", answer: "The template is based on a fan-made car edit. It uses AI to put your vehicle into the downtown scene." },
+    ],
+  },
   "riding-lion-ai": {
     heading: "What Is the Riding Lion AI Trend?",
     paragraphs: [

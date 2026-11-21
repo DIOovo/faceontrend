@@ -3,6 +3,7 @@ import test from "node:test";
 import { createRequire } from "node:module";
 import { canonicalTemplateRoutes, resolveTemplatePathname } from "../lib/config/templateRoutes.ts";
 import { publicSitemapEntries } from "../lib/config/publicSitemap.ts";
+import { gtaLoadingScreen } from "../lib/config/gtaLoadingScreen.ts";
 import { templateCatalog, getTemplateBySlug } from "../lib/config/templateCatalog.ts";
 import { getRelatedTemplates } from "../lib/config/relatedTemplates.ts";
 import { getTemplateEditorialContent } from "../lib/config/templateEditorialContent.ts";
@@ -16,7 +17,9 @@ const { pathToRegexp } = require("next/dist/compiled/path-to-regexp") as { pathT
 test("canonical template whitelist exactly follows the sitemap", () => {
   const urls = publicSitemapEntries().map(entry => entry.url).filter(url => /^\/templates\/[^/]+$/.test(new URL(url).pathname));
   assert.deepEqual([...canonicalTemplateRoutes.values()].map(route => route.url), urls);
-  assert.equal(canonicalTemplateRoutes.size, templateCatalog.length);
+  assert.deepEqual(new Set(canonicalTemplateRoutes.keys()), new Set([
+    ...templateCatalog.map((template) => template.slug), gtaLoadingScreen.id,
+  ]));
   for (const route of canonicalTemplateRoutes.values()) {
     assert.equal(resolveTemplatePathname(route.pathname).kind, "render");
     assert.deepEqual(resolveTemplatePathname(route.pathname + "/"), { kind: "redirect", canonical: route });

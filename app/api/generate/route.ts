@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getVerifiedAuthUser } from "@/lib/auth";
-import { AppError, createGeneration } from "@/lib/jobs/service";
+import { AppError, createGeneration, loadingScreenGenerationReady } from "@/lib/jobs/service";
 import { isDevTestUser } from "@/lib/config/dev";
 import { generationPublicEnabled } from "@/lib/config/features";
 import { InsufficientCreditsError, getBalance } from "@/lib/jobs/credits";
 import { getProvider, realGenerationEnabled } from "@/lib/providers";
 import { videoConfigurationReady } from "@/lib/config/video";
 import { getActiveTemplate, getTemplate } from "@/lib/config/templates";
+import { gtaLoadingScreen, GTA_LOADING_SCREEN_MAX_PHOTO_BYTES } from "@/lib/config/gtaLoadingScreen";
 
 export async function POST(req: NextRequest) {
   if (!generationPublicEnabled) {
@@ -31,10 +32,17 @@ export async function POST(req: NextRequest) {
   try {
     const form = await req.formData();
     const templateId = (form.get("templateId") as string) || null;
-    if (!templateId || !videoConfigurationReady(templateId)) {
+    const loadingScreen = templateId === gtaLoadingScreen.id;
+    if (!templateId || !(loadingScreen ? loadingScreenGenerationReady() : videoConfigurationReady(templateId))) {
       return NextResponse.json({ error: "SITE_NOT_CONFIGURED" }, { status: 503 });
     }
     const file = form.get("photo");
+    if (loadingScreen && file instanceof File && file.size > GTA_LOADING_SCREEN_MAX_PHOTO_BYTES) {
+      return NextResponse.json({ error: "FILE_TOO_LARGE" }, { status: 400 });
+    }
+    if (loadingScreen && form.has("additionalPhotos")) {
+      return NextResponse.json({ error: "TOO_MANY_PHOTOS" }, { status: 400 });
+    }
     const photo =
       file instanceof File && file.size > 0
         ? { data: Buffer.from(await file.arrayBuffer()), contentType: file.type || "image/jpeg" }
@@ -88,6 +96,10 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   try {
     const requestedTemplateId = req.nextUrl.searchParams.get("templateId");
+    if (requestedTemplateId === gtaLoadingScreen.id) {
+      if (!loadingScreenGenerationReady()) return NextResponse.json({ error: "SITE_NOT_CONFIGURED" }, { status: 503 });
+      return NextResponse.json({ provider: "nanoapi", mock: false, templateId: gtaLoadingScreen.id });
+    }
     const template = requestedTemplateId ? getTemplate(requestedTemplateId) : getActiveTemplate();
     if (!template) return NextResponse.json({ error: "TEMPLATE_NOT_FOUND" }, { status: 404 });
     const provider = await getProvider(template.providerOverride);

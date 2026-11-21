@@ -1,0 +1,116 @@
+.loading-shell {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(30px, 5vw, 68px) var(--gta-gutter) 70px;
+}
+
+.loading-screen .gta-back-link { margin-bottom: 14px; }
+.loading-heading { padding-bottom: clamp(24px, 4vw, 42px); }
+.loading-heading h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(48px, 9vw, 118px);
+  font-weight: 900;
+  line-height: .88;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+.loading-heading h1 span { color: var(--pink); }
+.loading-heading > p { max-width: 61ch; margin: 20px 0 0; color: #f1dce8; line-height: 1.65; }
+
+.loading-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  gap: clamp(22px, 5vw, 76px);
+  align-items: start;
+  padding-block: clamp(20px, 4vw, 42px);
+  border-block: 1px solid #796282;
+}
+.loading-visual { width: 100%; max-width: 365px; min-width: 0; margin-inline: auto; }
+.loading-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-top: 10px;
+  color: #f1dce8;
+  font: 650 11px/1.45 var(--zine-mono);
+}
+.loading-result-actions { display: flex; gap: 8px 15px; flex-wrap: wrap; margin-top: 14px; }
+.loading-result-actions > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding-inline: 10px;
+  border: 1px solid #a67b98;
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 690;
+}
+.loading-result-actions > :hover { border-color: var(--mint); }
+
+.loading-form {
+  --foreground: var(--cream);
+  --muted: #f1dce8;
+  --accent-text: var(--mint);
+  --paper-border: #796282;
+  display: grid;
+  min-width: 0;
+  gap: 15px;
+  background: var(--shade);
+  border: 1px solid #796282;
+  padding: clamp(18px, 3vw, 32px);
+}
+.loading-form h2, .loading-article h2 { font-size: clamp(26px, 3.5vw, 44px); font-weight: 850; line-height: 1.04; letter-spacing: -.035em; }
+.loading-form > p { color: var(--muted); line-height: 1.55; font-size: 14px; }
+.loading-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 76px;
+  padding: 12px 14px;
+  border: 1px dashed #bc9bb6;
+  background: var(--night);
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+.loading-upload > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.loading-upload:focus-within { outline: 2px solid var(--mint); outline-offset: 3px; }
+.loading-upload > svg { color: var(--pink); }
+.loading-upload small { display: block; margin-top: 2px; color: var(--muted); }
+.loading-form input[type="checkbox"] { accent-color: var(--mint); }
+.loading-form .loading-cost { color: var(--mint); font: 700 12px/1.5 var(--zine-mono); }
+.loading-submit {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding-inline: 10px;
+  background: var(--pink);
+  color: var(--night);
+  border: 1px solid var(--pink);
+  font-weight: 800;
+}
+.loading-submit:hover { background: var(--cream); }
+.loading-submit:disabled { background: transparent; color: var(--muted); border-color: #9d829f; cursor: not-allowed; }
+.loading-text-link { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+.loading-form .loading-error { color: var(--peach); }
+
+.loading-article { padding-top: clamp(36px, 6vw, 78px); }
+.loading-article p { color: #f1dce8; line-height: 1.65; }
+.loading-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; margin: 23px 0 0; }
+.loading-steps li { border-top: 1px solid #796282; padding-top: 12px; }
+.loading-steps span { color: var(--mint); font: 750 12px/1.5 var(--zine-mono); }
+.loading-steps h3 { margin-block: 6px; font-size: 19px; font-weight: 750; }
+.loading-faq h2 { margin-bottom: 18px; }
+.loading-faq details { border-top: 1px solid #796282; padding-block: 13px; }
+.loading-faq summary { min-height: 24px; font-weight: 730; cursor: pointer; }
+.loading-faq p { margin: 8px 0 0; max-width: 72ch; }
+.loading-related { margin-top: 32px; }
+
+@media (max-width: 700px) {
+  .loading-workspace { grid-template-columns: minmax(0, 1fr); }
+  .loading-visual { max-width: min(270px, 72vw); }
+  .loading-steps { grid-template-columns: minmax(0, 1fr); }
+}

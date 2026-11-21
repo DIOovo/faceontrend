@@ -53,6 +53,9 @@ export default function AllTemplatesPage() {
             authorized photos, and create a short vertical video. The exact duration,
             resolution, and credit cost are shown on each template page.
           </p>
+          <Link href="/gta" className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4">
+            Explore GTA AI <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </header>
         {groups.map((group) => (
           <section key={group.collection} className="templates-index__group" aria-labelledby={`collection-${group.collection.replaceAll(" ", "-").toLowerCase()}`}>

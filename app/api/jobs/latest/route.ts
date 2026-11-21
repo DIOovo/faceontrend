@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getVerifiedAuthUser } from "@/lib/auth";
 import { getLatestOwnedRealJob } from "@/lib/jobs/service";
 import { getBalance } from "@/lib/jobs/credits";
+import { jobResult } from "@/lib/jobs/history";
 
 export const maxDuration = 300;
 
@@ -33,13 +34,6 @@ export async function GET() {
       job.status === "succeeded" || job.status === "failed"
         ? await getBalance(user.id)
         : undefined,
-    result:
-      job.status === "succeeded"
-        ? {
-            audioUrl: `/api/download/${job.id}?v=audio`,
-            silentUrl: job.resultSilentRef ? `/api/download/${job.id}?v=silent` : null,
-            posterUrl: job.posterRef ? `/api/download/${job.id}?v=poster` : null,
-          }
-        : undefined,
+    result: job.status === "succeeded" ? jobResult(job) : undefined,
   });
 }

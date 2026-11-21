@@ -7,6 +7,7 @@ import {
   templatesContentUpdatedAt,
 } from "./publicContentDates.ts";
 import { templateCatalog } from "./templateCatalog.ts";
+import { gtaLoadingScreen } from "./gtaLoadingScreen.ts";
 
 const origin = "https://faceontrend.com";
 
@@ -36,6 +37,18 @@ export function publicSitemapEntries(): PublicSitemapEntry[] {
       lastModified: templatesContentUpdatedAt,
       changeFrequency: "weekly",
       priority: 0.7,
+    },
+    {
+      url: `${origin}/gta`,
+      lastModified: "2026-11-21T18:47:00+08:00",
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${origin}${gtaLoadingScreen.href}`,
+      lastModified: "2026-11-21T18:47:00+08:00",
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     ...templateCatalog.map((template) => ({
       url: `${origin}/templates/${template.slug}`,

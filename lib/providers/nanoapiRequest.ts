@@ -238,16 +238,19 @@ export function getNanoApiTaskId(payload: unknown, expectedModel: string = GENJU
   return id;
 }
 
-export function mapNanoApiTask(payload: unknown): ProviderPollResult {
+export function mapNanoApiTask(payload: unknown, outputType?: "image"): ProviderPollResult {
   const task = readTask(payload);
   if (!task) return { state: "failed", errorCode: "NANOAPI_TASK_MISSING" };
   const usage = { provider: "nanoapi" as const, ...billingUsage(readBilling(task, payload)) };
   const status = String(task.status ?? "").trim().toLowerCase();
 
   if (status === "succeeded") {
-    const asset = task.outputs?.find((item) => typeof item?.url === "string");
+    const asset = task.outputs?.find((item) => typeof item?.url === "string" && (!outputType || item.type === outputType));
     const resultUrl = safeProviderResultUrl(asset?.url);
     if (!resultUrl) {
+      // An explicitly succeeded image task may already be billed. Keep it
+      // recoverable if the provider temporarily omits its deliverable.
+      if (outputType === "image") throw new Error("NANOAPI_IMAGE_RESULT_UNAVAILABLE");
       return { state: "failed", errorCode: "NANOAPI_RESULT_URL_UNAVAILABLE", usage };
     }
     return { state: "succeeded", resultUrl, usage };

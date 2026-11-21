@@ -3,6 +3,7 @@ import { resolveRequestIdentity } from "@/lib/auth";
 import { getOwnedJob } from "@/lib/jobs/service";
 import { createDownloadRedirect, getObject } from "@/lib/storage";
 import { site } from "@/lib/config/site";
+import { gtaLoadingScreen } from "@/lib/config/gtaLoadingScreen";
 
 const DISPOSITION_EXT: Record<string, string> = { audio: "mp4", silent: "mp4", poster: "jpg" };
 
@@ -16,12 +17,24 @@ export async function GET(
   if (!userId) return new NextResponse("Not found", { status: 404 });
   const { assetId } = await params;
   const variant = req.nextUrl.searchParams.get("v") || "audio";
-  if (!["audio", "silent", "poster"].includes(variant)) {
+  if (!["audio", "silent", "poster", "image"].includes(variant)) {
     return new NextResponse("Bad request", { status: 400 });
   }
 
   const job = await getOwnedJob(assetId, userId);
   if (!job || job.status !== "succeeded") return new NextResponse("Not found", { status: 404 });
+
+  if (job.templateId === gtaLoadingScreen.id || variant === "image") {
+    if (job.templateId !== gtaLoadingScreen.id || variant !== "image" || !job.posterRef) {
+      return new NextResponse("Not found", { status: 404 });
+    }
+    const name = req.nextUrl.searchParams.get("download") === "1" ? `faceontrend-loading-screen-${job.id.slice(0, 8)}.png` : undefined;
+    const signed = await createDownloadRedirect(job.posterRef, 600, name);
+    if (!signed) return new NextResponse("Sign failed", { status: 500 });
+    const response = NextResponse.redirect(signed, 302);
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
+  }
 
   const ref =
     variant === "audio" ? job.resultAudioRef : variant === "silent" ? job.resultSilentRef : job.posterRef;

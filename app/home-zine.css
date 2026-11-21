@@ -108,7 +108,10 @@
 .home-shell.home-zine .section-heading h2 { margin: 0; font-size: clamp(27px, 4vw, 52px); font-weight: 920; letter-spacing: -.065em; line-height: 1; }
 .home-shell.home-zine .section-title > span { border: 1px solid var(--foreground); border-radius: 0; padding: 4px 6px; font-family: var(--zine-mono); color: var(--foreground); }
 .home-shell.home-zine .film-wall__collections { gap: clamp(12px, 3.5vw, 40px); margin-top: 24px; border-bottom: 2px solid var(--foreground); }
-.home-shell.home-zine .film-wall__collections button { min-height: 44px; font-size: clamp(14px, 2.2vw, 25px); font-weight: 800; padding: 9px 6px 12px; }
+.home-shell.home-zine .film-wall__collections > :is(button, a) { min-height: 44px; font-size: clamp(14px, 2.2vw, 25px); font-weight: 800; padding: 9px 6px 12px; }
+.film-wall__collection-link { display: inline-flex; align-items: center; gap: 6px; letter-spacing: -.035em; white-space: nowrap; }
+.film-wall__collection-link svg { color: var(--accent); flex-shrink: 0; }
+.film-wall__collection-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-shell.home-zine .film-wall__collections button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
 .home-shell.home-zine .film-wall__collections button[aria-pressed="true"] span { color: var(--accent); }
 .home-shell.home-zine .film-wall__collections button[aria-pressed="true"]::after { height: 3px; }
@@ -189,4 +192,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home-shell.home-zine .film-wall__card { transition: none; }
+}
+@media (max-width: 600px) {
+  .home-shell.home-zine .film-wall__collections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    gap: 0 12px;
+  }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { getPosterDimensions } from "@/lib/config/posterDimensions";
 import { templateImageAlt } from "@/lib/seo/templateImageAlt";
@@ -75,14 +75,21 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
       <span className="gallery-hint">Pick a frame. See it come to life.</span>
     </div>
     <div className="film-wall__collections" role="group" aria-label="Browse template collections">
-      {collections.map((item) => <button key={item} type="button" aria-pressed={collection === item}
-        aria-controls="home-collection-gallery"
-        onClick={() => {
-          setCollection(item);
-          setFilter("All templates");
-          setPlayingSlug(null);
-          setCenterSlug((item === "Latest" ? latest : item === "Popular picks" ? popular : catalog)[0]?.slug);
-        }}>{item}<span>{item === "Latest" ? latest.length : item === "Popular picks" ? popular.length : catalog.length}</span></button>)}
+      {collections.map((item) => (
+        <Fragment key={item}>
+          <button type="button" aria-pressed={collection === item}
+            aria-controls="home-collection-gallery"
+            onClick={() => {
+              setCollection(item);
+              setFilter("All templates");
+              setPlayingSlug(null);
+              setCenterSlug((item === "Latest" ? latest : item === "Popular picks" ? popular : catalog)[0]?.slug);
+            }}>{item}<span>{item === "Latest" ? latest.length : item === "Popular picks" ? popular.length : catalog.length}</span></button>
+          {item === "Latest" && <Link className="film-wall__collection-link" href="/gta">
+            GTA AI <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>}
+        </Fragment>
+      ))}
     </div>
     <p className="film-wall__collection-note" aria-live="polite">{collection === "Latest"
       ? "Fresh additions, ready for your first take."

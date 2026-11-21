@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
@@ -6,11 +7,13 @@ import { HistoryAutoRefresh } from "@/components/history/HistoryAutoRefresh";
 import { getVerifiedAuthUser } from "@/lib/auth";
 import { listOwnedRealJobs } from "@/lib/jobs/service";
 import { site } from "@/lib/config/site";
+import { gtaLoadingScreen } from "@/lib/config/gtaLoadingScreen";
+import { jobImageUrl } from "@/lib/jobs/history";
 
 export const instant = false;
 export const metadata: Metadata = {
-  title: `My Videos — ${site.brand}`,
-  description: "Your private AI video generation history.",
+  title: `My Creations — ${site.brand}`,
+  description: "Your private AI video and image generation history.",
   robots: { index: false, follow: false },
 };
 
@@ -51,7 +54,7 @@ export default async function HistoryPage({
       <div className="mx-auto max-w-5xl px-4 py-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-black tracking-tight">My Videos</h1>
+            <h1 className="text-2xl font-black tracking-tight">My Creations</h1>
             <p className="mt-2 text-sm text-zinc-400">
               Generation continues in the background, even after you close the browser.
             </p>
@@ -68,6 +71,8 @@ export default async function HistoryPage({
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {result.jobs.map((job) => {
+              const isImage = job.templateId === gtaLoadingScreen.id;
+              const imageUrl = jobImageUrl(job);
               const ready = job.status === "succeeded" && Boolean(job.resultAudioRef);
               const statusClass =
                 job.status === "succeeded"
@@ -80,7 +85,10 @@ export default async function HistoryPage({
                   key={job.id}
                   className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60"
                 >
-                  {ready ? (
+                  {imageUrl ? (
+                    <Image className="aspect-[9/16] w-full bg-black object-contain" src={imageUrl}
+                      alt="Your illustrated loading screen poster" width={gtaLoadingScreen.width} height={gtaLoadingScreen.height} unoptimized />
+                  ) : ready ? (
                     <video
                       className="aspect-[9/16] w-full bg-black object-cover"
                       src={`/api/download/${job.id}?v=audio`}
@@ -103,11 +111,14 @@ export default async function HistoryPage({
                       </time>
                     </div>
                     <p className="text-xs text-zinc-400">
-                      {job.durationSeconds ?? 15}s · {job.quality} · {job.aspectRatio ?? "9:16"} ·{" "}
+                      {isImage ? `${gtaLoadingScreen.title} · PNG` : `${job.durationSeconds ?? 15}s`} · {job.quality} · {job.aspectRatio ?? "9:16"} ·{" "}
                       {job.creditsCharged} credits
                     </p>
                     {job.status === "failed" && job.creditsRefunded > 0 && (
                       <p className="text-xs text-zinc-400">Credits refunded automatically.</p>
+                    )}
+                    {imageUrl && (
+                      <a href={`${imageUrl}&download=1`} className="block rounded-xl bg-lime-400 px-4 py-2 text-center text-sm font-bold text-zinc-950">Download PNG</a>
                     )}
                     {ready && (
                       <a

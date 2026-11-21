@@ -114,6 +114,7 @@ export function GeneratorTool({
   const [file, setFile] = useState<File | null>(null);
   const wassupTrio = templateId === "wassup-in-a-minute-ai-v5" || templateId === "jingle-bell-brazil-dance-ai";
   const noScrubs = templateId === "no-scrubs-ai";
+  const droppedTruck = templateId === "dropped-truck-gta-6-ai";
   const officeCar = templateId === "careless-whisper-car-ai" || templateId === "the-office-car-ai";
   const lockerRoom = templateId === "manchester-united-locker-room-ai";
   const husband = templateId === "husband-emporium-ai";
@@ -811,7 +812,7 @@ export function GeneratorTool({
             </div>
           ) : (
             <div className="generator-upload-single">
-              <label className="mb-1 block text-sm font-semibold text-zinc-200">{templateId === "need-for-speed-ai" ? "Upload your vehicle, object or runner" : t.toolUploadLabel}</label>
+              <label className="mb-1 block text-sm font-semibold text-zinc-200">{droppedTruck ? "Upload your vehicle photo" : templateId === "need-for-speed-ai" ? "Upload your vehicle, object or runner" : t.toolUploadLabel}</label>
               <input
                 ref={inputRef}
                 type="file"
@@ -845,8 +846,8 @@ export function GeneratorTool({
                   className="flex min-h-36 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-zinc-700 px-2 py-4 text-zinc-400 hover:border-lime-400 hover:text-lime-400"
                 >
                   <span className="text-2xl">＋</span>
-                  <span className="text-sm font-semibold">{t.toolUploadButton}</span>
-                  <span className="px-6 text-center text-[11px] leading-snug">{templateId === "need-for-speed-ai" ? "JPG, PNG or WebP, up to 5 MB. Show the full vehicle, object or runner clearly, with good lighting and minimal obstruction." : t.toolUploadHint}</span>
+                  <span className="text-sm font-semibold">{droppedTruck ? "Choose vehicle photo" : t.toolUploadButton}</span>
+                  <span className="px-6 text-center text-[11px] leading-snug">{droppedTruck ? "JPG, PNG or WebP, up to 5 MB. Show the whole vehicle from a front corner, with its wheels visible." : templateId === "need-for-speed-ai" ? "JPG, PNG or WebP, up to 5 MB. Show the full vehicle, object or runner clearly, with good lighting and minimal obstruction." : t.toolUploadHint}</span>
                   {maxPhotos > 1 && <span className="text-[11px] text-lime-400">Upload {minPhotos === maxPhotos ? minPhotos : `${minPhotos}–${maxPhotos}`} photos in subject order</span>}
                 </button>
               )}

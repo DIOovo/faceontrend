@@ -23,6 +23,7 @@ export type PlanId = (typeof PLANS)[number]["id"];
 export const CHECKOUT_CURRENCY = siteProfile.currency;
 export type DurationSeconds = number;
 export type ResolutionId = "480P" | "720P" | "1080P";
+export const GTA_LOADING_SCREEN_CREDITS = 20;
 export type { AspectRatio } from "./aspectRatios.ts";
 
 export const RESOLUTIONS: { id: ResolutionId; label: string }[] = [
@@ -104,6 +105,7 @@ const RESOLUTION_CREDIT_TIERS: Record<
   "gta-5-goodbye-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
   "james-bond-reveal-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "riding-lion-ai": { durationSeconds: [5], creditsByResolution: { "480P": 33, "720P": 83, "1080P": 233 } },
+  "dropped-truck-gta-6-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "oh-my-carne-asada-ai": { durationSeconds: [13], creditsByResolution: { "480P": 87, "720P": 217, "1080P": 607 } },
   "pet-taxi-ai": { durationSeconds: [5], creditsByResolution: { "480P": 33, "720P": 83 } },
   "lil-yachty-walkout-ai": { durationSeconds: [24], creditsByResolution: { "480P": 160, "720P": 400, "1080P": 1120 } },

@@ -240,7 +240,10 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
         {petTaxi && dancerFiles[index] && <span className="mt-2 block break-all text-xs text-zinc-400">Selected: {dancerFiles[index]?.name}</span>}
         <input type="file" accept="image/jpeg,image/png,image/webp" required={petTaxi} disabled={busy} onChange={(event) => { authorization.reset(); draftDirty.current = true; const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
       </label>)}
-    </div> : <label className="block text-sm text-zinc-300">Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order
+    </div> : <label className="block text-sm text-zinc-300">
+      {status.templateId === "dropped-truck-gta-6-ai"
+        ? "Choose one photo that shows the whole vehicle"
+        : <>Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order</>}
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple={(status.maxPhotos ?? 1) > 1} disabled={busy} onChange={(event) => { authorization.reset(); draftDirty.current = true; setFiles(Array.from(event.target.files ?? [])); setMessage(""); }} className="mt-2 block w-full text-sm"/>
     </label>}
     {roleAwareJisoo && <p className="text-xs text-zinc-400">Upload either dancer or both. At least one photo is required; an empty dancer role is left unchanged.</p>}

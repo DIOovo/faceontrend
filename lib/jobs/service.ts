@@ -14,9 +14,12 @@ import {
   PROVIDER_CNY_PER_SECOND,
 } from "../config/credits";
 import { isDevTestUser } from "../config/dev";
+import { gtaLoadingScreen, GTA_LOADING_SCREEN_MAX_PHOTO_BYTES } from "../config/gtaLoadingScreen";
+import { GTA_LOADING_SCREEN_CREDITS } from "../config/pricing";
 import { getProvider, getProviderForJob, VideoProviderConfigurationError } from "../providers";
+import { createLoadingScreenJob, pollLoadingScreenJob } from "../providers/nanoapiImage.provider";
 import { PROVIDER_CREATE_OUTCOME_UNKNOWN, type ProviderPollResult } from "../providers/types";
-import { runNsfwDetection } from "../moderation/falNsfw";
+import { moderationConfigured, runNsfwDetection } from "../moderation/falNsfw";
 import { sniffImageContentType } from "../moderation/adminTest";
 import { getJobStore, type JobRecord, type ProviderUsage } from "./store";
 import { commitCredits, holdCredits, refundCredits } from "./credits";
@@ -29,6 +32,8 @@ import {
 } from "./recoveryBatch";
 import { completeOneTimeGeneration, markOneTimeWorkflow, releaseOneTimeGeneration } from "../one-time/store";
 import { decodePhotoStorageRefs, encodePhotoStorageRefs } from "../generation/inputPhotos";
+import { generationPublicEnabled } from "../config/features";
+import { nanoApiConfigured } from "../providers/providerSelection";
 
 export class AppError extends Error {
   constructor(public code: string, public status = 400) {
@@ -55,6 +60,11 @@ function safeLogMessage(error: unknown, maxLength = 200): string {
 
 const store = getJobStore();
 
+export function loadingScreenGenerationReady(): boolean {
+  return generationPublicEnabled && nanoApiConfigured() && Boolean(databaseConfigured) && r2Configured &&
+    moderationConfigured() && !["0", "false"].includes(process.env.REAL_GENERATION_ENABLED ?? "");
+}
+
 export interface CreateGenerationInput {
   userId: string;
   templateId: string | null;
@@ -78,57 +88,62 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
   if (!input.photo) throw new AppError("NO_FILE");
   if (!input.idempotencyKey) throw new AppError("MISSING_IDEMPOTENCY_KEY");
 
-  let template: VideoTemplate | undefined = input.templateId
-    ? getTemplate(input.templateId)
-    : getActiveTemplate();
-  if (!template) throw new AppError("TEMPLATE_INACTIVE");
-  if (template.generationPaused) throw new AppError("GENERATION_TEMPORARILY_UNAVAILABLE", 503);
-  try { template = withSpeedTransport(template, input.speedTransport); template = withFishCaption(template, parseFishCaption(template.id, input.fishCaptionEnabled, input.fishCaptionSubject, input.fishCaptionPronoun)); }
-  catch (error) { throw new AppError(error instanceof Error ? error.message : "INVALID_CAPTION"); }
+  const loadingScreen = input.templateId === gtaLoadingScreen.id;
+  let template: VideoTemplate | undefined;
+  if (!loadingScreen) {
+    template = input.templateId ? getTemplate(input.templateId) : getActiveTemplate();
+    if (!template) throw new AppError("TEMPLATE_INACTIVE");
+    if (template.generationPaused) throw new AppError("GENERATION_TEMPORARILY_UNAVAILABLE", 503);
+    try { template = withSpeedTransport(template, input.speedTransport); template = withFishCaption(template, parseFishCaption(template.id, input.fishCaptionEnabled, input.fishCaptionSubject, input.fishCaptionPronoun)); }
+    catch (error) { throw new AppError(error instanceof Error ? error.message : "INVALID_CAPTION"); }
+  }
+  const templateId = template?.id ?? gtaLoadingScreen.id;
+  const minPhotos = template?.minPhotos ?? 1;
+  const maxPhotos = template?.maxPhotos ?? 1;
   const photos = [input.photo, ...(input.additionalPhotos ?? [])];
-  if (photos.length < template.minPhotos) throw new AppError("NOT_ENOUGH_PHOTOS");
-  if (photos.length > template.maxPhotos) throw new AppError("TOO_MANY_PHOTOS");
+  if (photos.length < minPhotos) throw new AppError("NOT_ENOUGH_PHOTOS");
+  if (photos.length > maxPhotos) throw new AppError("TOO_MANY_PHOTOS");
   const defaultPhotoSlots = photos.map((_, index) => index + 1);
   const photoSlots = input.photoSlots?.length ? input.photoSlots : defaultPhotoSlots;
   if (
     photoSlots.length !== photos.length ||
-    photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > template.maxPhotos) ||
+    photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > maxPhotos) ||
     new Set(photoSlots).size !== photoSlots.length ||
-    (template.id !== "babydoll-dance-ai" && template.id !== "jingle-bell-brazil-dance-ai" && template.id !== "wassup-in-a-minute-ai-v5" && template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && template.id !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
-    (template.id === "husband-emporium-ai" && photoSlots.some((slot,i) => i > 0 && slot <= photoSlots[i-1])) ||
-    (template.id === "tiny-desk-ai" && (photoSlots[0] !== 1 || photoSlots.some((slot, i) => i > 0 && slot <= photoSlots[i - 1])))
+    (templateId !== "babydoll-dance-ai" && templateId !== "jingle-bell-brazil-dance-ai" && templateId !== "wassup-in-a-minute-ai-v5" && templateId !== "jisoo-addicted-dance-ai" && templateId !== "tiny-desk-ai" && templateId !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
+    (templateId === "husband-emporium-ai" && photoSlots.some((slot,i) => i > 0 && slot <= photoSlots[i-1])) ||
+    (templateId === "tiny-desk-ai" && (photoSlots[0] !== 1 || photoSlots.some((slot, i) => i > 0 && slot <= photoSlots[i - 1])))
   ) {
     throw new AppError("PHOTO_SLOT_UNSUPPORTED");
   }
   for (const photo of photos) {
-    if (photo.data.byteLength > MAX_IMAGE_BYTES) throw new AppError("FILE_TOO_LARGE");
+    if (photo.data.byteLength > (loadingScreen ? GTA_LOADING_SCREEN_MAX_PHOTO_BYTES : MAX_IMAGE_BYTES)) throw new AppError("FILE_TOO_LARGE");
     const detectedContentType = sniffImageContentType(photo.data);
     if (!detectedContentType) throw new AppError("BAD_FILE_TYPE");
     photo.contentType = detectedContentType;
   }
 
   // 档位归一化与校验全部在服务端完成:扣费金额只来自服务端价格配置,不信任前端数字
-  const duration = normalizeDuration(input.duration);
-  if (!duration) throw new AppError("BAD_DURATION");
-  const resolution = normalizeResolution(input.resolution);
+  const duration = loadingScreen ? null : normalizeDuration(input.duration);
+  if (!loadingScreen && !duration) throw new AppError("BAD_DURATION");
+  const resolution = loadingScreen ? gtaLoadingScreen.resolution : normalizeResolution(input.resolution);
   if (!resolution) throw new AppError("BAD_RESOLUTION");
-  const aspectRatio = normalizeAspectRatio(input.aspectRatio);
+  const aspectRatio = loadingScreen ? gtaLoadingScreen.aspectRatio : normalizeAspectRatio(input.aspectRatio);
   if (!aspectRatio) throw new AppError("BAD_ASPECT_RATIO");
   // Always confirm the submitted output duration and resolution against the
   // server-side template configuration, including local/dev execution.
-  if (!isRealSpecSupported(template, duration, resolution)) {
+  if (template && (!duration || resolution === gtaLoadingScreen.resolution || !isRealSpecSupported(template, duration, resolution))) {
     throw new AppError("SPEC_NOT_AVAILABLE");
   }
   // 不做拉伸适配:模板素材是什么方向就只开放什么比例
-  if (!template.supportedAspectRatios.includes(aspectRatio)) throw new AppError("ASPECT_NOT_SUPPORTED");
-  if (needsOutputPadding(template, aspectRatio)) {
+  if (template && !template.supportedAspectRatios.includes(aspectRatio)) throw new AppError("ASPECT_NOT_SUPPORTED");
+  if (template && needsOutputPadding(template, aspectRatio)) {
     try { await assertVideoEncoderAvailable(); } catch { throw new AppError("GENERATION_TEMPORARILY_UNAVAILABLE", 503); }
   }
 
   if (input.idempotencyKey) {
     const existing = await store.findByIdempotencyKey(input.idempotencyKey);
     if (existing) {
-      if (existing.userId !== input.userId) throw new AppError("IDEMPOTENCY_KEY_CONFLICT", 409);
+      if (existing.userId !== input.userId || existing.templateId !== templateId) throw new AppError("IDEMPOTENCY_KEY_CONFLICT", 409);
       return existing;
     }
   }
@@ -137,16 +152,22 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
   // duration and resolution. Reference/demo duration, resolution, model usage
   // and client-supplied prices are irrelevant. The quoted amount is stored on
   // the job row and drives reservation, settlement and refunds.
-  const credits = getTemplateGenerationCredits(template.id, duration, resolution);
+  const credits = template && duration && resolution !== gtaLoadingScreen.resolution
+    ? getTemplateGenerationCredits(template.id, duration, resolution)
+    : loadingScreen ? GTA_LOADING_SCREEN_CREDITS : null;
   if (credits === null) throw new AppError("SPEC_NOT_AVAILABLE");
   let provider;
   try {
-    provider = await getProvider(template.providerOverride);
+    if (template) provider = await getProvider(template.providerOverride);
+    else provider = await getProvider("nanoapi");
   } catch (error) {
     if (error instanceof VideoProviderConfigurationError) {
       throw new AppError("VIDEO_PROVIDER_NOT_CONFIGURED", 503);
     }
     throw error;
+  }
+  if (loadingScreen && !loadingScreenGenerationReady()) {
+    throw new AppError("IMAGE_GENERATION_NOT_CONFIGURED", 503);
   }
 
   // 先做友好的快速拒绝；0004 的部分唯一索引负责封住并发竞态。
@@ -154,11 +175,11 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     throw new AppError("GENERATION_ALREADY_IN_PROGRESS", 409);
   }
   try {
-    provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio: providerAspectRatio(template, aspectRatio), photoCount: photos.length, photoSlots });
+    if (template && duration) provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio: providerAspectRatio(template, aspectRatio), photoCount: photos.length, photoSlots });
   } catch (error) {
     throw new AppError(error instanceof Error ? error.message : "PROVIDER_SPEC_NOT_SUPPORTED", 409);
   }
-  if (!provider.mock && template.nanoApiFixedReferenceImages?.length) {
+  if (!provider.mock && template?.nanoApiFixedReferenceImages?.length) {
     try { await requireTemplateReferenceImages(template.nanoApiFixedReferenceImages); }
     catch { throw new AppError("REFERENCE_UNAVAILABLE", 503); }
   }
@@ -212,7 +233,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     userId: input.userId,
     purchaseMode: "credits",
     oneTimeOrderId: null,
-    templateId: template.id,
+    templateId,
     quality: resolution,
     durationSeconds: duration,
     aspectRatio,
@@ -251,7 +272,10 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     if (r2Configured) await Promise.all(photoRefs.map((ref) => deleteObject(ref).catch(() => {})));
     // 同一幂等键并发到达时返回已经创建的任务，不创建第二个 Provider 任务。
     const existing = await store.findByIdempotencyKey(input.idempotencyKey!);
-    if (existing?.userId === input.userId) return existing;
+    if (existing) {
+      if (existing.userId === input.userId && existing.templateId === templateId) return existing;
+      throw new AppError("IDEMPOTENCY_KEY_CONFLICT", 409);
+    }
     if ((e as { code?: string })?.code === "23505") {
       throw new AppError("GENERATION_ALREADY_IN_PROGRESS", 409);
     }
@@ -260,14 +284,16 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
 
   let providerTaskId: string;
   try {
-    ({ providerTaskId } = await provider.createJob({
+    if (!template) {
+      providerTaskId = await createLoadingScreenJob(jobId, photoRefs[0]);
+    } else ({ providerTaskId } = await provider.createJob({
       photo: input.photo,
       photoStorageRef: photoRefs[0],
       additionalPhotoStorageRefs: photoRefs.slice(1),
       photoSlots,
       template,
       quality: resolution,
-      durationSeconds: duration,
+      durationSeconds: duration ?? undefined,
       resolution,
       aspectRatio: providerAspectRatio(template, aspectRatio),
       simulateFail: input.simulateFail,
@@ -285,7 +311,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
           event: "job_uncertain_state_persist_failed",
           jobId,
           provider: provider.name,
-          templateId: template.id,
+          templateId,
           stage: "persist_uncertain_create_outcome",
           refunded: false,
           message: safeLogMessage(updateError),
@@ -295,7 +321,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
         event: "provider_create_outcome_unknown",
         jobId,
         provider: provider.name,
-        templateId: template.id,
+        templateId,
         stage: "provider_create",
         refunded: false,
         message: safeLogMessage(e),
@@ -309,16 +335,18 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
       event: "provider_create_failed",
       jobId,
       provider: provider.name,
-      templateId: template.id,
+      templateId,
       stage: "provider_create",
       message: errorMessage,
     }));
     await refundCredits(input.userId, job.creditsCharged, jobId);
+    if (loadingScreen) await Promise.all(photoRefs.map((ref) => deleteObject(ref).catch(() => {})));
     try {
       await store.update(jobId, {
         status: "failed",
         errorCode: e instanceof Error ? e.message.slice(0, 200) : "PROVIDER_CREATE_FAILED",
         creditsRefunded: job.creditsCharged,
+        ...(loadingScreen && { photoStorageRef: null }),
       });
       await reportGeneration({ ...job, creditsRefunded: job.creditsCharged }, "generation_failed", "PROVIDER_CREATE_FAILED");
     } catch (updateError) {
@@ -327,7 +355,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
         event: "job_failure_persist_failed",
         jobId,
         provider: provider.name,
-        templateId: template.id,
+        templateId,
         stage: "persist_failure_after_refund",
         refunded: true,
         message: safeLogMessage(updateError),
@@ -345,7 +373,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
       event: "provider_task_persist_failed",
       jobId,
       provider: provider.name,
-      templateId: template.id,
+      templateId,
       stage: "persist_provider_task_id",
       refunded: false,
       message: safeLogMessage(error),
@@ -430,7 +458,9 @@ export async function advanceJob(job: JobRecord): Promise<JobRecord> {
   await reportGeneration(job, "generation_started");
   let poll;
   try {
-    poll = await provider.pollTask(job.providerTaskId);
+    poll = job.templateId === gtaLoadingScreen.id
+      ? await pollLoadingScreenJob(job.providerTaskId)
+      : await provider.pollTask(job.providerTaskId);
   } catch (e) {
     // 查询瞬时失败不判定任务失败,保留状态等待下次轮询
     console.error(JSON.stringify({
@@ -466,7 +496,7 @@ export async function advanceJob(job: JobRecord): Promise<JobRecord> {
 
   // Upstream succeeded. Delivery and settlement remain retryable and must not
   // be converted into a provider failure or refund.
-  let refs: { audio: string; silent: string | null; poster: string | null };
+  let refs: { audio: string | null; silent: string | null; poster: string | null };
   try {
     refs = await persistResults(poll.resultUrl!, job, provider.mock);
   } catch (e) {
@@ -562,8 +592,9 @@ async function failJob(job: JobRecord, code: string): Promise<JobRecord> {
     return (await store.get(job.id)) ?? job;
   }
   if (!job.userId) throw new Error("CREDIT_JOB_OWNER_MISSING");
-  if (job.creditsRefunded < job.creditsCharged) {
-    await refundCredits(job.userId, job.creditsCharged - job.creditsRefunded, job.id);
+  const refund = job.creditsCharged - job.creditsRefunded;
+  if (refund > 0 || (job.templateId === gtaLoadingScreen.id && job.photoStorageRef)) {
+    if (refund > 0) await refundCredits(job.userId, refund, job.id);
     if (r2Configured && job.photoStorageRef) {
       await Promise.all(decodePhotoStorageRefs(job.photoStorageRef).map((ref) => deleteObject(ref).catch(() => {})));
     }
@@ -584,7 +615,7 @@ async function persistResults(
   resultUrl: string,
   job: JobRecord,
   isMock: boolean
-): Promise<{ audio: string; silent: string | null; poster: string | null }> {
+): Promise<{ audio: string | null; silent: string | null; poster: string | null }> {
   if (isMock || resultUrl.startsWith("sample:")) {
     // Mock:直接引用 public/samples 下的样例文件
     return {
@@ -595,6 +626,25 @@ async function persistResults(
   }
 
   const base = job.userId ? `${job.userId}/${job.id}` : `one-time/${job.oneTimeOrderId}/${job.id}`;
+  if (job.templateId === gtaLoadingScreen.id) {
+    const path = `${base}-poster.png`;
+    if (await objectExists(BUCKETS.results, path)) {
+      return { audio: null, silent: null, poster: privateObjectRef(BUCKETS.results, path) };
+    }
+    const source = new URL(resultUrl);
+    if (source.origin !== "https://cdn.nanoapi.ai") throw new Error("NANOAPI_IMAGE_RESULT_HOST_INVALID");
+    const res = await fetch(source, { redirect: "error", signal: AbortSignal.timeout(30_000) });
+    const maxBytes = 8 * 1024 * 1024;
+    if (!res.ok || !res.body || Number(res.headers.get("content-length")) > maxBytes) {
+      throw new Error("NANOAPI_PNG_DOWNLOAD_FAILED");
+    }
+    const image = Buffer.from(await res.arrayBuffer());
+    if (image.length > maxBytes || sniffImageContentType(image) !== "image/png") {
+      throw new Error("NANOAPI_PNG_INVALID");
+    }
+    const poster = await putObject(BUCKETS.results, path, image, "image/png");
+    return { audio: null, silent: null, poster };
+  }
   const objectPath = `${base}-audio.mp4`;
   if (await objectExists(BUCKETS.results, objectPath)) {
     return { audio: privateObjectRef(BUCKETS.results, objectPath), silent: null, poster: null };
