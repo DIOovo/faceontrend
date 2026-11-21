@@ -18,6 +18,9 @@ export const content = {
   toolUploadButton: "Choose photo",
   toolUploadReplace: "Replace photo",
   toolConsentTitle: "Before you continue",
+  toolConsentSelectAll: "Select all",
+  toolConsentTerms: "Terms",
+  toolConsentPrivacy: "Privacy Policy",
   toolConsentItems: [
     "The photo is of me, my pet, or a character I have rights to use, or I have permission from the relevant rights holder.",
     "I am at least 18 years old.",

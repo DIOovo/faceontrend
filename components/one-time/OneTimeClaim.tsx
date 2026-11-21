@@ -18,7 +18,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { RolePhotoUploads } from "@/components/generator/RolePhotoUploads";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { UploadAuthorizationNotice } from "@/components/generator/UploadAuthorizationNotice";
+import { UploadAuthorizationNotice, useUploadAuthorization } from "@/components/generator/UploadAuthorizationNotice";
 import { MAX_GUEST_UPLOAD_BYTES } from "@/lib/one-time/uploadLimits";
 
 type Status = {
@@ -48,6 +48,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   inline?: boolean;
 }) {
   const [status, setStatus] = useState<Status>({});
+  const authorization = useUploadAuthorization("en");
   const [email, setEmail] = useState("");
   const [requestBusy, setBusy] = useState(false);
   const [checkingOrder, setCheckingOrder] = useState(false);
@@ -186,7 +187,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   }, [orderId, status.paymentStatus, status.entitlementStatus, status.templateId, roleFiles, dancerFiles, files, wassupTrio, husband, chipmunks, tinyDesk, noScrubs, officeCar, lockerRoom, hombro, usesTwoPhotoSlots]);
 
   async function submitPhotos() {
-    if (busy) return;
+    if (busy || !authorization.accepted) return;
     if (petTaxi && dancerFiles.some((file) => !file)) return setMessage("Upload both required photos: Passenger first, then Taxi.");
     if (tinyDesk && !roleFiles[0]) return setMessage("Please upload the Lead photo. Band seats are optional.");
     if (chipmunks && roleFiles.slice(0, 3).some((file) => !file)) return setMessage("Upload the Center, Left and Right photos. Background is optional.");
@@ -227,9 +228,9 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     {status.workflowStatus === "generation_failed" && <p role="status" className="text-sm text-amber-200">The previous generation failed. Your pass is available to try again; this is not a payment refund. Review the photos below before retrying.</p>}
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Review your photos, then generate with this pass.</p>
     <p className="text-xs text-zinc-400">{restoredPhotos ? "Your selected photos were restored from this browser. Review the roles before submitting." : "If your earlier photos aren’t shown, select them again. Browsers may prevent photo recovery after checkout."} Selected photos are kept in this browser and can be restored for 24 hours. They are not uploaded until you submit. On a shared device, clear them when finished.</p>
-    {selectedFiles.length > 0 && <p className="text-xs text-zinc-300">{selectedFiles.length} photo(s) selected: {selectedFiles.map(item => item.file.name).join(", ")} <button type="button" disabled={busy} className="underline" onClick={() => { draftDirty.current = true; setFiles([]); setRoleFiles([null,null,null,null,null,null]); setDancerFiles([null,null]); setRestoredPhotos(false); void deletePhotoDraft(orderId); }}>Clear selected photos</button></p>}
+    {selectedFiles.length > 0 && <p className="text-xs text-zinc-300">{selectedFiles.length} photo(s) selected: {selectedFiles.map(item => item.file.name).join(", ")} <button type="button" disabled={busy} className="underline" onClick={() => { authorization.reset(); draftDirty.current = true; setFiles([]); setRoleFiles([null,null,null,null,null,null]); setDancerFiles([null,null]); setRestoredPhotos(false); void deletePhotoDraft(orderId); }}>Clear selected photos</button></p>}
     {(wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
-      draftDirty.current = true; setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
+      authorization.reset(); draftDirty.current = true; setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
     }} /> : usesTwoPhotoSlots ? <div className="grid gap-4 sm:grid-cols-2">
       {(petTaxi ? ["Image 1 · Passenger (required)", "Image 2 · Taxi (required)"] : roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
         <span className="upload-role-label">
@@ -237,17 +238,17 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
           <span>{label}{roleAwareEndOfWatch && <span className="upload-role-description">{index === 0 ? "Bald character" : "Other character"}</span>}</span>
         </span>
         {petTaxi && dancerFiles[index] && <span className="mt-2 block break-all text-xs text-zinc-400">Selected: {dancerFiles[index]?.name}</span>}
-        <input type="file" accept="image/jpeg,image/png,image/webp" required={petTaxi} disabled={busy} onChange={(event) => { draftDirty.current = true; const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
+        <input type="file" accept="image/jpeg,image/png,image/webp" required={petTaxi} disabled={busy} onChange={(event) => { authorization.reset(); draftDirty.current = true; const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
       </label>)}
     </div> : <label className="block text-sm text-zinc-300">Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order
-      <input type="file" accept="image/jpeg,image/png,image/webp" multiple={(status.maxPhotos ?? 1) > 1} disabled={busy} onChange={(event) => { draftDirty.current = true; setFiles(Array.from(event.target.files ?? [])); setMessage(""); }} className="mt-2 block w-full text-sm"/>
+      <input type="file" accept="image/jpeg,image/png,image/webp" multiple={(status.maxPhotos ?? 1) > 1} disabled={busy} onChange={(event) => { authorization.reset(); draftDirty.current = true; setFiles(Array.from(event.target.files ?? [])); setMessage(""); }} className="mt-2 block w-full text-sm"/>
     </label>}
     {roleAwareJisoo && <p className="text-xs text-zinc-400">Upload either dancer or both. At least one photo is required; an empty dancer role is left unchanged.</p>}
     <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
     {status.templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
     {status.templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
-    <UploadAuthorizationNotice />
-    <button type="button" disabled={busy || !selectedFiles.length || (petTaxi && dancerFiles.some((file) => !file))} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
+    <UploadAuthorizationNotice lang="en" authorization={authorization} disabled={busy} />
+    <button type="button" disabled={busy || !authorization.accepted || !selectedFiles.length || (petTaxi && dancerFiles.some((file) => !file))} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
     {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}
     <Link href="/one-time/orders" className="text-sm text-zinc-400 underline">Guest orders</Link>
   </div>;

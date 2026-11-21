@@ -36,9 +36,6 @@
 .template-detail.template-detail [data-template-generator] button[data-template-event="template_upload_click"] > .text-2xl { background: var(--studio-action); color: #fff; width: 32px; height: 32px; border-radius: 50%; }
 .template-detail.template-detail [data-template-generator] button[data-template-event="template_upload_click"] > [class~="text-[11px]"] { padding: 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
 .template-detail.template-detail [data-template-generator] label.font-semibold { font-size: 12px; color: var(--studio-ink); }
-.template-detail.template-detail .generator-consents { padding-top: 20px; border-top: 1px solid var(--studio-line); }
-.template-detail.template-detail .generator-consents label.text-xs { font-size: 12px; line-height: 1.6; }
-.template-detail.template-detail .generator-consents input { margin-top: 3px; accent-color: var(--studio-action); }
 .template-detail.template-detail [data-template-generator] select { min-height: 44px; border: 1px solid var(--paper-border); border-radius: 0; background: var(--paper-input); font-size: 12px; }
 .template-detail.template-detail [data-template-generator] :where(.bg-zinc-950, .bg-zinc-900) { background: var(--surface-raised); }
 .template-detail.template-detail [data-template-generator] div:has(> [data-template-event="template_one_time_click"]),
@@ -110,12 +107,12 @@
 .template-detail.template-detail .generator-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: "preview uploads" "guide settings" "permissions permissions";
+  grid-template-areas: "preview uploads" "guide settings";
   gap: 24px 36px;
   align-items: start;
 }
 .template-detail .template-generator--without-preview .generator-form {
-  grid-template-areas: "uploads settings" "guide settings" "permissions permissions";
+  grid-template-areas: "uploads settings" "guide settings";
 }
 .generator-preview { grid-area: preview; min-width: 0; }
 .generator-guide { grid-area: guide; min-width: 0; }
@@ -131,9 +128,7 @@
 .template-detail.template-detail .generator-preview .template-detail__video-wrap[data-frame="portrait"] { width: min(100%, 170px); aspect-ratio: 9 / 16; }
 .generator-preview .template-detail__video-wrap video { position: absolute; inset: 0; display: block; }
 .template-detail.template-detail .generator-uploads { grid-area: uploads; min-width: 0; }
-.template-detail.template-detail .generator-permissions { grid-area: permissions; min-width: 0; display: grid; gap: 12px; }
 .template-detail.template-detail .generator-settings { grid-area: settings; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.template-detail.template-detail .generator-consents > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
 .template-detail.template-detail .generator-uploads .role-upload-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .template-detail.template-detail .generator-uploads:has(.role-upload-field:nth-child(4)) .role-upload-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 901px) {
@@ -156,11 +151,10 @@
   .generator-upload-single > button.border-dashed { flex: 1; }
 }
 @media (max-width: 900px) {
-  .template-detail.template-detail .generator-form { grid-template-columns: minmax(0, 1fr); grid-template-areas: "preview" "uploads" "settings" "guide" "permissions"; }
-  .template-detail .template-generator--without-preview .generator-form { grid-template-areas: "uploads" "settings" "guide" "permissions"; }
+  .template-detail.template-detail .generator-form { grid-template-columns: minmax(0, 1fr); grid-template-areas: "preview" "uploads" "settings" "guide"; }
+  .template-detail .template-generator--without-preview .generator-form { grid-template-areas: "uploads" "settings" "guide"; }
 }
 @media (max-width: 560px) {
-  .template-detail.template-detail .generator-consents > div,
   .template-detail.template-detail .generator-uploads .role-upload-grid,
   .template-detail.template-detail .generator-uploads:has(.role-upload-field:nth-child(4)) .role-upload-grid { grid-template-columns: minmax(0, 1fr); }
 }

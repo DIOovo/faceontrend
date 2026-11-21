@@ -12,7 +12,7 @@ import { MobileGeneratorBar } from "./MobileGeneratorBar";
 import { GenerationPixelTrail } from "./GenerationPixelTrail";
 import { savePhotoDraft, loadPhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
-import { UploadAuthorizationNotice } from "./UploadAuthorizationNotice";
+import { UploadAuthorizationNotice, useUploadAuthorization } from "./UploadAuthorizationNotice";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
 import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
 import { NO_SCRUBS_PHOTO_ROLES } from "@/lib/config/noScrubsPhotoRoles";
@@ -102,6 +102,7 @@ export function GeneratorTool({
   onBusyChange?: (busy: boolean) => void;
 }) {
   const t = getDict(lang);
+  const authorization = useUploadAuthorization(lang);
   const router = useRouter();
   const generatorRoot = useRef<HTMLElement>(null);
   const skipDraftSave = useRef(false);
@@ -239,6 +240,7 @@ export function GeneratorTool({
 
   function pickFile(f: File | null) {
     if (!f) return;
+    authorization.reset();
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     setFile(f);
     setFileUrl(URL.createObjectURL(f));
@@ -248,6 +250,7 @@ export function GeneratorTool({
 
   function pickFile2(f: File | null) {
     if (!f) return;
+    authorization.reset();
     if (fileUrl2) URL.revokeObjectURL(fileUrl2);
     setFile2(f);
     setFileUrl2(URL.createObjectURL(f));
@@ -272,6 +275,7 @@ export function GeneratorTool({
 
   function reset() {
     skipDraftSave.current = true;
+    authorization.reset();
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     if (fileUrl2) URL.revokeObjectURL(fileUrl2);
     setRoleFiles([null, null, null, null, null, null]);
@@ -515,6 +519,10 @@ export function GeneratorTool({
     if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
     }
 
+    if (!authorization.accepted) {
+      generatorRoot.current?.querySelector<HTMLInputElement>("[data-upload-authorization] input:not(:checked)")?.focus();
+      return setErrorMsg(t.toolErrorNoConsent);
+    }
     setErrorMsg(null);
     setPhase("submitting");
     if (usePass) passSubmitting.current = true;
@@ -660,19 +668,6 @@ export function GeneratorTool({
     !passSpecSupported || (usablePass ? !generationEnabled : !oneTimePurchaseAvailable);
   useEffect(() => { onBusyChange?.(busy); }, [busy, onBusyChange]);
 
-  const uploadPermissions = (
-    <div className="generator-permissions">
-      <div className="generator-consents"><UploadAuthorizationNotice /></div>
-      <div className="rounded-xl border border-zinc-800 bg-zinc-950 p-3">
-        <p className="mb-1 text-xs font-semibold text-zinc-300">{t.toolProhibitedTitle}</p>
-        <p className="text-[11px] leading-relaxed text-zinc-500">
-          {t.toolProhibitedNote}{" "}
-          <Link href="/acceptable-use-policy" className="text-lime-400 underline">{t.toolProhibitedAupLink}</Link>
-        </p>
-      </div>
-    </div>
-  );
-
   return (
     <section ref={generatorRoot} className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 sm:p-6" data-payment-mode={paymentMode} data-template-generator={templateId} data-duration={selectedDuration} data-resolution={selectedResolution} data-credits={cost} aria-label={t.toolGenerate}>
       {draftNotice && <p className="creation-draft-notice" role="status">{draftNotice}</p>}
@@ -729,6 +724,7 @@ export function GeneratorTool({
           {examplePreview}
           <div className="generator-uploads" tabIndex={-1}>
           {(wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
+            authorization.reset();
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
           }} /> : maxPhotos === 2 ? (
@@ -858,7 +854,6 @@ export function GeneratorTool({
           )}
 
           </div>
-          {examplePreview ? null : uploadPermissions}
           <div className="generator-settings">
           <div className="grid gap-3 rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 sm:grid-cols-2">
             <label className="text-sm font-semibold text-zinc-200">
@@ -983,6 +978,7 @@ export function GeneratorTool({
 
           {templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
           {templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
+          <UploadAuthorizationNotice lang={lang} authorization={authorization} disabled={busy || !generationEnabled} />
           <div data-generator-purchase-options data-payment-mode={paymentMode} tabIndex={-1} className="flex flex-col gap-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3">
             {!busy && <div role="group" aria-label="Payment method" className="creation-payment-method flex flex-wrap gap-2">
               <button type="button" aria-pressed={paymentMode === "credits"} onClick={() => setPaymentMode("credits")}>Use Credits</button>
@@ -1003,7 +999,7 @@ export function GeneratorTool({
                 data-template-event="template_one_time_click"
                 type="button"
                 onClick={() => usablePass ? void generate("one_time") : void checkoutOneTime()}
-                disabled={passActionDisabled}
+                disabled={passActionDisabled || (Boolean(usablePass) && !authorization.accepted)}
                 className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500"
               >
                 {passActionLabel}
@@ -1012,7 +1008,7 @@ export function GeneratorTool({
             </> : <>
               <p className="font-bold text-zinc-100">Generate with Credits</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">Sign in required · Use your credit balance · Access videos from account history</p>
-              <button data-template-event="template_generate_click" type="button" onClick={() => void generate("credits")} disabled={!generationEnabled || busy || authState === "loading"} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : authState === "in" || devUnlimited ? `⚡ ${t.toolGenerate}` : authState === "loading" ? "Checking sign-in…" : "Sign in to generate"}</button>
+              <button data-template-event="template_generate_click" type="button" onClick={() => void generate("credits")} disabled={!generationEnabled || busy || authState === "loading" || ((authState === "in" || devUnlimited) && !authorization.accepted)} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : authState === "in" || devUnlimited ? `⚡ ${t.toolGenerate}` : authState === "loading" ? "Checking sign-in…" : "Sign in to generate"}</button>
             </>}
           </div>
 
@@ -1056,7 +1052,6 @@ export function GeneratorTool({
           )}
           </div>
           {uploadGuide}
-          {examplePreview ? uploadPermissions : null}
         </div>
       )}
       {!activePassId && <MobileGeneratorBar root={generatorRoot} phase={phase === "checkout" ? "submitting" : phase} cost={cost} duration={paymentMode === "one_time" ? passDuration : selectedDuration} resolution={paymentMode === "one_time" ? "720P" : selectedResolution} aspect={aspect}

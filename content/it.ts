@@ -16,6 +16,9 @@ export const content = {
   toolUploadButton: "Scegli foto",
   toolUploadReplace: "Cambia foto",
   toolConsentTitle: "Prima di continuare",
+  toolConsentSelectAll: "Seleziona tutto",
+  toolConsentTerms: "Termini",
+  toolConsentPrivacy: "Informativa sulla Privacy",
   toolConsentItems: [
     "La foto mi ritrae, ritrae il mio animale domestico o un personaggio che ho il diritto di utilizzare, oppure ho il permesso del titolare dei diritti.",
     "Ho almeno 18 anni.",
