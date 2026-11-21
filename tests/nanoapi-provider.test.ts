@@ -96,11 +96,14 @@ test("GTA Goodbye sends a 15-second Seedance storyboard with ordered cast and ga
   assert.throws(() => buildSeedanceRequestBody({ ...request, imageUrls: [IMAGE_A, IMAGE_B] }), /PHOTO_COUNT_UNSUPPORTED/);
   assert.throws(() => buildSeedanceRequestBody({ ...request, fixedImageUrls: Array(30).fill(IMAGE_B) }), /PHOTO_COUNT_UNSUPPORTED/);
 
-  const roles = ["departing guest", "Trevor", "Michael", "Franklin", "PS4 GTA V game case", "PS5 GTA VI game case"];
+  const roles = ["departing guest", "viewer's left", "dark suit", "hands over the car keys", "PS4 GTA V game case", "PS5 GTA VI game case"];
   for (const [index, role] of roles.entries()) assert.match(prompt, new RegExp(`@Image${index + 1}: [^\n]*${role}`));
+  assert.doesNotMatch(prompt, /\b(?:Trevor|Michael|Franklin)\b/i);
   const shots = prompt.split("\n");
   const handoff = shots.find(shot => shot.startsWith("0–3s:"))!;
+  assert.match(handoff, /person from @Image3 hands the guest/);
   assert.match(handoff, /PS5 GTA VI case with the @Image6 cover/);
+  assert.match(prompt, /6–8s: The person from @Image4 hands the guest car keys/);
   assert.doesNotMatch(handoff, /@Image5/);
   const stack = shots.find(shot => shot.startsWith("11–12s:"))!;
   assert.match(stack, /PS5 GTA VI case with @Image6 is on top/);
