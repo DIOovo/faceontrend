@@ -160,7 +160,7 @@ export const pages = {
         {
           title: "Generation availability and third-party services",
           paragraphs: [
-            "AI generation may fail, be delayed or be interrupted. The service currently uses Wan and Seedance for video generation, fal.ai imageutils/nsfw for image safety checks, Dodo Payments for hosted checkout, Neon for authentication and business records, and Cloudflare R2 for private customer storage and public reference media. Their availability and processing may affect the service and its output.",
+            "AI generation may fail, be delayed or be interrupted. The service currently uses Wan and Seedance for video generation, fal.ai imageutils/nsfw for image safety checks, Waffo Pancake and Dodo Payments for hosted checkout, Neon for authentication and business records, and Cloudflare R2 for private customer storage and public reference media. Their availability and processing may affect the service and its output.",
             "No particular model, price, duration, resolution, processing time or result is promised unless it is expressly shown as available when you submit a request.",
           ],
         },
@@ -240,7 +240,7 @@ export const pages = {
           title: "Third-party processing",
           paragraphs: [
             "Uploaded content and generation parameters may be transmitted to Wan and Seedance for video generation, to fal.ai imageutils/nsfw for image safety checks. These providers process data under their own terms and privacy practices; [SITE_NAME] does not claim zero retention or exclusion from model improvement unless the applicable provider has expressly confirmed it.",
-            "New purchases are processed through Dodo Payments, which handles payment credentials through its hosted checkout. Historical Waffo orders continue to be handled by Waffo; [SITE_NAME] keeps only the order and transaction metadata needed for fulfillment, support, accounting, fraud prevention and disputes.",
+            "Waffo Pancake processes new purchases through its hosted checkout. Existing Dodo Payments orders continue to be handled by Dodo Payments. The payment provider handles payment credentials. [SITE_NAME] keeps only the order and transaction metadata needed for fulfillment, support, accounting, fraud prevention and disputes.",
           ],
         },
         {
