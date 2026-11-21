@@ -116,6 +116,8 @@ export const nanoApiVideoProvider: VideoProvider = {
     if (input.template.nanoApiModel === SEEDANCE_MODEL) {
       buildSeedanceRequestBody({
         imageUrls: Array.from({ length: input.photoCount }, (_, index) => `https://input.invalid/image-${index + 1}.png`),
+        fixedImageUrls: input.template.nanoApiFixedReferenceImages?.map((_, index) => `https://input.invalid/fixed-${index + 1}.png`),
+        videoUrl: input.template.wan3ReferenceByDuration?.[input.durationSeconds] ? "https://input.invalid/reference.mp4" : undefined,
         minImages: input.template.minPhotos, maxImages: input.template.maxPhotos,
         prompt: nanoApiPromptForTemplate(input.template, input.photoSlots ?? []) ?? "", duration: input.durationSeconds,
         resolution: input.resolution, aspectRatio: input.aspectRatio, audio: input.template.audio,
@@ -175,7 +177,7 @@ export const nanoApiVideoProvider: VideoProvider = {
     ]);
 
     const body = input.template.nanoApiModel === SEEDANCE_MODEL ? buildSeedanceRequestBody({
-      imageUrls, minImages: minPhotos, maxImages: maxPhotos,
+      imageUrls, fixedImageUrls, videoUrl, minImages: minPhotos, maxImages: maxPhotos,
       prompt: nanoApiPromptForTemplate(input.template, input.photoSlots ?? []) ?? "", duration,
       resolution, aspectRatio: input.aspectRatio ?? "9:16", audio: input.template.audio,
     }) : buildNanoApiRequestBody({

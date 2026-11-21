@@ -3032,10 +3032,31 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   },
   "model": "wan3.0-video",
   "provider": "nanoapi",
+  "nanoApiModel": "seedance-2.5",
   "nanoApiFixedReferenceImages": ["GTA5Goodbye/Trevor.png", "GTA5Goodbye/Michael.png", "GTA5Goodbye/Franklin.png", "GTA5Goodbye/gta5.png", "GTA5Goodbye/gta6.png"],
-  "prompt": "Use @Video1 for the original pier farewell, including the camera cuts, gestures, wardrobe, lighting and sound. Keep each of the four roles separate.\n\n@Image1 is the departing young guest, the person in teal and tan at the far right of the opening shot. Apply the uploaded subject only to that role through the handshakes, gift exchange, close-up and car departure. Track the guest across cuts wherever they move in the frame.\n@Image2 is Trevor, the man in the off-white V-neck T-shirt on the opening left. Use his fixed portrait for his face and hair throughout.\n@Image3 is Michael, the man in the middle wearing a dark suit over a pale open-collar shirt. Use his fixed portrait for his face and hair throughout.\n@Image4 is Franklin, the man near the guest in a dark short-sleeve collared shirt layered over white long sleeves. Use his fixed portrait for his face and hair throughout.\n@Image5 is the PS4 GTA V game case cover. @Image6 is the PS5 GTA VI game case cover. Use both only as printed artwork on their matching physical cases. Keep the illustrated figures on the covers.\nAt 4–6 seconds, the departing guest holds one blue PS5 GTA VI case. Use @Image6 on its front. Preserve the original grip, case angle, perspective and hand occlusion from @Video1.\nAt 24–26 seconds, show two separate blue cases stacked on the car seat. Place the PS5 GTA VI case on top of the PS4 GTA V case. The GTA V case underneath sits back left and stays partially visible. The GTA VI case on top sits front right, overlapping the lower case. Apply @Image5 to the lower PS4 GTA V case and @Image6 to the upper PS5 GTA VI case.\n\nPreserve the supporting cast's outfits and actions from @Video1. Use each portrait for its assigned face in profile, in close-up and after every cut. Keep the live-action look of @Video1. Never apply @Image1 to the three supporting characters, mix identities or swap roles. If the guest is a pet or fictional character, preserve its species and anatomy and adapt its gestures naturally. Do not add overlays, titles or watermarks.",
+  "prompt": `Create a new 15-second cinematic GTA V farewell video. Format: 16:9, horizontal. Use @Video1 as a visual reference for the sunset pier, wardrobe, camera language and atmosphere. Follow the 15-second shot plan below. Do not reuse the reference footage or its timing.
+
+@Image1: the departing guest on the far right of the opening group shot. Preserve the uploaded subject's identity and recognizable appearance throughout.
+@Image2: Trevor's face and hair.
+@Image3: Michael's face and hair.
+@Image4: Franklin's face and hair.
+@Image5: artwork for the blue PS4 GTA V game case.
+@Image6: cover for the blue PS5 GTA VI game case.
+Keep the three supporting characters' outfits consistent with @Video1. Their portraits define identity independently of the clothes visible in those portraits. Keep the three faces recognizable and distinct from one another and from the guest.
+
+0–3s: Golden sunset on a wooden pier. Michael, Franklin and Trevor surround the guest. Michael hands the guest one blue PS5 GTA VI case with the @Image6 cover.
+3–4s: Over-the-shoulder close-up of the guest holding the same PS5 GTA VI case. Show the @Image6 cover clearly.
+4–6s: The three characters gently pat the guest's shoulders in farewell.
+6–8s: Franklin hands the guest car keys. A pink-to-blue gradient vintage sports car waits nearby.
+8–10s: Emotional close-up. A tear rolls down the guest's cheek.
+10–11s: Inside the car, the blue PS4 GTA V case with the @Image5 cover is already on the black leather passenger seat. The guest puts the same blue PS5 GTA VI case from the pier on top of it.
+11–12s: Close-up of two separate blue cases. The PS5 GTA VI case with @Image6 is on top, offset toward the front right. The PS4 GTA V case with @Image5 is underneath, offset toward the back left, with part of its distinct cover visible. Never merge the covers or swap the order.
+12–13.5s: Michael, Franklin and Trevor watch the same sports car drive away from the pier.
+13.5–15s: Aerial shot of the same car on a coastal road with palm trees, beach and a pink-purple sunset sky.
+
+Maintain consistent faces, wardrobe, car design and scene continuity. Replace only the departing guest with @Image1. The original guest never appears, including in reflections and close-ups. If the guest is a pet or fictional character, preserve its species and anatomy and adapt its gestures. Use the two cover images only as artwork on their matching cases. Cinematic lighting, natural motion, smooth cuts, and an emotional farewell. No added subtitles, overlays or watermarks.`,
   "durationSeconds": [
-    30
+    15
   ],
   "resolutions": [
     "480P",
@@ -3048,7 +3069,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
   "audio": true,
   "promptExtend": false,
   "referenceByDuration": {
-    "30": "GTA5Goodbye/GTA5Goodbyereference-30s-16x9.mp4"
+    "15": "GTA5Goodbye/GTA5Goodbyereference-30s-16x9.mp4"
   },
   "trustedReferenceUrlPrefixes": [],
   "generationMode": "reference-edit",

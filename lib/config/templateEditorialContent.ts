@@ -121,7 +121,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
   "heading": "What Is the GTA 5 Goodbye AI Trend?",
   "paragraphs": [
     "The GTA 5 Goodbye trend stages a farewell to Los Santos on a pier at sunset. A departing guest shares a few final moments with the three game characters before leaving in a pink sports car. The scene moves from a wide shot with the cast together to tighter views of the farewell, a parting gift and the drive along the beach. The close-up is where the face in your photo has the most room to read. The rest of the scene puts that reaction in context.",
-    "Upload one clear photo for the guest on the far right of the opening group shot. That assignment follows the guest through the handshake, close-up and drive away. The three other roles stay with the existing cast in the reference. For a clearer result, use a well-lit portrait of one person with the face in focus. The picture can have its own background because the uploaded reference supplies the pier and car sequence. Watch the demo to see the role you’ll take, then check your result through the switch from the group shot to the close-up. The generation uses a 30-second horizontal frame."
+    "Upload one clear photo for the guest on the far right of the opening group shot. That assignment follows the guest through the farewell, close-up and drive away. Three separate portrait references guide the supporting cast. For a clearer result, use a well-lit portrait of one person with the face in focus. The picture can have its own background because the reference video guides the pier setting and visual style. Watch the demo to see the role you’ll take, then check your result through the switch from the group shot to the close-up. The generator uses a 15-second storyboard, with a horizontal 16:9 frame by default."
   ],
   "aliases": [
     "Goodbye Los Santos",
@@ -135,7 +135,7 @@ export const templateEditorialContent: Readonly<Record<string, TemplateEditorial
     },
     {
       "question": "What video settings are available?",
-      "answer": "The template uses the 30-second 16:9 tier. Choose 480P, 720P or 1080P with Credits. A One-Time Pass covers 720P."
+      "answer": "The template produces 15 seconds and defaults to 16:9. Choose 480P, 720P or 1080P with Credits. A One-Time Pass covers 720P."
     },
     {
       "question": "How do I make and download the video?",

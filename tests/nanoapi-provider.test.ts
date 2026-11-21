@@ -45,11 +45,18 @@ test("Genjutsu motion_control maps two signed photos by position plus the signed
   assert.equal(body.resolution, "720p");
 });
 
-test("GTA Goodbye sends one guest photo followed by ordered cast and game case references", () => {
+test("GTA Goodbye sends a 15-second Seedance storyboard with ordered cast and game case references", async () => {
+  const { buildSeedanceRequestBody } = await import("../lib/providers/seedanceRequest.ts");
   const template = getTemplate("gta-5-goodbye-ai");
   assert.ok(template);
+  assert.equal(template.generationPaused, true);
+  assert.equal(template.nanoApiModel, "seedance-2.5");
+  assert.deepEqual(template.supportedDurationSeconds, [15]);
+  assert.equal(getTemplateGenerationCredits(template.id, 15, "720P"), 250);
+  assert.equal(getTemplateGenerationCredits(template.id, 30, "720P"), null);
   assert.equal(template.minPhotos, 1);
   assert.equal(template.maxPhotos, 1);
+  assert.equal(template.wan3ReferenceByDuration?.[15], "GTA5Goodbye/GTA5Goodbyereference-30s-16x9.mp4");
   assert.deepEqual(template.nanoApiFixedReferenceImages, [
     "GTA5Goodbye/Trevor.png",
     "GTA5Goodbye/Michael.png",
@@ -58,41 +65,47 @@ test("GTA Goodbye sends one guest photo followed by ordered cast and game case r
     "GTA5Goodbye/gta6.png",
   ]);
   const fixedImageUrls = template.nanoApiFixedReferenceImages!.map(
-    (path) => `https://example.r2.cloudflarestorage.com/${path}?X-Amz-Signature=fixed`,
+    path => `https://example.r2.cloudflarestorage.com/${path}?X-Amz-Signature=fixed`,
   );
-  const body = buildNanoApiRequestBody({
+  const prompt = nanoApiPromptForTemplate(template, [1])!;
+  const request = {
     imageUrls: [IMAGE_A],
     fixedImageUrls,
     videoUrl: REFERENCE,
     resolution: "720P",
-    prompt: nanoApiPromptForTemplate(template, [1]),
+    aspectRatio: "16:9" as const,
+    duration: template.durationSeconds,
+    audio: template.audio,
+    prompt,
     minImages: template.minPhotos,
     maxImages: template.maxPhotos,
+  };
+  const body = buildSeedanceRequestBody(request);
+  assert.deepEqual(body, {
+    model: "seedance-2.5",
+    mode: "reference_to_video",
+    image_urls: [IMAGE_A, ...fixedImageUrls],
+    video_urls: [REFERENCE],
+    resolution: "720p",
+    aspect_ratio: "16:9",
+    duration: 15,
+    generate_audio: true,
+    prompt,
   });
-  assert.deepEqual(body.image_urls, [IMAGE_A, ...fixedImageUrls]);
-  assert.equal(body.video_url, REFERENCE);
-  const prompt = body.prompt ?? "";
-  const roles = ["departing", "Trevor", "Michael", "Franklin", "PS4 GTA V game case", "PS5 GTA VI game case"];
-  for (const [index, role] of roles.entries()) {
-    const image = `@Image${index + 1}`;
-    const rule = new RegExp(`${image}\\b[^.!?\\n]*\\b${role}\\b|\\b${role}\\b[^.!?\\n]*${image}\\b`, "i");
-    assert.match(prompt, rule);
-  }
+  assert.throws(() => buildSeedanceRequestBody({ ...request, imageUrls: [] }), /PHOTO_COUNT_UNSUPPORTED/);
+  assert.throws(() => buildSeedanceRequestBody({ ...request, imageUrls: [IMAGE_A, IMAGE_B] }), /PHOTO_COUNT_UNSUPPORTED/);
+  assert.throws(() => buildSeedanceRequestBody({ ...request, fixedImageUrls: Array(30).fill(IMAGE_B) }), /PHOTO_COUNT_UNSUPPORTED/);
 
-  const rules = prompt.split("\n");
-  const handoff = rules.find((rule) => /\b4\s*[-–]\s*6\b/.test(rule));
-  assert.ok(handoff, "The handoff needs a 4–6 second rule");
-  assert.match(handoff, /\bone blue PS5 GTA VI case\b/i);
-  assert.match(handoff, /@Image6\b/);
-  assert.doesNotMatch(handoff, /@Image5\b|\bPS4 GTA V case\b/i);
-
-  const carSeat = rules.find((rule) => /\b24\s*[-–]\s*26\b/.test(rule));
-  assert.ok(carSeat, "The stacked cases need a 24–26 second rule");
-  assert.match(carSeat, /\bPS5 GTA VI case on top of the PS4 GTA V case\b/i);
-  assert.match(carSeat, /\bGTA V case underneath\b[^.]*\bback left\b/i);
-  assert.match(carSeat, /\bGTA VI case on top\b[^.]*\bfront right\b/i);
-  assert.match(carSeat, /@Image5\b[^.]*\blower PS4 GTA V case\b/i);
-  assert.match(carSeat, /@Image6\b[^.]*\bupper PS5 GTA VI case\b/i);
+  const roles = ["departing guest", "Trevor", "Michael", "Franklin", "PS4 GTA V game case", "PS5 GTA VI game case"];
+  for (const [index, role] of roles.entries()) assert.match(prompt, new RegExp(`@Image${index + 1}: [^\n]*${role}`));
+  const shots = prompt.split("\n");
+  const handoff = shots.find(shot => shot.startsWith("0–3s:"))!;
+  assert.match(handoff, /PS5 GTA VI case with the @Image6 cover/);
+  assert.doesNotMatch(handoff, /@Image5/);
+  const stack = shots.find(shot => shot.startsWith("11–12s:"))!;
+  assert.match(stack, /PS5 GTA VI case with @Image6 is on top/);
+  assert.match(stack, /PS4 GTA V case with @Image5 is underneath/);
+  assert.match(prompt, /13.5–15s: Aerial shot/);
 });
 
 test("fixed references do not count toward allowed user uploads or bypass the total image limit", () => {
