@@ -49,7 +49,7 @@ test("GTA Goodbye sends a 15-second Seedance storyboard with ordered cast and ga
   const { buildSeedanceRequestBody } = await import("../lib/providers/seedanceRequest.ts");
   const template = getTemplate("gta-5-goodbye-ai");
   assert.ok(template);
-  assert.equal(template.generationPaused, true);
+  assert.notEqual(template.generationPaused, true);
   assert.equal(template.nanoApiModel, "seedance-2.5");
   assert.deepEqual(template.supportedDurationSeconds, [15]);
   assert.equal(getTemplateGenerationCredits(template.id, 15, "720P"), 250);

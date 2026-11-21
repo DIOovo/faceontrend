@@ -3006,7 +3006,6 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
 },
 {
   "id": "gta-5-goodbye-ai",
-  "generationPaused": true,
   "display": {
     "order": 65,
     "publishedAt": "2026-11-18T11:34:10+08:00",
