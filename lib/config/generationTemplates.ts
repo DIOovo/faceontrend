@@ -3021,7 +3021,7 @@ Negative prompt: blurry, low resolution, warped hands, distorted text, glitchy t
     "collection": "Cinematic",
     "tone": "amber",
     "posterUrl": "/posters/gta-5-goodbye-ai.webp",
-    "showFile": "GTA5Goodbyeshow.mp4"
+    "showFile": "gtagoodbyeshow.mp4"
   },
   "title": {
     "en": "GTA 5 Goodbye",

@@ -7,7 +7,7 @@ const ALLOWED_SHOW_FILES = new Set([
   "OhMyCarneAsadashow1.mp4",
   "peitaxishow.mp4",
   "SkibidiBabidiBooshow.mp4",
-  "GTA5Goodbyeshow.mp4",
+  "gtagoodbyeshow.mp4",
   "NewJamesBondRevealshow.mp4",
   "LilYachtyWalkoutshow.mp4",
   "JingleBellBrazilDanceshow1.mp4", "JingleBellBrazilDanceshow2.mp4", "JingleBellBrazilDanceshow3.mp4",

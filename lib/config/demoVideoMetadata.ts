@@ -7,7 +7,7 @@ const DEMO_DURATION_SECONDS: Readonly<Record<string, number>> = {
   "/api/show/OhMyCarneAsadashow1.mp4": 13.267,
   "/api/show/peitaxishow.mp4": 5.088,
   "/api/show/SkibidiBabidiBooshow.mp4": 30.083,
-  "/api/show/GTA5Goodbyeshow.mp4": 30.867,
+  "/api/show/gtagoodbyeshow.mp4": 15.072,
   "/api/show/NewJamesBondRevealshow.mp4": 25.611,
   "/api/show/LilYachtyWalkoutshow.mp4": 23.933,
   "/api/show/JingleBellBrazilDanceshow1.mp4": 15.045,
