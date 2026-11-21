@@ -21,6 +21,8 @@ test("the GTA poster request uses GPT Image 2.6 Flare at Medium quality for one 
     num_outputs: 1,
   });
   assert.match(request.prompt, /@Image1/);
+  assert.match(request.prompt, /For a vehicle photo, make that vehicle the only subject/);
+  assert.match(request.prompt, /Keep the entire car and both visible wheels inside the vertical composition/);
   assert.throws(() => buildLoadingScreenRequest("file:///tmp/photo.png"), /NANOAPI_IMAGE_URL_INVALID/);
 });
 

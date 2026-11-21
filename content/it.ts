@@ -20,7 +20,7 @@ export const content = {
   toolConsentTerms: "Termini",
   toolConsentPrivacy: "Informativa sulla Privacy",
   toolConsentItems: [
-    "La foto mi ritrae, ritrae il mio animale domestico o un personaggio che ho il diritto di utilizzare, oppure ho il permesso del titolare dei diritti.",
+    "La foto ritrae me, il mio animale domestico, il mio veicolo o un personaggio che ho il diritto di utilizzare, oppure ho il permesso del titolare dei diritti.",
     "Ho almeno 18 anni.",
     "L'uso di questa foto non viola i diritti di immagine né di proprietà intellettuale di terzi.",
     "Accetto le regole di elaborazione dei contenuti dei Termini e dell'Informativa sulla Privacy.",

@@ -8,6 +8,7 @@ import {
 } from "./publicContentDates.ts";
 import { templateCatalog } from "./templateCatalog.ts";
 import { gtaLoadingScreen } from "./gtaLoadingScreen.ts";
+import { blogPosts } from "./blog.ts";
 
 const origin = "https://faceontrend.com";
 
@@ -32,6 +33,18 @@ export function publicSitemapEntries(): PublicSitemapEntry[] {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${origin}/blog`,
+      lastModified: blogPosts[0].publishedAt,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    ...blogPosts.map((post) => ({
+      url: `${origin}${post.path}`,
+      lastModified: post.publishedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     {
       url: `${origin}/templates`,
       lastModified: templatesContentUpdatedAt,

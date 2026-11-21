@@ -134,6 +134,7 @@
 .loading-poster img { object-fit: contain; }
 .loading-poster[data-demo] img { object-fit: cover; }
 .loading-poster[data-demo] .loading-poster__source { object-position: center 30%; }
+.loading-poster[data-demo="vehicle"] .loading-poster__source { object-fit: contain; object-position: center; }
 .loading-poster__source { background: var(--shade); }
 .loading-poster__result { clip-path: inset(100% 0 0); }
 .loading-poster[data-revealed="true"] .loading-poster__result { animation: loading-poster-reveal 850ms cubic-bezier(.25,.74,.23,1) both; }

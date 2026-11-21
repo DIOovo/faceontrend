@@ -20,7 +20,7 @@ export const content = {
   toolConsentTerms: "Nutzungsbedingungen",
   toolConsentPrivacy: "Datenschutzerklärung",
   toolConsentItems: [
-    "Das Foto zeigt mich, mein Haustier oder einen Charakter, den ich verwenden darf, oder ich habe die Erlaubnis des Rechteinhabers.",
+    "Das Foto zeigt mich, mein Haustier, mein Fahrzeug oder einen Charakter, den ich verwenden darf, oder ich habe die Erlaubnis des Rechteinhabers.",
     "Ich bin mindestens 18 Jahre alt.",
     "Die Verwendung dieses Fotos verletzt weder Persönlichkeits- noch geistige Eigentumsrechte Dritter.",
     "Ich stimme den Inhaltsregeln der Nutzungsbedingungen und Datenschutzerklärung zu.",

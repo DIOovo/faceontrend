@@ -20,6 +20,7 @@ export function Header({ lang }: { lang: Lang }) {
           <Link href={seoConfig.localeHomes.en} className="header-link">{t.navHome}</Link>
           <Link href="/templates" className="header-link">Templates</Link>
           <Link href="/pricing" className="header-link">{t.navPricing}</Link>
+          <Link href="/blog" className="header-link">Blog</Link>
           <CreditsBadge lang={lang} />
           <OneTimePassBadge />
           <AccountLink lang={lang} />

@@ -27,6 +27,20 @@
   border-block: 1px solid #796282;
 }
 .loading-visual { width: 100%; max-width: 365px; min-width: 0; margin-inline: auto; }
+.loading-examples { display: flex; gap: 8px; margin-bottom: 10px; }
+.loading-examples button {
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid #a67b98;
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 700;
+}
+.loading-examples button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--night);
+}
 .loading-caption {
   display: flex;
   justify-content: space-between;

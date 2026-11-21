@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { publicSitemapEntries } from "../lib/config/publicSitemap.ts";
 import { templateCatalog } from "../lib/config/templateCatalog.ts";
+import { blogPosts } from "../lib/config/blog.ts";
 
 const lastmodPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
 const taskToday = Date.parse("2026-11-06T16:12:17+08:00");
@@ -13,6 +14,10 @@ test("sitemap lastmod comes from content revisions and includes the guide", () =
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes("https://faceontrend.com"));
   assert.ok(urls.includes("https://faceontrend.com/ai-video-guide"));
+  assert.ok(urls.includes("https://faceontrend.com/blog"));
+  for (const post of blogPosts) {
+    assert.equal(entries.find((entry) => entry.url === `https://faceontrend.com${post.path}`)?.lastModified, post.publishedAt);
+  }
   for (const template of templateCatalog) {
     assert.ok(urls.includes(`https://faceontrend.com/templates/${template.slug}`));
   }

@@ -10,6 +10,7 @@ import { generationTemplates } from "@/lib/config/generationTemplates";
 import { getTemplateBySlug } from "@/lib/config/templateCatalog";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { gtaLoadingScreen } from "@/lib/config/gtaLoadingScreen";
+import { gtaAiGuide } from "@/lib/config/blog";
 import "./gta.css";
 
 const title = "GTA AI – Loading Screen & Video Templates | FaceOnTrend";
@@ -64,7 +65,7 @@ export default function GtaCollectionPage() {
           <div className="gta-grid">
             <article className="gta-card">
               <Link href={gtaLoadingScreen.href} className="gta-still-cover index-card__poster" aria-label="Open the GTA 6 Loading Screen image template">
-                <LoadingPosterReveal source={gtaLoadingScreen.demoPhoto} result={gtaLoadingScreen.artwork} demo />
+                <LoadingPosterReveal source={gtaLoadingScreen.demoPhoto} result={gtaLoadingScreen.artwork} demo="portrait" />
               </Link>
               <div className="gta-card-copy">
                 <div className="gta-card-tags"><span>AI image · PNG</span></div>
@@ -103,6 +104,7 @@ export default function GtaCollectionPage() {
           </div>
           <p>Choose a template and upload one photo you have permission to use. For a GTA 6 Loading Screen poster, pick a clear portrait or pet photo. For GTA 5 Goodbye, use a photo of the person you want to cast as the departing guest. For Dropped Truck GTA 6, choose a well-lit photo that shows the whole vehicle and its wheels.</p>
           <p>Review the price and output options before you generate. The loading screen saves as a portrait PNG. GTA 5 Goodbye and Dropped Truck GTA 6 produce horizontal MP4 videos you can preview and download.</p>
+          <Link href={gtaAiGuide.path} className="underline underline-offset-4">{gtaAiGuide.title} <ArrowUpRight size={15} className="inline" aria-hidden="true" /></Link>
         </section>
       </main>
       <Footer lang="en" />

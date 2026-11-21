@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export function LoadingPosterReveal({ source, result, demo = false }: {
+export function LoadingPosterReveal({ source, result, demo }: {
   source: string | null;
   result: string;
-  demo?: boolean;
+  demo?: "portrait" | "vehicle";
 }) {
   const frame = useRef<HTMLDivElement>(null);
   const [sourceReady, setSourceReady] = useState(!source);
@@ -27,10 +27,10 @@ export function LoadingPosterReveal({ source, result, demo = false }: {
   }, []);
 
   return <div ref={frame} className="loading-poster loading-poster--reveal"
-    data-revealed={sourceReady && loaded && visible} data-demo={demo || undefined}>
+    data-revealed={sourceReady && loaded && visible} data-demo={demo}>
     {source && <Image src={source} alt="" fill unoptimized className="loading-poster__source"
       onLoad={() => setSourceReady(true)} onError={() => setSourceReady(true)} />}
-    <Image src={result} alt={demo ? "Example poster generated from the original portrait" : "Your illustrated loading screen poster"}
+    <Image src={result} alt={demo === "portrait" ? "Example loading-screen poster generated from a portrait" : demo === "vehicle" ? "Example loading-screen poster generated from a vehicle photo" : "Your illustrated loading screen poster"}
       fill unoptimized loading="eager" className="loading-poster__result"
       onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
     {failed && <p className="loading-poster__error" role="status">

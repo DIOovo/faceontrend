@@ -22,7 +22,7 @@ export const content = {
   toolConsentTerms: "Terms",
   toolConsentPrivacy: "Privacy Policy",
   toolConsentItems: [
-    "The photo is of me, my pet, or a character I have rights to use, or I have permission from the relevant rights holder.",
+    "The photo shows me, my pet, my vehicle, or a character I have rights to use, or I have permission from the relevant rights holder.",
     "I am at least 18 years old.",
     "Using this photo does not violate anyone's likeness or intellectual property rights.",
     "I agree to the content processing rules in the Terms and Privacy Policy.",
