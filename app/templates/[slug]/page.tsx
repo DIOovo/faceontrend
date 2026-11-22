@@ -34,8 +34,10 @@ import { templateProviderReady } from "@/lib/providers/providerSelection";
 import { getTemplateEditorialContent } from "@/lib/config/templateEditorialContent";
 import { TemplateEditorialContent } from "@/components/templates/TemplateEditorialContent";
 import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
+import { BANDIT_PHOTO_ROLES, BANDIT_TEMPLATE_ID } from "@/lib/config/banditPhotoRoles";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  [BANDIT_TEMPLATE_ID]: { first: `${BANDIT_PHOTO_ROLES[0].label} (required)`, second: `${BANDIT_PHOTO_ROLES[1].label} (required)` },
   "pet-taxi-ai": { first: "Passenger", second: "Taxi" },
   "te-he-perdido-ai": { first: "Image 1 · Balcony", second: "Image 2 · Dance floor" },
   "pimpwalk-entrance-ai": { first: "Image 1 · Entering person", second: "Image 2 · Door holder" },
@@ -97,6 +99,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === BANDIT_TEMPLATE_ID) return "Upload one photo for each role. The night and blue studio role replaces the dark-haired performer in plaid. The golden grass role replaces the blonde performer in stripes. Both photos are required.";
   if (template.id === "dropped-truck-gta-6-ai") return "Upload one photo of your vehicle to replace the black pickup. Use a well-lit front three-quarter view with the whole vehicle and its wheels visible.";
   if (template.id === "riding-lion-ai") return "Upload one clear photo for the person who walks beside the lion and climbs onto its back. A knees-up or full-body photo gives the ride more detail. The lion stays in its original role.";
   if (template.id === "oh-my-carne-asada-ai") return "Upload one clear, front-facing photo of your pet or yourself. The photo supplies the singer and setting. Choose 480P, 720P or 1080P for the roughly 13-second vertical clip.";

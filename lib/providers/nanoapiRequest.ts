@@ -1,4 +1,5 @@
 import { findReferenceVersion } from "../config/referenceVersions.ts";
+import { BANDIT_PHOTO_ROLES, BANDIT_TEMPLATE_ID } from "../config/banditPhotoRoles.ts";
 import type { ProviderPollResult } from "./types";
 import { safeProviderResultUrl } from "./resultUrl.ts";
 
@@ -11,6 +12,13 @@ export function nanoApiPromptForTemplate(
   template: { id: string; wan3Prompt?: string; nanoApiModel?: "seedance-2.5" },
   photoSlots: readonly number[],
 ): string | undefined {
+  if (template.id === BANDIT_TEMPLATE_ID) {
+    if (photoSlots.length !== BANDIT_PHOTO_ROLES.length || photoSlots.some((slot, index) => slot !== index + 1)) {
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }
+    const cast = BANDIT_PHOTO_ROLES.map(({ source }, index) => `@Image${index + 1} replaces only the ${source} in every shot.`);
+    return [template.wan3Prompt?.trim(), ...cast].join(" ");
+  }
   if (template.id === "oh-my-carne-asada-ai" || template.id === "riding-lion-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "pet-taxi-ai") {
     const prompt = template.wan3Prompt?.trim();

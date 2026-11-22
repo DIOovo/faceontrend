@@ -23,6 +23,32 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "bandit-juice-wrld-ai": {
+    heading: "What Is the Bandit Juice WRLD AI Trend?",
+    paragraphs: [
+      "The Bandit AI trend turns the music-video look of Bandit by Juice WRLD and YoungBoy Never Broke Again into a short performance edit. FaceOnTrend’s example starts on a lawn at night, cuts into a studio lit in blue, and closes on a performer among tall golden grass. The changes in lighting and the close camera work give each part of the verse a different look. Use the preview to see when each of the two featured roles appears. The dark-haired performer in plaid leads the night and studio shots. The blonde performer in the striped top takes over in the field.",
+      "Upload two photos, one for the night and blue studio performer and one for the golden grass performer. The two positions keep the people in their assigned scenes when the setting changes. Use sharp chest-up photos with the eyes and mouth visible, and put one subject in each photo. The final clip is 15 seconds in a vertical frame. Check the close-ups and the timing in the preview before you download it.",
+    ],
+    aliases: ["Bandit AI trend", "Juice WRLD Bandit AI trend", "Bandit YB and Juice WRLD AI trend"],
+    sections: [
+      {
+        heading: "How to Make a Bandit AI Video",
+        subsections: [
+          { heading: "Upload both role photos", paragraph: "The night and studio slot casts the performer in plaid. The golden grass slot casts the performer in stripes. Add one clear photo to each slot." },
+          { heading: "Choose your video quality", paragraph: "Choose 480P, 720P or 1080P with credits. A One-Time Pass uses 720P." },
+          { heading: "Watch the scene changes", paragraph: "Preview the night, studio and field shots, then download the finished vertical MP4." },
+        ],
+      },
+    ],
+    faqHeading: "Bandit Juice WRLD AI FAQ",
+    faqs: [
+      { question: "How many photos does the Bandit template require?", answer: "Two photos are required. Upload one for the night and blue studio performer and one for the golden grass performer." },
+      { question: "Which role appears in each part of the video?", answer: "The night and blue studio role follows the dark-haired performer in plaid. The golden grass role follows the blonde performer in the striped shirt." },
+      { question: "Can I cast myself and a friend?", answer: "Yes. Use one authorized photo per person, one in each slot. A clear chest-up image with the mouth visible works well for the performance." },
+      { question: "How long is the Bandit Juice WRLD AI video?", answer: "The template produces a 15-second vertical 9:16 MP4." },
+      { question: "Does the clip have sound?", answer: "Sound is enabled. The reference guides the timing and mouth movements, and the generated audio and sync can vary." },
+    ],
+  },
   "dropped-truck-gta-6-ai": {
     heading: "What Is the Dropped Truck GTA 6 AI Trend?",
     paragraphs: [
