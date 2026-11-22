@@ -14,5 +14,7 @@ export function getRelatedTemplates(slug: string, catalog: readonly TemplateCata
   // Match /templates: the catalog is already in display order; collection is its group.
   const group = catalog.filter(item => item.collection === current.collection);
   const index = group.findIndex(item => item.slug === slug);
-  return [...group.slice(index + 1), ...group.slice(0, index)].slice(0, 5);
+  // Keep a contiguous six-item window, including the current template.
+  const first = Math.min(Math.max(index - 2, 0), Math.max(group.length - 6, 0));
+  return [...group.slice(index + 1, first + 6), ...group.slice(first, index).reverse()];
 }

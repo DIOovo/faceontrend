@@ -37,7 +37,7 @@ export type RegisteredVideoTemplate = VideoTemplate & { display: TemplateDisplay
 export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   {
     "id": "damon-salvatore-ai",
-    "display": { "order": 1, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Damon Salvatore AI", "pageTitle": "Damon Salvatore AI Video Generator", "seoTitle": "Damon Salvatore AI Video Generator | FaceOnTrend", "seoDescription": "Upload one photo to create a cinematic Damon Salvatore church entrance video in 10 or 15 seconds, in 480P, 720P, or 1080P and 9:16. Watch the real template demo first.", "shortTitle": "DS", "category": "Cinematic entrance", "description": "A dramatic church entrance format built around a single portrait.", "posterUrl": "/posters/damon-salvatore-show.webp", "collection": "Cinematic", "tone": "slate", "previewVideoUrl": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatoredemo-1.mp4", "previewHasSidebars": true, "localDemo": { "sourceFile": "damonsalvatoreai.mp4", "posterSeconds": 1 }, "showFile": "damonsalvatoreai.mp4" },
+    "display": { "order": 1, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Damon Salvatore AI", "pageTitle": "Damon Salvatore AI Video Generator", "seoTitle": "Damon Salvatore AI Video Generator | FaceOnTrend", "seoDescription": "Step into the Damon Salvatore church entrance with one photo. Make a 10- or 15-second vertical AI video in 480P, 720P or 1080P.", "shortTitle": "DS", "category": "Cinematic entrance", "description": "A dramatic church entrance format built around a single portrait.", "posterUrl": "/posters/damon-salvatore-show.webp", "collection": "Cinematic", "tone": "slate", "previewVideoUrl": "https://assets.vidoro.io/DamonSalvatore/DamonSalvatoredemo-1.mp4", "previewHasSidebars": true, "localDemo": { "sourceFile": "damonsalvatoreai.mp4", "posterSeconds": 1 }, "showFile": "damonsalvatoreai.mp4" },
     "title": {
       "en": "Church Entrance",
       "es": "Church Entrance",
@@ -175,7 +175,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "millionaire-ai",
-    "display": { "order": 5, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Millionaire AI", "pageTitle": "Millionaire AI Video Generator", "seoTitle": "Millionaire AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 13-second Millionaire AI comedy skit in 480P, 720P, or 1080P and 9:16, with a phone question, blunt advice and an offended reaction on camera.", "shortTitle": "MA", "category": "Comedy skit", "description": "A short, reaction-driven millionaire advice comedy format.", "posterUrl": "/posters/millionaire-ai.webp", "collection": "Comedy", "tone": "lime", "previewVideoUrl": "https://assets.vidoro.io/millionaire/milliondemo-1.mp4" },
+    "display": { "order": 5, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "Millionaire AI", "pageTitle": "Millionaire AI Video Generator", "seoTitle": "Millionaire AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 13-second Millionaire AI phone skit. Ask how to get rich, get told to get a job, and react on camera in a vertical clip.", "shortTitle": "MA", "category": "Comedy skit", "description": "A short, reaction-driven millionaire advice comedy format.", "posterUrl": "/posters/millionaire-ai.webp", "collection": "Comedy", "tone": "lime", "previewVideoUrl": "https://assets.vidoro.io/millionaire/milliondemo-1.mp4" },
     "title": {
       "en": "How I Become a Millionaire skit",
       "es": "How I Become a Millionaire skit",
@@ -241,7 +241,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
   },
   {
     "id": "bad-times-ai",
-    "display": { "order": 6, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "BadTimes AI", "pageTitle": "Bad Times AI Dance Video Generator", "seoTitle": "Bad Times AI Video Generator | FaceOnTrend", "seoDescription": "Turn one photo into a 15-second Bad Times dance video with the original choreography in 480P, 720P, or 1080P and 9:16. No account or email needed; preview before you pay.", "shortTitle": "BT", "category": "AI video template", "description": "Turn one photo into a 15-second Bad Times dance remake with the original choreography.", "posterUrl": "/posters/bad-times-show.webp", "collection": "Cinematic", "tone": "rose", "legacySlugs": ["badtimes-ai"], "localDemo": { "sourceFile": "BadTimes.mp4", "posterSeconds": 1 }, "showFile": "BadTimes.mp4" },
+    "display": { "order": 6, "publishedAt": "2026-11-02T20:37:54+08:00", "updatedAt": "2026-11-02T12:50:00+08:00", "title": "BadTimes AI", "pageTitle": "Bad Times AI Dance Video Generator", "seoTitle": "Bad Times AI Video Generator | FaceOnTrend", "seoDescription": "Recreate the Bad Times choreography from one photo in a 15-second vertical AI dance video. Choose 480P, 720P or 1080P and watch the template preview.", "shortTitle": "BT", "category": "AI video template", "description": "Turn one photo into a 15-second Bad Times dance remake with the original choreography.", "posterUrl": "/posters/bad-times-show.webp", "collection": "Cinematic", "tone": "rose", "legacySlugs": ["badtimes-ai"], "localDemo": { "sourceFile": "BadTimes.mp4", "posterSeconds": 1 }, "showFile": "BadTimes.mp4" },
     "title": {
       "en": "BadTimes AI",
       "es": "BadTimes AI",
@@ -313,7 +313,7 @@ export const generationTemplates: readonly RegisteredVideoTemplate[] = [
       "title": "Dime Dime Baby",
       "pageTitle": "Dime Dime Baby AI Video Generator",
       "seoTitle": "Dime Dime Baby AI Video Generator | FaceOnTrend",
-      "seoDescription": "Upload one front-facing photo for a 9-second Dime Dime Baby dance video in 480P, 720P, or 1080P and 9:16, with a walking performance inspired by the real template demo.",
+      "seoDescription": "Turn one front-facing photo into a 9-second Dime Dime Baby dance walk. Preview the performance and create a vertical video in 480P, 720P or 1080P.",
       "shortTitle": "DDB",
       "category": "Photo-to-dance",
       "description": "A vertical remake of the Dime Dime Baby walk from one front-facing adult photo.",

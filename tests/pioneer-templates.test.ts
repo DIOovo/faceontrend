@@ -132,7 +132,7 @@ test("all public template pages expose distinct SEO copy", () => {
     assert.equal((template.pageTitle.match(/AI/g) ?? []).length, 1, template.pageTitle);
     assert.equal(template.seoTitle, expectedTitles.get(template.slug));
     assert.ok(template.seoDescription.length >= 100, `${template.slug} description is too short`);
-    assert.ok(template.seoDescription.length <= 180, `${template.slug} description is too long`);
+    assert.ok(template.seoDescription.length <= 160, `${template.slug} description is too long`);
   }
 
   const arrest = templateCatalog.find((item) => item.slug === "ai-arrest-ai");
@@ -154,6 +154,11 @@ test("all public template pages expose distinct SEO copy", () => {
 
 test("each template has unique editorial copy and its FAQ set", () => {
   const introductions = new Set<string>();
+  const refreshedEditorialSlugs = new Set([
+    "damon-salvatore-ai", "window-peeper-ai", "millionaire-ai", "ai-arrest-ai",
+    "bulin-47-ai", "coffee-making-ai", "end-of-watch-ai", "chipmunks-dance-ai",
+    "flamingo-float-ai", "2027-new-year-ai-trend",
+  ]);
 
   for (const template of templateCatalog) {
     const content = templateEditorialContent[template.slug];
@@ -163,7 +168,13 @@ test("each template has unique editorial copy and its FAQ set", () => {
     assert.ok(wordCount >= 150 && wordCount <= 250, `${template.slug} introduction has ${wordCount} words`);
     const deepDiveSlugs = new Set(["halloween-dance-ai", "dime-dime-baby-ai"]);
     const expandedFaqSlugs = new Set(["pet-taxi-ai", "lil-yachty-walkout-ai", "jingle-bell-brazil-dance-ai", "te-he-perdido-ai", "never-let-her-pay-ai", "dancing-with-santa-ai", "king-jin-ai", "pretend-drive-ai", "pimpwalk-entrance-ai", "babydoll-dance-ai", "need-for-speed-ai", "bigxthaplug-give-it-all-ai", "la-mujer-del-pelotero-ai", "dog-grooming-time-ai", "misanthropy-meme-ai", "gangstas-paradise-ai", "husband-emporium-ai", "hey-boo-come-slide-with-me-ai", "celebrity-red-carpet-ai", "dancing-dog-pool-party-ai", "christmas-pajama-dance-ai", "drake-hotline-bling-ai", "no-scrubs-ai", "dito-ang-tingin-ai", "aint-you-my-gangsta-b-ai", "shut-up-stormzy-ai", "careless-whisper-car-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai", "can-i-ride-dance-ai", "i-love-the-smiths-ai", "shoulder-carry-ai", "vossi-bop-ai", "fish-cutting-meme-ai", "tiny-desk-ai", "dame-hombro-ai", "burning-bridges-ai", "epic-dunk-ai", "my-ride-is-here-ai", "wassup-in-a-minute-ai", "toc-toc-dance-ai", "closing-door-prank-ai", "bicep-heart-ai", "money-flex-ai", "first-time-at-a-fancy-restaurant-ai", "hop-hop-hop-ai", "2027-new-year-ai-trend", "58th-floor-ai", "flamingo-float-ai", "chipmunks-dance-ai", "end-of-watch-ai", "bad-times-ai", "ai-arrest-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai"]);
-    if (deepDiveSlugs.has(template.slug)) {
+    if (refreshedEditorialSlugs.has(template.slug)) {
+      assert.match(content.heading, /^What Is the .+ Format\?$/);
+      assert.ok(content.aliases && content.aliases.length >= 2, template.slug);
+      const howTo = content.sections?.find(section => section.heading.startsWith("How to Make"));
+      assert.equal(howTo?.subsections?.length, 3, template.slug);
+      assert.equal(content.faqs.length, 5, template.slug);
+    } else if (deepDiveSlugs.has(template.slug)) {
       assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
     } else if (["oh-my-carne-asada-ai", "riding-lion-ai", "dropped-truck-gta-6-ai", "bandit-juice-wrld-ai"].includes(template.slug)) {
       assert.equal(content.faqs.length, 5, `${template.slug} must keep 5 FAQs`);

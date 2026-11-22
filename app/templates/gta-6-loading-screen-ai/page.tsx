@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { LoadingScreenGenerator } from "@/components/generator/LoadingScreenGenerator";
 import { GalleryHeader } from "@/components/templates/GalleryHeader";
 import { Footer } from "@/components/layout/chrome";
+import { RelatedTemplates } from "@/components/templates/RelatedTemplates";
 import { gtaLoadingScreen } from "@/lib/config/gtaLoadingScreen";
 import { gtaAiCarGuide } from "@/lib/config/blog";
 import { GTA_LOADING_SCREEN_CREDITS } from "@/lib/config/pricing";
@@ -37,6 +38,14 @@ const faq = [
   { question: "Does the poster use official GTA artwork?", answer: "FaceOnTrend generates original artwork from your photo. This independent template is unaffiliated with Rockstar Games and Take-Two Interactive." },
   { question: "How many credits does it cost?", answer: `Each poster costs ${GTA_LOADING_SCREEN_CREDITS} credits. Credits are returned if the generation fails.` },
 ] as const;
+
+const related = [
+  { slug: "gta-5-goodbye-ai", title: "GTA 5 Goodbye" },
+  { slug: "dropped-truck-gta-6-ai", title: "Dropped Truck GTA 6" },
+  { slug: "bad-times-ai", title: "Bad Times" },
+  { slug: "end-of-watch-ai", title: "End of Watch" },
+  { slug: "need-for-speed-ai", title: "Need for Speed" },
+];
 
 export default function LoadingScreenPage() {
   return <div className="gta-collection loading-screen">
@@ -74,6 +83,7 @@ export default function LoadingScreenPage() {
       <Link className="gta-card-link" href={gtaAiCarGuide.path}>
         {gtaAiCarGuide.title} <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
+      <RelatedTemplates slug={gtaLoadingScreen.id} related={related} heading="Choose your next template" />
     </main>
     <Footer lang="en" />
   </div>;

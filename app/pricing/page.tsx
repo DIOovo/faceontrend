@@ -7,6 +7,7 @@ import { OneTimePurchase } from "@/components/one-time/OneTimePurchase";
 import { BuyButton } from "@/components/generator/BuyButton";
 import { CheckoutReturnNotice } from "@/components/payments/CheckoutReturnNotice";
 import { FAQAccordion } from "@/components/content/FAQAccordion";
+import { GeneratorChoiceFaq } from "@/components/content/GeneratorChoiceFaq";
 import { CHECKOUT_CURRENCY, getConfiguredPlans, getTemplateResolutionPricing, getTemplateResolutionPricingByDuration } from "@/lib/config/pricing";
 import { creditPurchasesEnabled } from "@/lib/config/features";
 import { oneTimeCheckoutReady, oneTimeProduct } from "@/lib/config/oneTime";
@@ -54,6 +55,7 @@ export default function PricingPage() {
           { q: "How is a one-time video delivered?", a: "After generation succeeds, preview and download it from the order page or Guest orders in the same browser. Save a copy: clearing browser data may remove access to guest records." },
         ]}/></div></section>
       </div>
+      <GeneratorChoiceFaq />
     </PageShell>
   );
 }

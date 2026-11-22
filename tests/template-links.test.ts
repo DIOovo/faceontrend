@@ -5,13 +5,14 @@ import { getRelatedTemplates } from "../lib/config/relatedTemplates.ts";
 import { splitTemplateMentions } from "../lib/seo/templateMentions.ts";
 import { getTemplateEditorialContent } from "../lib/config/templateEditorialContent.ts";
 
-test("related links follow the catalog collection and circular display order", () => {
+test("related links are contiguous within their collection", () => {
   for (const template of templateCatalog) {
     const group = templateCatalog.filter(item => item.collection === template.collection);
     const index = group.findIndex(item => item.slug === template.slug);
-    const expected = Array.from({ length: Math.min(5, group.length - 1) }, (_, offset) => group[(index + offset + 1) % group.length].slug);
     const related = getRelatedTemplates(template.slug);
-    assert.deepEqual(related.map(item => item.slug), expected, template.slug);
+    assert.equal(related.length, Math.min(5, group.length - 1), template.slug);
+    const positions = [index, ...related.map(item => group.indexOf(item))].sort((a, b) => a - b);
+    assert.equal(positions.at(-1)! - positions[0], related.length, template.slug);
     assert.equal(new Set(related.map(item => item.slug)).size, related.length);
     assert.ok(related.every(item => item.collection === template.collection && item.slug !== template.slug));
   }
@@ -21,10 +22,10 @@ test("related links follow the catalog collection and circular display order", (
   assert.ok(new Set(templateCatalog.map(item => getRelatedTemplates(item.slug).map(peer => peer.slug).join(","))).size > 5);
 });
 
-test("the three requested recommendation examples match exactly", () => {
-  assert.deepEqual(getRelatedTemplates("toc-toc-dance-ai").map(item => item.slug), ["wassup-in-a-minute-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "vossi-bop-ai"]);
-  assert.deepEqual(getRelatedTemplates("epic-dunk-ai").map(item => item.slug), ["fish-cutting-meme-ai", "manchester-united-locker-room-ai", "careless-whisper-car-ai", "aint-you-my-gangsta-b-ai", "husband-emporium-ai"]);
-  assert.deepEqual(getRelatedTemplates("first-time-in-a-fancy-cafe-ai").map(item => item.slug), ["first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "my-ride-is-here-ai"]);
+test("recommendations stay near the first, middle and last item without wrapping", () => {
+  assert.deepEqual(getRelatedTemplates("damon-salvatore-ai").map(item => item.slug), ["bad-times-ai", "end-of-watch-ai", "flamingo-float-ai", "2027-new-year-ai-trend", "i-love-the-smiths-ai"]);
+  assert.deepEqual(getRelatedTemplates("toc-toc-dance-ai").map(item => item.slug), ["wassup-in-a-minute-ai", "burning-bridges-ai", "dame-hombro-ai", "hop-hop-hop-ai", "58th-floor-ai"]);
+  assert.deepEqual(getRelatedTemplates("bandit-juice-wrld-ai").map(item => item.slug), ["skibidi-babidi-boo-freestyle-ai", "jingle-bell-brazil-dance-ai", "dancing-with-santa-ai", "babydoll-dance-ai", "bigxthaplug-give-it-all-ai"]);
 });
 
 test("existing sibling mentions become canonical links without altering paragraph text", () => {
