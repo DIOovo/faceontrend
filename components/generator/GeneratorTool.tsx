@@ -123,8 +123,10 @@ export function GeneratorTool({
   const chipmunks = templateId === "chipmunks-dance-ai";
   const [roleFiles, setRoleFiles] = useState<(File | null)[]>([null, null, null, null, null, null]);
   const [additionalFiles, setAdditionalFiles] = useState<File[]>([]);
+  const eightLegends = templateId === "eight-legends-ai";
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [file2, setFile2] = useState<File | null>(null);
+  const visibleAdditionalFiles = eightLegends && file2 ? [file2, ...additionalFiles] : additionalFiles;
   const [fileUrl2, setFileUrl2] = useState<string | null>(null);
   const [aspect, setAspect] = useState<AspectRatio>(aspectRatio);
   const [selectedDuration, setSelectedDuration] = useState<DurationSeconds>(duration);
@@ -265,7 +267,7 @@ export function GeneratorTool({
     pickFile(selected[0]);
     if (selected.length > 1) {
       pickFile2(selected[1]);
-    } else if ((templateId === "babydoll-dance-ai-group" || templateId === "toc-toc-dance-ai" || templateId === "burning-bridges-ai")) {
+    } else if (eightLegends || templateId === "babydoll-dance-ai-group" || templateId === "toc-toc-dance-ai" || templateId === "burning-bridges-ai") {
       // A new one-photo selection must not retain a dancer from a previous batch.
       if (fileUrl2) URL.revokeObjectURL(fileUrl2);
       setFile2(null);
@@ -503,6 +505,7 @@ export function GeneratorTool({
       setErrorMsg(t.toolBusy);
       return;
     }
+    if (templateId === "waiting-on-my-fries-ai" && !file) return setErrorMsg("Upload the counter dancer photo first.");
     if (husband || wassupTrio) {
       if (!roleFiles.some(Boolean)) return setErrorMsg("Upload at least one role photo.");
     } else if (lockerRoom || officeCar || noScrubs) {
@@ -647,7 +650,8 @@ export function GeneratorTool({
           const roles = wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs;
           const dancers = maxPhotos === 2;
           try { sessionStorage.setItem(`faceontrend:checkout:${body.orderId}`, JSON.stringify({ templateId, duration: selectedDuration, resolution: selectedResolution, aspect, speedTransport })); } catch { /* Optional local draft. */ }
-          await savePhotoDraft(body.orderId, { templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: roles ? roleFiles : dancers ? [file, file2] : templateId === "babydoll-dance-ai-group" ? [file, file2, ...additionalFiles] : [file, ...additionalFiles] });
+          const files = roles ? roleFiles : dancers ? [file, file2] : eightLegends || templateId === "babydoll-dance-ai-group" ? [file, file2, ...additionalFiles] : [file, ...additionalFiles];
+          await savePhotoDraft(body.orderId, { templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files });
         }
         trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: "720P", duration: oneTimeDuration ?? Math.min(...durationOptions) }); window.location.href = body.url; return; }
       setPhase("error"); setErrorMsg(mapError(String(body.error || "UNKNOWN")));
@@ -827,9 +831,9 @@ export function GeneratorTool({
                   <img src={fileUrl} alt="" className="h-16 w-16 rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-zinc-300">{file?.name}</p>
-                    {additionalFiles.length > 0 && (
+                    {visibleAdditionalFiles.length > 0 && (
                       <p className="mt-1 truncate text-[11px] text-zinc-500">
-                        + {additionalFiles.map((item) => item.name).join(", ")}
+                        + {visibleAdditionalFiles.map((item) => item.name).join(", ")}
                       </p>
                     )}
                     <button

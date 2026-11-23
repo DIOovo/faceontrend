@@ -38,6 +38,7 @@ import { BANDIT_PHOTO_ROLES, BANDIT_TEMPLATE_ID } from "@/lib/config/banditPhoto
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
   [BANDIT_TEMPLATE_ID]: { first: `${BANDIT_PHOTO_ROLES[0].label} (required)`, second: `${BANDIT_PHOTO_ROLES[1].label} (required)` },
+  "waiting-on-my-fries-ai": { first: "Counter dancer (required)", second: "Coworker at the fryer" },
   "pet-taxi-ai": { first: "Passenger", second: "Taxi" },
   "te-he-perdido-ai": { first: "Image 1 · Balcony", second: "Image 2 · Dance floor" },
   "pimpwalk-entrance-ai": { first: "Image 1 · Entering person", second: "Image 2 · Door holder" },
@@ -99,6 +100,9 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === "waiting-on-my-fries-ai") return "Upload one photo of the counter dancer in the white shirt. Add a second photo to cast the coworker in the dark shirt, or leave that slot empty for a fictional coworker. The reference runs about 22 seconds in 9:16.";
+  if (template.id === "the-box-ai") return "Upload one photo for the same lead in the parking-lot dance and at the press podium. The reference runs about 19 seconds in widescreen.";
+  if (template.id === "eight-legends-ai") return "Upload 1–3 photos in portrait order: opening, middle, then closing. Unfilled portraits use fictional people. The silent vertical reference runs about 13 seconds.";
   if (template.id === BANDIT_TEMPLATE_ID) return "Upload one photo for each role. The night and blue studio role replaces the dark-haired performer in plaid. The golden grass role replaces the blonde performer in stripes. Both photos are required.";
   if (template.id === "dropped-truck-gta-6-ai") return "Upload one photo of your vehicle to replace the black pickup. Use a well-lit front three-quarter view with the whole vehicle and its wheels visible.";
   if (template.id === "riding-lion-ai") return "Upload one clear photo for the person who walks beside the lion and climbs onto its back. A knees-up or full-body photo gives the ride more detail. The lion stays in its original role.";

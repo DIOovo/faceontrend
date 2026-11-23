@@ -23,6 +23,78 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "eight-legends-ai": {
+    heading: "What Is the Eight Legends AI Portrait Format?",
+    paragraphs: [
+      "Eight Legends AI follows the opening three portraits of the Cinema: Eight Legends format. Each face emerges from a black background, turns slowly into the light and fades out before the next portrait appears. The high-contrast monochrome treatment puts the expression and head turn at the center of each shot. FaceOnTrend uses the supplied vertical excerpt, which runs about 13 seconds. The demo is silent, so you can see how the lighting, movement and transitions carry the sequence on their own.",
+      "Upload one clear photo for the opening portrait, then add up to two more photos for the middle and closing portraits. Each subject gets a separate shot, and the template asks the model to create distinct fictional people for any remaining positions. Use one person or pet per photo. A sharp head-and-shoulders image with an unobstructed face helps the model preserve the features that make each person recognizable when they turn. Preview the full sequence to see how the three portraits read together.",
+    ],
+    aliases: ["Cinema: Eight Legends", "Eight Legends Portrait Edit"],
+    sections: [{
+      heading: "How to Make an Eight Legends AI Video",
+      subsections: [
+        { heading: "Select photos in portrait order", paragraph: "Choose one to three photos in the order you want them to appear. The first photo opens the montage, the second is in the middle, and the third closes it." },
+        { heading: "Choose the resolution and check the quote", paragraph: "Select 480P, 720P or 1080P with Credits for the vertical sequence. A One-Time Pass uses 720P." },
+        { heading: "Preview the portrait turns and download", paragraph: "Watch the faces emerge and fade in order, then save the finished video." },
+      ],
+    }],
+    faqHeading: "Eight Legends AI FAQ",
+    faqs: [
+      { question: "Why does Eight Legends have three portrait positions?", answer: "This excerpt follows the opening three portraits. They appear one after another in separate shots." },
+      { question: "Which portrait does my first photo replace?", answer: "The first photo always opens the sequence. Add a second for the middle and a third for the closing portrait." },
+      { question: "Who appears in an unfilled portrait?", answer: "The template instructs the model to create a different fictional person for each unfilled portrait." },
+      { question: "Does this Eight Legends clip use narration?", answer: "The uploaded reference is silent, and the template requests a silent portrait montage without narration or music." },
+      { question: "How long is the three-portrait montage?", answer: "The 9:16 reference runs about 12.64 seconds and uses the 13-second pricing tier." },
+    ],
+  },
+  "waiting-on-my-fries-ai": {
+    heading: "What Is the Waiting On My Fries AI Trend?",
+    paragraphs: [
+      "The Waiting On My Fries trend turns a delayed order into a taco-shop comedy sketch. The customer asks about their fries from behind the camera. Two workers in blue aprons realize the order was missed. The coworker in the dark shirt goes to the fryer while the worker in white keeps the customer occupied with a slow dance and a perfectly straight face. The camera stays on the customer’s side of the counter, so the pause, the glance toward the fryer and the customer’s reaction all land in the same handheld scene.",
+      "FaceOnTrend’s vertical version gives you the counter dancer’s role from one photo. Add a second photo to cast the coworker, or let the generator create a fictional coworker for you. Choose clear, well-lit photos with one subject in each and the face and upper body visible. The supplied demo runs about 22 seconds and shows the setup, the dance and the return from the fryer. Preview the cast and timing before downloading your own version.",
+    ],
+    aliases: ["Still Waiting On My Fries", "Oh You Hitting That For Real", "Taco Shop Fries Skit"],
+    sections: [{
+      heading: "How to Make a Waiting On My Fries AI Video",
+      subsections: [
+        { heading: "Cast the worker behind the counter", paragraph: "Upload one photo for the white-shirt dancer. Add a second photo if you want to cast the dark-shirt coworker. The customer stays behind the camera." },
+        { heading: "Choose a resolution", paragraph: "Pick 480P, 720P or 1080P with Credits and check the quote before you generate. A One-Time Pass uses 720P." },
+        { heading: "Preview the dance and download", paragraph: "Watch the setup at the counter and the cutaway toward the fryer, then download your vertical video." },
+      ],
+    }],
+    faqHeading: "Waiting On My Fries AI FAQ",
+    faqs: [
+      { question: "Which worker does my first photo replace?", answer: "Photo 1 is the white-shirt worker who talks to the customer and dances behind the counter." },
+      { question: "Do I need a second photo for the coworker?", answer: "The fryer role is optional. With one photo, the template instructs the model to create a fictional coworker. With two, the second photo supplies that role." },
+      { question: "Can I cast someone as the customer?", answer: "The customer stays off camera. The two photo slots are for the workers." },
+      { question: "How long is the taco-shop skit?", answer: "The vertical output follows the reference, which is about 22.4 seconds. It uses the 22-second pricing tier." },
+      { question: "Will the dancer and the customer say the exact lines?", answer: "The reference guides the timing and reactions. Generated speech, words and audio may vary." },
+    ],
+  },
+  "the-box-ai": {
+    heading: "What Is The Box AI Trend?",
+    paragraphs: [
+      "The Box AI draws on the abrupt change of scene in Roddy Ricch’s music video. The performer dances alone in a parking lot at night, barely reacting when a yellow car flips behind them in a staged burst of light. The next shot takes the same performer to a press podium in front of blue curtains. The contrast between the deadpan dancer, the commotion in the background and the formal briefing makes the sequence work as a short parody.",
+      "Use one authorized photo to cast that same lead in both settings. A front-facing shot with the eyes and upper body visible gives the model details to carry from the wide parking-lot shots into the close podium view. The template uses a landscape reference that runs about 19 seconds. Choose a resolution, review the quote and watch the preview all the way through the scene change before downloading. Check the gesture timing and how consistently the result carries the subject’s features between the two scenes.",
+    ],
+    aliases: ["Roddy Ricch The Box AI", "The Box Car Flip Trend", "The Box Parking Lot Dance"],
+    sections: [{
+      heading: "How to Make The Box AI Video",
+      subsections: [
+        { heading: "Upload one photo for both scenes", paragraph: "Choose a clear image of the person, pet or character who will dance in the parking lot and appear at the podium." },
+        { heading: "Choose your widescreen resolution", paragraph: "Pick 480P, 720P or 1080P with Credits and review the displayed cost. A One-Time Pass uses 720P." },
+        { heading: "Generate and watch the podium reveal", paragraph: "Preview the background stunt and the cut to the briefing, then download your video." },
+      ],
+    }],
+    faqHeading: "The Box AI FAQ",
+    faqs: [
+      { question: "Do the parking-lot dancer and podium speaker use the same photo?", answer: "Yes. The single upload defines the lead in both scenes." },
+      { question: "Can my pet do the parking-lot dance?", answer: "Yes. Use one clear pet photo. The template asks the model to keep the animal’s markings and adapt the movements to its anatomy." },
+      { question: "Do I upload a car photo for the flip?", answer: "The car is part of the staged background action. The upload slot is for the performer." },
+      { question: "How long is The Box AI video?", answer: "The widescreen output follows the approximately 18.83-second reference and uses the 19-second pricing tier." },
+      { question: "Does the output include the original song?", answer: "The reference guides performance and timing. The generated audio can vary, and the original recording is not guaranteed." },
+    ],
+  },
   "bandit-juice-wrld-ai": {
     heading: "What Is the Bandit Juice WRLD AI Trend?",
     paragraphs: [

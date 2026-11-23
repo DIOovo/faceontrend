@@ -12,6 +12,25 @@ export function nanoApiPromptForTemplate(
   template: { id: string; wan3Prompt?: string; nanoApiModel?: "seedance-2.5" },
   photoSlots: readonly number[],
 ): string | undefined {
+  if (template.id === "waiting-on-my-fries-ai") {
+    if (!photoSlots.length || photoSlots.length > 2 || photoSlots.some((slot, index) => slot !== index + 1)) {
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }
+    const coworker = photoSlots.length === 2
+      ? "@Image2 is only the coworker in the dark shirt."
+      : "Create a new fictional coworker unrelated to the source cast or the uploaded subject.";
+    return `${template.wan3Prompt?.trim() ?? ""} @Image1 is only the counter dancer in the white shirt. ${coworker}`.trim();
+  }
+  if (template.id === "the-box-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "eight-legends-ai") {
+    const portraits = ["opening", "middle", "closing"];
+    if (!photoSlots.length || photoSlots.length > portraits.length || photoSlots.some((slot, index) => slot !== index + 1)) {
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }
+    const cast = photoSlots.map((_, index) => `@Image${index + 1} supplies only the ${portraits[index]} portrait.`);
+    const empty = portraits.slice(photoSlots.length).map((portrait) => `Use a distinct new fictional person for the ${portrait} portrait.`);
+    return [template.wan3Prompt?.trim(), ...cast, ...empty].join(" ").trim();
+  }
   if (template.id === BANDIT_TEMPLATE_ID) {
     if (photoSlots.length !== BANDIT_PHOTO_ROLES.length || photoSlots.some((slot, index) => slot !== index + 1)) {
       throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
