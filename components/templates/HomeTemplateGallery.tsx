@@ -59,6 +59,14 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
   const centerIndex = Math.max(0, templates.findIndex((item) => item.slug === centerSlug));
   const centered = templates[centerIndex];
 
+  function selectCollection(next: (typeof collections)[number]) {
+    setCollection(next);
+    setFilter("All templates");
+    if (next === "All templates") setQuery("");
+    setPlayingSlug(null);
+    setCenterSlug((next === "Latest" ? latest : next === "Popular picks" ? popular : catalog)[0]?.slug);
+  }
+
   function select(template: TemplateCatalogItem) {
     setMuted(true);
     setCenterSlug(template.slug);
@@ -79,12 +87,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
         <Fragment key={item}>
           <button type="button" aria-pressed={collection === item}
             aria-controls="home-collection-gallery"
-            onClick={() => {
-              setCollection(item);
-              setFilter("All templates");
-              setPlayingSlug(null);
-              setCenterSlug((item === "Latest" ? latest : item === "Popular picks" ? popular : catalog)[0]?.slug);
-            }}>{item}<span>{item === "Latest" ? latest.length : item === "Popular picks" ? popular.length : catalog.length}</span></button>
+            onClick={() => selectCollection(item)}>{item}<span>{item === "Latest" ? latest.length : item === "Popular picks" ? popular.length : catalog.length}</span></button>
           {item === "Latest" && <Link className="film-wall__collection-link" href="/gta">
             GTA AI <ArrowUpRight size={16} aria-hidden="true" />
           </Link>}
@@ -98,8 +101,15 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
         : "Every format. Find the one that feels like you."}</p>
     <div className="gallery-toolbar">
       <div className="gallery-filters" role="group" aria-label="Filter templates">
-        {filters.map((item) => <button key={item} type="button" aria-pressed={filter === item}
-          onClick={() => { setFilter(item); setPlayingSlug(null); }}>{item}</button>)}
+        {filters.map((item) => <button key={item} type="button"
+          aria-pressed={filter === item && (item !== "All templates" || collection === "All templates")}
+          onClick={() => {
+            if (item === "All templates") selectCollection(item);
+            else {
+              setFilter(item);
+              setPlayingSlug(null);
+            }
+          }}>{item}</button>)}
       </div>
       <label className="zine-search">
         <Search size={16} aria-hidden="true" />
@@ -165,9 +175,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
     </div>
     </> : <div className="film-wall__empty" id="home-collection-gallery" role="status">
       <p>{collectionItems.length ? "No templates match your search and filters." : collection === "Latest" ? "No new templates this week." : "No templates in this collection yet."}</p>
-      <button type="button" className="film-wall__create" onClick={() => {
-        setCollection("All templates"); setFilter("All templates"); setQuery(""); setPlayingSlug(null); setCenterSlug(catalog[0]?.slug);
-      }}>Explore all templates <ArrowUpRight size={18} /></button>
+      <button type="button" className="film-wall__create" onClick={() => selectCollection("All templates")}>Explore all templates <ArrowUpRight size={18} /></button>
     </div>}
     <p className="gallery-browse-all"><Link href="/templates">Browse all templates <ArrowUpRight size={13} /></Link></p>
   </div>;
