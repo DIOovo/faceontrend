@@ -51,7 +51,7 @@ export async function uploadAndStartOneTimeGeneration(order: OneTimeOrder, form:
     photoSlots.length !== files.length ||
     photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > template.maxPhotos) ||
     new Set(photoSlots).size !== photoSlots.length ||
-    (template.id !== "babydoll-dance-ai" && template.id !== "jingle-bell-brazil-dance-ai" && template.id !== "wassup-in-a-minute-ai-v5" && template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && template.id !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
+    (template.id !== "babydoll-dance-ai" && template.id !== "ice-ice-baby-dance-ai" && template.id !== "jingle-bell-brazil-dance-ai" && template.id !== "wassup-in-a-minute-ai-v5" && template.id !== "jisoo-addicted-dance-ai" && template.id !== "tiny-desk-ai" && template.id !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
     (template.id === "husband-emporium-ai" && photoSlots.some((slot,i) => i > 0 && slot <= photoSlots[i-1])) ||
     (template.id === "tiny-desk-ai" && (photoSlots[0] !== 1 || photoSlots.some((slot, i) => i > 0 && slot <= photoSlots[i - 1])))
   ) {

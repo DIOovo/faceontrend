@@ -23,6 +23,29 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "ice-ice-baby-dance-ai": {
+    heading: "What Is the Ice Ice Baby Dance AI Trend?",
+    paragraphs: [
+      "The Ice Ice Baby dance gets its energy from two performers moving as a pair. They trade weight from foot to foot, match each other's arm movements and keep time together on a wet outdoor court. FaceOnTrend gives you the two positions in that routine, so you can cast a friend on each side or take one side yourself. The wide shot leaves room to see the timing in their feet as well as their upper bodies, which is what makes the synchronized moves work.",
+      "Pick a clear photo with one subject in each position you want to fill. A well-lit, full-body photo helps establish the outfit and proportions for the wide dance shots. With one upload, the other side is cast as a new fictional dancer. The reference guides the steps, framing and rhythm. Use the left and right labels from the viewer’s perspective. The finished clip is short enough to watch the entire routine before deciding whether to download it.",
+    ],
+    aliases: ["Ice Baby Dance", "Ice Ice Baby AI Dance", "Ice Ice Baby Duo Dance"],
+    sections: [{
+      heading: "How to Make an Ice Ice Baby Dance Video",
+      subsections: [
+        { heading: "Cast the duo", paragraph: "Add one photo to the left or right position, or upload two photos to choose both dancers." },
+        { heading: "Review the settings", paragraph: "Check the 12-second, 720P output and the price displayed before starting." },
+        { heading: "Watch and download", paragraph: "Preview the full routine with sound and download the finished MP4." },
+      ],
+    }],
+    faqs: [
+      { question: "Do I need two photos?", answer: "One photo is enough. Either position can be left empty, and the generator is instructed to cast a new fictional dancer there." },
+      { question: "Which side does my photo go on?", answer: "Left and right are from the viewer's perspective. The slot you choose determines your dancer's position." },
+      { question: "What makes a good upload?", answer: "Use an authorized, well-lit photo showing one subject clearly. A photo with the face and outfit visible works well for this routine." },
+      { question: "Will the original dancers appear?", answer: "The reference guides the routine. The generator is instructed to replace both reference identities in every shot, including when you upload only one photo." },
+      { question: "How long is the result?", answer: "The template generates a 12-second clip at 720P. The default framing is vertical 9:16." },
+    ],
+  },
   "eight-legends-ai": {
     heading: "What Is the Eight Legends AI Portrait Format?",
     paragraphs: [

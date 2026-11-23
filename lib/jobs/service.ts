@@ -109,7 +109,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     photoSlots.length !== photos.length ||
     photoSlots.some((slot) => !Number.isInteger(slot) || slot < 1 || slot > maxPhotos) ||
     new Set(photoSlots).size !== photoSlots.length ||
-    (templateId !== "babydoll-dance-ai" && templateId !== "jingle-bell-brazil-dance-ai" && templateId !== "wassup-in-a-minute-ai-v5" && templateId !== "jisoo-addicted-dance-ai" && templateId !== "tiny-desk-ai" && templateId !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
+    (templateId !== "babydoll-dance-ai" && templateId !== "ice-ice-baby-dance-ai" && templateId !== "jingle-bell-brazil-dance-ai" && templateId !== "wassup-in-a-minute-ai-v5" && templateId !== "jisoo-addicted-dance-ai" && templateId !== "tiny-desk-ai" && templateId !== "husband-emporium-ai" && photoSlots.some((slot, index) => slot !== index + 1)) ||
     (templateId === "husband-emporium-ai" && photoSlots.some((slot,i) => i > 0 && slot <= photoSlots[i-1])) ||
     (templateId === "tiny-desk-ai" && (photoSlots[0] !== 1 || photoSlots.some((slot, i) => i > 0 && slot <= photoSlots[i - 1])))
   ) {

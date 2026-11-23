@@ -68,6 +68,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const [dancerFiles, setDancerFiles] = useState<[File | null, File | null]>([null, null]);
   const [speedTransport, setSpeedTransport] = useState<SpeedTransport>("photo");
   const [fishCaption, setFishCaption] = useFishCaption(status.templateId === "fish-cutting-meme-ai");
+  const iceIceBaby = status.templateId === "ice-ice-baby-dance-ai";
   const petTaxi = status.templateId === "pet-taxi-ai";
   const fries = status.templateId === "waiting-on-my-fries-ai";
   const missingCounterDancer = fries && !dancerFiles[0];
@@ -86,7 +87,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const hombro = status.templateId === "dame-hombro-ai";
   const noScrubs = status.templateId === "no-scrubs-ai";
   const chipmunks = status.templateId === "chipmunks-dance-ai";
-  const usesTwoPhotoSlots = fries || bandit || roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama || petTaxi;
+  const usesTwoPhotoSlots = iceIceBaby || fries || bandit || roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama || petTaxi;
   const selectedFiles = wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro
     ? roleFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : usesTwoPhotoSlots
@@ -239,7 +240,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     {(wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       authorization.reset(); draftDirty.current = true; setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
     }} /> : usesTwoPhotoSlots ? <div className="grid gap-4 sm:grid-cols-2">
-      {(bandit ? BANDIT_PHOTO_ROLES.map(({ label }) => label + " (required)") : fries ? ["Counter dancer (required)", "Coworker at the fryer (optional)"] : petTaxi ? ["Image 1 · Passenger (required)", "Image 2 · Taxi (required)"] : roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
+      {(bandit ? BANDIT_PHOTO_ROLES.map(({ label }) => label + " (required)") : fries ? ["Counter dancer (required)", "Coworker at the fryer (optional)"] : petTaxi ? ["Image 1 · Passenger (required)", "Image 2 · Taxi (required)"] : iceIceBaby ? ["Left dancer (optional)", "Right dancer (optional)"] : roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
         <span className="upload-role-label">
           {roleAwareEndOfWatch && <Image src={`/posters/end-of-watch-role-${index + 1}.webp`} alt={`${label} reference role`} width={40} height={40} className="upload-role-avatar" />}
           <span>{label}{roleAwareEndOfWatch && <span className="upload-role-description">{index === 0 ? "Bald character" : "Other character"}</span>}</span>
@@ -253,6 +254,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
         : <>Choose {status.minPhotos ?? 1}{(status.minPhotos ?? 1) === (status.maxPhotos ?? 1) ? "" : `–${status.maxPhotos ?? 1}`} photos in subject order</>}
       <input type="file" accept="image/jpeg,image/png,image/webp" multiple={(status.maxPhotos ?? 1) > 1} disabled={busy} onChange={(event) => { authorization.reset(); draftDirty.current = true; setFiles(Array.from(event.target.files ?? [])); setMessage(""); }} className="mt-2 block w-full text-sm"/>
     </label>}
+    {iceIceBaby && <p className="text-xs text-zinc-400">Add at least one photo. A fictional dancer fills any empty position.</p>}
     {roleAwareJisoo && <p className="text-xs text-zinc-400">Upload either dancer or both. At least one photo is required; an empty dancer role is left unchanged.</p>}
     <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
     {status.templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}

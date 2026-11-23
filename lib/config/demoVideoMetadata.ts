@@ -7,6 +7,7 @@ const DEMO_DURATION_SECONDS: Readonly<Record<string, number>> = {
   "/api/show/waitingonmyfriesshow.mp4": 22.4,
   "/api/show/theboxshow.mp4": 18.833,
   "/api/show/EightLegendsshow.mp4": 12.64,
+  "/api/show/iceicebabyshow.mp4": 12.1,
   "/api/show/DroppedTruckGTA6show.mp4": 10.1,
   "/api/show/RidingLionshow.mp4": 4.96,
   "/api/show/OhMyCarneAsadashow1.mp4": 13.267,

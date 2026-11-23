@@ -3,6 +3,7 @@ const posterDimensions: Record<string, { width: number; height: number }> = {
   "/posters/waiting-on-my-fries-ai.webp": { width: 576, height: 1024 },
   "/posters/the-box-ai.webp": { width: 1004, height: 576 },
   "/posters/eight-legends-ai.webp": { width: 576, height: 1024 },
+  "/posters/ice-ice-baby-dance-ai.webp": { width: 576, height: 1024 },
   "/posters/bandit-juice-wrld-ai.webp": { width: 576, height: 1024 },
   "/posters/dropped-truck-gta-6-ai.webp": { width: 960, height: 506 },
   "/posters/riding-lion-ai.webp": { width: 576, height: 1024 },

@@ -25,7 +25,7 @@ test("related links are contiguous within their collection", () => {
 test("recommendations stay near the first, middle and last item without wrapping", () => {
   assert.deepEqual(getRelatedTemplates("damon-salvatore-ai").map(item => item.slug), ["bad-times-ai", "end-of-watch-ai", "flamingo-float-ai", "2027-new-year-ai-trend", "i-love-the-smiths-ai"]);
   assert.deepEqual(getRelatedTemplates("toc-toc-dance-ai").map(item => item.slug), ["wassup-in-a-minute-ai", "burning-bridges-ai", "dame-hombro-ai", "hop-hop-hop-ai", "58th-floor-ai"]);
-  assert.deepEqual(getRelatedTemplates("bandit-juice-wrld-ai").map(item => item.slug), ["skibidi-babidi-boo-freestyle-ai", "jingle-bell-brazil-dance-ai", "dancing-with-santa-ai", "babydoll-dance-ai", "bigxthaplug-give-it-all-ai"]);
+  assert.deepEqual(getRelatedTemplates("ice-ice-baby-dance-ai").map(item => item.slug), ["bandit-juice-wrld-ai", "skibidi-babidi-boo-freestyle-ai", "jingle-bell-brazil-dance-ai", "dancing-with-santa-ai", "babydoll-dance-ai"]);
 });
 
 test("existing sibling mentions become canonical links without altering paragraph text", () => {

@@ -15,9 +15,9 @@ import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductio
 import { nanoApiPromptForTemplate } from "../lib/providers/nanoapiRequest.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 74);
+  assert.equal(generationTemplates.length, 75);
   assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
-  assert.equal(templateCatalog.length, 73);
+  assert.equal(templateCatalog.length, 74);
   for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -51,6 +51,7 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
+    ["ice-ice-baby-dance-ai", "Ice Ice Baby Dance AI Video Generator | FaceOnTrend"],
     ["eight-legends-ai", "Eight Legends AI Video Generator | FaceOnTrend"],
     ["waiting-on-my-fries-ai", "Waiting On My Fries AI Video Generator | FaceOnTrend"],
     ["the-box-ai", "The Box AI Video Generator | FaceOnTrend"],
@@ -126,7 +127,7 @@ test("all public template pages expose distinct SEO copy", () => {
     ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
     ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
   ]);
-  assert.equal(templateCatalog.length, 73);
+  assert.equal(templateCatalog.length, 74);
   assert.equal(new Set(templateCatalog.map(template => template.seoTitle)).size, templateCatalog.length);
   for (const template of templateCatalog) {
     assert.ok(template.seoTitle.length <= 60, `${template.slug} exceeds the 60-character title limit`);
@@ -179,7 +180,7 @@ test("each template has unique editorial copy and its FAQ set", () => {
       assert.equal(content.faqs.length, 5, template.slug);
     } else if (deepDiveSlugs.has(template.slug)) {
       assert.equal(content.faqs.length, 8, `${template.slug} must keep 8 FAQs`);
-    } else if (["oh-my-carne-asada-ai", "riding-lion-ai", "dropped-truck-gta-6-ai", "bandit-juice-wrld-ai", "waiting-on-my-fries-ai", "the-box-ai", "eight-legends-ai"].includes(template.slug)) {
+    } else if (["oh-my-carne-asada-ai", "riding-lion-ai", "dropped-truck-gta-6-ai", "bandit-juice-wrld-ai", "waiting-on-my-fries-ai", "the-box-ai", "eight-legends-ai", "ice-ice-baby-dance-ai"].includes(template.slug)) {
       assert.equal(content.faqs.length, 5, `${template.slug} must keep 5 FAQs`);
     } else if (expandedFaqSlugs.has(template.slug)) {
       assert.ok(

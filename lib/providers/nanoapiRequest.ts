@@ -39,6 +39,20 @@ export function nanoApiPromptForTemplate(
     return [template.wan3Prompt?.trim(), ...cast].join(" ");
   }
   if (template.id === "oh-my-carne-asada-ai" || template.id === "riding-lion-ai") return template.wan3Prompt?.trim() || undefined;
+  if (template.id === "ice-ice-baby-dance-ai") {
+    const roles = ["viewer-left dancer", "viewer-right dancer"];
+    if (!photoSlots.length || photoSlots.length > 2 || new Set(photoSlots).size !== photoSlots.length ||
+      photoSlots.some(slot => slot !== 1 && slot !== 2)) {
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }
+    const casting = roles.map((role, index) => {
+      const imageIndex = photoSlots.indexOf(index + 1);
+      return imageIndex >= 0
+        ? `@Image${imageIndex + 1} is the sole identity source for the ${role}.`
+        : `Cast a distinct fictional adult as the ${role}, with a newly designed face, hair and outfit.`;
+    });
+    return [template.wan3Prompt?.trim(), ...casting].filter(Boolean).join("\n");
+  }
   if (template.id === "pet-taxi-ai") {
     const prompt = template.wan3Prompt?.trim();
     if (!prompt) return undefined;
