@@ -105,6 +105,7 @@ const RESOLUTION_CREDIT_TIERS: Record<
   "gta-5-goodbye-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },
   "james-bond-reveal-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "ice-ice-baby-dance-ai": { durationSeconds: [12], creditsByResolution: { "720P": 200 } },
+  "365-elevator-ai": { durationSeconds: [14], creditsByResolution: { "480P": 93, "720P": 233, "1080P": 653 } },
   "riding-lion-ai": { durationSeconds: [5], creditsByResolution: { "480P": 33, "720P": 83, "1080P": 233 } },
   "dropped-truck-gta-6-ai": { durationSeconds: [10], creditsByResolution: { "480P": 67, "720P": 167, "1080P": 467 } },
   "bandit-juice-wrld-ai": { durationSeconds: [15], creditsByResolution: { "480P": 100, "720P": 250, "1080P": 700 } },

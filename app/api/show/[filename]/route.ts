@@ -8,6 +8,7 @@ const ALLOWED_SHOW_FILES = new Set([
   "theboxshow.mp4",
   "EightLegendsshow.mp4",
   "iceicebabyshow.mp4",
+  "365Elevatorshow.mp4",
   "DroppedTruckGTA6show.mp4",
   "RidingLionshow.mp4",
   "OhMyCarneAsadashow1.mp4",

@@ -12,6 +12,12 @@ export function nanoApiPromptForTemplate(
   template: { id: string; wan3Prompt?: string; nanoApiModel?: "seedance-2.5" },
   photoSlots: readonly number[],
 ): string | undefined {
+  if (template.id === "365-elevator-ai") {
+    if (photoSlots.length !== 2 || photoSlots[0] !== 1 || photoSlots[1] !== 2) {
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }
+    return `${template.wan3Prompt?.trim() ?? ""} @Image1 is the sole identity source for the person already waiting on the viewer's right. @Image2 is the sole identity source for the person who enters and stands on the viewer's left. Neither reference performer may appear at any time, including in reflections, the entrance, turns or the final shot.`.trim();
+  }
   if (template.id === "waiting-on-my-fries-ai") {
     if (!photoSlots.length || photoSlots.length > 2 || photoSlots.some((slot, index) => slot !== index + 1)) {
       throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");

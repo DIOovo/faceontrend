@@ -37,6 +37,7 @@ import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 import { BANDIT_PHOTO_ROLES, BANDIT_TEMPLATE_ID } from "@/lib/config/banditPhotoRoles";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "365-elevator-ai": { first: "Person already waiting (required)", second: "Person walking in (required)" },
   "ice-ice-baby-dance-ai": { first: "Left dancer (optional)", second: "Right dancer" },
   [BANDIT_TEMPLATE_ID]: { first: `${BANDIT_PHOTO_ROLES[0].label} (required)`, second: `${BANDIT_PHOTO_ROLES[1].label} (required)` },
   "waiting-on-my-fries-ai": { first: "Counter dancer (required)", second: "Coworker at the fryer" },
@@ -101,6 +102,7 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === "365-elevator-ai") return "Upload two photos, one per person. The first casts the person already waiting on the right. The second casts the person who walks in and stands on the left. Both photos are required.";
   if (template.id === "ice-ice-baby-dance-ai") return "Upload a photo for the left dancer, the right dancer, or both. A new fictional dancer fills an empty position. Use a clear photo with one subject per slot.";
   if (template.id === "waiting-on-my-fries-ai") return "Upload one photo of the counter dancer in the white shirt. Add a second photo to cast the coworker in the dark shirt, or leave that slot empty for a fictional coworker. The reference runs about 22 seconds in 9:16.";
   if (template.id === "the-box-ai") return "Upload one photo for the same lead in the parking-lot dance and at the press podium. The reference runs about 19 seconds in widescreen.";
@@ -199,9 +201,7 @@ export default async function TemplatePage({
   ) as ResolutionId;
   const minPhotos = generationTemplate?.minPhotos ?? registeredTemplate.minPhotos ?? 1;
   const maxPhotos = generationTemplate?.maxPhotos ?? registeredTemplate.maxPhotos ?? 1;
-  const aspectRatio = generationTemplate
-    ? (generationTemplate.height >= generationTemplate.width ? "9:16" : "16:9")
-    : registeredTemplate.aspectRatios[0];
+  const aspectRatio = registeredTemplate.aspectRatios[0];
   const modelLabel = generationTemplate?.providerOverride === "nanoapi" || registeredTemplate.provider === "nanoapi"
     ? (registeredTemplate.nanoApiModel === "seedance-2.5" ? "Seedance 2.5" : NANOAPI_MODEL_LABEL)
     : registeredTemplate.model.replace("wan3.0-video", "Wan 3.0 Video");
@@ -215,7 +215,7 @@ export default async function TemplatePage({
   const demoDurationSeconds = getDemoDurationSeconds(previewVideo);
   const uploadGuidance = templateUploadGuidance(registeredTemplate);
   const oneTime = oneTimeProduct();
-  const heroFrame = (registeredTemplate.referenceVersions?.length || ["dog-grooming-time-ai", "epic-dunk-ai", "burning-bridges-ai", "shoulder-carry-ai"].includes(registeredTemplate.id) || aspectRatio === "16:9") ? "landscape" : "portrait";
+  const heroFrame = (registeredTemplate.referenceVersions?.length || ["dog-grooming-time-ai", "epic-dunk-ai", "burning-bridges-ai", "shoulder-carry-ai"].includes(registeredTemplate.id) || aspectRatio === "16:9" || aspectRatio === "4:3") ? "landscape" : "portrait";
   const examplePoster = template.posterUrl ? getPosterDimensions(template.posterUrl) : undefined;
   const exampleFrame = examplePoster ? (examplePoster.height > examplePoster.width ? "portrait" : "landscape") : heroFrame;
 

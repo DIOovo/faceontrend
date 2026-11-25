@@ -23,6 +23,30 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "365-elevator-ai": {
+    heading: "What Is the 365 Elevator AI Trend?",
+    paragraphs: [
+      "The 365 Elevator trend is a deadpan two-person edit associated with Sampagne’s track 365. A fixed camera looks into a steel elevator with bright ceiling lights. One person is already standing on the right when the other steps in, turns, and takes the space on the left. They have just enough time for a sidelong glance, a quick phone check or a small adjustment before the camera gets their attention. The joke comes from casting an unexpected pair and giving them very little to say or do.",
+      "On FaceOnTrend, your first photo casts the person who is already waiting and your second photo casts the arriving guest. Both photos are required, one for each person. The model uses those two photos for the faces and follows the reference for the staging. The camera sees both people from the front once the guest turns around, so clear chest-up photos with unobstructed faces work well. The template defaults to the 4:3 framing of the uploaded clip and runs for 14 seconds.",
+    ],
+    aliases: ["365 Elevator Scene", "365 Sampagne Elevator", "Sampagne 365 Elevator Edit"],
+    sections: [{
+      heading: "How to Make a 365 Elevator AI Video",
+      subsections: [
+        { heading: "Cast both elevator roles", paragraph: "Add one authorized photo for the person waiting on the viewer’s right and a separate photo for the guest who walks in and takes the left side." },
+        { heading: "Review the frame and credit quote", paragraph: "The 14-second edit defaults to 4:3. Choose 480P, 720P or 1080P with Credits and check the displayed quote. A One-Time Pass uses 720P." },
+        { heading: "Generate and watch the entrance", paragraph: "Preview the turn, the shared glance and the ending before downloading the video." },
+      ],
+    }],
+    faqHeading: "365 Elevator AI FAQ",
+    faqs: [
+      { question: "Which role does the first photo play?", answer: "The first photo casts the person who is already waiting on the right as you see the screen." },
+      { question: "Why are both elevator photos required?", answer: "Each slot supplies one of the two roles. The model is instructed to use the two uploaded identities throughout and exclude both reference performers." },
+      { question: "Can a friend be the person already waiting?", answer: "Yes. Add your friend’s authorized photo first and yours second if you want to enter the elevator." },
+      { question: "How long is the 365 Elevator edit?", answer: "FaceOnTrend generates a 14-second video with a 4:3 default frame." },
+      { question: "Will my video use the exact song from the reference?", answer: "The template enables sound and uses the reference for rhythm and timing. The generated audio can vary." },
+    ],
+  },
   "ice-ice-baby-dance-ai": {
     heading: "What Is the Ice Ice Baby Dance AI Trend?",
     paragraphs: [
