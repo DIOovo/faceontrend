@@ -91,7 +91,7 @@ export default function AllTemplatesPage() {
             <div className="templates-index__grid">
               {group.templates.map((template) => (
                 <article key={template.slug} className="index-card">
-                  <TemplateListPreview title={template.title} poster={template.posterUrl} posterSize={template.posterSize} posterAlt={template.posterAlt} src={template.preview} />
+                  {(template.posterUrl || template.preview) && <TemplateListPreview title={template.title} poster={template.posterUrl} posterSize={template.posterSize} posterAlt={template.posterAlt} src={template.preview} />}
                   <Link href={`/templates/${template.slug}`} className="index-card__link">
                   <div className="index-card__body">
                     <span className="index-card__category">{template.category}</span>

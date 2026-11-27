@@ -73,8 +73,9 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const fries = status.templateId === "waiting-on-my-fries-ai";
   const missingCounterDancer = fries && !dancerFiles[0];
   const elevator = status.templateId === "365-elevator-ai";
+  const heavenHug = status.templateId === "heaven-hug-ai";
   const bandit = status.templateId === BANDIT_TEMPLATE_ID;
-  const missingRequiredRolePhoto = (bandit || elevator) && dancerFiles.some((file) => !file);
+  const missingRequiredRolePhoto = (bandit || elevator || heavenHug) && dancerFiles.some((file) => !file);
   const roleAwareJisoo = status.templateId === "jisoo-addicted-dance-ai";
   const roleAwareEndOfWatch = status.templateId === "end-of-watch-ai";
   const roleAwarePajama = status.templateId === "christmas-pajama-dance-ai" || status.templateId === "hey-boo-come-slide-with-me-ai";
@@ -88,7 +89,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const hombro = status.templateId === "dame-hombro-ai";
   const noScrubs = status.templateId === "no-scrubs-ai";
   const chipmunks = status.templateId === "chipmunks-dance-ai";
-  const usesTwoPhotoSlots = iceIceBaby || fries || elevator || bandit || roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama || petTaxi;
+  const usesTwoPhotoSlots = iceIceBaby || fries || elevator || heavenHug || bandit || roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama || petTaxi;
   const selectedFiles = wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro
     ? roleFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : usesTwoPhotoSlots
@@ -195,7 +196,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
 
   async function submitPhotos() {
     if (busy || !authorization.accepted) return;
-    if (missingRequiredRolePhoto) return setMessage(elevator ? "Upload both elevator role photos." : "Upload both Bandit role photos.");
+    if (missingRequiredRolePhoto) return setMessage(heavenHug ? "Upload both reunion photos." : elevator ? "Upload both elevator role photos." : "Upload both Bandit role photos.");
     if (missingCounterDancer) return setMessage("Upload the counter dancer photo first.");
     if (petTaxi && dancerFiles.some((file) => !file)) return setMessage("Upload both required photos: Passenger first, then Taxi.");
     if (tinyDesk && !roleFiles[0]) return setMessage("Please upload the Lead photo. Band seats are optional.");
@@ -241,13 +242,13 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     {(wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       authorization.reset(); draftDirty.current = true; setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
     }} /> : usesTwoPhotoSlots ? <div className="grid gap-4 sm:grid-cols-2">
-      {(bandit ? BANDIT_PHOTO_ROLES.map(({ label }) => label + " (required)") : fries ? ["Counter dancer (required)", "Coworker at the fryer (optional)"] : elevator ? ["Person already waiting (required)", "Person walking in (required)"] : petTaxi ? ["Image 1 · Passenger (required)", "Image 2 · Taxi (required)"] : iceIceBaby ? ["Left dancer (optional)", "Right dancer (optional)"] : roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
+      {(bandit ? BANDIT_PHOTO_ROLES.map(({ label }) => label + " (required)") : fries ? ["Counter dancer (required)", "Coworker at the fryer (optional)"] : elevator ? ["Person already waiting (required)", "Person walking in (required)"] : heavenHug ? ["First reunion subject (required)", "Second reunion subject (required)"] : petTaxi ? ["Image 1 · Passenger (required)", "Image 2 · Taxi (required)"] : iceIceBaby ? ["Left dancer (optional)", "Right dancer (optional)"] : roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
         <span className="upload-role-label">
           {roleAwareEndOfWatch && <Image src={`/posters/end-of-watch-role-${index + 1}.webp`} alt={`${label} reference role`} width={40} height={40} className="upload-role-avatar" />}
           <span>{label}{roleAwareEndOfWatch && <span className="upload-role-description">{index === 0 ? "Bald character" : "Other character"}</span>}</span>
         </span>
         {petTaxi && dancerFiles[index] && <span className="mt-2 block break-all text-xs text-zinc-400">Selected: {dancerFiles[index]?.name}</span>}
-        <input type="file" accept="image/jpeg,image/png,image/webp" required={petTaxi || bandit || elevator || (fries && index === 0)} disabled={busy} onChange={(event) => { authorization.reset(); draftDirty.current = true; const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
+        <input type="file" accept="image/jpeg,image/png,image/webp" required={petTaxi || bandit || elevator || heavenHug || (fries && index === 0)} disabled={busy} onChange={(event) => { authorization.reset(); draftDirty.current = true; const next=event.target.files?.[0]??null; setDancerFiles((current)=>current.map((file, fileIndex)=>fileIndex===index?next:file) as [File|null,File|null]); setMessage(""); }} className="mt-2 block w-full text-xs"/>
       </label>)}
     </div> : <label className="block text-sm text-zinc-300">
       {status.templateId === "dropped-truck-gta-6-ai"

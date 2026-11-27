@@ -145,6 +145,7 @@
 .home-shell.home-zine .film-wall__card[data-distant="true"] { opacity: 1; }
 .home-shell.home-zine .film-wall__media { border-radius: 0; height: calc(100% - 18px); background: var(--foreground); }
 .home-shell.home-zine .film-wall__media img, .home-shell.home-zine .film-wall__media video { object-fit: contain; filter: none; }
+.home-shell.home-zine .film-wall__text-cover { display: grid; place-items: center; height: 100%; padding: 10%; color: var(--paper-card); font-size: clamp(14px, 4vw, 40px); font-weight: 900; line-height: 1; text-wrap: balance; }
 .home-shell.home-zine .film-wall__caption { visibility: visible; padding: 2px 1px 0; font: 700 10px/1.4 var(--zine-mono); color: var(--foreground); }
 .home-shell.home-zine .film-wall__play svg { padding: 10px; border: 2px solid var(--background); border-radius: 0; background: var(--foreground); backdrop-filter: none; }
 .home-shell.home-zine .film-wall__details { max-width: none; padding: 17px 0; border-bottom: 1px solid var(--foreground); }

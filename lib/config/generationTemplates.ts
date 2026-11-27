@@ -3480,4 +3480,83 @@ Track the same person continuously from the opening wave through the mount, the 
   minPhotos: 2,
   maxPhotos: 2,
 },
+{
+  id: "heaven-hug-ai",
+  display: {
+    order: 77,
+    publishedAt: "2026-11-27T10:27:56+08:00",
+    updatedAt: "2026-11-27T10:27:56+08:00",
+    title: "Heaven Hug AI",
+    pageTitle: "Heaven Hug AI Video Generator",
+    seoTitle: "Heaven Hug AI Video Generator | FaceOnTrend",
+    seoDescription: "Create a Heaven Hug AI video from two photos. Bring two people, pets or characters together for a tearful reunion on a stairway above the clouds.",
+    heroDescription: "Bring two subjects together on a stairway above the clouds. They walk toward each other and share a quiet, tearful embrace in warm light.",
+    shortTitle: "Heaven Hug",
+    category: "Cinematic reunion",
+    description: "Two photos become a tender reunion on a staircase above the clouds.",
+    collection: "Cinematic",
+    tone: "amber",
+  },
+  title: { en: "Heaven Hug AI", es: "Heaven Hug AI", de: "Heaven Hug AI", it: "Heaven Hug AI" },
+  model: "wan3.0-video",
+  provider: "nanoapi",
+  nanoApiModel: "seedance-2.5",
+  prompt: `Create a gentle 10-second photorealistic reunion in one continuous shot. @Image1 is the first subject and @Image2 is the second subject. Show exactly those two distinct subjects throughout. Keep each identity recognizable, including the face, age, proportions, fur, markings, clothing or character design. Keep the two identities separate and consistent from the first frame to the last.
+
+0–3s: A wide pale stone staircase rises through soft clouds into warm golden light. The two subjects begin apart on the same broad staircase, one above and one below the central landing. Each looks toward the other and walks toward the landing at a natural pace. Both approach under their own movement.
+3–6s: They meet at the landing, pause close together and make eye contact. Human subjects show quiet emotion, with tears welling and a visible tear running down a cheek. Use a gentle three-quarter view to keep their faces and eye contact readable.
+6–10s: They close the final space and settle into a sincere, gentle embrace. Hold that moment through the last frame. For a human and a pet, the human kneels and gently holds the pet as it leans or nuzzles in. For two pets, show them walk up to each other and press close, touching heads or nuzzling. Animals retain their natural species and anatomy, stand and move naturally, and show emotion through posture and eye contact.
+
+Soft clouds and warm backlight, subtle camera push-in, continuous movement and stable framing. Keep both subjects visible through the approach and the embrace. Quiet ambient air and a restrained instrumental score without lyrics or voices. No extra subjects, wings, halos, text, logos or watermarks.`,
+  durationSeconds: [10],
+  resolutions: ["480P", "720P", "1080P"],
+  aspectRatios: ["9:16"],
+  audio: true,
+  promptExtend: false,
+  referenceByDuration: {},
+  trustedReferenceUrlPrefixes: [],
+  generationMode: "reference-images",
+  minPhotos: 2,
+  maxPhotos: 2,
+},
+{
+  id: "kung-fu-turkey-ai",
+  display: {
+    order: 78,
+    publishedAt: "2026-11-27T10:27:57+08:00",
+    updatedAt: "2026-11-27T10:27:57+08:00",
+    title: "Kung Fu Turkey AI",
+    pageTitle: "Kung Fu Turkey AI Video Generator",
+    seoTitle: "Kung Fu Turkey AI Video Generator | FaceOnTrend",
+    seoDescription: "Make a Kung Fu Turkey AI video from one photo. Carve the roast, then trade playful moves with the turkey in a 10-second Thanksgiving comedy.",
+    heroDescription: "You start carving the roast. It springs off the platter and challenges you to a kung fu showdown where both sides get a turn.",
+    shortTitle: "Kung Fu Turkey",
+    category: "Thanksgiving comedy",
+    description: "A roast turkey comes to life and trades moves with the subject from your photo.",
+    collection: "Comedy",
+    tone: "amber",
+  },
+  title: { en: "Kung Fu Turkey AI", es: "Kung Fu Turkey AI", de: "Kung Fu Turkey AI", it: "Kung Fu Turkey AI" },
+  model: "wan3.0-video",
+  provider: "nanoapi",
+  nanoApiModel: "seedance-2.5",
+  prompt: `Create a 10-second Thanksgiving kitchen comedy in one continuous, medium-wide shot from across the table. @Image1 is the sole featured diner. Keep the identity, outfit, proportions, and any fur or distinctive markings consistent. The only other character is one small, magically animated cooked roast turkey. It looks like the same fully roasted dinner turkey from start to finish.
+
+0–2.5s: The diner leans over a golden-brown roast turkey on a serving platter in a warm dining room and begins to carve a small slice. As the turkey twitches, the diner sets the utensil safely on a side plate before reacting.
+2.5–4s: The roast suddenly springs off the platter, lands on the table on its drumsticks, and squares up to the diner with an exaggerated kung fu pose. The diner startles, backs up a step, and playfully mirrors the pose.
+4–8.5s: Show a visible back-and-forth exchange in the same frame. The turkey lunges with an exaggerated wing swipe, the diner blocks and answers with a playful feint, and the turkey ducks and responds with a light, comic tap that makes the diner recoil in surprise. Each reacts to the other. Keep their eye lines and positions clear and the moves theatrical, brief and harmless. Keep all utensils on the table away from the action.
+8.5–10s: The turkey hops back onto the platter and holds a victorious pose. The same diner lowers their hands and gives it a stunned look across the table.
+
+If @Image1 is a pet, have it nudge the carving fork while it rests on the plate in the opening and use natural hops, ducks, paw feints and playful dodges in the exchange. Preserve its own animal anatomy and avoid forcing it to stand like a human. Stylized characters retain their original design and move according to their anatomy. Add light comic sound cues, rattling dishes and soft whooshes. No injuries, blood, extra people or animals, captions, logos or watermarks.`,
+  durationSeconds: [10],
+  resolutions: ["480P", "720P", "1080P"],
+  aspectRatios: ["9:16"],
+  audio: true,
+  promptExtend: false,
+  referenceByDuration: {},
+  trustedReferenceUrlPrefixes: [],
+  generationMode: "image-scene",
+  minPhotos: 1,
+  maxPhotos: 1,
+},
 ];

@@ -23,6 +23,54 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "heaven-hug-ai": {
+    heading: "What Is the Heaven Hug AI Trend?",
+    paragraphs: [
+      "The Heaven Hug trend imagines a reunion above the clouds. Two subjects spot each other on a wide stairway, walk toward the same landing, and pause before holding each other. Warm light and a single continuous shot keep the attention on the moment they recognize each other. The format can be used as a remembrance of someone you miss or as a fictional reunion between two subjects you choose. FaceOnTrend builds the scene from the photos you upload and the template’s own scene prompt.",
+      "Use one clear subject per photo. Both positions can be people, pets, or characters. If an animal is involved, the embrace adapts to its natural movements, such as leaning into someone’s arms or nuzzling the other pet. A well-lit portrait or a clear older photo works if the face is easy to see, while a fuller pet photo can help show markings and body shape. The clip runs for ten seconds, giving the approach and the embrace time to read on screen.",
+    ],
+    aliases: ["Heaven Reunion", "Stairway to Heaven Hug", "Abrazo en el Cielo IA"],
+    sections: [{
+      heading: "How to Make a Heaven Hug AI Video",
+      subsections: [
+        { heading: "Choose both reunion photos", paragraph: "Upload one authorized photo for each subject. For a pet, keep its face and distinctive markings visible." },
+        { heading: "Review the output settings", paragraph: "The ten-second scene defaults to a vertical frame. Choose 480P, 720P or 1080P with Credits and review the quote. A One-Time Pass uses 720P." },
+        { heading: "Generate and save the reunion", paragraph: "Watch both subjects approach each other and settle into the embrace. Download the finished MP4 when it is ready." },
+      ],
+    }],
+    faqHeading: "Heaven Hug AI FAQ",
+    faqs: [
+      { question: "How many photos does the stairway reunion need?", answer: "Two photos are required, one for each subject who walks toward the landing." },
+      { question: "Can I make a Heaven Hug video with my dog or cat?", answer: "Yes. A person and a pet can reunite, and two pets can also be paired. The prompt adapts the embrace to their natural movements." },
+      { question: "Can I use an old family photo for the reunion?", answer: "Yes, if you have permission to use it and the face is clear. A crop containing just the subject is helpful." },
+      { question: "What happens when the two subjects meet?", answer: "They walk toward each other, pause on the landing, and share an embrace. The prompt calls for visible tears on human subjects and natural reactions from pets." },
+      { question: "How long is the Heaven Hug video?", answer: "The video runs for ten seconds and defaults to a vertical 9:16 frame. The model generates the motion and audio, so details can vary." },
+    ],
+  },
+  "kung-fu-turkey-ai": {
+    heading: "What Is the Kung Fu Turkey AI Trend?",
+    paragraphs: [
+      "Kung Fu Turkey turns a Thanksgiving dinner into a short comedy scene. The subject starts carving a roast turkey. Before dinner gets any further, the turkey springs off the platter, lands on the table, and challenges the diner. They play off each other through a short exchange: the turkey takes a swing, the diner reacts and answers, and the turkey responds in turn. The camera keeps both sides in the same shot so the joke comes from seeing their reactions together. The roast finishes by reclaiming its platter.",
+      "On FaceOnTrend, one photo supplies the diner for the whole clip. A well-lit waist-up photo works for a person, and a clear pet photo can put a dog or cat in the same role. The template creates the roast turkey, the dining table and the timing from its scene instructions. For pets, the movements are adapted to their own anatomy. The exchange is staged as playful slapstick, with a brief surprised reaction and comic sound cues. Preview the whole beat before you download the result.",
+    ],
+    aliases: ["Karate Turkey AI", "Thanksgiving Turkey Fight", "Pavo Karate IA"],
+    sections: [{
+      heading: "How to Make a Kung Fu Turkey AI Video",
+      subsections: [
+        { heading: "Upload one photo of the diner", paragraph: "Use one authorized photo of the person, pet or character who will react to the roast. A clear view of their face and body helps the model carry their appearance through the scene." },
+        { heading: "Check the ten-second output", paragraph: "Choose a resolution and review your credit quote. The video defaults to a vertical frame, and the One-Time Pass uses 720P." },
+        { heading: "Generate and watch the exchange", paragraph: "Preview the carving setup, the jump from the platter and the two characters’ reactions. Download the finished clip." },
+      ],
+    }],
+    faqHeading: "Kung Fu Turkey AI FAQ",
+    faqs: [
+      { question: "Do I need a second photo of a turkey?", answer: "One photo casts the diner. The template supplies the roast turkey and dining room." },
+      { question: "Does the diner get a turn to fight back?", answer: "Yes. The prompt stages a back-and-forth in which the turkey makes a move, the diner reacts and counters, and the turkey answers." },
+      { question: "Can a pet be the diner in Kung Fu Turkey?", answer: "Yes. Upload one clear pet photo. The model adapts the setup and reactions to the pet’s natural movements." },
+      { question: "What happens to the carving utensil once the turkey jumps?", answer: "It is placed on the table before the exchange. The scene is played as slapstick." },
+      { question: "How long is the Kung Fu Turkey video?", answer: "It runs for ten seconds and defaults to vertical 9:16. Sound is generated with the scene." },
+    ],
+  },
   "365-elevator-ai": {
     heading: "What Is the 365 Elevator AI Trend?",
     paragraphs: [

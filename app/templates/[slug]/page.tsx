@@ -37,6 +37,7 @@ import { TemplateAnalytics } from "@/components/templates/TemplateAnalytics";
 import { BANDIT_PHOTO_ROLES, BANDIT_TEMPLATE_ID } from "@/lib/config/banditPhotoRoles";
 
 const PHOTO_LABELS: Record<string, { first: string; second: string }> = {
+  "heaven-hug-ai": { first: "First reunion subject (required)", second: "Second reunion subject (required)" },
   "365-elevator-ai": { first: "Person already waiting (required)", second: "Person walking in (required)" },
   "ice-ice-baby-dance-ai": { first: "Left dancer (optional)", second: "Right dancer" },
   [BANDIT_TEMPLATE_ID]: { first: `${BANDIT_PHOTO_ROLES[0].label} (required)`, second: `${BANDIT_PHOTO_ROLES[1].label} (required)` },
@@ -102,6 +103,8 @@ const PHOTO_ORDER_NOTES: Record<string, string> = {
 };
 
 function templateUploadGuidance(template: (typeof generationTemplates)[number]): string {
+  if (template.id === "heaven-hug-ai") return "Add two photos, one subject per photo. Cast two people, a person and a pet, two pets, or characters. Both subjects approach each other on the staircase.";
+  if (template.id === "kung-fu-turkey-ai") return "Add one clear photo of the person, pet or character at the table. The scene supplies the roast turkey, which springs up for a playful back-and-forth fight.";
   if (template.id === "365-elevator-ai") return "Upload two photos, one per person. The first casts the person already waiting on the right. The second casts the person who walks in and stands on the left. Both photos are required.";
   if (template.id === "ice-ice-baby-dance-ai") return "Upload a photo for the left dancer, the right dancer, or both. A new fictional dancer fills an empty position. Use a clear photo with one subject per slot.";
   if (template.id === "waiting-on-my-fries-ai") return "Upload one photo of the counter dancer in the white shirt. Add a second photo to cast the coworker in the dark shirt, or leave that slot empty for a fictional coworker. The reference runs about 22 seconds in 9:16.";

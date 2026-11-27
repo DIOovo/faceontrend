@@ -7,6 +7,7 @@ import { getDemoDurationSeconds } from "../lib/config/demoVideoMetadata.ts";
 import { buildTemplateStructuredData, serializeJsonLd } from "../lib/seo/templateStructuredData.ts";
 
 const siteUrl = "https://faceontrend.com";
+const templatesWithoutDemos = new Set(["heaven-hug-ai", "kung-fu-turkey-ai"]);
 
 test("all public templates describe their visible video, breadcrumbs and exact FAQ text", () => {
   for (const entry of templateCatalog) {
@@ -14,21 +15,28 @@ test("all public templates describe their visible video, breadcrumbs and exact F
     const editorialContent = getTemplateEditorialContent(template.slug)!;
     const src = template.demoVideoUrl ?? template.previewVideoUrl;
     const seconds = getDemoDurationSeconds(src);
-    assert.ok(seconds, template.slug);
     const nodes = buildTemplateStructuredData({ template, editorialContent, siteUrl, demoDurationSeconds: seconds });
-    assert.equal(nodes.length, 3, template.slug);
-    const [breadcrumbs, video, faq] = nodes;
+    const [breadcrumbs] = nodes;
     assert.ok("itemListElement" in breadcrumbs);
     assert.deepEqual(breadcrumbs.itemListElement.map(item => item.position), [1, 2, 3]);
     assert.equal(breadcrumbs.itemListElement[2].item, `${siteUrl}/templates/${template.slug}`);
-    assert.ok("contentUrl" in video);
-    assert.equal(video.name, template.pageTitle);
-    assert.equal(video.description, template.heroDescription ?? template.seoDescription);
-    assert.equal(video.thumbnailUrl, new URL(template.posterUrl!, siteUrl).href);
-    assert.equal(video.contentUrl, new URL(src!, siteUrl).href);
-    assert.equal(video.uploadDate, template.publishedAt);
-    assert.equal(video.duration, `PT${seconds}S`);
-    assert.ok("mainEntity" in faq);
+    const video = nodes.find(node => "contentUrl" in node);
+    if (src) {
+      assert.ok(seconds && video && template.posterUrl, template.slug);
+      assert.equal(nodes.length, 3, template.slug);
+      assert.equal(video.name, template.pageTitle);
+      assert.equal(video.description, template.heroDescription ?? template.seoDescription);
+      assert.equal(video.thumbnailUrl, new URL(template.posterUrl, siteUrl).href);
+      assert.equal(video.contentUrl, new URL(src, siteUrl).href);
+      assert.equal(video.uploadDate, template.publishedAt);
+      assert.equal(video.duration, `PT${seconds}S`);
+    } else {
+      assert.ok(templatesWithoutDemos.has(template.slug), template.slug);
+      assert.equal(video, undefined);
+      assert.equal(nodes.length, 2, template.slug);
+    }
+    const faq = nodes.find(node => "mainEntity" in node);
+    assert.ok(faq, template.slug);
     assert.deepEqual(faq.mainEntity.map(item => ({ question: item.name, answer: item.acceptedAnswer.text })), editorialContent.faqs);
     assert.deepEqual(JSON.parse(serializeJsonLd(nodes)), nodes);
   }

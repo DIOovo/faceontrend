@@ -285,7 +285,7 @@ test("NanoAPI USD billing is recorded as provider cost, never as PioneerTemplate
 
 test("every NanoAPI template builds a 720P body regardless of registry prompt length", () => {
   const nanoTemplates = generationTemplates.filter((template) => template.provider === "nanoapi");
-  assert.equal(nanoTemplates.length, 76);
+  assert.equal(nanoTemplates.length, 78);
   for (const template of nanoTemplates) {
     if (template.nanoApiModel === "seedance-2.5") continue;
     const duration = template.durationSeconds[0];
@@ -305,6 +305,35 @@ test("every NanoAPI template builds a 720P body regardless of registry prompt le
   const jme = generationTemplates.find((template) => template.id === "jme-ai-video")!;
   assert.ok(damon.prompt.length > 5000, `damon prompt length ${damon.prompt.length}`);
   assert.ok(jme.prompt.length > 5000, `jme prompt length ${jme.prompt.length}`);
+});
+
+test("Heaven Hug and Kung Fu Turkey send only the required photos and their scene prompt", async () => {
+  const { buildSeedanceRequestBody } = await import("../lib/providers/seedanceRequest.ts");
+  const cases = [
+    { id: "heaven-hug-ai", photos: [IMAGE_A, IMAGE_B], mode: "reference-images", scene: /walks toward the landing[\s\S]*tears welling[\s\S]*gentle embrace/ },
+    { id: "kung-fu-turkey-ai", photos: [IMAGE_A], mode: "image-scene", scene: /begins to carve[\s\S]*springs off the platter[\s\S]*back-and-forth exchange/ },
+  ];
+  for (const { id, photos, mode, scene } of cases) {
+    const template = getTemplate(id)!;
+    assert.equal(template.nanoApiModel, "seedance-2.5");
+    assert.equal(template.generationMode, mode);
+    assert.deepEqual(template.wan3ReferenceByDuration, {});
+    assert.equal(template.minPhotos, photos.length);
+    assert.equal(template.maxPhotos, photos.length);
+    const prompt = nanoApiPromptForTemplate(template, photos.map((_, index) => index + 1))!;
+    assert.match(prompt, scene);
+    const args = {
+      imageUrls: photos, prompt, minImages: template.minPhotos, maxImages: template.maxPhotos,
+      duration: 10, resolution: "720P", aspectRatio: "9:16" as const, audio: true,
+    };
+    assert.throws(() => buildSeedanceRequestBody({ ...args, imageUrls: photos.slice(1) }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+    assert.throws(() => buildSeedanceRequestBody({ ...args, imageUrls: [...photos, IMAGE_A] }), /NANOAPI_PHOTO_COUNT_UNSUPPORTED/);
+    const body = buildSeedanceRequestBody(args);
+    assert.deepEqual(body.image_urls, photos);
+    assert.equal(body.duration, 10);
+    assert.equal("video_urls" in body, false);
+    assert.equal("video_url" in body, false);
+  }
 });
 
 test("365 Elevator requires both cast photos and submits the 4:3 video reference", async () => {
@@ -387,7 +416,7 @@ test("the NanoAPI registry binding is fail-closed and never falls back to anothe
 
   assert.equal(coffee.provider, "nanoapi");
   assert.deepEqual(generationTemplates.filter((template) => template.provider === "nanoapi").map((template) => template.id),
-    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai", "careless-whisper-car-ai", "shut-up-stormzy-ai", "aint-you-my-gangsta-b-ai", "dito-ang-tingin-ai", "no-scrubs-ai", "drake-hotline-bling-ai", "christmas-pajama-dance-ai", "dancing-dog-pool-party-ai", "celebrity-red-carpet-ai", "hey-boo-come-slide-with-me-ai", "husband-emporium-ai", "gangstas-paradise-ai", "misanthropy-meme-ai", "la-mujer-del-pelotero-ai", "dog-grooming-time-ai", "bigxthaplug-give-it-all-ai", "need-for-speed-ai", "babydoll-dance-ai", "pimpwalk-entrance-ai", "pretend-drive-ai", "king-jin-ai", "dancing-with-santa-ai", "never-let-her-pay-ai", "te-he-perdido-ai", "jingle-bell-brazil-dance-ai", "lil-yachty-walkout-ai", "skibidi-babidi-boo-freestyle-ai", "gta-5-goodbye-ai", "james-bond-reveal-ai", "pet-taxi-ai", "oh-my-carne-asada-ai", "riding-lion-ai", "dropped-truck-gta-6-ai", "bandit-juice-wrld-ai", "waiting-on-my-fries-ai", "the-box-ai", "eight-legends-ai", "ice-ice-baby-dance-ai", "365-elevator-ai"]);
+    ["damon-salvatore-ai", "window-peeper-ai", "jme-ai-video", "halloween-dance-ai", "millionaire-ai", "bulin-47-ai", "bad-times-ai", "ai-arrest-ai", "dime-dime-baby-ai", "gemini-rain-couple-ai", "coffee-making-ai", "jisoo-addicted-dance-ai", "first-time-in-a-fancy-cafe-ai", "end-of-watch-ai", "chipmunks-dance-ai", "flamingo-float-ai", "58th-floor-ai", "2027-new-year-ai-trend", "hop-hop-hop-ai", "first-time-at-a-fancy-restaurant-ai", "money-flex-ai", "bicep-heart-ai", "closing-door-prank-ai", "toc-toc-dance-ai", "wassup-in-a-minute-ai", "my-ride-is-here-ai", "epic-dunk-ai", "burning-bridges-ai", "dame-hombro-ai", "tiny-desk-ai", "fish-cutting-meme-ai", "vossi-bop-ai", "shoulder-carry-ai", "i-love-the-smiths-ai", "can-i-ride-dance-ai", "schooling-seniors-ai", "manchester-united-locker-room-ai", "careless-whisper-car-ai", "shut-up-stormzy-ai", "aint-you-my-gangsta-b-ai", "dito-ang-tingin-ai", "no-scrubs-ai", "drake-hotline-bling-ai", "christmas-pajama-dance-ai", "dancing-dog-pool-party-ai", "celebrity-red-carpet-ai", "hey-boo-come-slide-with-me-ai", "husband-emporium-ai", "gangstas-paradise-ai", "misanthropy-meme-ai", "la-mujer-del-pelotero-ai", "dog-grooming-time-ai", "bigxthaplug-give-it-all-ai", "need-for-speed-ai", "babydoll-dance-ai", "pimpwalk-entrance-ai", "pretend-drive-ai", "king-jin-ai", "dancing-with-santa-ai", "never-let-her-pay-ai", "te-he-perdido-ai", "jingle-bell-brazil-dance-ai", "lil-yachty-walkout-ai", "skibidi-babidi-boo-freestyle-ai", "gta-5-goodbye-ai", "james-bond-reveal-ai", "pet-taxi-ai", "oh-my-carne-asada-ai", "riding-lion-ai", "dropped-truck-gta-6-ai", "bandit-juice-wrld-ai", "waiting-on-my-fries-ai", "the-box-ai", "eight-legends-ai", "ice-ice-baby-dance-ai", "365-elevator-ai", "heaven-hug-ai", "kung-fu-turkey-ai"]);
   // Production demo playback comes from R2 via showFile; the stale local demo
   // copy requirement is gone.
   assert.equal(coffee.display.showFile, "CoffeeMakingAI.mp4");

@@ -70,7 +70,8 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
   function select(template: TemplateCatalogItem) {
     setMuted(true);
     setCenterSlug(template.slug);
-    setPlayingSlug((current) => current === template.slug ? null : template.slug);
+    const hasPreview = Boolean(template.demoVideoUrl ?? template.previewVideoUrl);
+    setPlayingSlug((current) => hasPreview && current !== template.slug ? template.slug : null);
   }
   function step(direction: number) {
     if (!templates.length) return;
@@ -117,7 +118,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
         <input type="search" placeholder="Search this collection" value={query}
           onChange={event => { setQuery(event.target.value); setPlayingSlug(null); }} />
       </label>
-      <span className="gallery-count">{templates.length} templates · Click a card to play</span>
+      <span className="gallery-count">{templates.length} templates</span>
     </div>
     {centered ? <>
     <div className="film-wall__stage" id="home-collection-gallery" role="region" aria-label={`${collection} template gallery`}
@@ -132,6 +133,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
         if (offset > templates.length / 2) offset -= templates.length;
         const column = Math.ceil(Math.abs(offset) / 2);
         const isCenter = offset === 0;
+        const hasPreview = Boolean(template.demoVideoUrl ?? template.previewVideoUrl);
         const playing = playingSlug === template.slug;
         const style = {
           "--direction": Math.sign(offset),
@@ -142,12 +144,13 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
         return <article key={template.slug} className="film-wall__card" style={style}
           data-analytics-template={template.slug} data-center={isCenter} data-playing={playing} data-distant={column > 1}>
           <button type="button" className="film-wall__media" onClick={() => select(template)}
-            tabIndex={column > 1 ? -1 : 0} aria-pressed={playing}
-            aria-label={`${playing ? "Pause" : "Preview"} ${template.title}`}>
+            tabIndex={column > 1 ? -1 : 0} aria-pressed={hasPreview ? playing : isCenter}
+            aria-label={`${hasPreview ? (playing ? "Pause" : "Preview") : "Select"} ${template.title}`}>
             {template.posterUrl && <Image src={template.posterUrl} alt={templateImageAlt(template.title)} {...getPosterDimensions(template.posterUrl)}
               sizes="(max-width: 767px) 76vw, (max-width: 1100px) 350px, 440px" preload={index === 0} />}
-            {playing && (template.demoVideoUrl ?? template.previewVideoUrl) && <Preview template={template} muted={muted} />}
-            <span className="film-wall__play" aria-hidden="true">{playing ? <Pause size={22} /> : <Play size={22} />}</span>
+            {!template.posterUrl && !hasPreview && <span className="film-wall__text-cover" aria-hidden="true">{template.shortTitle}</span>}
+            {playing && hasPreview && <Preview template={template} muted={muted} />}
+            {hasPreview && <span className="film-wall__play" aria-hidden="true">{playing ? <Pause size={22} /> : <Play size={22} />}</span>}
           </button>
           {playing && (template.demoVideoUrl ?? template.previewVideoUrl) && <button type="button" className="preview-sound" aria-label={`${muted ? "Unmute" : "Mute"} ${template.title} preview`} aria-pressed={!muted} onClick={event => {
             const video = event.currentTarget.closest("article")?.querySelector("video");
@@ -159,7 +162,7 @@ export function HomeTemplateGallery({ catalog, initialTime }: { catalog: readonl
     </div>
     <div className="film-wall__details">
       <div className="film-wall__selection" aria-live="polite">
-        <span className="film-wall__eyebrow">{playingSlug === centered.slug ? `Now previewing · ${muted ? "Muted" : "Sound on"}` : "Click the frame to preview"}</span>
+        {(centered.demoVideoUrl ?? centered.previewVideoUrl) && <span className="film-wall__eyebrow">{playingSlug === centered.slug ? `Now previewing · ${muted ? "Muted" : "Sound on"}` : "Click the frame to preview"}</span>}
         <h3>{centered.title}</h3>
         <p>{centered.supportedDurationSeconds.join(" / ")}s · {centered.creditQuote}</p>
       </div>
