@@ -19,6 +19,9 @@ export const content = {
   toolUploadReplace: "Replace photo",
   toolConsentTitle: "Before you continue",
   toolConsentConfirmAll: "I have read and confirm the statements below.",
+  toolConsentReview: "Please review and confirm all four statements to generate with your selected photos.",
+  toolConsentAgreeAndGenerate: "Agree and generate",
+  toolConsentBack: "Go back",
   toolConsentTerms: "Terms",
   toolConsentPrivacy: "Privacy Policy",
   toolConsentItems: [

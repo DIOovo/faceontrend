@@ -17,6 +17,9 @@ export const content = {
   toolUploadReplace: "Foto ersetzen",
   toolConsentTitle: "Bevor du fortfährst",
   toolConsentConfirmAll: "Ich habe die folgenden Erklärungen gelesen und bestätige sie.",
+  toolConsentReview: "Lies und bestätige alle vier Erklärungen, um mit deinen ausgewählten Fotos fortzufahren.",
+  toolConsentAgreeAndGenerate: "Zustimmen und erstellen",
+  toolConsentBack: "Zurück",
   toolConsentTerms: "Nutzungsbedingungen",
   toolConsentPrivacy: "Datenschutzerklärung",
   toolConsentItems: [

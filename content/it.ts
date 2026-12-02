@@ -17,6 +17,9 @@ export const content = {
   toolUploadReplace: "Cambia foto",
   toolConsentTitle: "Prima di continuare",
   toolConsentConfirmAll: "Ho letto e confermo le dichiarazioni qui sotto.",
+  toolConsentReview: "Leggi e conferma tutte e quattro le dichiarazioni per generare con le foto che hai scelto.",
+  toolConsentAgreeAndGenerate: "Accetta e genera",
+  toolConsentBack: "Indietro",
   toolConsentTerms: "Termini",
   toolConsentPrivacy: "Informativa sulla Privacy",
   toolConsentItems: [

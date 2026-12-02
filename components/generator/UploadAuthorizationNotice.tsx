@@ -1,35 +1,80 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { getDict, type Lang } from "@/lib/i18n/dictionaries";
 
-export function useUploadAuthorization(lang: Lang) {
+export function useUploadAuthorization<Action = true>(lang: Lang) {
   const items = getDict(lang).toolConsentItems;
   const [checked, setChecked] = useState<readonly boolean[]>([]);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const pendingAction = useRef<Action | null>(null);
   const accepted = items.every((_, index) => checked[index]);
 
   function setItem(index: number, value: boolean) {
     setChecked((current) => items.map((_, i) => i === index ? value : Boolean(current[i])));
   }
 
+  function setAll(value: boolean) {
+    setChecked(items.map(() => value));
+  }
+
+  function requestConfirmation(action: Action) {
+    if (!dialogRef.current || dialogRef.current.open) return;
+    pendingAction.current = action;
+    dialogRef.current.showModal();
+  }
+
+  function dismissConfirmation() {
+    pendingAction.current = null;
+    dialogRef.current?.close();
+  }
+
+  function confirm() {
+    if (!dialogRef.current?.open || pendingAction.current === null) return null;
+    const action = pendingAction.current;
+    setAll(true);
+    dismissConfirmation();
+    return action;
+  }
+
   return {
     accepted,
     checked,
     setItem,
-    setAll: (value: boolean) => setChecked(items.map(() => value)),
-    reset: () => setChecked([]),
+    setAll,
+    dialogRef,
+    requestConfirmation,
+    dismissConfirmation,
+    confirm,
+    reset: () => {
+      dismissConfirmation();
+      setChecked([]);
+    },
   };
 }
 
-export function UploadAuthorizationNotice({ lang, authorization, disabled }: {
+function PolicyLinks({ lang, openInNewTab = false }: { lang: Lang; openInNewTab?: boolean }) {
+  const t = getDict(lang);
+  const target = openInNewTab ? "_blank" : undefined;
+  return <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+    <Link href="/terms" target={target} className="underline underline-offset-2">{t.toolConsentTerms}</Link>
+    <Link href="/privacy" target={target} className="underline underline-offset-2">{t.toolConsentPrivacy}</Link>
+    <Link href="/acceptable-use-policy" target={target} className="underline underline-offset-2">{t.toolProhibitedAupLink}</Link>
+  </p>;
+}
+
+export function UploadAuthorizationNotice<Action>({ lang, authorization, disabled, onConfirm }: {
   lang: Lang;
-  authorization: ReturnType<typeof useUploadAuthorization>;
+  authorization: ReturnType<typeof useUploadAuthorization<Action>>;
   disabled: boolean;
+  onConfirm: (action: Action) => void;
 }) {
   const t = getDict(lang);
+  const titleId = useId();
+  const { dialogRef } = authorization;
 
-  return <fieldset
+  return <><fieldset
     data-upload-authorization
     disabled={disabled}
     className="min-w-0 border-t border-[var(--paper-border)] pt-1 text-[0.75rem] leading-[1.4] text-[var(--muted)]"
@@ -56,11 +101,27 @@ export function UploadAuthorizationNotice({ lang, authorization, disabled }: {
         <span>{item}</span>
       </label>
     ))}
-    <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
-      <Link href="/terms" className="underline underline-offset-2">{t.toolConsentTerms}</Link>
-      <Link href="/privacy" className="underline underline-offset-2">{t.toolConsentPrivacy}</Link>
-      <Link href="/acceptable-use-policy" className="underline underline-offset-2">{t.toolProhibitedAupLink}</Link>
-    </p>
+    <PolicyLinks lang={lang} />
     <p className="mt-1"><strong>{t.toolProhibitedTitle}.</strong> {t.toolProhibitedNote}</p>
-  </fieldset>;
+  </fieldset>
+  <dialog
+    ref={dialogRef}
+    className="generation-consent"
+    aria-labelledby={titleId}
+    onCancel={(event) => { event.preventDefault(); authorization.dismissConfirmation(); }}
+  >
+    <h3 id={titleId} className="text-2xl font-extrabold leading-tight">{t.toolConsentTitle}</h3>
+    <p className="mt-3">{t.toolConsentReview}</p>
+    <ul className="my-3 list-disc space-y-1.5 pl-5">
+      {t.toolConsentItems.map((item) => <li key={item}>{item}</li>)}
+    </ul>
+    <PolicyLinks lang={lang} openInNewTab />
+    <div className="mt-5 grid gap-2.5">
+      <button type="button" className="generation-consent__agree" disabled={disabled} onClick={() => {
+        const action = authorization.confirm();
+        if (action !== null) onConfirm(action);
+      }}>{t.toolConsentAgreeAndGenerate}</button>
+      <button type="button" autoFocus onClick={() => authorization.dismissConfirmation()}>{t.toolConsentBack}</button>
+    </div>
+  </dialog></>;
 }

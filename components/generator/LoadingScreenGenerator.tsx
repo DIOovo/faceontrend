@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownToLine, RotateCcw, Upload } from "lucide-react";
 import { gtaLoadingScreen, gtaLoadingScreenVehicleDemo, GTA_LOADING_SCREEN_MAX_PHOTO_BYTES } from "@/lib/config/gtaLoadingScreen";
 import { createClientRequestId } from "@/lib/client/requestId";
@@ -159,9 +159,12 @@ export function LoadingScreenGenerator({ credits, enabled }: { credits: number; 
     sessionStorage.removeItem(requestKey);
   }
 
-  async function generate(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!enabled || auth !== "in" || !file || !authorization.accepted || (insufficient && !uncertain) || pending || submittingRef.current) return;
+  async function generate(confirmed = false) {
+    if (!enabled || auth !== "in" || !file || (insufficient && !uncertain) || pending || submittingRef.current) return;
+    if (!authorization.accepted && !confirmed) {
+      authorization.requestConfirmation(true);
+      return;
+    }
     submittingRef.current = true;
     setSubmitting(true);
     setError("");
@@ -215,7 +218,7 @@ export function LoadingScreenGenerator({ credits, enabled }: { credits: number; 
         {imageUrl && <a href={`${imageUrl}&download=1`}><ArrowDownToLine size={17} aria-hidden="true" /> Download PNG</a>}
       </div>}
     </div>
-    <form className="loading-form" onSubmit={(event) => void generate(event)}>
+    <form className="loading-form" onSubmit={(event) => { event.preventDefault(); void generate(); }}>
       <h2>Make your loading screen</h2>
       <p>Use one clear photo of a person, a pair, a pet or a vehicle.</p>
       <label className="loading-upload">
@@ -224,12 +227,12 @@ export function LoadingScreenGenerator({ credits, enabled }: { credits: number; 
         <input aria-label="Choose a photo" type="file" accept="image/jpeg,image/png,image/webp"
           disabled={pending || uncertain || !enabled} onChange={(event) => { selectPhoto(event.target.files?.[0] ?? null); event.target.value = ""; }} />
       </label>
-      <UploadAuthorizationNotice lang="en" authorization={authorization} disabled={pending || !enabled} />
+      <UploadAuthorizationNotice lang="en" authorization={authorization} disabled={pending || !enabled} onConfirm={() => void generate(true)} />
       <p className="loading-cost">{credits} credits per PNG{balance !== null && <> · Balance {balance} credits</>}</p>
       {!enabled ? <p role="status">Poster generation is temporarily unavailable.</p>
         : auth === "out" ? <Link className="loading-submit" href={signIn}>Sign in to create</Link>
         : auth === "error" ? <p role="alert">Account status could not be checked. Refresh this page to try again.</p>
-        : <button type="submit" className="loading-submit" disabled={auth !== "in" || !file || !authorization.accepted || pending || (insufficient && !uncertain)}>
+        : <button type="submit" className="loading-submit" disabled={auth !== "in" || !file || pending || (insufficient && !uncertain)}>
           {auth === "loading" ? "Checking your account…" : pending ? "Creating your poster…" : uncertain ? "Check this request" : "Generate poster"}
         </button>}
       {insufficient && <Link href="/pricing" className="loading-text-link">Get credits</Link>}

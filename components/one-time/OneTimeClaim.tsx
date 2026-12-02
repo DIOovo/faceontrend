@@ -194,8 +194,8 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     void savePhotoDraft(orderId, { templateId: status.templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: selected });
   }, [orderId, status.paymentStatus, status.entitlementStatus, status.templateId, roleFiles, dancerFiles, files, wassupTrio, husband, chipmunks, tinyDesk, noScrubs, officeCar, lockerRoom, hombro, usesTwoPhotoSlots]);
 
-  async function submitPhotos() {
-    if (busy || !authorization.accepted) return;
+  async function submitPhotos(confirmed = false) {
+    if (busy) return;
     if (missingRequiredRolePhoto) return setMessage(heavenHug ? "Upload both reunion photos." : elevator ? "Upload both elevator role photos." : "Upload both Bandit role photos.");
     if (missingCounterDancer) return setMessage("Upload the counter dancer photo first.");
     if (petTaxi && dancerFiles.some((file) => !file)) return setMessage("Upload both required photos: Passenger first, then Taxi.");
@@ -203,6 +203,10 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     if (chipmunks && roleFiles.slice(0, 3).some((file) => !file)) return setMessage("Upload the Center, Left and Right photos. Background is optional.");
     if (selectedFiles.length < (status.minPhotos ?? 1) || selectedFiles.length > (status.maxPhotos ?? 1)) return setMessage("Choose the supported number of photos.");
     if (selectedFiles.reduce((sum, item) => sum + item.file.size, 0) > MAX_GUEST_UPLOAD_BYTES) return setMessage("The combined upload must be 4 MiB or less. Choose smaller photos.");
+    if (!authorization.accepted && !confirmed) {
+      authorization.requestConfirmation(true);
+      return;
+    }
     await savePhotoDraft(orderId, { templateId: status.templateId ?? "", files: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? roleFiles : (usesTwoPhotoSlots) ? dancerFiles : files, mode: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? "roles" : (usesTwoPhotoSlots) ? "dancers" : "files" });
     const form = new FormData();
     if (status.templateId === "need-for-speed-ai") form.set("speedTransport", speedTransport);
@@ -261,8 +265,8 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     <p className="text-xs text-zinc-400">JPG, PNG or WebP. Combined upload: up to 4 MiB. Photos are checked before your pass is reserved.</p>
     {status.templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
     {status.templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
-    <UploadAuthorizationNotice lang="en" authorization={authorization} disabled={busy} />
-    <button type="button" disabled={busy || !authorization.accepted || !selectedFiles.length || missingRequiredRolePhoto || missingCounterDancer || (petTaxi && dancerFiles.some((file) => !file))} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
+    <UploadAuthorizationNotice lang="en" authorization={authorization} disabled={busy} onConfirm={() => void submitPhotos(true)} />
+    <button type="button" disabled={busy || !selectedFiles.length || missingRequiredRolePhoto || missingCounterDancer || (petTaxi && dancerFiles.some((file) => !file))} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
     {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}
     <Link href="/one-time/orders" className="text-sm text-zinc-400 underline">Guest orders</Link>
   </div>;

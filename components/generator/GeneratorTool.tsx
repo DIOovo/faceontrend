@@ -102,7 +102,7 @@ export function GeneratorTool({
   onBusyChange?: (busy: boolean) => void;
 }) {
   const t = getDict(lang);
-  const authorization = useUploadAuthorization(lang);
+  const authorization = useUploadAuthorization<"credits" | "one_time">(lang);
   const router = useRouter();
   const generatorRoot = useRef<HTMLElement>(null);
   const skipDraftSave = useRef(false);
@@ -492,7 +492,7 @@ export function GeneratorTool({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function generate(mode: "credits" | "one_time" = "credits") {
+  async function generate(mode: "credits" | "one_time", confirmed = false) {
     const usePass=mode === "one_time";
     if (!usePass && authState !== "in" && !devUnlimited) { router.push(`/account?next=${encodeURIComponent(window.location.pathname)}`); return; }
     if (usePass && passSubmitting.current) return;
@@ -523,9 +523,9 @@ export function GeneratorTool({
     if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
     }
 
-    if (!authorization.accepted) {
-      generatorRoot.current?.querySelector<HTMLInputElement>("[data-upload-authorization] input:not(:checked)")?.focus();
-      return setErrorMsg(t.toolErrorNoConsent);
+    if (!authorization.accepted && !confirmed) {
+      authorization.requestConfirmation(mode);
+      return;
     }
     setErrorMsg(null);
     setPhase("submitting");
@@ -983,7 +983,7 @@ export function GeneratorTool({
 
           {templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
           {templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
-          <UploadAuthorizationNotice lang={lang} authorization={authorization} disabled={busy || !generationEnabled} />
+          <UploadAuthorizationNotice lang={lang} authorization={authorization} disabled={busy || !generationEnabled} onConfirm={(mode) => void generate(mode, true)} />
           <div data-generator-purchase-options data-payment-mode={paymentMode} tabIndex={-1} className="flex flex-col gap-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3">
             {!busy && <div role="group" aria-label="Payment method" className="creation-payment-method flex flex-wrap gap-2">
               <button type="button" aria-pressed={paymentMode === "credits"} onClick={() => setPaymentMode("credits")}>Use Credits</button>
@@ -1004,7 +1004,7 @@ export function GeneratorTool({
                 data-template-event="template_one_time_click"
                 type="button"
                 onClick={() => usablePass ? void generate("one_time") : void checkoutOneTime()}
-                disabled={passActionDisabled || (Boolean(usablePass) && !authorization.accepted)}
+                disabled={passActionDisabled}
                 className="mt-3 w-full rounded-lg bg-lime-400 px-3 py-3 text-sm font-bold text-zinc-950 disabled:cursor-not-allowed disabled:bg-zinc-700 disabled:text-zinc-500"
               >
                 {passActionLabel}
@@ -1013,7 +1013,7 @@ export function GeneratorTool({
             </> : <>
               <p className="font-bold text-zinc-100">Generate with Credits</p>
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">Sign in required · Use your credit balance · Access videos from account history</p>
-              <button data-template-event="template_generate_click" type="button" onClick={() => void generate("credits")} disabled={!generationEnabled || busy || authState === "loading" || ((authState === "in" || devUnlimited) && !authorization.accepted)} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : authState === "in" || devUnlimited ? `⚡ ${t.toolGenerate}` : authState === "loading" ? "Checking sign-in…" : "Sign in to generate"}</button>
+              <button data-template-event="template_generate_click" type="button" onClick={() => void generate("credits")} disabled={!generationEnabled || busy || authState === "loading"} className="mt-3 w-full rounded-lg border border-lime-400 px-3 py-3 text-sm font-bold text-lime-400 disabled:cursor-not-allowed disabled:border-zinc-700 disabled:text-zinc-500">{!generationEnabled ? t.toolComingSoon : busy ? t.toolGenerating : authState === "in" || devUnlimited ? `⚡ ${t.toolGenerate}` : authState === "loading" ? "Checking sign-in…" : "Sign in to generate"}</button>
             </>}
           </div>
 

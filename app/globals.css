@@ -28,6 +28,31 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button, select { font: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.generation-consent {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper-card);
+  color: var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: auto;
+}
+.generation-consent::backdrop { background: rgb(23 23 23 / 65%); }
+.generation-consent a { text-decoration: underline; text-underline-offset: 2px; }
+.generation-consent button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.generation-consent button:hover:not(:disabled) { background: var(--surface-raised); }
+.generation-consent button.generation-consent__agree { background: var(--accent); }
+.generation-consent button.generation-consent__agree:hover:not(:disabled) { filter: brightness(.94); }
 svg { flex-shrink: 0; }
 .home-shell { min-height: 100dvh; }
 .generation-pixel-trail {
