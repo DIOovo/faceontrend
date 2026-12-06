@@ -6,6 +6,7 @@ import type { SpeedTransport } from "@/lib/generation/speedTransport";
 import { loadPhotoDraft, savePhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
 import { PAYMENT_TERMINAL, shouldPollClaim, submissionFailure } from "@/lib/one-time/claimState";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
+import { SHAKE_IT_OFF_PHOTO_ROLES, SHAKE_IT_OFF_TEMPLATE_ID } from "@/lib/config/shakeItOffPhotoRoles";
 import { OneTimeTemplateSelection } from "./OneTimeTemplateSelection";
 import type { ComponentProps } from "react";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "@/components/generator/FishCaptionOptions";
@@ -81,7 +82,9 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const roleAwarePajama = status.templateId === "christmas-pajama-dance-ai" || status.templateId === "hey-boo-come-slide-with-me-ai";
   const roleAwareHotline = status.templateId === "te-he-perdido-ai" || status.templateId === "drake-hotline-bling-ai" || status.templateId === "pimpwalk-entrance-ai";
   const roleAware58thFloor = status.templateId === "58th-floor-ai";
-  const wassupTrio = status.templateId === "wassup-in-a-minute-ai-v5" || status.templateId === "jingle-bell-brazil-dance-ai";
+  const shakeItOff = status.templateId === SHAKE_IT_OFF_TEMPLATE_ID;
+  const trioRoles = shakeItOff ? SHAKE_IT_OFF_PHOTO_ROLES
+    : status.templateId === "wassup-in-a-minute-ai-v5" || status.templateId === "jingle-bell-brazil-dance-ai" ? WASSUP_TRIO_ROLES : undefined;
   const husband = status.templateId === "husband-emporium-ai";
   const tinyDesk = status.templateId === "tiny-desk-ai";
   const officeCar = status.templateId === "careless-whisper-car-ai" || status.templateId === "the-office-car-ai";
@@ -90,7 +93,8 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
   const noScrubs = status.templateId === "no-scrubs-ai";
   const chipmunks = status.templateId === "chipmunks-dance-ai";
   const usesTwoPhotoSlots = iceIceBaby || fries || elevator || heavenHug || bandit || roleAwareJisoo || roleAwareEndOfWatch || roleAware58thFloor || roleAwareHotline || roleAwarePajama || petTaxi;
-  const selectedFiles = wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro
+  const roleBased = Boolean(trioRoles || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro);
+  const selectedFiles = roleBased
     ? roleFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
     : usesTwoPhotoSlots
     ? dancerFiles.flatMap((file, index) => file ? [{ file, slot: index + 1 }] : [])
@@ -187,16 +191,18 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
 
   useEffect(() => {
     if (status.paymentStatus !== "paid" || status.entitlementStatus !== "available" || !status.templateId || !draftDirty.current) return;
-    const roles = wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro;
     const dancers = usesTwoPhotoSlots;
-    const selected = roles ? roleFiles : dancers ? dancerFiles : files;
+    const selected = roleBased ? roleFiles : dancers ? dancerFiles : files;
     if (!selected.some(Boolean)) return;
-    void savePhotoDraft(orderId, { templateId: status.templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files: selected });
-  }, [orderId, status.paymentStatus, status.entitlementStatus, status.templateId, roleFiles, dancerFiles, files, wassupTrio, husband, chipmunks, tinyDesk, noScrubs, officeCar, lockerRoom, hombro, usesTwoPhotoSlots]);
+    void savePhotoDraft(orderId, { templateId: status.templateId, mode: roleBased ? "roles" : dancers ? "dancers" : "files", files: selected });
+  }, [orderId, status.paymentStatus, status.entitlementStatus, status.templateId, roleFiles, dancerFiles, files, roleBased, usesTwoPhotoSlots]);
+
+  const missingCenterDancer = shakeItOff && !roleFiles[0];
 
   async function submitPhotos(confirmed = false) {
     if (busy) return;
     if (missingRequiredRolePhoto) return setMessage(heavenHug ? "Upload both reunion photos." : elevator ? "Upload both elevator role photos." : "Upload both Bandit role photos.");
+    if (missingCenterDancer) return setMessage("Upload the Center dancer photo first.");
     if (missingCounterDancer) return setMessage("Upload the counter dancer photo first.");
     if (petTaxi && dancerFiles.some((file) => !file)) return setMessage("Upload both required photos: Passenger first, then Taxi.");
     if (tinyDesk && !roleFiles[0]) return setMessage("Please upload the Lead photo. Band seats are optional.");
@@ -207,7 +213,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
       authorization.requestConfirmation(true);
       return;
     }
-    await savePhotoDraft(orderId, { templateId: status.templateId ?? "", files: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? roleFiles : (usesTwoPhotoSlots) ? dancerFiles : files, mode: (wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? "roles" : (usesTwoPhotoSlots) ? "dancers" : "files" });
+    await savePhotoDraft(orderId, { templateId: status.templateId ?? "", files: roleBased ? roleFiles : (usesTwoPhotoSlots) ? dancerFiles : files, mode: roleBased ? "roles" : (usesTwoPhotoSlots) ? "dancers" : "files" });
     const form = new FormData();
     if (status.templateId === "need-for-speed-ai") form.set("speedTransport", speedTransport);
     if (status.templateId === "fish-cutting-meme-ai") appendFishCaption(form, fishCaption);
@@ -243,7 +249,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     <p className="text-sm font-semibold text-lime-400">Payment confirmed. Review your photos, then generate with this pass.</p>
     <p className="text-xs text-zinc-400">{restoredPhotos ? "Your selected photos were restored from this browser. Review the roles before submitting." : "If your earlier photos aren’t shown, select them again. Browsers may prevent photo recovery after checkout."} Selected photos are kept in this browser and can be restored for 24 hours. They are not uploaded until you submit. On a shared device, clear them when finished.</p>
     {selectedFiles.length > 0 && <p className="text-xs text-zinc-300">{selectedFiles.length} photo(s) selected: {selectedFiles.map(item => item.file.name).join(", ")} <button type="button" disabled={busy} className="underline" onClick={() => { authorization.reset(); draftDirty.current = true; setFiles([]); setRoleFiles([null,null,null,null,null,null]); setDancerFiles([null,null]); setRestoredPhotos(false); void deletePhotoDraft(orderId); }}>Clear selected photos</button></p>}
-    {(wassupTrio || husband || chipmunks || tinyDesk || noScrubs || officeCar || lockerRoom || hombro) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
+    {roleBased ? <RolePhotoUploads roles={trioRoles ? trioRoles : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : tinyDesk ? TINY_DESK_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, file) => {
       authorization.reset(); draftDirty.current = true; setRoleFiles((current) => current.map((item, i) => i === index ? file : item)); setMessage("");
     }} /> : usesTwoPhotoSlots ? <div className="grid gap-4 sm:grid-cols-2">
       {(bandit ? BANDIT_PHOTO_ROLES.map(({ label }) => label + " (required)") : fries ? ["Counter dancer (required)", "Coworker at the fryer (optional)"] : elevator ? ["Person already waiting (required)", "Person walking in (required)"] : heavenHug ? ["First reunion subject (required)", "Second reunion subject (required)"] : petTaxi ? ["Image 1 · Passenger (required)", "Image 2 · Taxi (required)"] : iceIceBaby ? ["Left dancer (optional)", "Right dancer (optional)"] : roleAwarePajama ? ["Left dancer", "Right dancer"] : roleAwareHotline ? status.templateId === "te-he-perdido-ai" ? ["Image 1 · Balcony", "Image 2 · Dance floor"] : status.templateId === "pimpwalk-entrance-ai" ? ["Image 1 · Entering person", "Image 2 · Door holder"] : ["Main position", "Supporting position"] : roleAware58thFloor ? ["Image 1 (left in opening frame)", "Image 2 (right in opening frame)"] : roleAwareEndOfWatch ? ["Image 1", "Image 2"] : ["Dancer 1 (Jisoo) — optional", "Dancer 2 (Rosé) — optional"]).map((label, index) => <label key={label} className="block rounded-xl border border-zinc-700 bg-zinc-950 p-4 text-sm text-zinc-300">
@@ -266,7 +272,7 @@ export function OneTimeClaim({ orderId, templates, inline = false }: {
     {status.templateId === "need-for-speed-ai" && <SpeedTransportOptions value={speedTransport} onChange={setSpeedTransport} disabled={busy} />}
     {status.templateId === "fish-cutting-meme-ai" && <FishCaptionOptions value={fishCaption} onChange={setFishCaption} disabled={busy} />}
     <UploadAuthorizationNotice lang="en" authorization={authorization} disabled={busy} onConfirm={() => void submitPhotos(true)} />
-    <button type="button" disabled={busy || !selectedFiles.length || missingRequiredRolePhoto || missingCounterDancer || (petTaxi && dancerFiles.some((file) => !file))} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
+    <button type="button" disabled={busy || !selectedFiles.length || missingRequiredRolePhoto || missingCounterDancer || missingCenterDancer || (petTaxi && dancerFiles.some((file) => !file))} onClick={() => void submitPhotos()} className="w-full rounded-xl bg-lime-400 px-4 py-3 font-bold text-zinc-950 disabled:opacity-60">{busy ? "Checking and starting…" : "Generate with my pass"}</button>
     {message && <p role="alert" className="text-sm text-amber-300">{message}</p>}
     <Link href="/one-time/orders" className="text-sm text-zinc-400 underline">Guest orders</Link>
   </div>;

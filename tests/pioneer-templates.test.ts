@@ -15,9 +15,9 @@ import { evaluateWaffoProductionReadiness } from "../lib/payments/waffoProductio
 import { nanoApiPromptForTemplate } from "../lib/providers/nanoapiRequest.ts";
 
 test("public gallery routes match the registry and shared billing rule", () => {
-  assert.equal(generationTemplates.length, 78);
+  assert.equal(generationTemplates.length, 79);
   assert.equal(generationTemplates.filter((template) => template.display.publicPage === false).length, 1);
-  assert.equal(templateCatalog.length, 77);
+  assert.equal(templateCatalog.length, 78);
   for (const config of generationTemplates.filter((template) => template.display.publicPage !== false)) {
     const gallery = templateCatalog.find((item) => item.slug === config.id);
     assert.ok(gallery, config.id);
@@ -52,6 +52,7 @@ test("Waffo review hides Gemini and keeps the seven in-site templates without ou
 test("all public template pages expose distinct SEO copy", () => {
   const expectedTitles = new Map([
     ["heaven-hug-ai", "Heaven Hug AI Video Generator | FaceOnTrend"],
+    ["shake-it-off-dance-ai", "Shake It Off Dance AI Video Generator | FaceOnTrend"],
     ["kung-fu-turkey-ai", "Kung Fu Turkey AI Video Generator | FaceOnTrend"],
     ["365-elevator-ai", "365 Elevator AI Video Generator | FaceOnTrend"],
     ["ice-ice-baby-dance-ai", "Ice Ice Baby Dance AI Video Generator | FaceOnTrend"],
@@ -130,7 +131,7 @@ test("all public template pages expose distinct SEO copy", () => {
     ["jisoo-addicted-dance-ai", "Jisoo Addicted Dance AI Video Generator | FaceOnTrend"],
     ["first-time-in-a-fancy-cafe-ai", "First Time in a Fancy Cafe AI Video Generator | FaceOnTrend"],
   ]);
-  assert.equal(templateCatalog.length, 77);
+  assert.equal(templateCatalog.length, 78);
   assert.equal(new Set(templateCatalog.map(template => template.seoTitle)).size, templateCatalog.length);
   for (const template of templateCatalog) {
     assert.ok(template.seoTitle.length <= 60, `${template.slug} exceeds the 60-character title limit`);
@@ -164,7 +165,7 @@ test("each template has unique editorial copy and its FAQ set", () => {
   const refreshedEditorialSlugs = new Set([
     "damon-salvatore-ai", "window-peeper-ai", "millionaire-ai", "ai-arrest-ai",
     "bulin-47-ai", "coffee-making-ai", "end-of-watch-ai", "chipmunks-dance-ai",
-    "flamingo-float-ai", "2027-new-year-ai-trend",
+    "flamingo-float-ai", "2027-new-year-ai-trend", "shake-it-off-dance-ai",
   ]);
 
   for (const template of templateCatalog) {

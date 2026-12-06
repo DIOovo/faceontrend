@@ -12,6 +12,7 @@ import { MobileGeneratorBar } from "./MobileGeneratorBar";
 import { GenerationPixelTrail } from "./GenerationPixelTrail";
 import { savePhotoDraft, loadPhotoDraft, deletePhotoDraft } from "@/lib/one-time/photoDraft";
 import { WASSUP_TRIO_ROLES } from "@/lib/config/wassupTrioRoles";
+import { SHAKE_IT_OFF_PHOTO_ROLES, SHAKE_IT_OFF_TEMPLATE_ID } from "@/lib/config/shakeItOffPhotoRoles";
 import { UploadAuthorizationNotice, useUploadAuthorization } from "./UploadAuthorizationNotice";
 import { FishCaptionOptions, useFishCaption, appendFishCaption } from "./FishCaptionOptions";
 import { trackTemplateEvent, trackEventOnce } from "@/lib/analytics/templateEvents";
@@ -114,7 +115,9 @@ export function GeneratorTool({
   const [paymentMode, setPaymentMode] = useState<"credits" | "one_time">("credits");
   const [authState, setAuthState] = useState<"loading" | "in" | "out" | "error">("loading");
   const [file, setFile] = useState<File | null>(null);
-  const wassupTrio = templateId === "wassup-in-a-minute-ai-v5" || templateId === "jingle-bell-brazil-dance-ai";
+  const shakeItOff = templateId === SHAKE_IT_OFF_TEMPLATE_ID;
+  const trioRoles = shakeItOff ? SHAKE_IT_OFF_PHOTO_ROLES
+    : templateId === "wassup-in-a-minute-ai-v5" || templateId === "jingle-bell-brazil-dance-ai" ? WASSUP_TRIO_ROLES : undefined;
   const noScrubs = templateId === "no-scrubs-ai";
   const droppedTruck = templateId === "dropped-truck-gta-6-ai";
   const officeCar = templateId === "careless-whisper-car-ai" || templateId === "the-office-car-ai";
@@ -171,7 +174,7 @@ export function GeneratorTool({
     : null;
   const storagePrefix = `faceontrend:${templateId}`;
 
-  const roleBased = wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs;
+  const roleBased = Boolean(trioRoles || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs);
   useEffect(() => {
     let alive = true;
     if (new URLSearchParams(window.location.search).has("one_time_order")) {
@@ -525,7 +528,8 @@ export function GeneratorTool({
       return;
     }
     if (templateId === "waiting-on-my-fries-ai" && !file) return reportBlock("missing_photos", "Upload the counter dancer photo first.");
-    if (husband || wassupTrio) {
+    if (shakeItOff && !roleFiles[0]) return reportBlock("missing_photos", "Upload the Center dancer photo first.");
+    if (husband || trioRoles) {
       if (!roleFiles.some(Boolean)) return reportBlock("missing_photos", "Upload at least one role photo.");
     } else if (lockerRoom || officeCar || noScrubs) {
       if (roleFiles.slice(0, 3).some(item => !item)) return reportBlock("missing_photos", noScrubs ? "Upload the Center, Left and Right photos." : officeCar ? "Upload the driver, front passenger and back-seat passenger photos." : "Upload the seated, standing and entering person photos.");
@@ -554,14 +558,14 @@ export function GeneratorTool({
       const fd = new FormData();
       if (templateId === "need-for-speed-ai") fd.set("speedTransport", speedTransport);
       if (templateId === "fish-cutting-meme-ai") appendFishCaption(fd, fishCaption);
-      const primaryFile = (husband || wassupTrio) ? roleFiles.find(Boolean) : (wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? roleFiles[0] : file ?? file2;
+      const primaryFile = (husband || trioRoles) ? roleFiles.find(Boolean) : roleBased ? roleFiles[0] : file ?? file2;
       if (!primaryFile) {
         setPhase("error");
         return reportBlock("missing_photos", t.toolErrorNoFile);
       }
       fd.set("photo", primaryFile);
-      if (wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) {
-        ((husband || wassupTrio) ? roleFiles.filter(Boolean).slice(1) : roleFiles.slice(1, tinyDesk ? 5 : (hombro || lockerRoom || officeCar || noScrubs) ? 3 : 4)).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
+      if (roleBased) {
+        ((husband || trioRoles) ? roleFiles.filter(Boolean).slice(1) : roleFiles.slice(1, tinyDesk ? 5 : (hombro || lockerRoom || officeCar || noScrubs) ? 3 : 4)).forEach((item) => { if (item) fd.append("additionalPhotos", item); });
         fd.set("photoSlots", (hombro ? roleFiles.slice(0, 3).filter(Boolean).map((_, i) => i + 1) : roleFiles.flatMap((item, index) => item ? [index + 1] : [])).join(","));
       } else {
       if (file && file2) fd.append("additionalPhotos", file2);
@@ -669,11 +673,10 @@ export function GeneratorTool({
       const body = await response.json().catch(() => ({}));
       if (response.ok && typeof body.url === "string") {
         if (typeof body.orderId === "string") {
-          const roles = wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs;
           const dancers = maxPhotos === 2;
           try { sessionStorage.setItem(`faceontrend:checkout:${body.orderId}`, JSON.stringify({ templateId, duration: selectedDuration, resolution: selectedResolution, aspect, speedTransport })); } catch { /* Optional local draft. */ }
-          const files = roles ? roleFiles : dancers ? [file, file2] : eightLegends || templateId === "babydoll-dance-ai-group" ? [file, file2, ...additionalFiles] : [file, ...additionalFiles];
-          await savePhotoDraft(body.orderId, { templateId, mode: roles ? "roles" : dancers ? "dancers" : "files", files });
+          const files = roleBased ? roleFiles : dancers ? [file, file2] : eightLegends || templateId === "babydoll-dance-ai-group" ? [file, file2, ...additionalFiles] : [file, ...additionalFiles];
+          await savePhotoDraft(body.orderId, { templateId, mode: roleBased ? "roles" : dancers ? "dancers" : "files", files });
         }
         trackTemplateEvent("checkout_created", { template: templateId, product: "generate-once", purchase_mode: "one_time", resolution: "720P", duration: oneTimeDuration ?? Math.min(...durationOptions) }); window.location.href = body.url; return; }
       setPhase("error"); setErrorMsg(mapError(String(body.error || "UNKNOWN")));
@@ -772,7 +775,7 @@ export function GeneratorTool({
             )}
           </div>
           <div className="generator-uploads" tabIndex={-1}>
-          {(wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
+          {roleBased ? <RolePhotoUploads roles={trioRoles ? trioRoles : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             authorization.reset();
             setRoleFiles((current) => current.map((item, i) => i === index ? next : item));
             setPhase("idle"); setErrorMsg(null);
@@ -1090,7 +1093,7 @@ export function GeneratorTool({
         </div>
       )}
       {!activePassId && <MobileGeneratorBar root={generatorRoot} phase={phase === "checkout" ? "submitting" : phase} cost={cost} duration={paymentMode === "one_time" ? passDuration : selectedDuration} resolution={paymentMode === "one_time" ? "720P" : selectedResolution} aspect={aspect}
-        photoCount={wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs ? roleFiles.filter(Boolean).length : Number(Boolean(file)) + Number(Boolean(file2)) + additionalFiles.length}
+        photoCount={roleBased ? roleFiles.filter(Boolean).length : Number(Boolean(file)) + Number(Boolean(file2)) + additionalFiles.length}
         minPhotos={minPhotos} passCount={usablePass && !passWallet.error && passSpecSupported && generationEnabled ? passWallet.availableCount : 0} oneTimeLabel={availablePassPrice} oneTimeDuration={passDuration} available={generationEnabled || oneTimePurchaseAvailable}
         onAddPhoto={openNextPhoto} actionLabel={paymentMode === "one_time" ? passActionLabel : authState === "in" || devUnlimited ? "Generate video" : "Sign in to generate"}
         quoteLabel={paymentMode === "one_time" ? passQuote : durationVerified ? `${cost} ${t.toolCredits}` : t.toolQuoteUnavailable}

@@ -23,6 +23,29 @@ const sharedPrivacyGuidance =
   "Photos are processed for required safety checks and AI generation, including image safety screening by fal.ai and processing by other providers described in the Privacy Policy. Generation inputs are cleaned up after the task succeeds or definitively fails, while finished videos are kept in private storage for authorized download. You may request deletion under the Privacy Policy. Third-party providers may apply their own processing and retention rules.";
 
 export const templateEditorialContent: Readonly<Record<string, TemplateEditorialContent>> = {
+  "shake-it-off-dance-ai": {
+    heading: "What Is the Shake It Off Subway Dance Format?",
+    paragraphs: [
+      "The Shake It Off subway dance turns a station corridor into a stage for three. In this preview, the lead dancer in a burgundy jacket starts close to the camera, with one dancer on each side. As the shot opens up, the repeating ceiling lights and arches frame the formation. The trio starts with compact upper-body movements, then uses the extra space for low fist pumps and a bouncy jog toward the camera. The finish comes when all three swivel sideways and kick their heels back together.",
+      "The choreography works because the lead sells the close-up and the side dancers echo each beat in the wider shot. The template is designed around those three positions. A clear lead photo gives the opening a readable face, while full-body photos help establish the outfit and proportions for the footwork. When generation is available, the center photo will be required. The left and right spots can be cast separately, and the prompt assigns a new fictional dancer to each empty spot. For now, the video on this page previews the choreography and sound.",
+    ],
+    aliases: ["Shake It Off Subway Dance", "Goofin' It Off", "Subway Trio Dance"],
+    sections: [{
+      heading: "How to Make a Shake It Off Subway Dance Video",
+      subsections: [
+        { heading: "Choose the lead and side dancers", paragraph: "Pick one clear photo for the center dancer. Add a separate photo for either side if you want to cast a friend, pet or character there." },
+        { heading: "Review the vertical settings", paragraph: "The template is set up for a 13-second routine in 9:16. Resolution options are 480P and 720P when generation is available." },
+        { heading: "Watch the routine", paragraph: "Play the preview to see the opening, group steps and finish. Generation is currently paused." },
+      ],
+    }],
+    faqs: [
+      { question: "Which dancer leads the subway routine?", answer: "The center dancer leads the opening close-up and stays between the left and right dancers through the finish." },
+      { question: "Do I need photos for all three dancers?", answer: "Only the center photo is required. The prompt gives each empty side a new fictional dancer and excludes everyone seen in the reference, including bystanders." },
+      { question: "Can I cast a pet in the trio?", answer: "The template can use a clear photo of a pet. Its prompt keeps the pet recognizable and adapts the dance moves to its anatomy." },
+      { question: "How long is the subway dance preview?", answer: "The preview is about 13.5 seconds, with sound and vertical 9:16 framing. The output is configured for 13 seconds." },
+      { question: "Can I make a Shake It Off video right now?", answer: "Generation is paused. You can watch the subway trio and review the planned casting positions on this page." },
+    ],
+  },
   "heaven-hug-ai": {
     heading: "What Is the Heaven Hug AI Trend?",
     paragraphs: [

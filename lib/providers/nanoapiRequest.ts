@@ -1,5 +1,6 @@
 import { findReferenceVersion } from "../config/referenceVersions.ts";
 import { BANDIT_PHOTO_ROLES, BANDIT_TEMPLATE_ID } from "../config/banditPhotoRoles.ts";
+import { SHAKE_IT_OFF_PHOTO_ROLES, SHAKE_IT_OFF_TEMPLATE_ID } from "../config/shakeItOffPhotoRoles.ts";
 import type { ProviderPollResult } from "./types";
 import { safeProviderResultUrl } from "./resultUrl.ts";
 
@@ -43,6 +44,19 @@ export function nanoApiPromptForTemplate(
     }
     const cast = BANDIT_PHOTO_ROLES.map(({ source }, index) => `@Image${index + 1} replaces only the ${source} in every shot.`);
     return [template.wan3Prompt?.trim(), ...cast].join(" ");
+  }
+  if (template.id === SHAKE_IT_OFF_TEMPLATE_ID) {
+    if (!photoSlots.includes(1) || new Set(photoSlots).size !== photoSlots.length ||
+      photoSlots.some(slot => !Number.isInteger(slot) || slot < 1 || slot > SHAKE_IT_OFF_PHOTO_ROLES.length)) {
+      throw new Error("NANOAPI_PHOTO_SLOT_UNSUPPORTED");
+    }
+    const cast = SHAKE_IT_OFF_PHOTO_ROLES.map(({ label }, index) => {
+      const imageIndex = photoSlots.indexOf(index + 1);
+      return imageIndex === -1
+        ? `Cast a distinct new fictional adult as the ${label.toLowerCase()}, with an original face, hairstyle and outfit. Keep that dancer's appearance consistent in every shot.`
+        : `@Image${imageIndex + 1} supplies only the ${label.toLowerCase()}.`;
+    });
+    return [template.wan3Prompt?.trim(), ...cast].filter(Boolean).join(" ");
   }
   if (template.id === "oh-my-carne-asada-ai" || template.id === "riding-lion-ai") return template.wan3Prompt?.trim() || undefined;
   if (template.id === "ice-ice-baby-dance-ai") {

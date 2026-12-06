@@ -1,8 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import { getTemplate } from '../lib/config/video.ts';
+import { getTemplate, videoConfigurationReady } from '../lib/config/video.ts';
 import { nanoApiPromptForTemplate } from '../lib/providers/nanoapiRequest.ts';
 import { getTemplateGenerationCredits } from '../lib/config/pricing.ts';
 import { generationTemplates } from '../lib/config/generationTemplates.ts';
+import { requireOneTimeTemplate } from '../lib/one-time/validation.ts';
 const id='wassup-in-a-minute-ai-v5';
 test('outdoor trio has its own photo counts, reference, aspect, duration and quotes',()=>{
  const t=getTemplate(id)!;assert.equal(t.minPhotos,1);assert.equal(t.maxPhotos,3);assert.deepEqual(t.aspectRatios,['9:16']);assert.deepEqual(t.durationSeconds,[15]);assert.match(t.referenceByDuration[15]!,/reference5.mp4$/);
@@ -31,4 +32,32 @@ test('Jingle Bell sparse roles use uploaded identities and new fictional dancers
   assert.match(p,/Never retain a reference-video person/);
  }
  for(const slots of [[],[4],[1,1]])assert.throws(()=>nanoApiPromptForTemplate({id,wan3Prompt:t.prompt},slots));
+});
+
+test("Shake It Off stays paused and requires the center photo for any future cast", () => {
+  const templateId = "shake-it-off-dance-ai";
+  const template = getTemplate(templateId)!;
+  assert.equal(template.generationPaused, true);
+  assert.equal(videoConfigurationReady(templateId), false);
+  assert.throws(() => requireOneTimeTemplate(templateId, 13, "720P", "9:16"), /GENERATION_TEMPORARILY_UNAVAILABLE/);
+
+  const promptFor = (slots: number[]) => nanoApiPromptForTemplate({ id: templateId, wan3Prompt: template.prompt }, slots)!;
+  const solo = promptFor([1]);
+  assert.match(solo, /@Image1 supplies only the center dancer/);
+  assert.match(solo, /fictional adult as the left dancer/);
+  assert.match(solo, /fictional adult as the right dancer/);
+  const left = promptFor([1, 2]);
+  assert.match(left, /@Image2 supplies only the left dancer/);
+  assert.match(left, /fictional adult as the right dancer/);
+  const right = promptFor([1, 3]);
+  assert.match(right, /@Image2 supplies only the right dancer/);
+  assert.match(right, /fictional adult as the left dancer/);
+  const full = promptFor([1, 2, 3]);
+  assert.doesNotMatch(full, /fictional adult as the/);
+  for (const prompt of [solo, left, right, full]) {
+    assert.match(prompt, /Never show a reference-video performer, bystander or their likeness in any frame/);
+  }
+  for (const slots of [[], [2], [2, 3], [1, 1], [1, 4]]) {
+    assert.throws(() => promptFor(slots), /NANOAPI_PHOTO_SLOT_UNSUPPORTED/);
+  }
 });
