@@ -38,6 +38,10 @@ export const content = {
   toolAspectUnsupportedReason:
     "Questo template è verticale (9:16). Il 16:9 richiederebbe di stirare la scena, quindi non è disponibile.",
   toolCostLabel: "Questo video costa",
+  toolPhotosRequired: "Foto richieste",
+  toolOnePass: "1 pass",
+  toolQuoteUnavailable: "Prezzo non disponibile",
+  toolBuyCredits: "Acquista crediti",
   toolCredits: "crediti",
   toolBalance: "Il tuo saldo",
   toolDevUnlimited: "Local Test · Unlimited Credits",

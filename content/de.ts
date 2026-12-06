@@ -38,6 +38,10 @@ export const content = {
   toolAspectUnsupportedReason:
     "Diese Vorlage ist vertikal (9:16). 16:9 würde die Szene strecken, deshalb wird es nicht angeboten.",
   toolCostLabel: "Dieses Video kostet",
+  toolPhotosRequired: "Benötigte Fotos",
+  toolOnePass: "1 Pass",
+  toolQuoteUnavailable: "Preis nicht verfügbar",
+  toolBuyCredits: "Guthaben kaufen",
   toolCredits: "Credits",
   toolBalance: "Dein Guthaben",
   toolDevUnlimited: "Local Test · Unlimited Credits",

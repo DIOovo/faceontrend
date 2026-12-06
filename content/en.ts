@@ -40,6 +40,10 @@ export const content = {
   toolAspectUnsupportedReason:
     "This template is vertical (9:16). 16:9 would require stretching the scene, so it is not offered.",
   toolCostLabel: "This video costs",
+  toolPhotosRequired: "Photos required",
+  toolOnePass: "1 pass",
+  toolQuoteUnavailable: "Price unavailable",
+  toolBuyCredits: "Buy credits",
   toolCredits: "credits",
   toolBalance: "Your balance",
   toolDevUnlimited: "Local Test · Unlimited Credits",

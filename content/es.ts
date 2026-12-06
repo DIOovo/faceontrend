@@ -37,6 +37,10 @@ export const content = {
   toolAspectUnsupportedReason:
     "Esta plantilla es vertical (9:16). El 16:9 requeriría estirar la escena, así que no se ofrece.",
   toolCostLabel: "Este video cuesta",
+  toolPhotosRequired: "Fotos necesarias",
+  toolOnePass: "1 pase",
+  toolQuoteUnavailable: "Precio no disponible",
+  toolBuyCredits: "Comprar créditos",
   toolCredits: "créditos",
   toolBalance: "Tu saldo",
   toolDevUnlimited: "Local Test · Unlimited Credits",

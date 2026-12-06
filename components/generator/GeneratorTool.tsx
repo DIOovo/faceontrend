@@ -34,6 +34,8 @@ import {
 } from "@/lib/config/credits";
 
 type Phase = "idle" | "checkout" | "submitting" | "running" | "done" | "error";
+type GenerationBlockReason = "sign_in_required" | "missing_photos" | "confirmation_required"
+  | "insufficient_credits" | "pass_unavailable" | "template_unavailable" | "file_too_large";
 
 interface ResultPayload {
   audioUrl: string;
@@ -279,6 +281,9 @@ export function GeneratorTool({
   function reset() {
     skipDraftSave.current = true;
     authorization.reset();
+    for (const input of generatorRoot.current?.querySelectorAll<HTMLInputElement>('input[type="file"]') ?? []) {
+      input.value = "";
+    }
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     if (fileUrl2) URL.revokeObjectURL(fileUrl2);
     setRoleFiles([null, null, null, null, null, null]);
@@ -493,37 +498,52 @@ export function GeneratorTool({
   }, []);
 
   async function generate(mode: "credits" | "one_time", confirmed = false) {
-    const usePass=mode === "one_time";
-    if (!usePass && authState !== "in" && !devUnlimited) { router.push(`/account?next=${encodeURIComponent(window.location.pathname)}`); return; }
+    const usePass = mode === "one_time";
+    function reportBlock(reason: GenerationBlockReason, message?: string) {
+      trackTemplateEvent("generation_blocked", {
+        template: templateId,
+        purchase_mode: mode,
+        duration: usePass ? passDuration : selectedDuration,
+        resolution: usePass ? "720P" : selectedResolution,
+        reason,
+      });
+      if (message) setErrorMsg(message);
+    }
+    if (!usePass && authState !== "in" && !devUnlimited) {
+      reportBlock("sign_in_required");
+      router.push(`/account?next=${encodeURIComponent(window.location.pathname)}`);
+      return;
+    }
     if (usePass && passSubmitting.current) return;
-    if (usePass && !usablePass) return setErrorMsg("No pass is available for this generation.");
+    if (usePass && !usablePass) return reportBlock("pass_unavailable", "No pass is available for this generation.");
     if (!generationEnabled) {
-      setErrorMsg(t.toolComingSoonNote);
+      reportBlock("template_unavailable", t.toolComingSoonNote);
       return;
     }
     if (busy) {
       setErrorMsg(t.toolBusy);
       return;
     }
-    if (templateId === "waiting-on-my-fries-ai" && !file) return setErrorMsg("Upload the counter dancer photo first.");
+    if (templateId === "waiting-on-my-fries-ai" && !file) return reportBlock("missing_photos", "Upload the counter dancer photo first.");
     if (husband || wassupTrio) {
-      if (!roleFiles.some(Boolean)) return setErrorMsg("Upload at least one role photo.");
+      if (!roleFiles.some(Boolean)) return reportBlock("missing_photos", "Upload at least one role photo.");
     } else if (lockerRoom || officeCar || noScrubs) {
-      if (roleFiles.slice(0, 3).some(item => !item)) return setErrorMsg(noScrubs ? "Upload the Center, Left and Right photos." : officeCar ? "Upload the driver, front passenger and back-seat passenger photos." : "Upload the seated, standing and entering person photos.");
+      if (roleFiles.slice(0, 3).some(item => !item)) return reportBlock("missing_photos", noScrubs ? "Upload the Center, Left and Right photos." : officeCar ? "Upload the driver, front passenger and back-seat passenger photos." : "Upload the seated, standing and entering person photos.");
     } else if (tinyDesk) {
-      if (!roleFiles[0]) return setErrorMsg("Please upload the Lead photo. All four band seats are optional.");
+      if (!roleFiles[0]) return reportBlock("missing_photos", "Please upload the Lead photo. All four band seats are optional.");
     } else if (hombro) {
-      if (!roleFiles[0]) return setErrorMsg("Please upload Image 1. Image 2 and Image 3 are optional.");
+      if (!roleFiles[0]) return reportBlock("missing_photos", "Please upload Image 1. Image 2 and Image 3 are optional.");
     } else if (chipmunks) {
-      if (roleFiles.slice(0, 3).some((item) => !item)) return setErrorMsg("Upload the Center, Left and Right photos. Background is optional.");
+      if (roleFiles.slice(0, 3).some((item) => !item)) return reportBlock("missing_photos", "Upload the Center, Left and Right photos. Background is optional.");
     } else {
-    if (!file && !file2) return setErrorMsg(t.toolErrorNoFile);
-    if (maxPhotos === 2 && !secondPhotoOptional && !file2) return setErrorMsg(`Please upload ${photoLabels?.second ?? "Image 2"}.`);
-    const uploadedCount = (file ? 1 : 0) + (file2 ? 1 : 0) + additionalFiles.length;
-    if (uploadedCount < minPhotos) return setErrorMsg(`Please upload ${minPhotos} photos in subject order.`);
+      if (!file && !file2) return reportBlock("missing_photos", t.toolErrorNoFile);
+      if (maxPhotos === 2 && !secondPhotoOptional && !file2) return reportBlock("missing_photos", `Please upload ${photoLabels?.second ?? "Image 2"}.`);
+      const uploadedCount = (file ? 1 : 0) + (file2 ? 1 : 0) + additionalFiles.length;
+      if (uploadedCount < minPhotos) return reportBlock("missing_photos", `Please upload ${minPhotos} photos in subject order.`);
     }
 
     if (!authorization.accepted && !confirmed) {
+      reportBlock("confirmation_required");
       authorization.requestConfirmation(mode);
       return;
     }
@@ -537,7 +557,7 @@ export function GeneratorTool({
       const primaryFile = (husband || wassupTrio) ? roleFiles.find(Boolean) : (wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? roleFiles[0] : file ?? file2;
       if (!primaryFile) {
         setPhase("error");
-        return setErrorMsg(t.toolErrorNoFile);
+        return reportBlock("missing_photos", t.toolErrorNoFile);
       }
       fd.set("photo", primaryFile);
       if (wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) {
@@ -563,7 +583,7 @@ export function GeneratorTool({
         );
         if (photoBytes > MAX_GUEST_UPLOAD_BYTES) {
           setPhase("error");
-          return setErrorMsg(submissionFailure("FILE_TOO_LARGE"));
+          return reportBlock("file_too_large", submissionFailure("FILE_TOO_LARGE"));
         }
         fd.set("duration", String(passDuration));
         fd.set("resolution", "720P");
@@ -612,6 +632,8 @@ export function GeneratorTool({
           globalThis.sessionStorage?.removeItem(`${storagePrefix}:idem`);
         }
         setPhase("error");
+        if (code === "INSUFFICIENT_CREDITS") reportBlock("insufficient_credits");
+        if (code === "AUTH_REQUIRED") reportBlock("sign_in_required");
         setErrorMsg(mapError(code));
         return;
       }
@@ -671,6 +693,8 @@ export function GeneratorTool({
   }
   const passActionDisabled = passWallet.loading || passWallet.error || paymentPending || busy ||
     !passSpecSupported || (usablePass ? !generationEnabled : !oneTimePurchaseAvailable);
+  const availablePassPrice = oneTimePurchaseAvailable && passSpecSupported ? oneTimePriceLabel : null;
+  const passQuote = usablePass ? t.toolOnePass : availablePassPrice ?? t.toolQuoteUnavailable;
   useEffect(() => { onBusyChange?.(busy); }, [busy, onBusyChange]);
 
   return (
@@ -727,6 +751,26 @@ export function GeneratorTool({
       ) : (
         <div className="generator-form flex flex-col gap-5">
           {examplePreview}
+          <div aria-live="polite" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-zinc-700 bg-zinc-950/40 px-4 py-3 text-sm text-zinc-300">
+            <span>{t.toolPhotosRequired}: <strong className="text-zinc-100">{minPhotos}</strong></span>
+            {paymentMode === "one_time" ? (
+              <span><strong className="text-lime-400">{passQuote}</strong> · {passDuration}s · 720P</span>
+            ) : devUnlimited ? (
+              <span className="text-amber-300">{t.toolDevUnlimited}</span>
+            ) : durationVerified ? (
+              <>
+                <span>{t.toolCostLabel} <strong className="text-lime-400">{cost} {t.toolCredits}</strong> · {selectedDuration}s · {selectedResolution}</span>
+                {balance != null && (
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>{t.toolBalance}: {balance}</span>
+                    {balance < cost && <Link href="/pricing#credit-packs" className="font-semibold text-amber-300 underline underline-offset-2">{t.toolBuyCredits}</Link>}
+                  </span>
+                )}
+              </>
+            ) : (
+              <span>{t.toolQuoteUnavailable}</span>
+            )}
+          </div>
           <div className="generator-uploads" tabIndex={-1}>
           {(wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs) ? <RolePhotoUploads roles={wassupTrio ? WASSUP_TRIO_ROLES : husband ? HUSBAND_PHOTO_ROLES : noScrubs ? NO_SCRUBS_PHOTO_ROLES : officeCar ? [{ label: "Driver", description: "Image 1 · at the steering wheel", optional: false }, { label: "Front passenger", description: "Image 2 · beside the driver", optional: false }, { label: "Back-seat passenger", description: "Image 3 · in the rear seat", optional: false }] : lockerRoom ? [{ label: "Seated person", description: "Image 1 · on the bench", optional: false }, { label: "Standing person", description: "Image 2 · already in the room", optional: false }, { label: "Entering person", description: "Image 3 · comes through the door", optional: false }] : tinyDesk ? TINY_DESK_PHOTO_ROLES : hombro ? [{ label: "Image 1", description: "Lead performer", optional: false }, { label: "Image 2", description: "Additional performer", optional: true }, { label: "Image 3", description: "Additional performer", optional: true }] : undefined} files={roleFiles} disabled={busy} onChange={(index, next) => {
             authorization.reset();
@@ -964,20 +1008,6 @@ export function GeneratorTool({
                   "Output duration pending verification"
                 )}
               </p>
-              {balance != null && (
-                <p className="text-center text-xs text-zinc-500">
-                  {t.toolBalance}: <span className="font-bold text-lime-400">{balance}</span>{" "}
-                  {t.toolCredits}
-                </p>
-              )}
-              {balance != null && balance < cost && (
-                <p className="text-center text-xs text-amber-300">
-                  Insufficient credits.{" "}
-                  <Link href="/pricing" className="underline hover:text-amber-200">
-                    Buy credits
-                  </Link>
-                </p>
-              )}
             </>
           )}
 
@@ -1061,9 +1091,9 @@ export function GeneratorTool({
       )}
       {!activePassId && <MobileGeneratorBar root={generatorRoot} phase={phase === "checkout" ? "submitting" : phase} cost={cost} duration={paymentMode === "one_time" ? passDuration : selectedDuration} resolution={paymentMode === "one_time" ? "720P" : selectedResolution} aspect={aspect}
         photoCount={wassupTrio || husband || chipmunks || hombro || tinyDesk || lockerRoom || officeCar || noScrubs ? roleFiles.filter(Boolean).length : Number(Boolean(file)) + Number(Boolean(file2)) + additionalFiles.length}
-        minPhotos={minPhotos} passCount={usablePass && !passWallet.error && passSpecSupported && generationEnabled ? passWallet.availableCount : 0} oneTimeLabel={oneTimePurchaseAvailable && passSpecSupported ? oneTimePriceLabel : null} oneTimeDuration={passDuration} available={generationEnabled || oneTimePurchaseAvailable}
+        minPhotos={minPhotos} passCount={usablePass && !passWallet.error && passSpecSupported && generationEnabled ? passWallet.availableCount : 0} oneTimeLabel={availablePassPrice} oneTimeDuration={passDuration} available={generationEnabled || oneTimePurchaseAvailable}
         onAddPhoto={openNextPhoto} actionLabel={paymentMode === "one_time" ? passActionLabel : authState === "in" || devUnlimited ? "Generate video" : "Sign in to generate"}
-        quoteLabel={paymentMode === "one_time" ? usablePass ? "Use 1 pass" : oneTimePriceLabel ?? "One-Time Pass" : `${cost} credits`}
+        quoteLabel={paymentMode === "one_time" ? passQuote : durationVerified ? `${cost} ${t.toolCredits}` : t.toolQuoteUnavailable}
         onAction={() => { if (paymentMode === "one_time") { if (usablePass) void generate("one_time"); else void checkoutOneTime(); } else void generate("credits"); }}
         actionDisabled={paymentMode === "one_time" ? passActionDisabled : !generationEnabled || authState === "loading"}
         error={errorMsg} resultUrl={result?.audioUrl} />}
