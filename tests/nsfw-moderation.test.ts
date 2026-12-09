@@ -346,13 +346,13 @@ test("photos are moderated sequentially without Waffo prompt scanning", async ()
   assert.doesNotMatch(service, /publicFigure|Rekognition|AWS_/i);
 });
 
-test("image moderation uses SeeAPI NSFW Filter 2.0 and drops Replicate env", async () => {
+test("legacy SeeAPI moderation stays separate from Replicate image generation", async () => {
   const moderationSource = (await readFile(new URL("../lib/moderation/seeapiNsfw.ts", import.meta.url), "utf8")).toLowerCase();
   assert.equal(moderationSource.includes("replicate"), false);
   assert.match(moderationSource, /nsfw-filter-2/);
   assert.match(moderationSource, /image-moderation/);
   const envExample = await readFile(new URL("../.env.example", import.meta.url), "utf8");
-  assert.doesNotMatch(envExample, /REPLICATE_API_TOKEN=/);
+  assert.match(envExample, /^REPLICATE_API_TOKEN=$/m);
   assert.match(envExample, /SEEAPI_API_KEY=/);
   const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
   assert.match(readme, /fal-ai\/imageutils\/nsfw/);

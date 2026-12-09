@@ -1,3 +1,4 @@
+import type { NanoBananaResolution } from "./nanoBanana.ts";
 import { isAspectRatio } from "./aspectRatios.ts";
 import type { AspectRatio } from "./aspectRatios.ts";
 import { referencePricingId } from "./referenceVersionIds.ts";
@@ -24,6 +25,7 @@ export const CHECKOUT_CURRENCY = siteProfile.currency;
 export type DurationSeconds = number;
 export type ResolutionId = "480P" | "720P" | "1080P";
 export const GTA_LOADING_SCREEN_CREDITS = 20;
+export const NANO_BANANA_IMAGE_CREDITS = { "1K": 10, "2K": 20, "4K": 30 } satisfies Record<NanoBananaResolution, number>;
 export type { AspectRatio } from "./aspectRatios.ts";
 
 export const RESOLUTIONS: { id: ResolutionId; label: string }[] = [

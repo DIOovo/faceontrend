@@ -1,3 +1,4 @@
+import { NanoBananaVideoLink } from "@/components/content/NanoBananaVideoLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -55,6 +56,7 @@ export default function GtaCollectionPage() {
             <h1 className="gta-title" id="gta-title"><span>GTA</span>{" "}<span>AI</span></h1>
             <p className="gta-intro">Turn one photo into GTA-inspired fan art or a short video. Make a neon loading screen, take the lead in a sunset farewell, or put your own ride in a downtown burnout.</p>
             <a className="gta-cta" href="#scenes">Browse templates <ArrowDown size={19} aria-hidden="true" /></a>
+            <div className="mt-3"><NanoBananaVideoLink /></div>
           </div>
         </section>
         <section className="gta-scenes" id="scenes" aria-labelledby="gta-scenes-title">
@@ -104,6 +106,10 @@ export default function GtaCollectionPage() {
           </div>
           <p>Choose a template and upload one photo you have permission to use. For a GTA 6 Loading Screen poster, pick a clear portrait or pet photo. For GTA 5 Goodbye, use a photo of the person you want to cast as the departing guest. For Dropped Truck GTA 6, choose a well-lit photo that shows the whole vehicle and its wheels.</p>
           <p>Review the price and output options before you generate. The loading screen saves as a portrait PNG. GTA 5 Goodbye and Dropped Truck GTA 6 produce horizontal MP4 videos you can preview and download.</p>
+          <nav aria-label="GTA AI formats" className="my-4 flex flex-wrap gap-x-5 gap-y-2">
+            <Link href={gtaLoadingScreen.href} className="underline underline-offset-4">{gtaLoadingScreen.title}</Link>
+            {scenes.map(({ template }) => <Link key={template.slug} className="underline underline-offset-4" href={`/templates/${template.slug}`}>{template.title}</Link>)}
+          </nav>
           <Link href={gtaAiGuide.path} className="underline underline-offset-4">{gtaAiGuide.title} <ArrowUpRight size={15} className="inline" aria-hidden="true" /></Link>
         </section>
       </main>

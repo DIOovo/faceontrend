@@ -98,7 +98,7 @@ test("server billing, client display and template instructions use the same poli
     readFile(new URL("../NEW_TEMPLATE_VARIABLES.md", import.meta.url), "utf8"),
     readFile(new URL("../neon/migrations/0001_faceontrend.sql", import.meta.url), "utf8"),
   ]);
-  assert.match(service, /getTemplateGenerationCredits\(template\.id,\s*duration,\s*resolution\)/);
+  assert.match(service, /getTemplateGenerationCredits\(template\.id,\s*duration,\s*videoResolution\)/);
   assert.doesNotMatch(service, /getGenerationCredits\(duration,\s*resolution\)/);
   assert.match(generator, /\{selectedDuration\}s/);
   assert.doesNotMatch(generator, />15s</);

@@ -45,7 +45,8 @@ test("admin API verifies the Neon user server-side and does not return keys", as
   assert.match(route, /status: 403/);
   assert.doesNotMatch(route, /API_KEY/);
   assert.match(page, /if \(!isAdminUser\(user\)\) notFound\(\)/);
-  assert.match(service, /provider: provider\.name/);
+  assert.match(service, /providerName = provider\?\.name \?\? "replicate"/);
+  assert.match(service, /provider: providerName/);
   assert.match(service, /getProviderForJob\(job\.mock, job\.provider\)/);
   assert.match(oneTime, /await store\.update\(job\.id, \{ provider: provider\.name \}\)/);
   assert.match(oneTime, /providerIdempotencyKey: job\.id/);

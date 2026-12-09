@@ -8,6 +8,7 @@ import { getVerifiedAuthUser } from "@/lib/auth";
 import { listOwnedRealJobs } from "@/lib/jobs/service";
 import { site } from "@/lib/config/site";
 import { gtaLoadingScreen } from "@/lib/config/gtaLoadingScreen";
+import { getImageTemplate } from "@/lib/config/nanoBanana";
 import { jobImageUrl } from "@/lib/jobs/history";
 
 export const instant = false;
@@ -71,7 +72,8 @@ export default async function HistoryPage({
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {result.jobs.map((job) => {
-              const isImage = job.templateId === gtaLoadingScreen.id;
+              const imageTemplate = getImageTemplate(job.templateId);
+              const isLoadingScreen = job.templateId === gtaLoadingScreen.id;
               const imageUrl = jobImageUrl(job);
               const ready = job.status === "succeeded" && Boolean(job.resultAudioRef);
               const statusClass =
@@ -87,7 +89,9 @@ export default async function HistoryPage({
                 >
                   {imageUrl ? (
                     <Image className="aspect-[9/16] w-full bg-black object-contain" src={imageUrl}
-                      alt="Your illustrated loading screen poster" width={gtaLoadingScreen.width} height={gtaLoadingScreen.height} unoptimized />
+                      alt={isLoadingScreen ? "Your illustrated loading screen poster" : "Your generated image"}
+                      width={isLoadingScreen ? gtaLoadingScreen.width : 1024}
+                      height={isLoadingScreen ? gtaLoadingScreen.height : 1024} unoptimized />
                   ) : ready ? (
                     <video
                       className="aspect-[9/16] w-full bg-black object-cover"
@@ -111,7 +115,7 @@ export default async function HistoryPage({
                       </time>
                     </div>
                     <p className="text-xs text-zinc-400">
-                      {isImage ? `${gtaLoadingScreen.title} · PNG` : `${job.durationSeconds ?? 15}s`} · {job.quality} · {job.aspectRatio ?? "9:16"} ·{" "}
+                      {imageTemplate ? `${imageTemplate.title} · PNG` : `${job.durationSeconds ?? 15}s`} · {job.quality} · {job.aspectRatio ?? "9:16"} ·{" "}
                       {job.creditsCharged} credits
                     </p>
                     {job.status === "failed" && job.creditsRefunded > 0 && (

@@ -1,8 +1,8 @@
 import type { JobRecord } from "./store";
-import { gtaLoadingScreen } from "../config/gtaLoadingScreen.ts";
+import { getImageTemplate } from "../config/nanoBanana.ts";
 
 export function jobImageUrl(job: JobRecord): string | null {
-  return job.status === "succeeded" && job.templateId === gtaLoadingScreen.id && job.posterRef
+  return job.status === "succeeded" && getImageTemplate(job.templateId) && job.posterRef
     ? `/api/download/${encodeURIComponent(job.id)}?v=image`
     : null;
 }
@@ -10,7 +10,7 @@ export function jobImageUrl(job: JobRecord): string | null {
 export function jobResult(job: JobRecord) {
   const imageUrl = jobImageUrl(job);
   if (imageUrl) return { imageUrl };
-  if (job.templateId === gtaLoadingScreen.id) return undefined;
+  if (getImageTemplate(job.templateId)) return undefined;
   return {
     audioUrl: `/api/download/${encodeURIComponent(job.id)}?v=audio`,
     silentUrl: job.resultSilentRef ? `/api/download/${encodeURIComponent(job.id)}?v=silent` : null,

@@ -16,24 +16,26 @@ import {
 } from "../config/credits";
 import { isDevTestUser } from "../config/dev";
 import { gtaLoadingScreen, GTA_LOADING_SCREEN_MAX_PHOTO_BYTES } from "../config/gtaLoadingScreen";
-import { GTA_LOADING_SCREEN_CREDITS } from "../config/pricing";
+import { GTA_LOADING_SCREEN_CREDITS, NANO_BANANA_IMAGE_CREDITS } from "../config/pricing";
+import { getImageTemplate, isNanoBananaAspectRatio, isNanoBananaResolution, nanoBanana, parseNanoBananaPrompt } from "../config/nanoBanana";
+import { createNanoBananaJob, pollNanoBananaJob, isReplicateImageResultUrl, replicateImageConfigured, replicateImageToPng } from "../providers/replicateImage.provider";
 import { getProvider, getProviderForJob, VideoProviderConfigurationError } from "../providers";
 import { createLoadingScreenJob, pollLoadingScreenJob } from "../providers/nanoapiImage.provider";
-import { PROVIDER_CREATE_OUTCOME_UNKNOWN, type ProviderPollResult } from "../providers/types";
+import { PROVIDER_CREATE_OUTCOME_UNKNOWN, type ProviderPollResult, type VideoProvider } from "../providers/types";
 import { moderationConfigured, runNsfwDetection } from "../moderation/falNsfw";
 import { sniffImageContentType } from "../moderation/adminTest";
 import { getJobStore, type JobRecord, type ProviderUsage } from "./store";
 import { commitCredits, holdCredits, refundCredits } from "./credits";
 import { databaseConfigured } from "../database";
 import { r2Configured } from "../r2";
-import { BUCKETS, contentTypeToExt, deleteObject, objectExists, privateObjectRef, putObject, putResponseObject, requireTemplateReferenceImages } from "../storage";
+import { BUCKETS, contentTypeToExt, createDownloadRedirect, deleteObject, objectExists, privateObjectRef, putObject, putResponseObject, requireTemplateReferenceImages } from "../storage";
 import {
   runRecoveryBatch,
   type RecoveryBatchSummary,
 } from "./recoveryBatch";
 import { completeOneTimeGeneration, markOneTimeWorkflow, releaseOneTimeGeneration } from "../one-time/store";
 import { decodePhotoStorageRefs, encodePhotoStorageRefs } from "../generation/inputPhotos";
-import { generationPublicEnabled } from "../config/features";
+import { generationPublicEnabled, nanoBananaImageGenerationEnabled } from "../config/features";
 import { nanoApiConfigured } from "../providers/providerSelection";
 
 export class AppError extends Error {
@@ -66,9 +68,15 @@ export function loadingScreenGenerationReady(): boolean {
     moderationConfigured() && !["0", "false"].includes(process.env.REAL_GENERATION_ENABLED ?? "");
 }
 
+export function nanoBananaGenerationReady(): boolean {
+  return nanoBananaImageGenerationEnabled && replicateImageConfigured() && Boolean(databaseConfigured) && r2Configured &&
+    (process.env.CRON_SECRET?.length ?? 0) >= 16 && moderationConfigured() && !["0", "false"].includes(process.env.REAL_GENERATION_ENABLED ?? "");
+}
+
 export interface CreateGenerationInput {
   userId: string;
   templateId: string | null;
+  imagePrompt?: unknown;
   speedTransport?: unknown;
   fishCaptionEnabled?: unknown;
   fishCaptionSubject?: unknown;
@@ -86,22 +94,30 @@ export interface CreateGenerationInput {
 
 export async function createGeneration(input: CreateGenerationInput): Promise<JobRecord> {
   if (!input.consent) throw new AppError("NO_CONSENT");
-  if (!input.photo) throw new AppError("NO_FILE");
   if (!input.idempotencyKey) throw new AppError("MISSING_IDEMPOTENCY_KEY");
 
   const loadingScreen = input.templateId === gtaLoadingScreen.id;
+  const nanoBananaImage = input.templateId === nanoBanana.id;
+  const imageTemplate = loadingScreen || nanoBananaImage;
+  if (!nanoBananaImage && !input.photo) throw new AppError("NO_FILE");
+  const imagePrompt = nanoBananaImage ? parseNanoBananaPrompt(input.imagePrompt) : null;
+  if (nanoBananaImage && !imagePrompt) throw new AppError("BAD_IMAGE_PROMPT");
+  if (nanoBananaImage && !nanoBananaGenerationReady()) throw new AppError("IMAGE_GENERATION_NOT_CONFIGURED", 503);
+  if (loadingScreen && !loadingScreenGenerationReady()) throw new AppError("IMAGE_GENERATION_NOT_CONFIGURED", 503);
+
   let template: VideoTemplate | undefined;
-  if (!loadingScreen) {
+  if (!imageTemplate) {
     template = input.templateId ? getTemplate(input.templateId) : getActiveTemplate();
     if (!template) throw new AppError("TEMPLATE_INACTIVE");
     if (template.generationPaused) throw new AppError("GENERATION_TEMPORARILY_UNAVAILABLE", 503);
     try { template = withSpeedTransport(template, input.speedTransport); template = withFishCaption(template, parseFishCaption(template.id, input.fishCaptionEnabled, input.fishCaptionSubject, input.fishCaptionPronoun)); }
     catch (error) { throw new AppError(error instanceof Error ? error.message : "INVALID_CAPTION"); }
   }
-  const templateId = template?.id ?? gtaLoadingScreen.id;
-  const minPhotos = template?.minPhotos ?? 1;
+  const templateId = template?.id ?? (nanoBananaImage ? nanoBanana.id : gtaLoadingScreen.id);
+  const minPhotos = template?.minPhotos ?? (nanoBananaImage ? 0 : 1);
   const maxPhotos = template?.maxPhotos ?? 1;
-  const photos = [input.photo, ...(input.additionalPhotos ?? [])];
+  const photos = input.photo ? [input.photo, ...(input.additionalPhotos ?? [])] : [];
+  if (nanoBananaImage && input.additionalPhotos?.length) throw new AppError("TOO_MANY_PHOTOS");
   if (photos.length < minPhotos) throw new AppError("NOT_ENOUGH_PHOTOS");
   if (photos.length > maxPhotos) throw new AppError("TOO_MANY_PHOTOS");
   const defaultPhotoSlots = photos.map((_, index) => index + 1);
@@ -117,23 +133,27 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
   ) {
     throw new AppError("PHOTO_SLOT_UNSUPPORTED");
   }
+  const maxPhotoBytes = nanoBananaImage ? nanoBanana.maxPhotoBytes
+    : loadingScreen ? GTA_LOADING_SCREEN_MAX_PHOTO_BYTES : MAX_IMAGE_BYTES;
   for (const photo of photos) {
-    if (photo.data.byteLength > (loadingScreen ? GTA_LOADING_SCREEN_MAX_PHOTO_BYTES : MAX_IMAGE_BYTES)) throw new AppError("FILE_TOO_LARGE");
+    if (photo.data.byteLength > maxPhotoBytes) throw new AppError("FILE_TOO_LARGE");
     const detectedContentType = sniffImageContentType(photo.data);
     if (!detectedContentType) throw new AppError("BAD_FILE_TYPE");
     photo.contentType = detectedContentType;
   }
 
   // 档位归一化与校验全部在服务端完成:扣费金额只来自服务端价格配置,不信任前端数字
-  const duration = loadingScreen ? null : normalizeDuration(input.duration);
-  if (!loadingScreen && !duration) throw new AppError("BAD_DURATION");
-  const resolution = loadingScreen ? gtaLoadingScreen.resolution : normalizeResolution(input.resolution);
+  const duration = imageTemplate ? null : normalizeDuration(input.duration);
+  if (!imageTemplate && !duration) throw new AppError("BAD_DURATION");
+  const imageResolution = nanoBananaImage && isNanoBananaResolution(input.resolution) ? input.resolution : null;
+  const videoResolution = imageTemplate ? null : normalizeResolution(input.resolution);
+  const resolution = loadingScreen ? gtaLoadingScreen.resolution : imageResolution ?? videoResolution;
   if (!resolution) throw new AppError("BAD_RESOLUTION");
-  const aspectRatio = loadingScreen ? gtaLoadingScreen.aspectRatio : normalizeAspectRatio(input.aspectRatio);
+  const imageAspectRatio = nanoBananaImage && isNanoBananaAspectRatio(input.aspectRatio) ? input.aspectRatio : null;
+  const aspectRatio = loadingScreen ? gtaLoadingScreen.aspectRatio
+    : nanoBananaImage ? imageAspectRatio : normalizeAspectRatio(input.aspectRatio);
   if (!aspectRatio) throw new AppError("BAD_ASPECT_RATIO");
-  // Always confirm the submitted output duration and resolution against the
-  // server-side template configuration, including local/dev execution.
-  if (template && (!duration || resolution === gtaLoadingScreen.resolution || !isRealSpecSupported(template, duration, resolution))) {
+  if (template && (!duration || !videoResolution || !isRealSpecSupported(template, duration, videoResolution))) {
     throw new AppError("SPEC_NOT_AVAILABLE");
   }
   // 不做拉伸适配:模板素材是什么方向就只开放什么比例
@@ -154,41 +174,40 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
   // duration and resolution. Reference/demo duration, resolution, model usage
   // and client-supplied prices are irrelevant. The quoted amount is stored on
   // the job row and drives reservation, settlement and refunds.
-  const credits = template && duration && resolution !== gtaLoadingScreen.resolution
-    ? getTemplateGenerationCredits(template.id, duration, resolution)
-    : loadingScreen ? GTA_LOADING_SCREEN_CREDITS : null;
+  const credits = imageResolution ? NANO_BANANA_IMAGE_CREDITS[imageResolution]
+    : loadingScreen ? GTA_LOADING_SCREEN_CREDITS
+    : template && duration && videoResolution ? getTemplateGenerationCredits(template.id, duration, videoResolution) : null;
   if (credits === null) throw new AppError("SPEC_NOT_AVAILABLE");
-  let provider;
+  let provider: VideoProvider | undefined;
   try {
     if (template) provider = await getProvider(template.providerOverride);
-    else provider = await getProvider("nanoapi");
+    else if (loadingScreen) provider = await getProvider("nanoapi");
   } catch (error) {
     if (error instanceof VideoProviderConfigurationError) {
       throw new AppError("VIDEO_PROVIDER_NOT_CONFIGURED", 503);
     }
     throw error;
   }
-  if (loadingScreen && !loadingScreenGenerationReady()) {
-    throw new AppError("IMAGE_GENERATION_NOT_CONFIGURED", 503);
-  }
+  const providerName = provider?.name ?? "replicate";
+  const mock = provider?.mock ?? false;
 
   // 先做友好的快速拒绝；0004 的部分唯一索引负责封住并发竞态。
-  if (!provider.mock && (await store.findActiveRealByUser(input.userId))) {
+  if (!mock && (await store.findActiveRealByUser(input.userId))) {
     throw new AppError("GENERATION_ALREADY_IN_PROGRESS", 409);
   }
   try {
-    if (template && duration) provider.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio: providerAspectRatio(template, aspectRatio), photoCount: photos.length, photoSlots });
+    if (template && duration) provider?.validateInput?.({ template, durationSeconds: duration, resolution, aspectRatio: providerAspectRatio(template, aspectRatio), photoCount: photos.length, photoSlots });
   } catch (error) {
     throw new AppError(error instanceof Error ? error.message : "PROVIDER_SPEC_NOT_SUPPORTED", 409);
   }
-  if (!provider.mock && template?.nanoApiFixedReferenceImages?.length) {
+  if (!mock && template?.nanoApiFixedReferenceImages?.length) {
     try { await requireTemplateReferenceImages(template.nanoApiFixedReferenceImages); }
     catch { throw new AppError("REFERENCE_UNAVAILABLE", 503); }
   }
 
   // Image moderation must succeed before storage, credit reservation or a paid job.
   // Payment-provider availability is independent of generation and recovery.
-  if (!provider.mock) {
+  if (!mock) {
     const moderations = [];
     for (const photo of photos) moderations.push(await runNsfwDetection(photo));
     if (moderations.some((item) => item.verdict === "nsfw")) throw new AppError("IMAGE_NOT_ALLOWED", 400);
@@ -228,7 +247,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     if (r2Configured) await Promise.all(photoRefs.map((ref) => deleteObject(ref).catch(() => {})));
     throw error;
   }
-  const photoRef = encodePhotoStorageRefs(photoRefs);
+  const photoRef = photoRefs.length ? encodePhotoStorageRefs(photoRefs) : null;
 
   const job: JobRecord = {
     id: jobId,
@@ -244,7 +263,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     creditsRefunded: 0,
     status: "queued",
     // Bind before inserting the row. A later admin switch only affects new jobs.
-    provider: provider.name,
+    provider: providerName,
     providerTaskId: null,
     errorCode: null,
     providerUsage: null,
@@ -253,7 +272,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     resultSilentRef: null,
     posterRef: null,
     simulateFail: input.simulateFail,
-    mock: provider.mock,
+    mock,
     idempotencyKey: input.idempotencyKey!,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -286,21 +305,34 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
 
   let providerTaskId: string;
   try {
-    if (!template) {
+    if (nanoBananaImage && imagePrompt && imageResolution && imageAspectRatio) {
+      const photoUrl = photoRef ? await createDownloadRedirect(photoRef, 600) : null;
+      if (photoRef && !photoUrl) throw new Error("REPLICATE_PHOTO_SIGN_FAILED");
+      providerTaskId = await createNanoBananaJob({
+        prompt: imagePrompt,
+        resolution: imageResolution,
+        aspectRatio: imageAspectRatio,
+        photoUrl: photoUrl ?? undefined,
+      });
+    } else if (loadingScreen) {
       providerTaskId = await createLoadingScreenJob(jobId, photoRefs[0]);
-    } else ({ providerTaskId } = await provider.createJob({
-      photo: input.photo,
-      photoStorageRef: photoRefs[0],
-      additionalPhotoStorageRefs: photoRefs.slice(1),
-      photoSlots,
-      template,
-      quality: resolution,
-      durationSeconds: duration ?? undefined,
-      resolution,
-      aspectRatio: providerAspectRatio(template, aspectRatio),
-      simulateFail: input.simulateFail,
-      providerIdempotencyKey: job.id,
-    }));
+    } else if (template && provider && input.photo) {
+      ({ providerTaskId } = await provider.createJob({
+        photo: input.photo,
+        photoStorageRef: photoRefs[0],
+        additionalPhotoStorageRefs: photoRefs.slice(1),
+        photoSlots,
+        template,
+        quality: resolution,
+        durationSeconds: duration ?? undefined,
+        resolution,
+        aspectRatio: providerAspectRatio(template, aspectRatio),
+        simulateFail: input.simulateFail,
+        providerIdempotencyKey: job.id,
+      }));
+    } else {
+      throw new Error("GENERATION_INPUT_INVALID");
+    }
   } catch (e) {
     if (e instanceof Error && (
       e.message === "SEEAPI_CREATE_OUTCOME_UNKNOWN" ||
@@ -312,7 +344,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
         console.error(JSON.stringify({
           event: "job_uncertain_state_persist_failed",
           jobId,
-          provider: provider.name,
+          provider: providerName,
           templateId,
           stage: "persist_uncertain_create_outcome",
           refunded: false,
@@ -322,7 +354,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
       console.error(JSON.stringify({
         event: "provider_create_outcome_unknown",
         jobId,
-        provider: provider.name,
+        provider: providerName,
         templateId,
         stage: "provider_create",
         refunded: false,
@@ -336,19 +368,19 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     console.error(JSON.stringify({
       event: "provider_create_failed",
       jobId,
-      provider: provider.name,
+      provider: providerName,
       templateId,
       stage: "provider_create",
       message: errorMessage,
     }));
     await refundCredits(input.userId, job.creditsCharged, jobId);
-    if (loadingScreen) await Promise.all(photoRefs.map((ref) => deleteObject(ref).catch(() => {})));
+    if (imageTemplate) await Promise.all(photoRefs.map((ref) => deleteObject(ref).catch(() => {})));
     try {
       await store.update(jobId, {
         status: "failed",
         errorCode: e instanceof Error ? e.message.slice(0, 200) : "PROVIDER_CREATE_FAILED",
         creditsRefunded: job.creditsCharged,
-        ...(loadingScreen && { photoStorageRef: null }),
+        ...(imageTemplate && { photoStorageRef: null }),
       });
       await reportGeneration({ ...job, creditsRefunded: job.creditsCharged }, "generation_failed", "PROVIDER_CREATE_FAILED");
     } catch (updateError) {
@@ -356,7 +388,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
       console.error(JSON.stringify({
         event: "job_failure_persist_failed",
         jobId,
-        provider: provider.name,
+        provider: providerName,
         templateId,
         stage: "persist_failure_after_refund",
         refunded: true,
@@ -374,7 +406,7 @@ export async function createGeneration(input: CreateGenerationInput): Promise<Jo
     console.error(JSON.stringify({
       event: "provider_task_persist_failed",
       jobId,
-      provider: provider.name,
+      provider: providerName,
       templateId,
       stage: "persist_provider_task_id",
       refunded: false,
@@ -449,20 +481,17 @@ export async function advanceJob(job: JobRecord): Promise<JobRecord> {
 
   const age = Date.now() - new Date(job.createdAt).getTime();
   if (!job.providerTaskId) return failJob(job, "MISSING_PROVIDER_TASK");
-  let provider;
-  try {
-    provider = getProviderForJob(job.mock, job.provider);
-  } catch (error) {
-    console.error("job provider unavailable", error instanceof Error ? error.message : "UNKNOWN");
-    return job;
-  }
-
   await reportGeneration(job, "generation_started");
-  let poll;
+  let poll: ProviderPollResult;
   try {
-    poll = job.templateId === gtaLoadingScreen.id
-      ? await pollLoadingScreenJob(job.providerTaskId)
-      : await provider.pollTask(job.providerTaskId);
+    if (job.templateId === nanoBanana.id && job.provider === "replicate") {
+      poll = await pollNanoBananaJob(job.providerTaskId);
+    } else {
+      const provider = getProviderForJob(job.mock, job.provider);
+      poll = job.templateId === gtaLoadingScreen.id
+        ? await pollLoadingScreenJob(job.providerTaskId)
+        : await provider.pollTask(job.providerTaskId);
+    }
   } catch (e) {
     // 查询瞬时失败不判定任务失败,保留状态等待下次轮询
     console.error(JSON.stringify({
@@ -500,7 +529,7 @@ export async function advanceJob(job: JobRecord): Promise<JobRecord> {
   // be converted into a provider failure or refund.
   let refs: { audio: string | null; silent: string | null; poster: string | null };
   try {
-    refs = await persistResults(poll.resultUrl!, job, provider.mock);
+    refs = await persistResults(poll.resultUrl!, job, job.mock);
   } catch (e) {
     console.error("persist results retryable error", safeLogMessage(e));
     await store.update(job.id, {
@@ -595,7 +624,7 @@ async function failJob(job: JobRecord, code: string): Promise<JobRecord> {
   }
   if (!job.userId) throw new Error("CREDIT_JOB_OWNER_MISSING");
   const refund = job.creditsCharged - job.creditsRefunded;
-  if (refund > 0 || (job.templateId === gtaLoadingScreen.id && job.photoStorageRef)) {
+  if (refund > 0 || (getImageTemplate(job.templateId) && job.photoStorageRef)) {
     if (refund > 0) await refundCredits(job.userId, refund, job.id);
     if (r2Configured && job.photoStorageRef) {
       await Promise.all(decodePhotoStorageRefs(job.photoStorageRef).map((ref) => deleteObject(ref).catch(() => {})));
@@ -628,22 +657,42 @@ async function persistResults(
   }
 
   const base = job.userId ? `${job.userId}/${job.id}` : `one-time/${job.oneTimeOrderId}/${job.id}`;
-  if (job.templateId === gtaLoadingScreen.id) {
+  if (getImageTemplate(job.templateId)) {
     const path = `${base}-poster.png`;
     if (await objectExists(BUCKETS.results, path)) {
       return { audio: null, silent: null, poster: privateObjectRef(BUCKETS.results, path) };
     }
     const source = new URL(resultUrl);
-    if (source.origin !== "https://cdn.nanoapi.ai") throw new Error("NANOAPI_IMAGE_RESULT_HOST_INVALID");
-    const res = await fetch(source, { redirect: "error", signal: AbortSignal.timeout(30_000) });
-    const maxBytes = 8 * 1024 * 1024;
+    const fromReplicate = job.templateId === nanoBanana.id;
+    if (fromReplicate ? !isReplicateImageResultUrl(resultUrl) : source.origin !== "https://cdn.nanoapi.ai") {
+      throw new Error("IMAGE_RESULT_HOST_INVALID");
+    }
+    const res = await fetch(source, { redirect: "error", signal: AbortSignal.timeout(60_000) });
+    const maxBytes = (fromReplicate ? 64 : 8) * 1024 * 1024;
     if (!res.ok || !res.body || Number(res.headers.get("content-length")) > maxBytes) {
-      throw new Error("NANOAPI_PNG_DOWNLOAD_FAILED");
+      await res.body?.cancel();
+      throw new Error("PNG_DOWNLOAD_FAILED");
     }
-    const image = Buffer.from(await res.arrayBuffer());
-    if (image.length > maxBytes || sniffImageContentType(image) !== "image/png") {
-      throw new Error("NANOAPI_PNG_INVALID");
+    const reader = res.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > maxBytes) {
+          await reader.cancel();
+          throw new Error("PNG_TOO_LARGE");
+        }
+        chunks.push(value);
+      }
+    } finally {
+      reader.releaseLock();
     }
+    const downloaded = Buffer.concat(chunks, total);
+    const image = fromReplicate ? await replicateImageToPng(downloaded) : downloaded;
+    if (sniffImageContentType(image) !== "image/png") throw new Error("PNG_INVALID");
     const poster = await putObject(BUCKETS.results, path, image, "image/png");
     return { audio: null, silent: null, poster };
   }

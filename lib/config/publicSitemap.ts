@@ -7,6 +7,7 @@ import {
   templatesContentUpdatedAt,
 } from "./publicContentDates.ts";
 import { templateCatalog } from "./templateCatalog.ts";
+import { nanoBanana } from "./nanoBanana.ts";
 import { gtaLoadingScreen } from "./gtaLoadingScreen.ts";
 import { blogPosts } from "./blog.ts";
 
@@ -63,6 +64,12 @@ export function publicSitemapEntries(): PublicSitemapEntry[] {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...[nanoBanana.href, nanoBanana.videoHref].map((path) => ({
+      url: `${origin}${path}`,
+      lastModified: "2026-12-09T10:11:04+08:00",
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...templateCatalog.map((template) => ({
       url: `${origin}/templates/${template.slug}`,
       lastModified: template.updatedAt,

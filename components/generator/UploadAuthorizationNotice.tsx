@@ -4,8 +4,14 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { getDict, type Lang } from "@/lib/i18n/dictionaries";
 
-export function useUploadAuthorization<Action = true>(lang: Lang) {
-  const items = getDict(lang).toolConsentItems;
+export function useUploadAuthorization<Action = true>(lang: Lang, optionalPhoto = false) {
+  const declarations = getDict(lang).toolConsentItems;
+  const items = optionalPhoto && lang === "en" ? [
+    "If I upload a photo, I have permission to use it.",
+    declarations[1],
+    "My prompt and any photo I upload respect other people’s likeness and intellectual property rights.",
+    declarations[3],
+  ] : declarations;
   const [checked, setChecked] = useState<readonly boolean[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const pendingAction = useRef<Action | null>(null);
@@ -39,6 +45,8 @@ export function useUploadAuthorization<Action = true>(lang: Lang) {
   }
 
   return {
+    items,
+    optionalPhoto,
     accepted,
     checked,
     setItem,
@@ -72,7 +80,7 @@ export function UploadAuthorizationNotice<Action>({ lang, authorization, disable
 }) {
   const t = getDict(lang);
   const titleId = useId();
-  const { dialogRef } = authorization;
+  const { dialogRef, items } = authorization;
 
   return <><fieldset
     data-upload-authorization
@@ -90,7 +98,7 @@ export function UploadAuthorizationNotice<Action>({ lang, authorization, disable
       />
       <span>{t.toolConsentConfirmAll}</span>
     </label>
-    {t.toolConsentItems.map((item, index) => (
+    {items.map((item, index) => (
       <label key={item} className="flex min-h-6 cursor-pointer items-start gap-2 py-1">
         <input
           type="checkbox"
@@ -111,9 +119,9 @@ export function UploadAuthorizationNotice<Action>({ lang, authorization, disable
     onCancel={(event) => { event.preventDefault(); authorization.dismissConfirmation(); }}
   >
     <h3 id={titleId} className="text-2xl font-extrabold leading-tight">{t.toolConsentTitle}</h3>
-    <p className="mt-3">{t.toolConsentReview}</p>
+    <p className="mt-3">{authorization.optionalPhoto && lang === "en" ? "Please review and confirm all four statements to generate your image." : t.toolConsentReview}</p>
     <ul className="my-3 list-disc space-y-1.5 pl-5">
-      {t.toolConsentItems.map((item) => <li key={item}>{item}</li>)}
+      {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
     <PolicyLinks lang={lang} openInNewTab />
     <div className="mt-5 grid gap-2.5">

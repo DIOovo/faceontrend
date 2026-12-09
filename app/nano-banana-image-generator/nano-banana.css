@@ -1,0 +1,16 @@
+.nano-banana-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid var(--foreground);
+  padding: 8px 14px;
+  background: var(--accent);
+  color: var(--foreground);
+  font-weight: 750;
+}
+
+.nano-banana-cta:hover:not(:disabled) {
+  background: var(--foreground);
+  color: var(--background);
+}

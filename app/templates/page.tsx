@@ -1,3 +1,4 @@
+import { NanoBananaVideoLink } from "@/components/content/NanoBananaVideoLink";
 import { TemplateListPreview } from "@/components/templates/TemplateListPreview";
 import { GeneratorChoiceFaq } from "@/components/content/GeneratorChoiceFaq";
 import { pageShareMetadata } from "@/lib/seo/pageShareImages";
@@ -82,6 +83,7 @@ export default function AllTemplatesPage() {
             Explore GTA AI <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </header>
+        <div className="border-y border-[var(--paper-border)] py-2"><NanoBananaVideoLink /></div>
         {groups.map((group) => (
           <section key={group.collection} className="templates-index__group" aria-labelledby={`collection-${group.collection.replaceAll(" ", "-").toLowerCase()}`}>
             <div className="templates-index__group-head">

@@ -1,3 +1,4 @@
+import { NanoBananaVideoLink } from "@/components/content/NanoBananaVideoLink";
 import Link from "next/link";
 import { templateCatalog } from "@/lib/config/templateCatalog";
 import { TEMPLATE_TOPIC_GROUPS } from "@/lib/config/relatedTemplates";
@@ -33,6 +34,8 @@ export function HomeGeneratorContent({ oneTimePrice }: { oneTimePrice?: string }
         </ol>
       </div>
     </section>
+
+    <NanoBananaVideoLink />
 
     <section className="home-formats-section" aria-labelledby="home-formats-title">
       <div className="home-formats-heading"><h2 id="home-formats-title">Explore all {templateCatalog.length} trending formats</h2><Link href="/templates">View all {templateCatalog.length} formats →</Link></div>

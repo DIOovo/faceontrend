@@ -15,6 +15,8 @@ test("sitemap lastmod comes from content revisions and includes the guide", () =
   assert.ok(urls.includes("https://faceontrend.com"));
   assert.ok(urls.includes("https://faceontrend.com/ai-video-guide"));
   assert.ok(urls.includes("https://faceontrend.com/blog"));
+  assert.ok(urls.includes("https://faceontrend.com/nano-banana-image-generator"));
+  assert.ok(urls.includes("https://faceontrend.com/nano-banana-video"));
   for (const post of blogPosts) {
     assert.equal(entries.find((entry) => entry.url === `https://faceontrend.com${post.path}`)?.lastModified, post.publishedAt);
   }
