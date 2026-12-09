@@ -31,6 +31,10 @@ async function shareImageBytes(posterUrl: string): Promise<Uint8Array<ArrayBuffe
     throw new Error("SHARE_POSTER_NOT_CONFIGURED");
   }
   const poster = await readFile(path.join(process.cwd(), "public", posterUrl));
+  return framedShareImage(poster);
+}
+
+async function framedShareImage(poster: Buffer): Promise<Uint8Array<ArrayBuffer>> {
   const [background, foreground] = await Promise.all([
     sharp(poster).resize(SHARE_IMAGE_SIZE.width, SHARE_IMAGE_SIZE.height, { fit: "cover" }).blur(25).modulate({ brightness: 0.7 }).toBuffer(),
     sharp(poster).resize(SHARE_IMAGE_SIZE.width, SHARE_IMAGE_SIZE.height, { fit: "inside" }).toBuffer(),
@@ -58,6 +62,10 @@ async function pageShareImageBytes(key: import("./pageShareImages").PageShareKey
   cacheLife("max");
   const { pageShareImages, HOME_SHARE_POSTER_SLUGS } = await import("./pageShareImages");
   const card = key === "home" ? { topic: "FaceOnTrend", subtitle: "Turn your photos into trending AI videos" } : pageShareImages[key];
+  if ("artwork" in card) {
+    const poster = await readFile(path.join(process.cwd(), "public", card.artwork));
+    return framedShareImage(poster);
+  }
   // All text is trusted site-owned copy; escape before embedding it in an SVG.
   const escape = (text: string) => text.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]!);
   const collage = key === "templates" || key === "home";

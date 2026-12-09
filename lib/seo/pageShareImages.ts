@@ -19,6 +19,8 @@ export const pageShareImages = {
   pricing: { topic: "Pricing and credits", subtitle: "Compare Credits and One-Time Pass" },
   "ai-video-guide": { topic: "AI Video Generator Guide", subtitle: "Photos, roles, output settings and troubleshooting" },
   about: { topic: "About FaceOnTrend", subtitle: "An independent AI video creation service" },
+  "nano-banana-image-generator": { topic: "Nano Banana 3 Image Generator", subtitle: "Create or edit an image from a prompt", artwork: "/collections/nano-banana/rainy-street-edit.webp" },
+  "nano-banana-video": { topic: "Nano Banana Image to Video", subtitle: "A guide to using still images in video templates", artwork: "/posters/celebrity-red-carpet-ai.webp" },
   "ai-models": { topic: "AI models", subtitle: "The technology behind your video" },
   privacy: { topic: "Privacy Policy", subtitle: "How your account, photos and videos are handled" },
   terms: { topic: "Terms of Service", subtitle: "Accounts, content and service terms" },
