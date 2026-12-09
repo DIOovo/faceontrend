@@ -12,6 +12,7 @@ import { templateCatalog } from "@/lib/config/templateCatalog";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { site } from "@/lib/config/site";
 import { generationTemplates } from "@/lib/config/generationTemplates";
+import { nanoBanana } from "@/lib/config/nanoBanana";
 import { oneTimeProduct } from "@/lib/config/oneTime";
 import { HOME_SEO_TITLE, HOME_SEO_DESCRIPTION } from "@/lib/config/homeSeo";
 import { HomeGeneratorContent } from "@/components/templates/HomeGeneratorContent";
@@ -73,7 +74,12 @@ export default function HomePage() {
           <h1 id="hero-title" className="sr-only">AI Video Generator for <span>Trending Formats</span></h1>
           <p className="zine-headline"><span>YOUR FACE.</span><span>EVERY TREND.</span></p>
           <p className="zine-intro">Turn your photos into the internet&apos;s wildest AI videos. Pick a trend, upload a face, make it yours.</p>
-          <a className="zine-cta" href="#templates">EXPLORE THE TRENDS <ArrowDown size={20} aria-hidden="true" /></a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a className="zine-cta" href="#templates">EXPLORE THE TRENDS <ArrowDown size={20} aria-hidden="true" /></a>
+            <Link href={nanoBanana.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+              Nano Banana 3 Image Generator <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <div className="zine-collage" aria-label="Featured templates">
           {collage.map((template, index) => <Link key={template.slug} className="zine-print" href={`/templates/${template.slug}`}>

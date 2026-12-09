@@ -16,9 +16,21 @@ import { serializeJsonLd } from "@/lib/seo/templateStructuredData";
 
 import "../nano-banana-image-generator/nano-banana.css";
 
-export const metadata: Metadata = seoMetadata(nanoBanana.videoHref);
-
 const featuredSlug = "celebrity-red-carpet-ai";
+const videoReady = generationPublicEnabled && realGenerationEnabled && videoConfigurationReady(featuredSlug);
+const guideHeading = "Nano Banana Image to Video Guide";
+const guideTitle = `${guideHeading} | FaceOnTrend`;
+const guideDescription = "Learn how to turn a Nano Banana image into a video with FaceOnTrend templates. See example scenes, photo requirements, resolutions, and credit costs.";
+const generatorMetadata = seoMetadata(nanoBanana.videoHref);
+
+export const metadata: Metadata = videoReady ? generatorMetadata : {
+  ...generatorMetadata,
+  title: { absolute: guideTitle },
+  description: guideDescription,
+  openGraph: { ...generatorMetadata.openGraph, title: guideTitle, description: guideDescription },
+  twitter: { ...generatorMetadata.twitter, title: guideTitle, description: guideDescription },
+};
+
 const featuredHref = `/templates/${featuredSlug}`;
 const featuredDuration = 10;
 const featuredTiers = getTemplateResolutionPricing(featuredSlug, featuredDuration) ?? [];
@@ -42,14 +54,13 @@ const link = "font-semibold underline underline-offset-4";
 const heading = "text-2xl font-black tracking-tight sm:text-3xl";
 
 export default function NanoBananaVideoPage() {
-  const videoReady = generationPublicEnabled && realGenerationEnabled && videoConfigurationReady(featuredSlug);
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "FaceOnTrend", item: absoluteUrl("/") },
       { "@type": "ListItem", position: 2, name: "AI Video", item: absoluteUrl("/templates") },
-      { "@type": "ListItem", position: 3, name: "Nano Banana Video", item: absoluteUrl(nanoBanana.videoHref) },
+      { "@type": "ListItem", position: 3, name: videoReady ? "Nano Banana Video" : guideHeading, item: absoluteUrl(nanoBanana.videoHref) },
     ],
   };
 
@@ -57,11 +68,15 @@ export default function NanoBananaVideoPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd([breadcrumbs, buildFaqPage(questions)]) }} />
     <article className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-14">
       <header className="max-w-3xl border-b-2 border-[var(--foreground)] pb-5">
-        <h1 className="text-4xl font-black tracking-tight sm:text-6xl">Nano Banana Video Generator</h1>
+        <h1 className="text-4xl font-black tracking-tight sm:text-6xl">{videoReady ? "Nano Banana Video Generator" : guideHeading}</h1>
         <p className="mt-3 text-base sm:text-lg">Make a still image with Nano Banana, then put it in motion with a FaceOnTrend video template.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5 sm:gap-4">
-          <Link className="nano-banana-cta" href={featuredHref}>{videoReady ? "Create your video" : "Preview the template"} <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          <Link className={link} href={nanoBanana.href}>Make a Nano Banana image</Link>
+          <Link className="nano-banana-cta" href={videoReady ? featuredHref : nanoBanana.href}>
+            {videoReady ? "Create your video" : "Create a Nano Banana image"} <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+          <Link className={link} href={videoReady ? nanoBanana.href : featuredHref}>
+            {videoReady ? "Make a Nano Banana image" : "Preview the template"}
+          </Link>
         </div>
         {!videoReady && <p className="mt-3 text-sm text-[var(--muted)]">Video generation is temporarily unavailable. You can still browse the scenes and check their requirements.</p>}
       </header>

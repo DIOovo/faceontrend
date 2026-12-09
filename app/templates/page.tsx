@@ -12,6 +12,7 @@ import { Footer } from "@/components/layout/chrome";
 import { templateCatalog } from "@/lib/config/templateCatalog";
 import { resolveTemplateDisplayMedia } from "@/lib/config/templateDisplayMedia";
 import { calculateCreditsRequired } from "@/lib/config/creditPolicy";
+import { nanoBanana } from "@/lib/config/nanoBanana";
 import { gtaLoadingScreen } from "@/lib/config/gtaLoadingScreen";
 import { GTA_LOADING_SCREEN_CREDITS } from "@/lib/config/pricing";
 
@@ -83,7 +84,12 @@ export default function AllTemplatesPage() {
             Explore GTA AI <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </header>
-        <div className="border-y border-[var(--paper-border)] py-2"><NanoBananaVideoLink /></div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-y border-[var(--paper-border)] py-2">
+          <Link href={nanoBanana.href} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">
+            Nano Banana 3 Image Generator <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+          </Link>
+          <NanoBananaVideoLink />
+        </div>
         {groups.map((group) => (
           <section key={group.collection} className="templates-index__group" aria-labelledby={`collection-${group.collection.replaceAll(" ", "-").toLowerCase()}`}>
             <div className="templates-index__group-head">
